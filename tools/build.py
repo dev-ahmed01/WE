@@ -892,22 +892,30 @@ def main():
         write(page["out"], out)
         print(f"  {page['out']:<52} {len(out)/1024:7.1f} KB  (css {len(css)/1024:.0f} KB)")
 
-    # Legal is a real static destination outside the four commercial page templates.
-    legal_page = dict(key="legal", url="/legal/")
+    # A directory of independent static policy pages. No accordion or external embed.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
         ("site-typography.css","site-buttons.css","site-cards.css","site-consistency.css","site-polish.css","legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
-    legal_body = apply_shared_footer((SRC / "legal.html").read_text(encoding="utf-8"),"legal")
-    # Build the accessible sidebar from policy IDs and summary labels. Adding a
-    # new details section automatically creates its corresponding deep link.
-    policies = re.findall(r'<details\b[^>]*\bid="([^"]+)"[^>]*>\s*<summary>(.*?)<span class="faq-toggle"',legal_body,re.S)
-    if not policies or len({pid for pid,_ in policies}) != len(policies):
-        raise SystemExit("Legal policy IDs missing or duplicated")
-    policy_links = "".join(f'<a href="#{html.escape(pid, quote=True)}">{html.escape(html.unescape(re.sub(r"<[^>]+>", "", label).strip()))}</a>' for pid,label in policies)
-    legal_body = rep(legal_body,"<!-- LEGAL_POLICY_LINKS -->",policy_links,label="legal policy index")
-    legal_body = extract_scripts(legal_body,"legal")
-    legal_head = make_head(legal_page,{"description":"Privacy, terms of use, payments and refunds, house rules, equal opportunity, meeting room and internet access policies for Workspace by Emlen."},legal_path,font_url,"Legal & Policies | Workspace by Emlen") + json_ld(legal_page)
-    write("legal/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+legal_head+'</head><body>'+legal_body+'</body></html>')
+    legal_template = (SRC / "legal.html").read_text(encoding="utf-8")
+    legal_policies = [["privacy-policy","Privacy Policy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms-of-use","Terms of Use","https://workspacebyemlen.com/legal/terms-of-use/"],["payment-policy","Payment & Refund Policy","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","House Rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity-statement","Equal Opportunity Statement","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","Meeting & Conference Room Policy","https://workspacebyemlen.com/meeting-policy"],["internet-access-tos","Data Connection & Internet Access - ToS","https://workspacebyemlen.com/legal/internet-access-tos/"]]
+    chevron = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
+    def write_legal(url, title, content):
+        page = dict(key="legal", url=url)
+        body = rep(legal_template,"<!-- LEGAL_PAGE_CONTENT -->",content,label="legal page content")
+        body = apply_shared_footer(body,"legal")
+        body = extract_scripts(body,"legal")
+        head = make_head(page,{"description":title+" | Workspace by Emlen"},legal_path,font_url,title+" | Workspace by Emlen")
+        write(url.strip("/")+"/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+    directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1></div><nav class="legal-directory" aria-label="Legal policies">'
+    directory += "".join(f'<a href="/legal/{slug}/">{html.escape(label)}{chevron}</a>' for slug,label,source in legal_policies) + '</nav>'
+    write_legal("/legal/","Terms & Policies",directory)
+    for slug,label,source in legal_policies:
+        content = '<div class="legal-intro"><h1>'+html.escape(label)+'</h1><a class="legal-back" href="/legal/">Back to terms &amp; policies</a></div><article class="legal-article">'
+        if slug == "privacy-policy":
+            content += (SRC / "legal-privacy-policy.html").read_text(encoding="utf-8")
+        else:
+            content += '<p>The full published policy is available on the original Workspace by Emlen website.</p><p><a class="legal-source-link" href="'+html.escape(source,quote=True)+'">Read the published policy '+chevron+'</a></p>'
+        write_legal("/legal/"+slug+"/",label,content+"</article>")
     htaccess = ROOT / "deploy" / ".htaccess"
     if htaccess.exists():
         write(".htaccess", htaccess.read_bytes())

@@ -1,23 +1,9 @@
 <header class="legal-original"><a href="/"><img src="/assets/img/workspace-by-emlen-d50fe795.png" alt="Workspace by Emlen" width="640" height="85"></a></header>
-<main class="legal-main">
-  <div class="legal-intro"><h1>Legal &amp; <span class="red">policies</span></h1><p>View our terms, policies and guidelines for using Workspace by Emlen.</p></div>
-  <div class="legal-layout"><aside class="legal-index"><h2 id="legal-index-title">On this page</h2><nav class="legal-index-links" aria-labelledby="legal-index-title"><!-- LEGAL_POLICY_LINKS --></nav></aside>
-  <div class="legal-accordions">
-  <details class="faq-item legal-policy" id="privacy"><summary>Privacy Policy<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/privacy-policy/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="terms"><summary>Terms of Use<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/terms-of-use/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="booking"><summary>Payment &amp; Refund Policy<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/payment-policy/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="house-rules"><summary>House Rules<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/house-rules/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="equal-opportunity"><summary>Equal Opportunity Statement<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/equal-opportunity-statement/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="meeting-policy"><summary>Meeting &amp; Conference Room Policy<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/meeting-policy">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  <details class="faq-item legal-policy" id="internet-access"><summary>Data Connection &amp; Internet Access - ToS<span class="faq-toggle" aria-hidden="true"></span></summary><div class="legal-content"><p>Read this policy on the original Workspace by Emlen website.</p><a class="legal-source-link" href="https://workspacebyemlen.com/legal/internet-access-tos/">Read full policy <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div></details>
-  </div></div>
-</main>
+<main class="legal-main"><!-- LEGAL_PAGE_CONTENT --></main>
 <footer></footer>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const main=document.querySelector('.legal-main'), heading=main.querySelector('h1'), nav=document.querySelector('.em-nav');
-  const links=[...main.querySelectorAll('.legal-index-links a')];
-  const policies=[...main.querySelectorAll('.legal-policy')];
   function measure(){
     if(!nav)return;
     const s=getComputedStyle(heading),context=document.createElement('canvas').getContext('2d');
@@ -29,31 +15,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     main.style.setProperty('--legal-anchor-offset',(bottom+24)+'px');
     main.dataset.visibleNavGap=String(Math.round((heading.getBoundingClientRect().top+scrollY-bottom+ink)*10)/10);
   }
-  function select(id){
-    for(const link of links){
-      if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function openPolicy(id,scroll){
-    const policy=document.getElementById(id);
-    if(!policy?.matches('details.legal-policy'))return;
-    policy.open=true;
-    select(id);
-    if(scroll)requestAnimationFrame(()=>policy.scrollIntoView({block:'start',behavior:'instant'}));
-  }
-  links.forEach(link=>link.addEventListener('click',()=>{
-    openPolicy(link.hash.slice(1),true);
-  }));
-  policies.forEach(policy=>policy.querySelector('summary').addEventListener('click',()=>{
-    if(!policy.open)select(policy.id);
-  }));
-  addEventListener('hashchange',()=>openPolicy(location.hash.slice(1),true));
   addEventListener('resize',measure,{passive:true});
   if(nav)new ResizeObserver(measure).observe(nav);
   document.fonts?.ready.then(measure);
   document.fonts?.addEventListener('loadingdone',measure);
   measure();
-  if(location.hash)openPolicy(location.hash.slice(1),true);
 });
 </script>

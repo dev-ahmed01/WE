@@ -34,3 +34,14 @@ html#we-site body .legal-policy summary{display:flex;justify-content:space-betwe
 /* Original policy links within the established FAQ-style design. */
 html#we-site body .legal-source-link{display:inline-flex;align-items:center;gap:8px;color:#ED2024!important;font:600 14px/1.5 var(--we-type-body)!important;text-decoration:underline;text-underline-offset:4px}
 .legal-source-link svg{flex:none}
+
+/* Legal directory and separate, fully expanded policy pages. */
+.legal-directory{display:grid;justify-items:start;gap:18px;margin-top:28px}
+html#we-site body .legal-directory a{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;padding:13px 20px;min-height:50px;max-width:100%;box-sizing:border-box;border-radius:13px;border:1px solid #e6e4e2;background:#fff;color:#161616;text-decoration:none;font:600 14px/1.5 var(--we-type-body);transition:color .2s,border-color .2s,background .2s}
+.legal-directory a svg{flex:none;color:#ED2024}
+html#we-site body .legal-directory a:is(:hover,:focus-visible){border-color:#ED2024;background:#fff5f4;color:#ED2024}
+.legal-article{max-width:960px;margin-top:28px;line-height:1.8;overflow-wrap:anywhere}
+html#we-site body .legal-article h2{font:600 21px/1.35 var(--we-type-heading)!important;letter-spacing:-.02em!important;margin:30px 0 12px}
+.legal-article p{margin:0 0 16px}.legal-article ul{margin:0 0 18px;padding-left:24px}.legal-article li{margin:0 0 10px}.legal-article a,.legal-back{color:#ED2024;text-underline-offset:4px}
+.legal-back{display:inline-block;margin-top:14px;font-weight:500}
+@media(max-width:760px){.legal-directory{gap:12px}.legal-directory a{width:100%}.legal-article{margin-top:20px}}
