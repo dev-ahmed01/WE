@@ -307,10 +307,18 @@ html#we-site body .we-form button[type=submit]{width:100%;margin-top:8px!importa
 html#we-site body :is(.we-am__more,.we-lc__cta) svg{width:18px;height:18px;flex:none;padding:0;background:none}
 html#we-site body .we-lc__cta i{width:30px;height:30px}
 html#we-site body :is(.em-nav__cta,.em-nav__call){padding-inline:18px!important}
-/* Header-only compact CTAs; retain the existing typography and mobile touch targets. */
+/* Header-only CTAs: intrinsic content width, compact padding, unchanged mobile touch targets. */
 @media(min-width:1181px){
   html#we-site body #we-global-nav .em-nav__actions :is(.em-nav__cta,.em-nav__call){
-    min-height:44px!important;padding:8px 14px!important;
+    box-sizing:border-box!important;
+    min-height:42px!important;height:auto!important;
+    width:max-content!important;min-width:0!important;max-width:none!important;
+    flex:0 0 auto!important;
+    padding:8px 12px!important;gap:7px!important;white-space:nowrap!important;
+  }
+  html#we-site body #we-global-nav .em-nav__call svg,
+  html#we-site body #we-global-nav .em-nav__cta .we-action-chevron{
+    width:14px!important;height:14px!important;flex:0 0 14px!important;
   }
 }
 html#we-site body :is(.we-form button[type=submit],.cz-cta,.we-lc__nbtn,.we-lb__arrow):disabled{opacity:.55!important;cursor:not-allowed!important}
