@@ -307,6 +307,11 @@ html#we-site body .we-form button[type=submit]{width:100%;margin-top:8px!importa
 html#we-site body :is(.we-am__more,.we-lc__cta) svg{width:18px;height:18px;flex:none;padding:0;background:none}
 html#we-site body .we-lc__cta i{width:30px;height:30px}
 html#we-site body :is(.em-nav__cta,.em-nav__call){padding-inline:18px!important}
+/* Compensate for the chevron SVG's built-in trailing whitespace, so the
+   visible text and arrow have equal optical padding on the yellow header CTA. */
+html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta) .we-action-chevron{
+  margin-inline-end:-5px!important;
+}
 /* Header-only CTAs: intrinsic content width, compact padding, unchanged mobile touch targets. */
 @media(min-width:1181px){
   html#we-site body #we-global-nav .em-nav__actions :is(.em-nav__cta,.em-nav__call){
@@ -319,6 +324,9 @@ html#we-site body :is(.em-nav__cta,.em-nav__call){padding-inline:18px!important}
   html#we-site body #we-global-nav .em-nav__call svg,
   html#we-site body #we-global-nav .em-nav__cta .we-action-chevron{
     width:14px!important;height:14px!important;flex:0 0 14px!important;
+  }
+  html#we-site body #we-global-nav .em-nav__cta .we-action-chevron{
+    margin-inline-end:-4px!important;
   }
 }
 html#we-site body :is(.we-form button[type=submit],.cz-cta,.we-lc__nbtn,.we-lb__arrow):disabled{opacity:.55!important;cursor:not-allowed!important}
