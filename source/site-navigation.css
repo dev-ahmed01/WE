@@ -307,23 +307,22 @@ html#we-site body .em-nav__trigger{cursor:pointer;gap:7px;font:500 14px/1.5 var(
 .em-nav__trigger[aria-expanded=true]>svg{transform:rotate(180deg)}
 html#we-site body .em-nav__trigger[aria-expanded=true]{color:#ED2024!important}
 .em-mega[hidden]{display:none!important}
-.em-mega{position:absolute;top:calc(100% + 8px);left:0;right:0;display:grid;grid-template-columns:minmax(220px,.95fr) 1fr 1fr;gap:36px;padding:34px 40px;background:rgba(255,253,250,.98);border:1px solid rgba(22,22,22,.08);border-radius:24px;box-shadow:0 24px 60px rgba(31,24,21,.12);backdrop-filter:blur(25px);max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
-.em-mega__intro{padding:22px 24px;background:linear-gradient(140deg,rgba(255,185,0,.095),rgba(237,32,36,.045));border:1px solid rgba(22,22,22,.06);border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px}
-.em-mega__title{font:700 27px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;color:#161616}
-.em-mega__group{min-width:0;display:flex;flex-direction:column;gap:4px}
-.em-mega__label{font:600 12px/1.5 'Poppins',sans-serif;color:#6e6863;letter-spacing:.075em;text-transform:uppercase;padding:5px 12px 11px}
-.em-mega__item{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;color:#161616!important;transition:background .2s,color .2s;white-space:normal}
+.em-mega{position:absolute;top:calc(100% + 8px);left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 32px));box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0;padding:22px 24px;background:#fffdfa;border:1px solid rgba(22,22,22,.08);border-radius:20px;box-shadow:0 18px 48px rgba(31,24,21,.12);max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+.em-mega__group{min-width:0;display:flex;flex-direction:column;gap:3px}
+.em-mega>.em-mega__group{padding:0 14px}
+.em-mega>.em-mega__group+.em-mega__group{border-left:1px solid rgba(22,22,22,.08);padding-left:24px}
+.em-mega__label{font:600 12px/1.5 'Poppins',sans-serif;color:#6e6863;letter-spacing:.065em;text-transform:uppercase;padding:3px 10px 10px}
+.em-mega__item{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:9px;color:#161616!important;transition:background .2s,color .2s;white-space:normal;text-decoration:none}
 .em-mega__item strong{font:600 16px/1.35 'Bricolage Grotesque',sans-serif}
-.em-mega__item span{font:400 12px/1.5 'Poppins',sans-serif;color:#645f5b}
+.em-mega__item span{font:400 12px/1.45 'Poppins',sans-serif;color:#645f5b}
 .em-mega__item:hover,.em-mega__item:focus-visible{background:rgba(237,32,36,.05);color:#ED2024!important}
-.em-mega__all{font:600 13px/1.5 'Poppins',sans-serif;color:#ED2024!important}
-.em-mega__all:hover{text-decoration:underline!important}
+.em-mega__intro,.em-mega__all{display:none!important}
 .em-mega-mobile{border-bottom:1px solid rgba(22,22,22,.08)}
 .em-mega-mobile>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:13px 10px;font:500 14px/1.5 'Poppins',sans-serif}
 .em-mega-mobile>summary::-webkit-details-marker{display:none}
 .em-mega-mobile>summary svg{width:14px;height:14px;flex:none}
 .em-mega-mobile[open]>summary svg{transform:rotate(180deg)}
 .em-mega-mobile__content{display:grid;gap:10px;padding:0 6px 15px}
-.em-mega-mobile__content .em-mega__all{padding:7px 12px}
+.em-mega-mobile__content .em-mega__label{padding:8px 10px 4px}.em-mega-mobile__content .em-mega__item{align-items:flex-start;text-align:left}
 @media(max-width:1180px){.em-mega{display:none!important}}
 @media(prefers-reduced-motion:reduce){.em-nav__trigger>svg,.em-mega__item{transition:none!important}}
