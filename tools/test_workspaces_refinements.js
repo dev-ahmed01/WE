@@ -37,6 +37,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.equal(await page.locator('#photos .we-ph__head,#photos h2,#photos .right-copy').count(),0,'gallery editorial header removed');
       assert.equal(await page.locator('#photos').getAttribute('aria-label'),'Workspace photo gallery');
       assert.equal(await page.locator('#photos > .container > #weGal:first-child').count(),1,'gallery starts the section');
+      assert.deepEqual(await page.locator('main > section').evaluateAll(els=>els.map(e=>e.id)),['top','photos','highlights','amenities','locations','solutions','testimonials','enquiry','faqs'],'approved Workspaces section order');
       const rhythm=await page.evaluate(()=>{
         const sections=[...document.querySelectorAll('main > section')];
         const gaps=sections.slice(1).map((s,i)=>{

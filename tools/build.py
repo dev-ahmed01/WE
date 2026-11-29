@@ -540,7 +540,13 @@ def patch_workspaces(b):
   </form>
 </dialog>
 """
-    b = b[:b.index(start)] + solutions + b[b.index(end):]
+    # Location follows Amenities; the solutions catalogue follows Location.
+    b = b[:b.index(start)] + b[b.index(end):]
+    after_location = '<section class="section" id="testimonials">'
+    if b.count(after_location) != 1 or b.index(end) >= b.index(after_location):
+        raise SystemExit("Workspaces location/testimonials markers changed")
+    insert_at = b.index(after_location)
+    b = b[:insert_at] + solutions + b[insert_at:]
     b = rep(b, '<p class="hp-sub">Flexible, professional and fully equipped spaces designed to help your business grow.</p>',
             '<p class="hp-sub">Flexible, Ready to Use Spaces for Teams of Any Size.</p>', label="approved workspaces hero subtitle")
     # Remove decorative section rules and the superseded hero eyebrow, not
