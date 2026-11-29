@@ -914,7 +914,7 @@ def main():
     write_legal("/legal/","Terms & Policies",directory)
     for slug,label,source in legal_policies:
         page_title = "Data Connection & Internet Access - Terms of Service" if slug == "internet-access-tos" else label
-        content = '<div class="legal-intro"><h1>'+html.escape(page_title)+'</h1><a class="legal-back" href="/legal/"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All policies</span></a></div><article class="legal-article">'
+        content = '<div class="legal-intro"><a class="legal-back" href="/legal/"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All policies</span></a><h1>'+html.escape(page_title)+'</h1></div><article class="legal-article">'
         policy_file = SRC / ("legal-"+slug+".html")
         if slug != "equal-opportunity-statement":
             content += policy_file.read_text(encoding="utf-8")

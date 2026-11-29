@@ -518,6 +518,9 @@ async function checkSharedForm(page,route,mobile){
                 assert.equal(style.radius,'13px');
                 assert.equal(style.size,'13px');
                 assert.ok(style.height>=44);
+                const placement=await back.evaluate(e=>{const h=e.parentElement.querySelector('h1');return {before:!!(e.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING),gap:h.getBoundingClientRect().top-e.getBoundingClientRect().bottom};});
+                assert.ok(placement.before,'back button precedes policy heading');
+                assert.ok(placement.gap>=23&&placement.gap<=25,'consistent spacing between button and title '+JSON.stringify(placement));
                 await back.click();
                 await legal.waitForURL('**/legal/');
               }

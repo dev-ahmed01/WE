@@ -46,7 +46,7 @@ html#we-site body .legal-article h2{font:600 21px/1.35 var(--we-type-heading)!im
 /* Secondary navigation: a quiet, compact, real link with a leading vector arrow. */
 html#we-site body .legal-back{
  display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
- box-sizing:border-box;min-height:44px;max-width:100%;margin:8px 0 0;padding:10px 16px;
+ box-sizing:border-box;min-height:44px;max-width:100%;margin:0 0 24px;padding:10px 16px;
  border:1px solid #dedbd8;border-radius:var(--we-button-radius,13px);
  background:#fff;color:#161616!important;text-decoration:none!important;
  font:600 13px/1.5 var(--we-type-body)!important;
