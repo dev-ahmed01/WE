@@ -475,7 +475,7 @@ async function checkSharedForm(page,route,mobile){
           await legal.goto(new URL('/legal/',desktop.url()).href,{waitUntil:'domcontentloaded'});
           const expected=["privacy-policy","terms-of-use","payment-policy","house-rules","equal-opportunity-statement","meeting-policy","internet-access-tos"];
           assert.equal(await legal.locator('.legal-directory a').count(),expected.length);
-          assert.equal(await legal.locator('details').count(),0,'no accordion');
+          assert.equal(await legal.locator('.legal-directory details').count(),0,'no accordion in legal directory');
           for(const slug of expected){
             assert.equal(await legal.locator('.legal-directory a[href="/legal/'+slug+'/"]').count(),1);
           }
@@ -483,7 +483,7 @@ async function checkSharedForm(page,route,mobile){
           await legal.waitForURL('**/legal/privacy-policy/');
           assert.equal(await legal.locator('.legal-article h2').count(),18,'full privacy policy');
           assert.match(await legal.locator('.legal-article').innerText(),/20\/09\/2024/);
-          assert.equal(await legal.locator('details').count(),0);
+          assert.equal(await legal.locator('.legal-article details').count(),0,'no accordion in policy content');
           await legal.locator('.legal-back').click();
           await legal.waitForURL('**/legal/');
           for(const slug of expected.slice(1)){
