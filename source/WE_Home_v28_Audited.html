@@ -392,27 +392,29 @@ section[id]{scroll-margin-top:96px}
   function initHomeHeadingGap(){
     var main=document.querySelector('section.hero > .main');
     var heading=main&&main.querySelector('h1');
-    var nav=document.getElementById('we-global-nav')||document.querySelector('section.hero header.nav');
-    if(!main||!heading||!nav)return;
+    if(!main||!heading)return;
+    var observedNav=null;
+    var observer=window.ResizeObserver?new ResizeObserver(measure):null;
     function measure(){
-      var style=getComputedStyle(heading);
-      var ctx=document.createElement('canvas').getContext('2d');
-      var ink=0;
-      if(ctx){
-        ctx.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-        var m=ctx.measureText('Your office,'), line=parseFloat(style.lineHeight);
-        if(Number.isFinite(m.fontBoundingBoxAscent)&&Number.isFinite(m.fontBoundingBoxDescent)&&Number.isFinite(line)){
-          ink=Math.max(0,(line-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent);
-        }
+      var nav=document.getElementById('we-global-nav')||document.querySelector('section.hero header.nav');
+      if(!nav)return;
+      if(observer&&observedNav!==nav){
+        if(observedNav)observer.unobserve(observedNav);
+        observer.observe(nav);observedNav=nav;
       }
+      // The requested ruler gap is measured to the H1 layout box, not
+      // an estimated ink boundary. Keep a literal 80 CSS-pixel gap.
       var navBottom=nav.getBoundingClientRect().bottom+(getComputedStyle(nav).position==='fixed'?0:window.scrollY);
       var mainTop=main.getBoundingClientRect().top+window.scrollY;
-      main.style.setProperty('--home-heading-offset',Math.max(0,navBottom+80-mainTop-ink)+'px');
-      main.dataset.visibleNavGap=String(Math.round((heading.getBoundingClientRect().top+window.scrollY-navBottom+ink)*10)/10);
+      var padding=parseFloat(getComputedStyle(main).paddingTop)||0;
+      var headingInset=heading.getBoundingClientRect().top+window.scrollY-mainTop-padding;
+      var target=Math.max(0,navBottom+80-mainTop-headingInset);
+      if(Math.abs(padding-target)>.1)main.style.setProperty('--home-heading-offset',target+'px');
+      main.dataset.visibleNavGap=String(Math.round((heading.getBoundingClientRect().top+window.scrollY-navBottom)*10)/10);
     }
     measure();
-    if(window.ResizeObserver)new ResizeObserver(measure).observe(nav);
     window.addEventListener('resize',measure,{passive:true});
+    window.addEventListener('load',measure,{once:true});
     if(document.fonts){document.fonts.ready.then(measure);document.fonts.addEventListener('loadingdone',measure);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeHeadingGap,{once:true});
