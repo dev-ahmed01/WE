@@ -13,7 +13,7 @@ function matchOne(pattern, label) {
 }
 
 const pages = vm.runInNewContext('(' + matchOne(/var pages = (\[[\s\S]*?\]);\s*var byPage/, 'page list') + ')');
-const pageConfig = vm.runInNewContext('(' + matchOne(/var byPage = (\{[\s\S]*?\});\s*\/\/ Existing administrative/, 'page config') + ')');
+const pageConfig = vm.runInNewContext('(' + matchOne(/var byPage = (\{[\s\S]*?\});\s*\/\/ Public contact/, 'page config') + ')');
 
 for (const route of routes) {
   const htmlPath = path.join(root, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
@@ -24,13 +24,13 @@ for (const route of routes) {
   if (!/href="\/assets\/css\/site-navigation\.[a-f0-9]{10}\.css"/.test(html)) throw new Error(route + ': versioned navigation CSS missing');
   if (!/src="\/assets\/js\/site-navigation\.[a-f0-9]{10}\.js"/.test(html)) throw new Error(route + ': versioned navigation JS missing');
   if (!html.includes('id="' + cfg.enquire.slice(1) + '"')) throw new Error(route + ': enquiry anchor missing');
-  if (!nav.includes("var findOffice = '/workspaces/#solutions'") || !nav.includes("var login = 'https://admin.workspacebyemlen.co.uk/'")) {
-    throw new Error(route + ': Find Office or Login destination missing');
+  if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('config.enquire')) {
+    throw new Error(route + ': Call now or Enquire now destination missing');
   }
   if (nav.includes('On this page') || nav.includes('em-nav__sections')) {
     throw new Error(route + ': section dropdown must be removed');
   }
-  console.log('NAVIGATION OK: ' + route + ' (mega menus, Find Office + Login)');
+  console.log('NAVIGATION OK: ' + route + ' (mega menus, Call now + Enquire now)');
 }
 
 for (const page of pages) {
