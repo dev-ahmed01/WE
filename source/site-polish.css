@@ -400,28 +400,28 @@ html#we-site body #home .hero-ticket .ticket-kicker{
 html#we-site body #home .hero-ticket .ticket-meta{gap:4px 10px!important;margin-bottom:6px!important}
 
 /* Calm, unified glass labels: no bright rim or separate coloured arrow tile. */
-html#we-site body #offices .office-tile .office-glass,
-html#we-site body #offices .office-tile:is(:hover,:focus-visible) .office-glass,
-html#we-site body #locations .location-card.choose-location .location-label,
-html#we-site body #locations .location-card.choose-location:is(:hover,:focus-visible) .location-label{
+html#we-site body #offices#offices#offices .office-tile .office-glass,
+html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass,
+html#we-site body #locations#locations#locations .location-card.choose-location .location-label,
+html#we-site body #locations#locations#locations .location-card.choose-location:is(:hover,:focus-visible) .location-label{
  border:1px solid transparent!important;box-shadow:0 6px 16px rgba(22,22,22,.10)!important;
  border-radius:var(--we-button-radius,13px)!important;
  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
  gap:12px!important;min-height:58px!important;height:auto!important;max-height:none!important;padding:6px 6px 6px 14px!important;
 }
-html#we-site body #offices .office-tile .office-glass::before,
-html#we-site body #offices .office-tile .office-glass::after,
-html#we-site body #locations .location-card.choose-location .location-label::before,
-html#we-site body #locations .location-card.choose-location .location-label::after{
+html#we-site body #offices#offices#offices .office-tile .office-glass::before,
+html#we-site body #offices#offices#offices .office-tile .office-glass::after,
+html#we-site body #locations#locations#locations .location-card.choose-location .location-label::before,
+html#we-site body #locations#locations#locations .location-card.choose-location .location-label::after{
  content:none!important;display:none!important;border:0!important;box-shadow:none!important;
 }
-html#we-site body #offices .office-tile .office-glass>.office-arrow,
-html#we-site body #locations .location-card.choose-location .location-label>.round-arrow{
+html#we-site body #offices#offices#offices .office-tile .office-glass>.office-arrow,
+html#we-site body #locations#locations#locations .location-card.choose-location .location-label>.round-arrow{
  flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;
  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#161616!important;
  display:grid!important;place-items:center!important;
 }
-html#we-site body #offices .office-tile.office-special .office-glass>.office-arrow{color:#fff!important}
+html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>.office-arrow{color:#fff!important}
 html#we-site body #home .hero-ticket .ticket-offer-copy>.ticket-small{display:block;margin-top:5px!important}
 
 /* Platform-independent inline telephone icon. */

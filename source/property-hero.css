@@ -323,3 +323,13 @@ html#we-site body #weAmPop .we-pop__foot{justify-content:flex-end!important;gap:
 
 /* Hero and gallery are a single visual group; reduce only this internal transition. */
 html#we-site body:has(#top.hp-b) main>section#photos.section{padding-top:15px!important}
+
+/* Right-hand drawer with original amenities content and reveal timing. */
+html#we-site body #weAmPop.we-pop{display:flex;justify-content:flex-end;align-items:stretch;padding:0!important;overflow:hidden;background:rgba(22,18,16,.40)}
+html#we-site body #weAmPop .we-pop__card{width:80vw!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;border-radius:24px 0 0 24px!important;border:0!important;padding:0 clamp(24px,4vw,60px) 28px!important;transform-origin:right center;box-shadow:-18px 0 60px rgba(22,22,22,.15)!important;background:#fdf8f4!important}
+html#we-site body #weAmPop .we-pop__head{position:sticky;top:0;z-index:4;margin:0 calc(-1 * clamp(24px,4vw,60px)) 26px!important;padding:14px clamp(24px,4vw,60px)!important;background:#fff;border-bottom:1px solid #eee8e4;min-height:70px;box-sizing:border-box}
+html#we-site body #weAmPop #weAmAll{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 20px!important}
+html#we-site body #weAmPop .we-pop__category{min-height:0!important;margin-bottom:12px!important}
+html#we-site body #weAmPop .we-pop__foot{margin-top:24px!important}
+@media(min-width:1500px){html#we-site body #weAmPop #weAmAll{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){html#we-site body #weAmPop .we-pop__card{width:100vw!important;border-radius:0!important;padding:0 18px 24px!important}html#we-site body #weAmPop .we-pop__head{margin-inline:-18px!important;padding-inline:18px!important}html#we-site body #weAmPop #weAmAll{grid-template-columns:1fr!important;gap:24px!important}}

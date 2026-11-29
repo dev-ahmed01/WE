@@ -131,6 +131,12 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.equal(await close.getAttribute('aria-label'),'Close all amenities');
       assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)','transparent close');
       assert.equal(await page.locator('#weAmPop .we-pop__cta').count(),1,'enquiry CTA retained');
+      const drawer=page.locator('#weAmPop .we-pop__card');
+      await page.waitForFunction(()=>{const e=document.querySelector('#weAmPop .we-pop__card'),r=e.getBoundingClientRect();return Math.abs(r.right-innerWidth)<=2&&Math.abs(r.top)<=2});
+      const drawerGeometry=await drawer.evaluate(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,viewport:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(e).overflowY}));
+      assert.ok(Math.abs(drawerGeometry.width-drawerGeometry.viewport*(width<=760?1:.8))<=2,'right aligned drawer width');
+      assert.ok(Math.abs(drawerGeometry.height-drawerGeometry.viewportHeight)<=2,'full-height drawer');
+      assert.equal(drawerGeometry.overflow,'auto','drawer scrolls independently');
       const groups = page.locator('#weAmPop .we-pop__column');
       assert.equal(await groups.count(), 4, 'four semantic amenity groups');
       assert.deepEqual(await groups.locator('.we-pop__category').allInnerTexts(),
