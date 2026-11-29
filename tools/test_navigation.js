@@ -513,7 +513,7 @@ async function checkSharedForm(page,route,mobile){
                 assert.equal(await back.innerText(),'All policies');
                 assert.equal(await back.locator('svg path').getAttribute('d'),'M19 12H5m7-7-7 7 7 7');
                 const style=await back.evaluate(e=>{const s=getComputedStyle(e);return {display:s.display,decoration:s.textDecorationLine,radius:s.borderRadius,size:s.fontSize,height:e.getBoundingClientRect().height};});
-                assert.equal(style.display,'inline-flex');
+                assert.equal(style.display,'flex','back link is a flex item in the legal heading stack');
                 assert.equal(style.decoration,'none');
                 assert.equal(style.radius,'13px');
                 assert.equal(style.size,'13px');

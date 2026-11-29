@@ -102,11 +102,21 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       const locationGlass=await page.locator('#weLcCard').evaluate(e=>{const n=document.querySelector('.em-nav'),a=getComputedStyle(e),b=getComputedStyle(n);return ['backgroundImage','backgroundColor','borderTopColor','boxShadow','backdropFilter'].map(k=>[k,a[k],b[k]])});
       assert.ok(locationGlass.every(([,a,b])=>a===b),'location card matches navigation material '+JSON.stringify(locationGlass));
       assert.ok((await page.locator('#weLcCard .we-lc__cta').getAttribute('href')),'directions action retained');
+      assert.equal(await page.locator('#weLc .we-lc__maptop,#weLc .we-lc__mapbot,#weLcCard .we-lc__addr').count(),0,'no redundant map labels, external map link or address');
+      await page.waitForFunction(()=>document.querySelector('#locationMap').src.includes('maps.google.com/maps'));
+      assert.match(await page.locator('#locationMap').getAttribute('title'),/Jayanagar/);
+      const mapGeometry=await page.locator('#weLc .we-lc__mapcard').evaluate(e=>{
+        const r=e.getBoundingClientRect(),f=e.querySelector('.we-lc__mapframe').getBoundingClientRect();
+        return {width:r.width,height:r.height,mapWidth:f.width,mapHeight:f.height,gridWidth:document.querySelector('#weLc').getBoundingClientRect().width};
+      });
+      assert.ok(mapGeometry.mapWidth>=mapGeometry.width-3&&mapGeometry.mapHeight>=mapGeometry.height-3,'map fills its card '+JSON.stringify(mapGeometry));
+      assert.ok(mapGeometry.mapHeight>=360,'larger map at every tested viewport');
+      if(width>1100)assert.ok(mapGeometry.width/mapGeometry.gridWidth>=.55,'map is dominant in the location row');
 
       if(width>1100){
         const panels=await page.locator('#weLc :is(.we-lc__photo,.we-lc__mapcard,.we-lc__near)').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}}));
         assert.equal(panels.length,3);assert.ok(panels.every(p=>Math.abs(p.top-panels[0].top)<=2&&Math.abs(p.bottom-panels[0].bottom)<=2),'three equally aligned panels '+JSON.stringify(panels));
-        assert.ok(panels[0].height<=390,'compact location explorer');
+        assert.ok(panels[0].height>=390&&panels[0].height<=460,'larger aligned location explorer');
       }
       const tile = page.locator('#weAm .we-am__item').first();
       await tile.scrollIntoViewIfNeeded();

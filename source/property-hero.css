@@ -138,17 +138,18 @@ html#we-site body:has(#top.hp-b) #enquiry #enquiryForm button[type=submit]{margi
 
 /* Workspaces location explorer: one aligned row with a compact visual scale. */
 html#we-site body #locations #weLc{
-  grid-template-columns:minmax(0,1fr) minmax(0,3.35fr)!important;
-  gap:16px!important;height:clamp(350px,42vh,390px)!important;
+  grid-template-columns:minmax(0,.85fr) minmax(0,3.5fr)!important;
+  gap:16px!important;height:clamp(390px,48vh,460px)!important;
   align-items:stretch!important;grid-template-rows:minmax(0,1fr)!important;
 }
 html#we-site body #locations #weLc .we-lc__side{
-  grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:16px!important;align-items:stretch;
+  grid-template-columns:minmax(0,3fr) minmax(210px,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:16px!important;align-items:stretch;
 }
 html#we-site body #locations #weLc :is(.we-lc__photo,.we-lc__mapcard,.we-lc__near){
   min-width:0;min-height:0!important;height:100%!important;box-sizing:border-box;align-self:stretch;margin:0!important;
 }
-html#we-site body #locations .we-lc__mapcard{padding:12px!important}
+html#we-site body #locations #weLc .we-lc__mapcard{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+html#we-site body #locations #weLc .we-lc__mapframe{width:100%;border-radius:inherit!important;overflow:hidden}
 html#we-site body #locations .we-lc__mapframe{flex:1;min-height:0!important;height:auto!important}
 html#we-site body #locations .we-lc__near{padding:16px!important;display:flex;flex-direction:column;overflow:auto}
 html#we-site body #locations .we-lc__card{inset:auto 12px 12px!important;padding:14px!important;gap:6px!important}
@@ -165,10 +166,10 @@ html#we-site body #locations .we-lc__cta{min-height:42px!important;padding:8px 1
 @media(max-width:1100px){
   html#we-site body #locations #weLc{height:auto!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}
   html#we-site body #locations #weLc .we-lc__photo{height:300px!important}
-  html#we-site body #locations #weLc .we-lc__side{grid-template-rows:minmax(320px,auto)!important}
+  html#we-site body #locations #weLc .we-lc__side{grid-template-rows:minmax(380px,auto)!important}
 }
 @media(max-width:640px){
-  html#we-site body #locations #weLc .we-lc__side{grid-template-columns:1fr!important;grid-template-rows:320px auto!important}
+  html#we-site body #locations #weLc .we-lc__side{grid-template-columns:1fr!important;grid-template-rows:370px auto!important}
   html#we-site body #locations #weLc .we-lc__near{height:auto!important}
 }
 

@@ -609,6 +609,13 @@ document.addEventListener('we:hero-gallery',e=>{
     b, removed = re.subn(r'<p\b[^>]*class="we-lc__copy"[^>]*>[\s\S]*?</p>', '', b, count=1)
     if removed != 1:
         raise SystemExit("Workspaces location description marker changed")
+    # Remove redundant map chrome and the address while preserving map and directions.
+    for obsolete_class in ("we-lc__maptop", "we-lc__mapbot"):
+        b, removed = re.subn(r'<div class="'+obsolete_class+r'">[^\n]*?</div>', '', b, count=1)
+        if removed != 1:
+            raise SystemExit("Location map chrome marker changed: "+obsolete_class)
+    b = rep(b, '<p class="we-lc__addr" style="--k:2">${esc(l.address)}</p>', '', label="remove location photo address")
+    b = rep(b, "$('#mapAreaLabel').textContent=l.name;$('#mapExternalLink').href=locUrl(l);", "", label="remove obsolete map label bindings")
     # Reorganize the existing 16 amenity tiles into three meaningful columns.
     # Keep all original icons and content and preserve the existing modal controls.
     tile_marker = "  all.querySelectorAll('.we-pop__tile').forEach(c=>{"
