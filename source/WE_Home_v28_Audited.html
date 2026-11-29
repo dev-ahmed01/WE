@@ -45,7 +45,7 @@ radial-gradient(700px 480px at 96% 92%,rgba(237,32,36,.1),rgba(237,32,36,0) 70%)
 radial-gradient(rgba(22,22,22,.05) 1.1px,transparent 1.5px) 0 0/28px 28px,
 linear-gradient(180deg,#fff6ef,#fdf6f0)}
 .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
-width:100%;max-width:1360px;margin:0 auto;padding:var(--home-heading-offset,80px) clamp(16px,3vw,44px) clamp(20px,3vh,36px);position:relative;z-index:1}
+width:100%;max-width:1360px;margin:0 auto;padding:var(--home-heading-offset,100px) clamp(16px,3vw,44px) clamp(20px,3vh,36px);position:relative;z-index:1}
 h1{margin:0;font:800 clamp(44px,6.1vw,96px)/1.03 var(--heading);letter-spacing:-.06em;max-width:12em}
 .strike{position:relative;display:inline-block}
 .strike::after{content:'';position:absolute;left:-.04em;right:-.06em;top:.52em;height:.09em;border-radius:999px;background:var(--red);
@@ -63,9 +63,9 @@ transform:scaleX(0) rotate(-2.2deg);transform-origin:left center;animation:strik
 .cl-it{font:700 clamp(21px,2vw,28px)/1.2 var(--heading);letter-spacing:-.02em;color:rgba(22,22,22,.78);white-space:nowrap}
 .cl-it b{color:var(--red);font-weight:800}.cl-it em{font-style:normal;color:var(--yellow)}
 .cl-sep{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
-/* Homepage: continuous service panorama, matched to Managed Offices' final opacity. */
+/* Homepage: continuous service panorama; lighter opacity optically matches the Managed Offices reference. */
 .home-panorama{position:relative;flex:0 0 auto;width:100%;margin:0 0 8px;pointer-events:none;overflow:hidden}
-.home-panorama__drawing{display:block;width:100%;height:auto;aspect-ratio:1280/180;opacity:.48!important;shape-rendering:geometricPrecision}
+.home-panorama__drawing{display:block;width:100%;height:auto;aspect-ratio:1280/180;opacity:.30!important;shape-rendering:geometricPrecision}
 .home-panorama__drawing>g{opacity:.90}
 .home-panorama__drawing :is(path,rect,circle,use){vector-effect:non-scaling-stroke}
 @media(max-width:760px){.home-panorama__drawing{height:100px;aspect-ratio:auto}.home-panorama{margin-bottom:6px}}
@@ -393,8 +393,34 @@ section[id]{scroll-margin-top:96px}
     var main=document.querySelector('section.hero > .main');
     var heading=main&&main.querySelector('h1');
     if(!main||!heading)return;
+    // The first two animated words form the first line. A zero-size baseline
+    // marker gives their actual inline baseline even when the H1 box includes
+    // font leading, masked spans, or overflow above its own top.
+    var words=Array.from(heading.querySelectorAll('.wmask > i')).slice(0,2);
+    var probes=words.map(function(word){
+      var label=word.textContent.trim();
+      var probe=document.createElement('span');
+      probe.setAttribute('aria-hidden','true');
+      probe.style.cssText='display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline;pointer-events:none';
+      word.appendChild(probe);
+      return {word:word,probe:probe,label:label};
+    });
+    var ctx=document.createElement('canvas').getContext('2d');
     var observedNav=null;
     var observer=window.ResizeObserver?new ResizeObserver(measure):null;
+    function inkTop(){
+      var tops=probes.map(function(p){
+        if(!ctx)return Infinity;
+        var s=getComputedStyle(p.word);
+        ctx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;
+        var m=ctx.measureText(p.label);
+        if(!Number.isFinite(m.actualBoundingBoxAscent))return Infinity;
+        var shift=s.transform==='none'?0:new DOMMatrixReadOnly(s.transform).m42;
+        return p.probe.getBoundingClientRect().top-shift-m.actualBoundingBoxAscent+window.scrollY;
+      });
+      var top=Math.min.apply(Math,tops);
+      return Number.isFinite(top)?top:heading.getBoundingClientRect().top+window.scrollY-20;
+    }
     function measure(){
       var nav=document.getElementById('we-global-nav')||document.querySelector('section.hero header.nav');
       if(!nav)return;
@@ -402,19 +428,17 @@ section[id]{scroll-margin-top:96px}
         if(observedNav)observer.unobserve(observedNav);
         observer.observe(nav);observedNav=nav;
       }
-      // The requested ruler gap is measured to the H1 layout box, not
-      // an estimated ink boundary. Keep a literal 80 CSS-pixel gap.
+      // Measure to visible lettering (the ruler reference), not the H1 box.
       var navBottom=nav.getBoundingClientRect().bottom+(getComputedStyle(nav).position==='fixed'?0:window.scrollY);
-      var mainTop=main.getBoundingClientRect().top+window.scrollY;
       var padding=parseFloat(getComputedStyle(main).paddingTop)||0;
-      var headingInset=heading.getBoundingClientRect().top+window.scrollY-mainTop-padding;
-      var target=Math.max(0,navBottom+80-mainTop-headingInset);
+      var target=Math.max(0,padding+80-(inkTop()-navBottom));
       if(Math.abs(padding-target)>.1)main.style.setProperty('--home-heading-offset',target+'px');
-      main.dataset.visibleNavGap=String(Math.round((heading.getBoundingClientRect().top+window.scrollY-navBottom)*10)/10);
+      main.dataset.visibleNavGap=String(Math.round((inkTop()-navBottom)*10)/10);
     }
     measure();
     window.addEventListener('resize',measure,{passive:true});
     window.addEventListener('load',measure,{once:true});
+    heading.addEventListener('animationend',measure);
     if(document.fonts){document.fonts.ready.then(measure);document.fonts.addEventListener('loadingdone',measure);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeHeadingGap,{once:true});
