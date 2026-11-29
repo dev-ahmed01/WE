@@ -63,38 +63,16 @@ transform:scaleX(0) rotate(-2.2deg);transform-origin:left center;animation:strik
 .cl-it{font:700 clamp(21px,2vw,28px)/1.2 var(--heading);letter-spacing:-.02em;color:rgba(22,22,22,.78);white-space:nowrap}
 .cl-it b{color:var(--red);font-weight:800}.cl-it em{font-style:normal;color:var(--yellow)}
 .cl-sep{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
-/* side illustrations: "the overhead, dismantling" (left) + "steady & simple" (right) —
-   one composition split across the headline: cost blocks break apart into the brand's
-   own plus-mark on the left, and those marks settle beside a single calm line on the
-   right, closing in the quiet check-mark card. Pure SVG + CSS, no imagery, no icons. */
-.ill{position:absolute;top:50%;width:clamp(190px,20vw,330px);pointer-events:none;z-index:0;opacity:0;--o:1;--px:0px;--py:0px;
-animation:ill 1.4s cubic-bezier(.22,1,.36,1) forwards;animation-delay:.6s}
-.ill svg{display:block;width:100%;height:auto;overflow:visible}
-.ill-l{left:clamp(12px,2vw,56px);transform:translate(-26px,-50%)}
-.ill-r{right:clamp(12px,2vw,56px);transform:translate(26px,-50%);animation-delay:.8s}
-@keyframes ill{to{opacity:var(--o);transform:translate(0,-50%)}}
-.ill-px{display:block;transition:transform .5s cubic-bezier(.22,1,.36,1);transform:translate(var(--px),var(--py))}
-.ill-bob{display:block;animation:bob 9s ease-in-out infinite alternate}
-.ill-r .ill-bob{animation-duration:10.5s;animation-delay:.3s}
-@keyframes bob{from{transform:translateY(-5px) rotate(-.5deg)}to{transform:translateY(6px) rotate(.5deg)}}
-.ov-block{opacity:0;transform-box:fill-box;transform-origin:center;animation:ovIn .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
-@keyframes ovIn{to{opacity:1}}
-.ov-fall{transform-box:fill-box;transform-origin:center;animation:ovFall .9s cubic-bezier(.3,.7,.35,1) forwards;animation-delay:var(--d,1.25s)}
-@keyframes ovFall{0%{opacity:1;transform:translate(0,0) rotate(10deg)}100%{opacity:.5;transform:translate(15px,36px) rotate(19deg)}}
-.ov-strike{stroke-dasharray:60;stroke-dashoffset:60;animation:ovDraw60 .55s cubic-bezier(.3,.9,.3,1) forwards;animation-delay:var(--d,1.25s)}
-@keyframes ovDraw60{to{stroke-dashoffset:0}}
-.ov-spark,.gr-spark{opacity:0;transform-box:fill-box;transform-origin:center;animation:ovSpark .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,1.4s)}
-@keyframes ovSpark{to{opacity:var(--so,.8)}}
-.gr-path{stroke-dasharray:100;stroke-dashoffset:100;animation:ovDraw100 1.1s cubic-bezier(.22,1,.36,1) forwards;animation-delay:.8s}
-@keyframes ovDraw100{to{stroke-dashoffset:0}}
-.gr-dot{opacity:0;transform-box:fill-box;transform-origin:center;animation:ovIn .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:.8s}
-.gr-card{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.7);animation:ovCard .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:1.75s}
-@keyframes ovCard{to{opacity:1;transform:scale(1)}}
-.gr-check{stroke-dasharray:24;stroke-dashoffset:24;animation:ovDraw24 .4s cubic-bezier(.3,.9,.3,1) forwards;animation-delay:2s}
-@keyframes ovDraw24{to{stroke-dashoffset:0}}
+/* Homepage: continuous service panorama, matched to Managed Offices' final opacity. */
+.home-panorama{position:relative;flex:0 0 auto;width:100%;margin:0 0 8px;pointer-events:none;overflow:hidden}
+.home-panorama__drawing{display:block;width:100%;height:auto;aspect-ratio:1280/180;opacity:.48!important;shape-rendering:geometricPrecision}
+.home-panorama__drawing>g{opacity:.90}
+.home-panorama__drawing :is(path,rect,circle,use){vector-effect:non-scaling-stroke}
+@media(max-width:760px){.home-panorama__drawing{height:100px;aspect-ratio:auto}.home-panorama{margin-bottom:6px}}
+@media(max-width:380px){.home-panorama__drawing{height:84px}}
+
 .cl-cap{font-size:13px!important}
-@media(prefers-reduced-motion:reduce){.strike::after{transform:scaleX(1) rotate(-2.2deg);animation:none}.cl-track,.ill-bob{animation:none}.ill{animation:none;opacity:var(--o);transform:translateY(-50%)}.ov-block,.gr-dot{animation:none;opacity:1}.ov-fall{animation:none;opacity:.5;transform:translate(15px,36px) rotate(19deg)}.ov-strike,.gr-path,.gr-check{animation:none;stroke-dashoffset:0}.ov-spark,.gr-spark{animation:none;opacity:var(--so,.8)}.gr-card{animation:none;opacity:1;transform:none}.ill-px{transition:none}}
-@media(max-width:1100px){.ill{display:none}}
+@media(prefers-reduced-motion:reduce){.strike::after{transform:scaleX(1) rotate(-2.2deg);animation:none}.cl-track{animation:none}}
 @media(max-width:560px){h1{font-size:clamp(40px,11.5vw,52px)}.cl-track{gap:22px}.cl{padding-top:14px;padding-bottom:20px}.cl-cap{margin-bottom:12px;letter-spacing:.12em;text-align:left;justify-content:flex-start}.cl-it{font-size:19px}}
 
 .feat{position:relative;padding:clamp(40px,5vw,72px) clamp(16px,3vw,44px) clamp(56px,7vw,104px);background:#fdf6f0}
@@ -405,43 +383,78 @@ section[id]{scroll-margin-top:96px}
 
 
 <div class="main">
-<div class="ill ill-l" aria-hidden="true"><div class="ill-px"><div class="ill-bob"><svg viewBox="0 0 200 320" focusable="false">
-<defs>
-<linearGradient id="heroGlassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".97"/><stop offset="1" stop-color="#fff" stop-opacity=".82"/></linearGradient>
-<filter id="heroShadowL" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5c3420" flood-opacity=".22"/></filter>
-</defs>
-<g stroke="#161616" stroke-opacity=".08" stroke-width="1" stroke-dasharray="2 6"><line x1="0" y1="20" x2="200" y2="20"/><line x1="0" y1="300" x2="200" y2="300"/></g>
-<g class="ov-block" style="--d:0s" filter="url(#heroShadowL)"><rect x="56" y="24" width="90" height="48" rx="16" transform="rotate(-6 101 48)" fill="url(#heroGlassL)" stroke="#161616" stroke-opacity=".12"/><rect x="72" y="42" width="40" height="7" rx="3.5" transform="rotate(-6 101 48)" fill="#ED2024" fill-opacity=".55"/><rect x="72" y="54" width="26" height="7" rx="3.5" transform="rotate(-6 101 48)" fill="#161616" fill-opacity=".14"/></g>
-<g class="ov-block" style="--d:.12s" filter="url(#heroShadowL)"><rect x="48" y="88" width="104" height="50" rx="17" transform="rotate(4 100 113)" fill="url(#heroGlassL)" stroke="#161616" stroke-opacity=".12"/><rect x="66" y="106" width="48" height="7" rx="3.5" transform="rotate(4 100 113)" fill="#FFB900" fill-opacity=".65"/><rect x="66" y="118" width="30" height="7" rx="3.5" transform="rotate(4 100 113)" fill="#161616" fill-opacity=".14"/></g>
-<g class="ov-fall" style="--d:1.25s" filter="url(#heroShadowL)"><rect x="44" y="150" width="92" height="46" rx="16" transform="rotate(8 90 173)" fill="url(#heroGlassL)" stroke="#161616" stroke-opacity=".12"/><path class="ov-strike" d="M58 173h68" transform="rotate(8 90 173)" fill="none" stroke="#ED2024" stroke-width="3.4" stroke-linecap="round" style="--d:1.25s"/></g>
-<g class="ov-spark" style="--d:1.34s;--so:.95" transform="translate(146 222) rotate(-8)"><path d="M0 -10v20M-10 0h20" fill="none" stroke="#161616" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -10v20" fill="none" stroke="#FFB900" stroke-width="2.8" stroke-linecap="round"/></g>
-<g class="ov-spark" style="--d:1.46s;--so:.68" transform="translate(112 252) scale(.74) rotate(6)"><path d="M0 -10v20M-10 0h20" fill="none" stroke="#161616" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -10v20" fill="none" stroke="#ED2024" stroke-width="2.8" stroke-linecap="round"/></g>
-<g class="ov-spark" style="--d:1.58s;--so:.42" transform="translate(154 266) scale(.52)"><path d="M0 -10v20M-10 0h20" fill="none" stroke="#161616" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -10v20" fill="none" stroke="#FFB900" stroke-width="2.8" stroke-linecap="round"/></g>
-</svg></div></div></div>
-<div class="ill ill-r" aria-hidden="true"><div class="ill-px"><div class="ill-bob"><svg viewBox="0 0 200 320" focusable="false">
-<defs>
-<linearGradient id="heroGradR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ED2024"/><stop offset="1" stop-color="#FFB900"/></linearGradient>
-<linearGradient id="heroGlassR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".86"/></linearGradient>
-<filter id="heroShadowR" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5c3420" flood-opacity=".22"/></filter>
-</defs>
-<g stroke="#161616" stroke-opacity=".08" stroke-width="1" stroke-dasharray="2 6"><line x1="0" y1="110" x2="200" y2="110"/><line x1="0" y1="300" x2="200" y2="300"/></g>
-<path class="gr-path" pathLength="100" d="M36 292C70 266 44 204 76 176C104 152 92 110 124 88" fill="none" stroke="url(#heroGradR)" stroke-width="3.6" stroke-linecap="round"/>
-<circle class="gr-dot" cx="36" cy="292" r="5" fill="#ED2024"/>
-<g class="gr-spark" style="--d:2.12s;--so:.78" transform="translate(100 150) scale(.62) rotate(-6)"><path d="M0 -10v20M-10 0h20" fill="none" stroke="#161616" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -10v20" fill="none" stroke="#FFB900" stroke-width="2.8" stroke-linecap="round"/></g>
-<g class="gr-spark" style="--d:2.24s;--so:.48" transform="translate(150 200) scale(.46)"><path d="M0 -10v20M-10 0h20" fill="none" stroke="#161616" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -10v20" fill="none" stroke="#ED2024" stroke-width="2.8" stroke-linecap="round"/></g>
-<g class="gr-card" filter="url(#heroShadowR)"><rect x="92" y="46" width="68" height="54" rx="20" fill="url(#heroGlassR)" stroke="#161616" stroke-opacity=".12"/><path class="gr-check" d="M109 76l7 7 24 -9" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg></div></div></div>
-<script>(function(){
-var hero=document.querySelector('.hero');if(!hero)return;
-var ills=hero.querySelectorAll('.ill-px');if(!ills.length)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
-var raf,px=0,py=0;
-function apply(){ills.forEach(function(el,i){var k=i?-1:1;el.style.setProperty('--px',(px*k).toFixed(2)+'px');el.style.setProperty('--py',(py*.6).toFixed(2)+'px')})}
-hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*16;py=((e.clientY-r.top)/r.height-.5)*16;cancelAnimationFrame(raf);raf=requestAnimationFrame(apply)},{passive:true});
-hero.addEventListener('pointerleave',function(){px=0;py=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(apply)});
-})();</script>
 <h1><span class="wmask"><i style="--d:0.15s">Your</i></span> <span class="wmask"><i style="--d:0.22s">office,</i></span><br><span class="wmask"><i style="--d:0.30s">minus</i></span> <span class="wmask"><i style="--d:0.37s">the</i></span> <span class="wmask"><i style="--d:.5s"><span class="strike">overhead.</span></i></span></h1>
 <p class="desc rv" style="--d:.7s">Walk into a fully managed workspace &mdash; furniture, internet, housekeeping and front desk handled &mdash; so your team only has to show up and build.</p>
+</div>
+
+<div class="home-panorama" aria-hidden="true">
+<svg class="home-panorama__drawing" viewBox="0 0 1280 180" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <g id="hp-plant">
+      <path d="M24 178l4-26h18l4 26Z" fill="#ED2024" fill-opacity=".09"/><path d="M37 152V83M37 151Q5 140 3 130Q28 126 37 151ZM37 150Q63 127 83 130Q70 145 37 150ZM37 143Q10 123 8 101Q30 110 37 143ZM37 141Q65 117 74 103Q73 127 37 141ZM37 133Q17 110 23 82Q39 99 37 133ZM37 132Q57 105 58 88Q69 105 37 132ZM37 121Q29 97 39 78Q48 99 37 121Z"/>
+      <path d="M37 150L10 133M37 150L74 133M37 141L14 110M37 141L68 111M37 132L27 92M37 132L58 97"/>
+    </g>
+    <g id="hp-laptop"><path d="M0 0H23L27 20H-5Z" fill="#fff" fill-opacity=".28"/><path d="M-8 20H30V23H-8Z"/></g>
+    <g id="hp-stool"><path d="M-11 0H11M-7 0L-9 28M7 0L9 28M-9 19H9"/></g>
+    <g id="hp-pendant"><path d="M0 -48V0M-19 12Q0-12 19 12Z" fill="#FFB900" fill-opacity=".13"/><path d="M-14 13H14" stroke="#FFB900" stroke-width="1.8"/></g>
+    <g id="hp-clock"><circle r="16"/><path d="M0-11V0L9 5" stroke="#ED2024"/></g>
+    <g id="hp-envelope"><rect width="19" height="13" rx="1"/><path d="M0 1L9.5 7L19 1"/></g>
+    <g id="hp-chair"><rect x="-10" y="-27" width="21" height="18" rx="2"/><path d="M-9-9H10M-8-9V6M8-9V6"/></g>
+  </defs>
+  <g stroke="#191919" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A continuous workspace elevation: private office, coworking, meeting room, training, lounge and reception. -->
+    <path d="M0 178H1280" stroke-width="1.6"/>
+    <g opacity=".32"><path d="M213 9V178M428 9V178M640 9V178M853 9V178M1066 9V178"/></g>
+    <!-- Private office -->
+    <use href="#hp-plant" x="4"/>
+    <rect x="85" y="27" width="101" height="55"/><rect x="91" y="33" width="89" height="42" opacity=".46"/>
+    <path d="M98 43H173M98 53H165M98 63H151" opacity=".46"/>
+    <use href="#hp-clock" x="202" y="40"/>
+    <path d="M85 122H184V127H85ZM89 127V178M179 127V178M95 132H132V166H95ZM95 149H132"/>
+    <path d="M107 137H120" stroke="#FFB900" stroke-width="2"/>
+    <rect x="101" y="84" width="54" height="27" rx="3"/><path d="M128 111V121M118 122H137"/>
+    <path d="M164 119V104L176 94M171 95L176 89L190 95L185 102Z" fill="#FFB900" fill-opacity=".12"/>
+    <path d="M150 116V145Q150 155 160 155H178M149 145H173Q180 145 180 152V154M165 155V174M155 174H175"/>
+    <circle cx="156" cy="176" r="2"/><circle cx="174" cy="176" r="2"/>
+    <!-- Coworking benches -->
+    <use href="#hp-pendant" x="282" y="57"/><use href="#hp-pendant" x="364" y="57"/>
+    <path d="M229 129H414V134H229ZM240 134L237 178M403 134L407 178"/>
+    <use href="#hp-laptop" x="250" y="105"/><use href="#hp-laptop" x="307" y="105"/><use href="#hp-laptop" x="365" y="105"/>
+    <path d="M309 115H324" stroke="#ED2024" stroke-width="2"/>
+    <use href="#hp-stool" x="269" y="150"/><use href="#hp-stool" x="325" y="150"/><use href="#hp-stool" x="382" y="150"/>
+    <!-- Glass meeting room -->
+    <path d="M439 178V34L451 22H615L627 34V178M439 34H627M451 22V178M615 22V178"/>
+    <path d="M469 47L495 73M469 58L485 74M584 95L597 82M568 111L597 82" opacity=".35"/>
+    <path d="M609 55V146" stroke="#ED2024" stroke-width="1.9"/>
+    <use href="#hp-pendant" x="533" y="69"/>
+    <path d="M486 136H580V141H486ZM533 141V175M519 178Q533 174 547 178"/>
+    <path d="M470 129Q475 129 475 134V153H500V157H475ZM478 157V178M496 157V178M597 129Q592 129 592 134V153H567V157H592ZM588 157V178M570 157V178"/>
+    <!-- Presentation and training -->
+    <path d="M668 15H826" opacity=".45"/>
+    <path d="M708 15V22M700 22H716L718 32H698ZM787 15V22M779 22H795L797 32H777Z" fill="#FFB900" fill-opacity=".12"/>
+    <rect x="668" y="43" width="127" height="67"/><rect x="675" y="50" width="113" height="53" opacity=".47"/><path d="M684 61H779M684 72H764M684 83H747" opacity=".48"/>
+    <path d="M684 95H724" stroke="#FFB900" stroke-width="1.9"/><path d="M731 110V117"/>
+    <use href="#hp-chair" x="668" y="172"/><use href="#hp-chair" x="701" y="172"/><use href="#hp-chair" x="734" y="172"/><use href="#hp-chair" x="767" y="172"/>
+    <path d="M791 129H838V134H791ZM796 134V178H833V134M811 129L804 116L796 112" />
+    <path d="M802 153H826" stroke="#ED2024" stroke-width="1.9"/>
+    <!-- Lounge and refreshments -->
+    <use href="#hp-clock" x="931" y="57"/>
+    <path d="M868 165V143Q868 128 884 128H979Q994 128 994 143V165M875 157H987V169H875ZM881 169V178M982 169V178M878 157V143Q878 134 887 134H929V157M935 157V134H976Q984 134 984 143V157"/>
+    <rect x="899" y="133" width="24" height="20" rx="3" fill="#ED2024" fill-opacity=".11"/>
+    <rect x="945" y="133" width="23" height="20" rx="3" fill="#FFB900" fill-opacity=".14"/>
+    <path d="M1006 147H1049V152H1006ZM1027 152V178M1018 178H1037"/>
+    <path d="M1020 137H1030V145H1020ZM1030 138H1034Q1038 141 1034 144H1030M1023 132Q1019 129 1023 124M1029 132Q1025 129 1029 124" opacity=".7"/>
+    <path d="M1062 178V68M1055 52H1069L1072 68H1052Z" fill="#FFB900" fill-opacity=".11"/>
+    <!-- Front desk and business address -->
+    <rect x="1095" y="21" width="110" height="67"/><path d="M1132 21V88M1168 21V88M1095 43H1205M1095 65H1205"/>
+    <use href="#hp-envelope" x="1104" y="26" fill="#ED2024" fill-opacity=".09"/><use href="#hp-envelope" x="1141" y="26"/><use href="#hp-envelope" x="1141" y="48" fill="#ED2024" fill-opacity=".07"/><use href="#hp-envelope" x="1177" y="48" fill="#FFB900" fill-opacity=".10"/><use href="#hp-envelope" x="1104" y="70"/><use href="#hp-envelope" x="1177" y="70"/>
+    <path d="M1082 119H1213V125H1082ZM1089 125V178M1207 125V178M1097 143H1198" />
+    <path d="M1098 149H1155" stroke="#ED2024" stroke-width="1.9"/>
+    <path d="M1110 119V117Q1110 110 1119 110Q1128 110 1128 117V119M1119 110V105" fill="#FFB900" fill-opacity=".11"/>
+    <path d="M1143 117H1160M1171 119V98H1195V117M1183 117V119"/>
+    <use href="#hp-plant" transform="translate(1280 0) scale(-1 1)"/>
+  </g>
+</svg>
 </div>
 
 <div class="cl rv" style="--d:.9s">
