@@ -44,8 +44,8 @@ radial-gradient(700px 480px at 6% 100%,rgba(255,185,0,.14),rgba(255,185,0,0) 70%
 radial-gradient(700px 480px at 96% 92%,rgba(237,32,36,.1),rgba(237,32,36,0) 70%),
 radial-gradient(rgba(22,22,22,.05) 1.1px,transparent 1.5px) 0 0/28px 28px,
 linear-gradient(180deg,#fff6ef,#fdf6f0)}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-width:100%;max-width:1360px;margin:0 auto;padding:clamp(28px,5vh,64px) clamp(16px,3vw,44px) clamp(20px,3vh,36px);position:relative;z-index:1}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+width:100%;max-width:1360px;margin:0 auto;padding:var(--home-heading-offset,80px) clamp(16px,3vw,44px) clamp(20px,3vh,36px);position:relative;z-index:1}
 h1{margin:0;font:800 clamp(44px,6.1vw,96px)/1.03 var(--heading);letter-spacing:-.06em;max-width:12em}
 .strike{position:relative;display:inline-block}
 .strike::after{content:'';position:absolute;left:-.04em;right:-.06em;top:.52em;height:.09em;border-radius:999px;background:var(--red);
@@ -387,6 +387,38 @@ section[id]{scroll-margin-top:96px}
 <p class="desc rv" style="--d:.7s">Walk into a fully managed workspace &mdash; furniture, internet, housekeeping and front desk handled &mdash; so your team only has to show up and build.</p>
 </div>
 
+<script>
+(function(){
+  function initHomeHeadingGap(){
+    var main=document.querySelector('section.hero > .main');
+    var heading=main&&main.querySelector('h1');
+    var nav=document.getElementById('we-global-nav')||document.querySelector('section.hero header.nav');
+    if(!main||!heading||!nav)return;
+    function measure(){
+      var style=getComputedStyle(heading);
+      var ctx=document.createElement('canvas').getContext('2d');
+      var ink=0;
+      if(ctx){
+        ctx.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+        var m=ctx.measureText('Your office,'), line=parseFloat(style.lineHeight);
+        if(Number.isFinite(m.fontBoundingBoxAscent)&&Number.isFinite(m.fontBoundingBoxDescent)&&Number.isFinite(line)){
+          ink=Math.max(0,(line-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent);
+        }
+      }
+      var navBottom=nav.getBoundingClientRect().bottom+(getComputedStyle(nav).position==='fixed'?0:window.scrollY);
+      var mainTop=main.getBoundingClientRect().top+window.scrollY;
+      main.style.setProperty('--home-heading-offset',Math.max(0,navBottom+80-mainTop-ink)+'px');
+      main.dataset.visibleNavGap=String(Math.round((heading.getBoundingClientRect().top+window.scrollY-navBottom+ink)*10)/10);
+    }
+    measure();
+    if(window.ResizeObserver)new ResizeObserver(measure).observe(nav);
+    window.addEventListener('resize',measure,{passive:true});
+    if(document.fonts){document.fonts.ready.then(measure);document.fonts.addEventListener('loadingdone',measure);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeHeadingGap,{once:true});
+  else initHomeHeadingGap();
+})();
+</script>
 <div class="home-panorama" aria-hidden="true">
 <svg class="home-panorama__drawing" viewBox="0 0 1280 180" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
   <defs>
