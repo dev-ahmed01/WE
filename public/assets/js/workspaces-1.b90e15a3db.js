@@ -30,7 +30,8 @@ const pad=n=>String(n).padStart(2,'0');
 const docks=[gDock,lbDock];
 docks.forEach(el=>{
   el.innerHTML='<span class="we-dock__thumb" aria-hidden="true"></span>'+CATS.map(([k,l])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="false"><span>${esc(l)}</span></button>`).join('');
-  el.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(b)setCat(b.dataset.cat);});
+  if(el===gDock)el.querySelectorAll('button[data-cat]').forEach(btn=>{btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','lightbox');});
+  el.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;setCat(b.dataset.cat);if(el===gDock)openLB(0,b);});
 });
 function syncDock(el,smooth){
   const thumb=el.firstElementChild;
@@ -176,11 +177,18 @@ let rz=0;
 addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(isOpen&&img.naturalWidth)fit(img);syncDocks(false);});});
 syncDocks(false);requestAnimationFrame(()=>docks[0].classList.add('is-ready'));
 document.fonts&&document.fonts.ready.then(()=>syncDocks(false));
+const heroGalleryMap={'Private Office':'Private Offices','Coworking':'Coworking','Meeting Rooms':'Meeting Rooms'};
+document.addEventListener('we:hero-gallery',e=>{
+  const trigger=e.detail.trigger,k=heroGalleryMap[e.detail.label];
+  if(k&&gallery[k]){setCat(k);openLB(0,trigger);}
+});
+
 }
 
 const pillType={'Private Office':'Private Office','Coworking':'Coworking','Meeting Rooms':'Meeting Rooms','Event Space':'Other','Day Pass':'Coworking','Virtual Office':'Other'};
 $$('.cat-pill').forEach(btn=>btn.addEventListener('click',()=>{const label=$('span',btn).textContent.trim();$$('.cat-pill').forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',String(x===btn));});
   const t=$('#type');if(t){try{t.value=pillType[label]||'Private Office';}catch(e){}}
+  if(['Private Office','Coworking','Meeting Rooms'].includes(label)){document.dispatchEvent(new CustomEvent('we:hero-gallery',{detail:{label,trigger:btn}}));return;}
   setTimeout(()=>{const e=$('#enquiry');if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});},280);}));
 // Location exploration — no invented travel times, no unconfirmed street addresses
 const locations=[
@@ -207,7 +215,7 @@ function renderLocations(){
   const l=locations[locationIdx];
   $$('.we-lc__row',locList).forEach((b,i)=>{const on=i===locationIdx;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
   $$('img',locPhotos).forEach((im,i)=>im.classList.toggle('is-on',i===locationIdx));
-  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(l.name)}</h3><p class="we-lc__addr" style="--k:2">${esc(l.address)}</p>
+  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(l.name)}</h3>
 <a class="we-lc__cta" style="--k:3" href="${locUrl(l)}" target="_blank" rel="noopener noreferrer"><span>Get directions</span><i>${LOC_OUT}</i></a>`;
   const dd=locDist[l.name]||{};
   locNear.innerHTML=`<h4 style="--k:0">Nearby landmarks</h4><ul class="we-lc__lm" aria-label="Nearby landmarks">${l.landmarks.map((x,k)=>{const d=dd[x];
@@ -216,7 +224,7 @@ function renderLocations(){
   const u='https://maps.google.com/maps?q='+encodeURIComponent(locQuery(l))+'&t=&z=14&ie=UTF8&iwloc=&output=embed';
   if(locFrame.dataset.src!==u){locFrame.dataset.src=u;locFrame.src=u;}
   locFrame.title='Map showing '+l.name+', Bengaluru';
-  $('#mapAreaLabel').textContent=l.name;$('#mapExternalLink').href=locUrl(l);
+  
   placeLocThumb();
   const r=locList.querySelector('[aria-selected="true"]');
   if(r){const L=r.offsetLeft-locList.offsetLeft,R=L+r.offsetWidth;
@@ -261,6 +269,73 @@ const solutionData={
  {name:'Enterprise & GCC',img:'/assets/img/bannerghatta-road-workspace-e85c27e2.webp',desc:'Discuss tailored workspace needs for larger organisations.',chips:['Custom plans','Larger teams']}
  ]
 };
+(()=>{
+  const section=document.querySelector('#solutions');
+  if(!section||typeof solutionData==='undefined')return;
+  const tabs=[...section.querySelectorAll('[role=tab]')],panel=section.querySelector('[role=tabpanel]');
+  const symbol=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+  const tick=symbol('<path d="m5 12 4 4L19 6"/>');
+  const arrow='<svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const privateHighlights=[
+    ['For one person','Private workspace','Move-in ready'],
+    ['For small teams','Dedicated office','Managed support'],
+    ['For growing teams','Flexible setup','Room to grow'],
+    ['For larger teams','Dedicated floor','Tailored options']
+  ];
+  let active=0;
+  function render(index){
+    active=index;const category=tabs[index].dataset.category;
+    tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+    panel.setAttribute('aria-labelledby',tabs[index].id);
+    panel.innerHTML=solutionData[category].map((item,i)=>{
+      const features=category==='Private Office'?privateHighlights[i]:item.chips;
+      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-hook">Talk to us to <span>unlock your discount.</span></p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
+    }).join('');
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>render(i));
+    tab.addEventListener('keydown',e=>{
+      let target=i;
+      if(e.key==='ArrowRight')target=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')target=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')target=0;else if(e.key==='End')target=tabs.length-1;else return;
+      e.preventDefault();render(target);tabs[target].focus();
+    });
+  });
+  const dialog=document.querySelector('#weOfferDialog'),form=document.querySelector('#weOfferForm');
+  const first=document.querySelector('#weOfferFirst'),last=document.querySelector('#weOfferLast'),mobile=document.querySelector('#weOfferMobile'),email=document.querySelector('#weOfferEmail'),note=document.querySelector('#weOfferNote'),status=document.querySelector('#weOfferStatus'),submit=form.querySelector('button[type=submit]');
+  let selected=null,trigger=null,sending=false;
+  panel.addEventListener('click',e=>{
+    const button=e.target.closest('[data-solution]');if(!button)return;
+    const category=tabs[active].dataset.category,item=solutionData[category][Number(button.dataset.solution)];if(!item)return;
+    selected={category,name:item.name};trigger=button;
+    form.reset();mobile.setCustomValidity('');first.setCustomValidity('');last.setCustomValidity('');
+    status.hidden=true;status.textContent='';submit.disabled=false;sending=false;
+    document.querySelector('#weOfferSelection').textContent=item.name+' · Jayanagar';
+    dialog.showModal();first.focus({preventScroll:true});
+  });
+  dialog.querySelector('.we-offer-close').addEventListener('click',()=>{if(!sending)dialog.close()});
+  dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
+  dialog.addEventListener('click',e=>{if(e.target!==dialog||sending)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+  dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true});});
+  [first,last,mobile].forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();if(sending||!selected)return;
+    if(!first.value.trim()){first.setCustomValidity('Enter your first name.');first.reportValidity();return;}
+    if(!last.value.trim()){last.setCustomValidity('Enter your last name.');last.reportValidity();return;}
+    const digits=mobile.value.replace(/\D/g,'');
+    if(!/^\+?[\d\s()-]+$/.test(mobile.value.trim())||digits.length<8||digits.length>15){mobile.setCustomValidity('Enter a valid mobile number.');mobile.reportValidity();return;}
+    const payload={source:'workspaces-unlock-offer',name:first.value.trim()+' '+last.value.trim(),firstName:first.value.trim(),lastName:last.value.trim(),phone:mobile.value.trim(),email:email.value.trim(),requirements:note.value.trim(),workspaceType:selected.category,office:selected.name,location:'Jayanagar'};
+    const intro='Hello Workspace by Emlen, I would like to unlock an offer for '+selected.name+'.';
+    const message=window.EmlenLead.format(payload,intro);
+    sending=true;submit.disabled=true;status.hidden=false;status.textContent='Sending…';
+    window.EmlenLead.deliver(message,payload,status).then(result=>{
+      sending=false;submit.disabled=true;
+      if(result.mode==='api')status.textContent='Thanks! Our team will contact you about available offers.';
+    }).catch(()=>{sending=false;submit.disabled=false;});
+  });
+  render(0);
+})();
 /* ---- Workspaces section: carousel of private offices + "Office spaces at {location}" ---- */
 (()=>{
 const sel=$('#spSelect'),track=$('#spTrack'),tabsEl=$('#spTabs'),card=$('#spCard'),title=$('#spTitle'),head=$('#spHead'),prev=$('#spPrev'),next=$('#spNext');
@@ -335,7 +410,7 @@ pauseBtn.addEventListener('click',()=>{paused=!paused;setMotionLabel();});setMot
 rail.addEventListener('pointerdown',e=>{if(reduce.matches||e.button!==0)return;dragging=true;lastX=e.clientX;lastPointerT=performance.now();inertia=0;velocity=0;rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});rail.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;offset+=dx;const now=performance.now();velocity=dx/Math.max(now-lastPointerT,1)*16.67;lastX=e.clientX;lastPointerT=now;});function releaseDrag(){if(!dragging)return;dragging=false;rail.classList.remove('dragging');inertia=Math.max(-14,Math.min(14,velocity));}rail.addEventListener('pointerup',releaseDrag);rail.addEventListener('pointercancel',releaseDrag);
 function frame(now){const dt=Math.min(45,Math.max(0,now-(lastTime||now)));lastTime=now;if(period&&!reduce.matches){const base=44;const target=(paused||document.hidden)?0:(rail.matches(':hover')?6:base);currentSpeed+=(target-currentSpeed)*Math.min(1,dt/520);if(!dragging){offset+=currentSpeed*dt/1000+inertia;inertia*=Math.pow(.9,dt/16.67);if(Math.abs(inertia)<.02)inertia=0;}offset=((offset%period)+period)%period;track.style.transform=`translate3d(${offset-period}px,0,0)`;}else{track.style.transform='none';}requestAnimationFrame(frame);}new ResizeObserver(measureMarquee).observe(rail);measureMarquee();requestAnimationFrame(frame);reduce.addEventListener('change',()=>{if(reduce.matches){track.style.transform='none';}});
 // The demo form has client-side validation, but cannot send until a backend/CRM endpoint is connected.
-$('#enquiryForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#name'),phone=$('#phone'),status=$('#formStatus');if(!name.value.trim()){name.setCustomValidity('Please enter your name.');name.reportValidity();name.setCustomValidity('');return;}if(!/^[+\d][\d\s()+-]{7,19}$/.test(phone.value.trim())){phone.setCustomValidity('Enter a valid phone number.');phone.reportValidity();phone.setCustomValidity('');return;}const msg=['Hello Workspace by Emlen, I would like a callback about workspace options.','Name: '+name.value.trim(),'Phone: '+phone.value.trim(),'Team size: '+($('#team').value||'Not specified'),'Workspace type: '+($('#type').value||'Not specified'),'Requirements: '+($('#message').value.trim()||'None')].join('\n');EmlenLead.deliver(msg,{source:'workspaces',name:name.value.trim(),phone:phone.value.trim(),teamSize:$('#team').value,workspaceType:$('#type').value,requirements:$('#message').value.trim()},status).then(()=>{status.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>{status.scrollIntoView({block:'nearest',behavior:'smooth'})});});
+$('#enquiryForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#name'),phone=$('#phone'),status=$('#formStatus');if(!name.value.trim()){name.setCustomValidity('Please enter your name.');name.reportValidity();name.setCustomValidity('');return;}if(!/^[+\d][\d\s()+-]{7,19}$/.test(phone.value.trim())){phone.setCustomValidity('Enter a valid phone number.');phone.reportValidity();phone.setCustomValidity('');return;}const email=$('#wsEmail');if(!email.checkValidity()){email.reportValidity();return;}const fullName=[name.value.trim(),$('#wsLast').value.trim()].filter(Boolean).join(' ');const msg=['Hello Workspace by Emlen, I would like a callback about workspace options.','Name: '+fullName,'Phone: '+phone.value.trim(),'Work email: '+(email.value.trim()||'Not provided'),'Team size: '+($('#team').value||'Not specified'),'Workspace type: '+($('#type').value||'Not specified'),'Requirements: '+($('#message').value.trim()||'None')].join('\n');EmlenLead.deliver(msg,{source:'workspaces',name:fullName,email:email.value.trim(),phone:phone.value.trim(),teamSize:$('#team').value,workspaceType:$('#type').value,requirements:$('#message').value.trim()},status).then(()=>{status.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>{status.scrollIntoView({block:'nearest',behavior:'smooth'})});});
 // FAQ: five accordions, all closed on load to match selected design
 const faqs=[
  ['What workspace options are available?','Explore private offices, coworking, meeting rooms and flexible workspace options. The best choice depends on your team size, preferred location and working style.'],
@@ -534,9 +609,10 @@ if(motionOff.addEventListener)motionOff.addEventListener('change',queue);queue()
   all.innerHTML=tiles.map((t,i)=>mk('',i,0,t.dataset.key,t.querySelector('.we-am__ic').innerHTML,t.querySelector('h3').innerHTML)).join('')
     +MORE.map(([k,name,p],n)=>mk(' is-new',tiles.length+n,n,k,`<svg viewBox="0 0 24 24">${p}</svg>`,name)).join('');
   const amenityGroups=[
-    {title:'Work & productivity',keys:['wifi','meeting','booth','print','power']},
-    {title:'Comfort & facilities',keys:['lounge','pantry','parking','ac','clean','locker']},
-    {title:'People & experience',keys:['reception','security','outdoor','event','community']}
+    {title:'Work & technology',keys:['wifi','meeting','booth','print','power']},
+    {title:'Comfort & convenience',keys:['lounge','pantry','ac','locker']},
+    {title:'Site services & security',keys:['reception','parking','clean','security']},
+    {title:'Community & events',keys:['outdoor','event','community']}
   ];
   const amenityTiles=new Map([...all.children].map(el=>[el.dataset.key,el]));
   all.replaceChildren();
@@ -569,7 +645,7 @@ if(motionOff.addEventListener)motionOff.addEventListener('change',queue);queue()
     const hr=head.getBoundingClientRect(),gr=grid.getBoundingClientRect();const fromR={left:hr.left,top:hr.top,width:Math.max(hr.right,gr.right)-hr.left,height:gr.bottom-hr.top};document.documentElement.classList.add('we-pop-open');
     const to=card.getBoundingClientRect();
     card.getAnimations().forEach(a=>a.cancel());
-    if(!reduce.matches)card.animate([{transform:flip(fromR,to),opacity:.4,borderRadius:'26px'},{transform:'none',opacity:1,borderRadius:'36px'}],{duration:760,easing:'cubic-bezier(.17,.82,.17,1)'});
+    if(!reduce.matches)card.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:760,easing:'cubic-bezier(.17,.82,.17,1)'});
     void pop.offsetWidth;pop.classList.add('is-open');setTimeout(()=>pop.classList.add('is-settled'),2300);setInert(true);closeBtn.focus({preventScroll:true});
     const f=pop.querySelector('.we-pop__tile.is-focus');if(f)setTimeout(()=>f.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}),500);
   }
@@ -580,7 +656,7 @@ if(motionOff.addEventListener)motionOff.addEventListener('change',queue);queue()
     if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
     if(!reduce.matches){
       const to=card.getBoundingClientRect();card.getAnimations().forEach(a=>a.cancel());
-      const hr=head.getBoundingClientRect(),gr=grid.getBoundingClientRect();card.animate([{transform:'none',opacity:1},{transform:flip({left:hr.left,top:hr.top,width:Math.max(hr.right,gr.right)-hr.left,height:gr.bottom-hr.top},to),opacity:0}],{duration:480,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+      const hr=head.getBoundingClientRect(),gr=grid.getBoundingClientRect();card.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:480,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     }
     hideT=setTimeout(()=>{pop.hidden=true;card.getAnimations().forEach(a=>a.cancel());},reduce.matches?0:500);
   }
@@ -598,4 +674,126 @@ if(motionOff.addEventListener)motionOff.addEventListener('change',queue);queue()
       else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
       else if(!pop.contains(document.activeElement)){e.preventDefault();a.focus();}}
   });
+})();;
+(()=>{'use strict';
+const selector='[data-card-variant="quadrant"] .we-hl__card';
+const cards=[...document.querySelectorAll(selector)];
+let touchMode=false;
+function origin(card,event){
+ const r=card.getBoundingClientRect();
+ const x=event?Math.max(0,Math.min(r.width,event.clientX-r.left)):r.width/2;
+ const y=event?Math.max(0,Math.min(r.height,event.clientY-r.top)):r.height/2;
+ card.style.setProperty('--we-fill-x',x+'px');
+ card.style.setProperty('--we-fill-y',y+'px');
+ card.style.setProperty('--we-fill-size',(2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+8)+'px');
+}
+document.addEventListener('pointerdown',event=>{
+ touchMode=event.pointerType==='touch';
+ if(touchMode&&!event.target.closest(selector))cards.forEach(card=>card.classList.remove('is-active'));
+});
+cards.forEach(card=>{
+ card.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')origin(card,event)});
+ card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))origin(card)});
+ card.addEventListener('click',()=>{
+  if(!touchMode)return;
+  const active=card.classList.contains('is-active');
+  cards.forEach(item=>item.classList.remove('is-active'));
+  if(!active)card.classList.add('is-active');
+ });
+});
+})();;
+/* Shared visual refinements: keep non-action controls and page-specific content intact. */
+(()=>{
+  const ns='http://www.w3.org/2000/svg', path='M9 5l7 7-7 7';
+  const actions='a.solid-btn,a.btn-red,a.btn-yellow,a.we-btn--red,a.btn-line,a.we-btn--line,.em-nav__cta,.em-nav__mobile-cta,.hero .actions .button:first-child,.callback-btn,.submit-btn,.form-submit,.we-form button[type=submit],.lk-c,.dp a,.we-am__more,.we-pop__cta,.we-lc__cta,.ticket-unlock,.sol-link,.cz-cta,.consult-call,.lm-cta,.location-card,.other-pill,.office-tile';
+  function icon(){
+    const svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+    for(const [k,v] of Object.entries({class:'we-action-chevron','aria-hidden':'true',focusable:'false',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.8','stroke-linecap':'round','stroke-linejoin':'round'}))svg.setAttribute(k,v);
+    p.setAttribute('d',path);svg.append(p);return svg;
+  }
+  function polish(el){
+    if(el.closest('.em-nav-replaced')||el.matches('[inert]'))return;
+    if(el.querySelector('svg.we-action-chevron,svg path[d="M9 5l7 7-7 7"]'))return;
+    if(/sending|could not send|try again/i.test(el.textContent)&&el.matches('button[type=submit]'))return;
+    const slots=el.querySelectorAll('.arr,.round-arrow,.pill-arr,.office-arrow,span[aria-hidden=true]');
+    for(const slot of slots){
+      if(/^[\s↗→➜›]+$/.test(slot.textContent)&&slot.textContent.trim()){
+        slot.replaceChildren(icon());return;
+      }
+    }
+    for(const s of el.querySelectorAll('svg')){
+      const p=s.querySelector('path');
+      if(p&&(/M7 17L17 7|M5 12h14M13 6|M9\.5 5\.5L16 12|M5 12h14|M7 17[L ]17 7/i.test(p.getAttribute('d')||''))){
+        s.replaceWith(icon());return;
+      }
+    }
+    for(const node of [...el.childNodes]){
+      if(node.nodeType===Node.TEXT_NODE&&/[↗→➜›]/.test(node.textContent)){
+        node.textContent=node.textContent.replace(/[↗→➜›]/g,'').trimEnd();
+        el.append(icon());return;
+      }
+    }
+    // Do not replace illustrations, card imagery, or meaningful standalone icons.
+    if(el.matches('.location-card,.office-tile,.other-pill')||el.querySelector('svg'))return;
+    el.append(icon());
+  }
+  const run=()=>document.querySelectorAll(actions).forEach(polish);
+  let frame;
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(run)};
+  run();
+  new MutationObserver(records=>{
+    if(records.some(r=>r.type==='childList'&&(r.target.closest?.(actions)||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches(actions)||n.querySelector(actions))))))schedule();
+  }).observe(document.body,{subtree:true,childList:true});
+  // Workspaces starts with the H1; measure its visible lettering, not its box.
+  // Home and One Person Office deliberately have different approved hero compositions.
+  const hero=document.querySelector('#top.hp-b'),heroHeading=hero?.querySelector('h1'),nav=document.querySelector('.em-nav');
+  const oneHero=document.querySelector('#home.hero-section:has(.hero-panel)'),onePhoto=oneHero?.querySelector('.hero-photo');
+  const panel=document.querySelector('.we-form-main')?.closest('.we-form-panel');
+  const layout=panel?.closest('.eq-w,.enquiry-grid,.why-layout');
+  const sticky=layout?.querySelector(':scope > .glass-area')||panel;
+  function measure(){
+    if(!nav)return;
+    const bottom=nav.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--we-sticky-top',(bottom+20)+'px');
+    if(hero&&heroHeading){
+      const s=getComputedStyle(heroHeading),ctx=document.createElement('canvas').getContext('2d');
+      ctx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;
+      const label=s.textTransform==='uppercase'?heroHeading.textContent.trim().toUpperCase():heroHeading.textContent.trim();
+      const m=ctx.measureText(label),line=parseFloat(s.lineHeight);
+      const ink=Number.isFinite(m.fontBoundingBoxAscent)&&Number.isFinite(m.fontBoundingBoxDescent)?Math.max(0,(line-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent):5;
+      const gap=heroHeading.getBoundingClientRect().top+scrollY-bottom+ink;
+      const current=parseFloat(getComputedStyle(hero).paddingTop)||0;
+      if(Math.abs(gap-80)>.5)hero.style.setProperty('--we-workspaces-hero-top',(current+80-gap)+'px');
+      hero.dataset.visibleNavGap=String(Math.round((heroHeading.getBoundingClientRect().top+scrollY-bottom+ink)*10)/10);
+    }
+    if(oneHero&&onePhoto){
+      // Align the top of the visual composition (the photo), not the
+      // centered text inside its deliberately overlapping glass panel.
+      const gap=onePhoto.getBoundingClientRect().top+scrollY-bottom;
+      const current=parseFloat(getComputedStyle(oneHero).paddingTop)||0;
+      if(Math.abs(gap-80)>.5)oneHero.style.setProperty('--we-one-person-hero-top',(current+80-gap)+'px');
+      oneHero.dataset.visibleNavGap=String(Math.round((onePhoto.getBoundingClientRect().top+scrollY-bottom)*10)/10);
+    }
+    if(layout&&sticky&&panel){
+      layout.classList.add('we-enquiry-layout');
+      layout.closest('section')?.classList.add('we-enquiry-section');
+      const workspaces=!!hero,onePerson=!!document.querySelector('#officeEnquiry');
+      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101&&(workspaces||onePerson||panel.getBoundingClientRect().height+bottom+40<innerHeight));
+      // Preserve a small sticky travel distance even when the optional enquiry
+      // fields are taller than the left-side business cards.
+      if(workspaces&&innerWidth>=1101)layout.style.setProperty('--we-enquiry-height',(panel.getBoundingClientRect().height+48)+'px');
+      if(onePerson&&innerWidth>=1101)layout.style.setProperty('--we-one-person-enquiry-height',(sticky.getBoundingClientRect().height+48)+'px');
+    }
+  }
+  // Navigation is injected before these page scripts; also handle late font loads.
+  const observer=new ResizeObserver(measure);
+  if(nav)observer.observe(nav);
+  if(heroHeading)observer.observe(heroHeading);
+  if(onePhoto)observer.observe(onePhoto);
+  if(panel)observer.observe(panel);
+  addEventListener('resize',measure,{passive:true});
+  document.fonts?.ready.then(measure);document.fonts?.addEventListener('loadingdone',measure);
+  measure();
 })();;

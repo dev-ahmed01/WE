@@ -87,8 +87,8 @@ gsap.registerPlugin(ScrollTrigger);
   const sendWhatsApp=(msg,status,payload)=>EmlenLead.deliver(msg,payload||{},status).catch(()=>{});
   $('#enquiry-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;
     if(!f.reportValidity())return;
-    const msg=['Hello Workspace by Emlen, I would like to request a callback.','Name: '+f.elements.namedItem('fullName').value,'Phone: '+f.elements.namedItem('phone').value,'Work email: '+(f.elements.namedItem('email').value||'Not provided'),'Team size: '+f.elements.namedItem('team').value,'Interested in: '+f.elements.namedItem('interest').value,'Selected option: '+(f.elements.namedItem('detail').value||'Not specified')].join('\n');
-    sendWhatsApp(msg,$('#enquiry-status'),{source:'category-south-bangalore',name:f.elements.namedItem('fullName').value,phone:f.elements.namedItem('phone').value,email:f.elements.namedItem('email').value,teamSize:f.elements.namedItem('team').value,interest:f.elements.namedItem('interest').value,detail:f.elements.namedItem('detail').value});
+    const msg=['Hello Workspace by Emlen, I would like to request a callback.','Name: '+[f.elements.namedItem('fullName').value.trim(),f.elements.namedItem('lastName').value.trim()].filter(Boolean).join(' '),'Phone: '+f.elements.namedItem('phone').value,'Work email: '+(f.elements.namedItem('email').value||'Not provided'),'Team size: '+f.elements.namedItem('team').value,'Interested in: '+f.elements.namedItem('interest').value,'Selected option: '+(f.elements.namedItem('detail').value||'Not specified')].join('\n');
+    sendWhatsApp(msg,$('#enquiry-status'),{source:'category-south-bangalore',name:[f.elements.namedItem('fullName').value.trim(),f.elements.namedItem('lastName').value.trim()].filter(Boolean).join(' '),phone:f.elements.namedItem('phone').value,email:f.elements.namedItem('email').value,teamSize:f.elements.namedItem('team').value,interest:f.elements.namedItem('interest').value,detail:f.elements.namedItem('detail').value});
   });
   $('#subscribe-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;
     if(!f.reportValidity())return;
@@ -101,22 +101,33 @@ gsap.registerPlugin(ScrollTrigger);
     }
   });
 })();;
-/* Cursor-following spotlight on the four approved yellow feature cards.
-   No red fill, no global event listeners, and no forced animation on touch. */
-(() => {
-  if (!window.matchMedia || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.querySelectorAll('.hero .cards .card').forEach(card => {
-    card.addEventListener('pointermove', event => {
-      const rect = card.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const x = Math.max(0,Math.min(100,(event.clientX-rect.left)*100/rect.width));
-      const y = Math.max(0,Math.min(100,(event.clientY-rect.top)*100/rect.height));
-      card.style.setProperty('--spot-x', x.toFixed(1)+'%');
-      card.style.setProperty('--spot-y', y.toFixed(1)+'%');
-    }, {passive:true});
-    card.addEventListener('pointerleave', () => {
-      card.style.removeProperty('--spot-x');
-      card.style.removeProperty('--spot-y');
-    }, {passive:true});
-  });
+(()=>{'use strict';const hl=document.getElementById('managedHl');if(!hl)return;const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;if(motion)document.documentElement.classList.add('we-managed-motion');if(motion&&'IntersectionObserver' in window){new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();hl.classList.add('is-in');setTimeout(()=>hl.classList.add('is-done'),2200);},{threshold:.18}).observe(hl);}else{hl.classList.add('is-in','is-done');}hl.querySelectorAll('.we-hl__card').forEach(c=>{const set=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');};c.addEventListener('pointerenter',set);c.addEventListener('pointerleave',set);});})();;
+(()=>{'use strict';
+const selector='[data-card-variant="quadrant"] .we-hl__card';
+const cards=[...document.querySelectorAll(selector)];
+let touchMode=false;
+function origin(card,event){
+ const r=card.getBoundingClientRect();
+ const x=event?Math.max(0,Math.min(r.width,event.clientX-r.left)):r.width/2;
+ const y=event?Math.max(0,Math.min(r.height,event.clientY-r.top)):r.height/2;
+ card.style.setProperty('--we-fill-x',x+'px');
+ card.style.setProperty('--we-fill-y',y+'px');
+ card.style.setProperty('--we-fill-size',(2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+8)+'px');
+}
+document.addEventListener('pointerdown',event=>{
+ touchMode=event.pointerType==='touch';
+ if(touchMode&&!event.target.closest(selector))cards.forEach(card=>card.classList.remove('is-active'));
+});
+cards.forEach(card=>{
+ card.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')origin(card,event)});
+ card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))origin(card)});
+ card.addEventListener('click',()=>{
+  if(!touchMode)return;
+  const active=card.classList.contains('is-active');
+  cards.forEach(item=>item.classList.remove('is-active'));
+  if(!active)card.classList.add('is-active');
+ });
+});
 })();;

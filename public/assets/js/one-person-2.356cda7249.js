@@ -205,34 +205,51 @@
  n.textContent='0';
 })();
 
-/* Section 6: benefits. Heading lines rise first, then each row's number+photo slide in from its side, then that row's own heading and finally its description/bullets settle in */
+/* Approved benefits reveal */
+
 (()=>{
- const sec=document.getElementById('benefits'); if(!sec||!window.gsap||!window.ScrollTrigger)return;
+ const sec=document.getElementById('benefits');
+ if(!sec)return;
  const lines=[...sec.querySelectorAll('.bn-heading-line')];
  const intro=sec.querySelector('.bn-head .section-intro');
  const rows=[...sec.querySelectorAll('.bn-row')];
- gsap.set(lines,{y:30,opacity:0});
- if(intro)gsap.set(intro,{y:20,opacity:0});
- /* by request this reveal plays on every system, regardless of the OS animation setting */
- const tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top 78%',once:true}})
-  .to(lines,{y:0,opacity:1,duration:.7,ease:'power3.out',stagger:.12,clearProps:'transform,opacity'});
- if(intro)tl.to(intro,{y:0,opacity:1,duration:.6,ease:'power3.out',clearProps:'transform,opacity'},'-=0.25');
- rows.forEach(r=>{
-  const side=r.dataset.side;
-  const num=r.querySelector('.bn-row-num'),photo=r.querySelector('.bn-row-photo');
-  const heading=r.querySelector('.bn-row-heading');
-  const desc=r.querySelector('.bn-row-desc'),points=r.querySelector('.bn-row-points');
-  const dx=side==='right'?48:-48;
-  gsap.set(num,{x:dx,opacity:0});
-  gsap.set(photo,{x:-dx,opacity:0});
-  gsap.set(heading,{y:26,opacity:0});
-  gsap.set([desc,points],{y:18,opacity:0});
-  gsap.timeline({scrollTrigger:{trigger:r,start:'top 86%',once:true}})
-   .to([num,photo],{x:0,opacity:1,duration:.75,ease:'power3.out',clearProps:'transform,opacity'})
-   .to(heading,{y:0,opacity:1,duration:.6,ease:'power3.out',clearProps:'transform,opacity'},'-=0.3')
-   .to([desc,points],{y:0,opacity:1,duration:.6,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'},'-=0.3');
+ const pending=[];
+ if(!Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const prep=(el,x,y,duration,delay)=>{
+   if(!el)return null;
+   el.style.opacity='0';el.style.transform=`translate(${x}px,${y}px)`;
+   return {el,x,y,duration,delay};
+ };
+ const play=({el,x,y,duration,delay})=>{
+   const frames=Array.from({length:61},(_,i)=>{
+     const t=i/60,q=(1-t)**4;
+     return {offset:t,opacity:1-q,transform:`translate(${x*q}px,${y*q}px)`};
+   });
+   const a=el.animate(frames,{duration,delay,fill:'both',easing:'linear'});
+   a.onfinish=()=>{el.style.removeProperty('opacity');el.style.removeProperty('transform');a.cancel();};
+ };
+ const register=(el,threshold,items)=>pending.push({el,threshold,items:items.filter(Boolean),played:false});
+ register(sec,.78,[...lines.map((el,i)=>prep(el,0,30,700,i*120)),prep(intro,0,20,600,570)]);
+ rows.forEach(row=>{
+   const dx=row.dataset.side==='right'?48:-48;
+   register(row,.86,[
+     prep(row.querySelector('.bn-row-photo'),-dx,0,750,0),
+     prep(row.querySelector('.bn-row-heading'),0,26,600,450),
+     prep(row.querySelector('.bn-row-desc'),0,18,600,750),
+     prep(row.querySelector('.bn-row-points'),0,18,600,830)
+   ]);
  });
+ let raf=0;
+ function check(){
+   raf=0;
+   for(const p of pending){if(!p.played && p.el.getBoundingClientRect().top<=innerHeight*p.threshold){p.played=true;p.items.forEach(play);}}
+   if(pending.every(p=>p.played)){removeEventListener('scroll',schedule);removeEventListener('resize',schedule);}
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(check);}
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
 })();
+
+
 
 /* Section 7: how to get started. The office draws itself, left to right, once it scrolls into view */
 (()=>{
@@ -276,4 +293,34 @@
  gsap.ticker.add(tick);
  /* safety net: if the page opens with the section already on screen */
  setTimeout(()=>{const r=sec.getBoundingClientRect();if(armed&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5)play()},1200);
+})();;
+(()=>{'use strict';const hl=document.getElementById('weHl');if(!hl)return;const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;if(motion)document.documentElement.classList.add('we-motion');if(motion&&'IntersectionObserver' in window){new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();hl.classList.add('is-in');setTimeout(()=>hl.classList.add('is-done'),2200);},{threshold:.18}).observe(hl);}else{hl.classList.add('is-in','is-done');}hl.querySelectorAll('.we-hl__card').forEach(c=>{const set=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');};c.addEventListener('pointerenter',set);c.addEventListener('pointerleave',set);});})();;
+(()=>{'use strict';
+const selector='[data-card-variant="quadrant"] .we-hl__card';
+const cards=[...document.querySelectorAll(selector)];
+let touchMode=false;
+function origin(card,event){
+ const r=card.getBoundingClientRect();
+ const x=event?Math.max(0,Math.min(r.width,event.clientX-r.left)):r.width/2;
+ const y=event?Math.max(0,Math.min(r.height,event.clientY-r.top)):r.height/2;
+ card.style.setProperty('--we-fill-x',x+'px');
+ card.style.setProperty('--we-fill-y',y+'px');
+ card.style.setProperty('--we-fill-size',(2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+8)+'px');
+}
+document.addEventListener('pointerdown',event=>{
+ touchMode=event.pointerType==='touch';
+ if(touchMode&&!event.target.closest(selector))cards.forEach(card=>card.classList.remove('is-active'));
+});
+cards.forEach(card=>{
+ card.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')origin(card,event)});
+ card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))origin(card)});
+ card.addEventListener('click',()=>{
+  if(!touchMode)return;
+  const active=card.classList.contains('is-active');
+  cards.forEach(item=>item.classList.remove('is-active'));
+  if(!active)card.classList.add('is-active');
+ });
+});
 })();;

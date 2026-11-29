@@ -16,7 +16,8 @@
     '/': { original: 'header.nav', enquire: '#enquire' },
     '/workspaces/': { original: 'header.we-nav', enquire: '#enquiry' },
     '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
-    '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' }
+    '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
+    '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' }
   };
 
   // Public contact number is already used by the site's existing Call now links.
@@ -28,7 +29,8 @@
   function start() {
     var path = window.location.pathname.replace(/\/index\.html$/, '/');
     if (path !== '/' && !path.endsWith('/')) path += '/';
-    var config = byPage[path];
+    // All standalone legal policies inherit the legal directory's shared header.
+    var config = byPage[path] || (path.indexOf('/legal/') === 0 ? byPage['/legal/'] : null);
     if (!config) return;
 
     var original = document.querySelector(config.original);
@@ -46,10 +48,11 @@
 
     var header = document.createElement('header');
     header.className = 'em-nav';
+    header.id = 'we-global-nav';
     header.setAttribute('aria-label', 'Workspace by Emlen site navigation');
     header.innerHTML =
       '<a class="em-nav__brand" href="/" aria-label="Workspace by Emlen home">' +
-        '<img alt="Workspace by Emlen" src="' + brand.getAttribute('src') + '">' +
+        '<span class="em-nav__wordmark" aria-hidden="true"><span class="em-nav__wordmark-name">workspace</span><span>by emlen</span><span class="em-nav__tm">TM</span></span>' +
       '</a>' +
       '<nav class="em-nav__links" aria-label="Explore pages">' +
         pageLinks('em-nav__link') +
