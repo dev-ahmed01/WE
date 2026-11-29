@@ -241,7 +241,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
     assert.equal(await response.locator('.legal-breadcrumb').count(),0);
     await response.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
     assert.ok((await response.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'));
-    assert.equal(await response.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#solutions');
+    assert.equal(await response.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
     await response.locator('.legal-directory a[href="/legal/terms-of-use/"]').click();
     await response.waitForURL('**/legal/terms-of-use/');
     assert.equal(await response.locator('h1').innerText(),'Terms of Use');
