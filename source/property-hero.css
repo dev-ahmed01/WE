@@ -320,3 +320,6 @@ html#we-site body #weAmPop #closeAmenities svg{display:block;width:24px!importan
 html#we-site body #weAmPop #closeAmenities:hover{color:#ED2024!important;background:transparent!important;box-shadow:none!important}
 html#we-site body #weAmPop #closeAmenities:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
 html#we-site body #weAmPop .we-pop__foot{justify-content:flex-end!important;gap:0!important;margin-top:16px!important}
+
+/* Hero and gallery are a single visual group; reduce only this internal transition. */
+html#we-site body:has(#top.hp-b) main>section#photos.section{padding-top:15px!important}

@@ -47,8 +47,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         const hero=document.querySelector('#top .hp-wrap'),gallery=document.querySelector('#photos > .container');
         return {gaps,first:gallery.getBoundingClientRect().top-hero.getBoundingClientRect().bottom};
       });
-      assert.ok(Math.abs(rhythm.first-90)<=2,'actual hero-to-gallery gap '+JSON.stringify(rhythm));
-      for(const pair of rhythm.gaps)assert.ok(Math.abs(pair.gap-90)<=2,'consistent section spacing '+JSON.stringify(pair));
+      assert.ok(Math.abs(rhythm.first-60)<=2,'actual hero-to-gallery gap '+JSON.stringify(rhythm));
+      for(const pair of rhythm.gaps)assert.ok(Math.abs(pair.gap-(pair.from==='top'&&pair.to==='photos'?60:90))<=2,'consistent section spacing '+JSON.stringify(pair));
       if(width>1100){
         const panel=page.locator('#enquiry .form-card');
         const geometry=await panel.evaluate(p=>{const g=p.closest('.enquiry-grid'),s=getComputedStyle(p),r=g.getBoundingClientRect();return {pos:s.position,top:parseFloat(s.top),height:p.getBoundingClientRect().height,gridTop:r.top+scrollY,gridHeight:r.height};});
@@ -62,9 +62,16 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.deepEqual(await pills.locator('.hp-category-label').allTextContents(),['Private Office','Coworking','Meeting Rooms','Event Space','Day Pass','Virtual Office']);
       assert.equal(await pills.locator('svg.hp-category-icon').count(),6,'six category-specific icons');
       assert.equal(await hero.locator('.hp-deco').isVisible(),false,'no decorative background');
-      await pills.nth(2).click();
-      assert.equal(await pills.nth(2).getAttribute('aria-pressed'),'true');
-      assert.equal(await page.locator('#type').inputValue(),'Meeting Rooms','existing category enquiry preselection works');
+      for(const [index,category,formValue] of [[0,'Private Offices','Private Office'],[1,'Coworking','Coworking'],[2,'Meeting Rooms','Meeting Rooms']]){
+        await pills.nth(index).click();
+        assert.equal(await pills.nth(index).getAttribute('aria-pressed'),'true');
+        await page.locator('#lightbox.is-open').waitFor({state:'visible'});
+        assert.equal(await page.locator('#lbDock button[aria-pressed=true]').getAttribute('data-cat'),category,'hero opens selected gallery category');
+        assert.match(await page.locator('#lbCount').innerText(),/^01\s*\//,'first category photo');
+        assert.equal(await page.locator('#type').inputValue(),formValue,'enquiry preselection retained');
+        await page.locator('#lbClose').click();
+        await page.locator('#lightbox').waitFor({state:'hidden'});
+      }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow');
       assert.match(await page.locator('#locations h2').innerText(), /Jayanagar workspace/);
       assert.equal(await page.locator('#locations .we-lc__bar').isVisible(), false,

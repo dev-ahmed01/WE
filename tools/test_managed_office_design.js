@@ -47,6 +47,8 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.equal(await page.locator('.hero-art path[d^="M0 58H1590"]').count(),0,
       'no old full-width ceiling spanning the CTAs');
    const call = page.locator('.hero .actions .button').nth(1);
+   assert.equal(await call.locator('svg.we-phone-icon').count(),1,'inline handset icon');
+   assert.equal((await call.innerText()).trim(),'Call now','no telephone font glyph');
    assert.equal(await call.getAttribute('href'),'tel:+919814953954','secondary Call now retains dial link');
    assert.equal(await call.evaluate(el=>getComputedStyle(el).color),'rgb(22, 22, 22)',
       'secondary CTA neutral before hover');

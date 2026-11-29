@@ -423,3 +423,7 @@ html#we-site body #locations .location-card.choose-location .location-label>.rou
 }
 html#we-site body #offices .office-tile.office-special .office-glass>.office-arrow{color:#fff!important}
 html#we-site body #home .hero-ticket .ticket-offer-copy>.ticket-small{display:block;margin-top:5px!important}
+
+/* Platform-independent inline telephone icon. */
+html#we-site body .we-phone-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;stroke:currentColor!important;fill:none!important}
+html#we-site body #top.hero .actions a[href^="tel:"]:has(.we-phone-icon){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important}

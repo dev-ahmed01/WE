@@ -581,7 +581,22 @@ def patch_workspaces(b):
         svg = '<svg class="hp-category-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'
         new_label = '<span class="hp-category-content">'+svg+'<span class="hp-category-label">'+label+'</span></span>'
         pills = rep(pills, old_label, new_label, label="workspaces category: "+label)
+    # Use the existing lightbox state machine, not a second modal implementation.
+    for label in ("Private Office", "Coworking", "Meeting Rooms"):
+        pills, count = re.subn(r'(<button\b[^>]*)(>\s*<span class="hp-category-content">(?:(?!</button>)[\s\S])*?<span class="hp-category-label">'+re.escape(label)+r'</span>)', r'\1 aria-haspopup="dialog" aria-controls="lightbox"\2', pills, count=1)
+        if count != 1:
+            raise SystemExit("Missing gallery category trigger: "+label)
     b = b[:pill_match.start()] + pills + b[pill_match.end():]
+    gallery_anchor = "document.fonts&&document.fonts.ready.then(()=>syncDocks(false));"
+    b = rep(b, gallery_anchor, gallery_anchor + """
+const heroGalleryMap={'Private Office':'Private Offices','Coworking':'Coworking','Meeting Rooms':'Meeting Rooms'};
+document.addEventListener('we:hero-gallery',e=>{
+  const trigger=e.detail.trigger,k=heroGalleryMap[e.detail.label];
+  if(k&&gallery[k]){setCat(k);openLB(0,trigger);}
+});
+""", label="hero gallery bridge")
+    b = rep(b, "  setTimeout(()=>{const e=$('#enquiry');if(e)e.scrollIntoView(", "  if(['Private Office','Coworking','Meeting Rooms'].includes(label)){document.dispatchEvent(new CustomEvent('we:hero-gallery',{detail:{label,trigger:btn}}));return;}\n  setTimeout(()=>{const e=$('#enquiry');if(e)e.scrollIntoView(", label="hero category opens lightbox")
+
     b = rep(b, 'Choose your <span class="accent">ideal location.</span>',
             'Explore our <span class="accent">Jayanagar workspace.</span>', label="location heading")
     b, removed = re.subn(r'<p\b[^>]*class="we-lc__copy"[^>]*>[\s\S]*?</p>', '', b, count=1)
@@ -851,6 +866,12 @@ def main():
         if page["key"] == "category":
             body = patch_managed_review(body)
         body = apply_site_polish(body, page["key"])
+        # Inline vector handset instead of a platform-dependent telephone glyph.
+        phone_icon = '<svg class="we-phone-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.1a2 2 0 0 1-.6 2.1L8 10.2a16 16 0 0 0 5.8 5.8l1.3-1.2a2 2 0 0 1 2.1-.6l3.1.7a2 2 0 0 1 1.7 2Z"/></svg>'
+        body, phone_count = re.subn(r'(?:☎(?:\ufe0f)?|&#9742;|&#x260e;)(?:\s|&nbsp;|&#160;)*Call now', lambda _: phone_icon+' <span>Call now</span>', body, flags=re.I)
+        if page["key"] == "category" and phone_count != 1:
+            raise SystemExit("Managed Offices phone glyph marker changed")
+
         body = normalize_brand_red(body)
         body = extract_scripts(body, page["key"])
         if page["key"] == "home":
