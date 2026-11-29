@@ -58,3 +58,6 @@ html#we-site body .legal-back:is(:hover,:focus-visible){background:#fff5f4;borde
 html#we-site body .legal-back:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.legal-back,.legal-back svg{transition:none!important;transform:none!important}}
 @media(max-width:760px){.legal-directory{gap:12px}.legal-directory a{width:100%}.legal-article{margin-top:20px}}
+
+/* Avoid anonymous inline line-box spacing between the back button and heading. */
+.legal-intro:has(> .legal-back){display:flex;flex-direction:column;align-items:flex-start}
