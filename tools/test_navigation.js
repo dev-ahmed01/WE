@@ -482,7 +482,16 @@ async function checkSharedForm(page,route,mobile){
           for(const slug of expected.slice(1)){
             await legal.locator('.legal-directory a[href="/legal/'+slug+'/"]').click();
             await legal.waitForURL('**/legal/'+slug+'/');
-            assert.equal(await legal.locator('.legal-article .legal-source-link').count(),1);
+            if(slug==='equal-opportunity-statement'){
+              assert.equal(await legal.locator('.legal-article .legal-source-link').count(),1);
+            }else{
+              assert.equal(await legal.locator('.legal-article .legal-source-link').count(),0);
+              assert.ok((await legal.locator('.legal-article').innerText()).length>1000,slug+' has full supplied content');
+              const expectedCounts={"terms-of-use":[7,0],"payment-policy":[8,18],"house-rules":[2,49],"meeting-policy":[0,16],"internet-access-tos":[5,16]};
+              const [heads,items]=expectedCounts[slug];
+              assert.equal(await legal.locator('.legal-article h2').count(),heads,slug+' heading count');
+              assert.equal(await legal.locator('.legal-article li').count(),items,slug+' bullet count');
+            }
             await legal.locator('.legal-back').click();
             await legal.waitForURL('**/legal/');
           }

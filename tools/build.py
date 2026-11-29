@@ -913,12 +913,14 @@ def main():
     directory += "".join(f'<a href="/legal/{slug}/">{html.escape(label)}{chevron}</a>' for slug,label,source in legal_policies) + '</nav>'
     write_legal("/legal/","Terms & Policies",directory)
     for slug,label,source in legal_policies:
-        content = '<div class="legal-intro"><h1>'+html.escape(label)+'</h1><a class="legal-back" href="/legal/">Back to terms &amp; policies</a></div><article class="legal-article">'
-        if slug == "privacy-policy":
-            content += (SRC / "legal-privacy-policy.html").read_text(encoding="utf-8")
+        page_title = "Data Connection & Internet Access - Terms of Service" if slug == "internet-access-tos" else label
+        content = '<div class="legal-intro"><h1>'+html.escape(page_title)+'</h1><a class="legal-back" href="/legal/">Back to terms &amp; policies</a></div><article class="legal-article">'
+        policy_file = SRC / ("legal-"+slug+".html")
+        if slug != "equal-opportunity-statement":
+            content += policy_file.read_text(encoding="utf-8")
         else:
             content += '<p>The full published policy is available on the original Workspace by Emlen website.</p><p><a class="legal-source-link" href="'+html.escape(source,quote=True)+'">Read the published policy '+chevron+'</a></p>'
-        write_legal("/legal/"+slug+"/",label,content+"</article>")
+        write_legal("/legal/"+slug+"/",page_title,content+"</article>")
     htaccess = ROOT / "deploy" / ".htaccess"
     if htaccess.exists():
         write(".htaccess", htaccess.read_bytes())
