@@ -207,6 +207,21 @@ fs.mkdirSync(SHOTS, {recursive:true});
      assert.equal(v.headingColor,'rgb(22, 22, 22)','normal heading colour');
      assert.ok(v.fits&&v.descriptionBelow,'heading fits inside panel and description follows '+JSON.stringify(v));
    }
+   // Compare the actual Workspaces reference with this page at the same viewport.
+   const reference=await browser.newPage({viewport,reducedMotion:'reduce'});
+   try{
+     await reference.goto(BASE+'/workspaces/',{waitUntil:'domcontentloaded'});
+     await reference.locator('#weHl .we-hl__card').first().waitFor();
+     await Promise.all([page.evaluate(()=>document.fonts.ready),reference.evaluate(()=>document.fonts.ready)]);
+     const cardGeometry=async(p,selector)=>p.locator(selector).evaluate(grid=>{
+       const card=grid.querySelector('.we-hl__card'),art=card.querySelector('.we-hl__art'),txt=card.querySelector('.we-hl__txt'),symbol=art.querySelector('.we-quadrant-symbol');
+       const box=e=>e.getBoundingClientRect(),s=getComputedStyle(card),a=getComputedStyle(art),t=getComputedStyle(txt);
+       return {width:box(grid).width,left:box(grid).left,cardWidth:box(card).width,minHeight:s.minHeight,padding:s.padding,radius:s.borderRadius,shadow:s.boxShadow,gap:getComputedStyle(grid).columnGap,panelHeight:a.minHeight,panelRadius:a.borderRadius,heading:getComputedStyle(art.querySelector('h3')).font,description:getComputedStyle(txt.querySelector('p')).font,textMargin:t.margin,divider:getComputedStyle(symbol,'::before').display};
+     });
+     const managed=await cardGeometry(page,'#managedHl'),workspace=await cardGeometry(reference,'#weHl');
+     for(const k of ['width','left','cardWidth'])assert.ok(Math.abs(managed[k]-workspace[k])<=1,'matched highlight '+k+' '+JSON.stringify({managed,workspace}));
+     for(const k of ['minHeight','padding','radius','shadow','gap','panelHeight','panelRadius','heading','description','textMargin','divider'])assert.equal(managed[k],workspace[k],'matched highlight '+k);
+   }finally{await reference.close();}
    const columns=await page.locator('#managedHl').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
    assert.equal(columns,mobile?1:4,'responsive card grid');
    if(!mobile){

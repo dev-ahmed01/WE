@@ -98,3 +98,15 @@ html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadr
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"]>.we-hl__card::before{transition:none!important}
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"]>.we-hl__card :is(h3,p,.we-hl__art){transition:none!important}
 }
+
+/* Managed Offices uses the Workspaces highlight grid's exact responsive frame.
+   Equal desktop minimum heights preserve the same card silhouette without clipping longer copy. */
+html#we-site body{--we-highlight-frame:min(1376px,calc(100% - 86px))}
+html#we-site body #highlights:has(> .container > #weHl[data-card-variant="quadrant"])>.container{width:var(--we-highlight-frame)!important;max-width:none!important;padding-inline:0!important;margin-inline:auto!important}
+html#we-site body #managedHl[data-card-variant="quadrant"]{width:var(--we-highlight-frame)!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box}
+@media(min-width:1101px){
+ html#we-site body :is(#weHl,#managedHl)[data-card-variant="quadrant"]>.we-hl__card{min-height:226px!important}
+}
+@media(max-width:1250px){html#we-site body{--we-highlight-frame:min(1200px,calc(100% - 54px))}}
+@media(max-width:900px){html#we-site body{--we-highlight-frame:calc(100% - 38px)}}
+@media(max-width:650px){html#we-site body{--we-highlight-frame:calc(100% - 28px)}}
