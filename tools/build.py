@@ -481,39 +481,79 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
 def patch_home(b):
     # Decorative, independently scalable SVGs; intentionally absent from the accessibility tree.
     home_art = """<div class="we-home-art" aria-hidden="true">
-  <svg class="we-home-art__left" viewBox="0 0 350 235" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <g stroke="#77736F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 222H345" opacity=".7"/>
-      <path d="M22 222l5-35h30l5 35M23 187h38M42 187v-75"/>
-      <path d="M42 166Q13 165 8 141Q33 141 42 166ZM42 151Q65 131 81 137Q68 159 42 164M42 139Q19 128 19 106Q39 114 42 139ZM42 128Q62 111 62 91Q44 101 42 128ZM42 112Q31 92 42 73Q53 91 42 112Z"/>
-      <path d="M42 166L15 146M42 164l31-22M42 139l-18-25M42 128l15-29"/>
-      <rect x="98" y="36" width="76" height="59" rx="3" opacity=".64"/><path d="M108 48h56M110 81l16-14 12 9 19-17" opacity=".64"/>
-      <path d="M85 170h245v7H85zM99 177v45M316 177v45"/>
-      <path d="M108 166h28M122 166v-43l23-18 13 12M140 99l12-8 15 20-14 9z"/>
-      <rect x="174" y="118" width="61" height="42" rx="4"/><path d="M181 125h47M204 160v9M189 170h30"/>
-      <path d="M263 168l5-28q1-4 5-4h28q4 0 5 4l5 28M257 168h59v2h-59z"/>
-      <path d="M238 169h12v-14h-12zM250 158h3a3 3 0 0 1 0 6h-3"/>
-      <rect x="176" y="180" width="42" height="22" rx="6"/><path d="M171 208h52M197 202v15M183 217h28M185 217v4M209 217v4"/>
-      <rect x="267" y="180" width="38" height="22" rx="6"/><path d="M262 208h48M286 202v15M273 217h26M275 217v4M297 217v4"/>
+  <!-- Discover: an original South Bengaluru-inspired workspace district, not a room elevation. -->
+  <svg class="we-home-art__left" viewBox="0 0 360 258" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g stroke="#77736F" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A folded neighbourhood plan and the street grid. -->
+      <path d="M9 204L133 143 350 201 225 255Z" fill="#FFFCF5" fill-opacity=".45"/>
+      <path d="M9 204V210L225 257 350 207V201M133 143L225 255M61 178L285 230M102 159L324 212" opacity=".43"/>
+      <path d="M18 207L135 150 339 203" stroke-dasharray="2 6" opacity=".55"/>
+      <!-- A stepped, three-storey workspace with a glazed corner. -->
+      <path d="M51 174V86L122 52 192 75V164L122 198Z" fill="#fff" fill-opacity=".38"/>
+      <path d="M51 86L122 109 192 75M122 109V198M51 115L122 139 192 105M51 145L122 169 192 135"/>
+      <path d="M66 98L85 104V119L66 113ZM96 108L110 113V128L96 123ZM66 127L85 133V148L66 142ZM96 137L110 142V157L96 152Z"/>
+      <path d="M135 112L151 104V119L135 127ZM163 99L178 92V108L163 115ZM135 142L151 134V149L135 157ZM163 129L178 122V138L163 145Z"/>
+      <path d="M76 181V157L96 164V188M143 188V167L169 154V176"/>
+      <path d="M51 86L122 52 192 75 122 109Z" fill="#fff" fill-opacity=".25"/>
+      <path d="M77 79L122 58 164 72 119 94Z" opacity=".62"/>
+      <!-- A different, low-rise workspace and an open terrace. -->
+      <path d="M200 177V131L262 102 320 121V167L258 196Z" fill="#fff" fill-opacity=".35"/>
+      <path d="M200 131L258 151 320 121M258 151V196M200 146L258 166 320 136"/>
+      <path d="M212 151L226 156V172L212 167ZM236 160L248 164V180L236 176ZM269 162L284 155V170L269 177ZM294 150L307 144V159L294 165Z"/>
+      <path d="M219 130V114L261 94 302 108V119M219 114L260 128 302 108M260 128V141"/>
+      <!-- Human-scale tree canopies and streetscape. -->
+      <path d="M31 182V164M25 183H37M31 164C19 164 16 153 22 146C18 137 27 130 33 134C42 132 49 142 44 149C48 158 40 165 31 164Z"/>
+      <path d="M332 186V168M326 187H338M332 168C319 168 315 156 323 150C319 141 328 135 334 139C344 138 348 148 343 155C349 162 341 169 332 168Z"/>
+      <path d="M151 221L166 214M161 225L176 218M171 229L186 222M181 233L196 226" opacity=".65"/>
+      <ellipse cx="241" cy="66" rx="14" ry="4" opacity=".6"/>
     </g>
-    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M154 119l8 12" stroke="#FFB900"/><path d="M113 82l13-12 10 7" stroke="#ED2024" opacity=".85"/><path d="M238 155h12" stroke="#ED2024"/>
+    <g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M241 64C236 57 221 44 221 32A20 20 0 0 1 261 32C261 44 246 57 241 64Z" stroke="#ED2024" fill="#fff" fill-opacity=".38"/>
+      <circle cx="241" cy="32" r="6.5" stroke="#ED2024"/>
+      <path d="M194 206Q213 214 224 209T257 196L286 181" stroke="#FFB900" stroke-dasharray="3 5"/>
+      <path d="M135 112L151 104M269 162L284 155" stroke="#FFB900"/>
+      <path d="M77 157L96 164" stroke="#ED2024"/>
     </g>
   </svg>
-  <svg class="we-home-art__right" viewBox="0 0 350 235" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <g stroke="#77736F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 222H345" opacity=".7"/>
-      <path d="M19 222V98l18-18h121l18 18v124M19 98h157M37 80v142M158 80v142"/>
-      <path d="M97 80v38M81 132a16 16 0 0 1 32 0zM65 180h64v4H65zM97 184v35M84 222l13-4 13 4"/>
-      <path d="M48 171v25h25v4H48zM52 200v22M69 200v22M145 171v25h-25v4h25zM124 200v22M141 200v22"/>
-      <path d="M186 207v-30q0-12 12-12h75q12 0 12 12v30M194 198v-17q0-8 8-8h33v25M241 198v-25h28q8 0 8 8v17M194 198h83v12h-83zM199 210v12M273 210v12"/>
-      <path d="M299 222V142h42v80M299 168h42M299 193h42M305 168v-17M313 168v-15M328 193v-16M336 193v-12M305 222v-18M312 222v-15"/>
-      <path d="M313 142l2-13h13l2 13M321 129v-26M321 116q-14-3-15-16 11 2 15 16ZM321 120q13-4 16-16-13 2-16 16ZM321 107q-6-10 0-19 6 9 0 19Z"/>
-      <path d="M218 36h60v42h-60zM228 68l13-13 11 8 16-15" opacity=".65"/>
-      <path d="M221 222h42" opacity=".65"/>
+  <!-- Grow: a small team turning ideas into work; deliberately human rather than another furniture catalogue. -->
+  <svg class="we-home-art__right" viewBox="0 0 360 258" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g stroke="#77736F" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Open studio window and architectural perspective. -->
+      <path d="M193 19H341V161M193 19V44M341 161L350 168M258 19V45" opacity=".48"/>
+      <path d="M278 22V102M319 22V138M275 60H339M275 101H339" opacity=".35"/>
+      <path d="M8 233L96 201H331L352 214M8 233H352M96 201L121 233" opacity=".58"/>
+      <!-- Shared idea wall: a working canvas, not a product card. -->
+      <rect x="85" y="45" width="179" height="104" rx="3" fill="#fff" fill-opacity=".35"/>
+      <path d="M85 58H264M99 51h2M107 51h2M115 51h2M98 149L90 200M250 149L258 200M83 200h18M248 200h18"/>
+      <path d="M100 72H146V100H100ZM105 79H137M105 86H128M105 92H132"/>
+      <path d="M156 72H180V93H156ZM160 78H176M160 84H172M190 76H217V97H190ZM194 83H212M194 89H207"/>
+      <path d="M104 114H142V132H104ZM109 120H136M109 126H129M152 103H249V138H152Z"/>
+      <path d="M162 128L179 119 192 122 209 109 224 115 241 105M179 119V132M209 109V132M241 105V132" opacity=".7"/>
+      <!-- Team member one: standing and pointing at the shared plan. -->
+      <path d="M50 102C49 92 54 85 63 85C73 85 78 92 77 101L76 110C75 119 70 124 63 124C56 124 51 119 51 112Z" fill="#fff" fill-opacity=".5"/>
+      <path d="M50 103Q46 88 59 83Q70 78 79 90L77 101M54 98Q65 98 73 91M60 113Q64 116 68 113"/>
+      <path d="M58 124V132M69 123V132M43 143Q47 132 57 130L63 137 70 130Q80 132 84 140L98 130 119 111M83 153L103 138 123 116M119 111L126 107 132 108M123 116L130 112"/>
+      <path d="M43 143L37 179 43 184 49 165M49 144L47 181H80L78 150M48 181L45 222H56L64 190 68 222H80L80 181M45 222L37 229H56V222M68 222V229H86L80 222"/>
+      <!-- Team member two: listening and holding a notebook. -->
+      <path d="M286 115C285 104 292 99 301 99C311 99 316 106 314 117L313 125C312 134 307 138 300 138C292 138 287 133 287 125Z" fill="#fff" fill-opacity=".5"/>
+      <path d="M286 116Q279 107 287 100Q298 91 311 100L315 108M287 111Q298 112 307 104L314 115M297 128Q301 131 305 128"/>
+      <path d="M294 138V145M306 138V145M282 155Q285 145 294 143L300 149 306 143Q317 145 321 154L325 178 318 182M286 154L280 173 264 164M282 182L270 175M285 157L285 187H318L316 155"/>
+      <path d="M285 187L285 222H296L301 196 307 222H318L318 187M285 222L278 229H296V222M307 222V229H325L318 222"/>
+      <path d="M260 150L284 161 277 179 253 168Z" fill="#fff" fill-opacity=".65"/>
+      <path d="M264 156L278 163M261 162L274 168"/>
+      <!-- Foreground project table, seen in perspective. -->
+      <path d="M120 193L164 177H231L257 193 214 211H146Z" fill="#fff" fill-opacity=".72"/>
+      <path d="M120 193V198L146 216H214L257 198V193M146 216V237M214 216V237M126 201V221M251 202V221"/>
+      <path d="M159 190L171 183 195 183 184 191ZM184 191L192 198 214 198 195 183M159 190L184 191"/>
+      <path d="M220 189L231 185 242 189 230 193Z"/>
+      <path d="M12 228h16M336 233V209M330 209h12l-2 19h-8Z"/>
     </g>
-    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M85 135h24" stroke="#FFB900"/><path d="M154 101v55" stroke="#ED2024" opacity=".7"/><path d="M209 193h17v5h-17z" stroke="#ED2024"/><path d="M253 193h15M324 193h15" stroke="#FFB900"/>
+    <g stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M162 128L179 119 192 122 209 109 224 115 241 105M235 105H241V111" stroke="#ED2024"/>
+      <path d="M156 72H180V93H156Z" stroke="#FFB900" fill="#FFB900" fill-opacity=".09"/>
+      <path d="M106 120L110 124 117 117" stroke="#ED2024"/>
+      <path d="M220 189L231 185 242 189" stroke="#FFB900"/>
+      <path d="M264 156L278 163" stroke="#FFB900"/>
     </g>
   </svg>
 </div>"""
@@ -874,15 +914,15 @@ def main():
         css += "\n/* Cross-page client refinements */\n" + (SRC / "site-polish.css").read_text(encoding="utf-8")
         css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
-            css += """\n/* Home only: architectural illustrations frame the promise, never the navigation or ticker. */
+            css += """\n/* Home only: discover the district and grow together; clear centre for the headline and copy. */
 html#we-site body section.hero .main:has(>.we-home-art){isolation:isolate}
 html#we-site body section.hero .main>.we-home-art{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-html#we-site body .we-home-art>svg{position:absolute;bottom:clamp(22px,4vh,44px);width:min(22%,320px);height:auto;display:block;opacity:.60;animation:weHomeArtReveal .9s ease-out both}
+html#we-site body .we-home-art>svg{--art-opacity:.72;position:absolute;bottom:clamp(24px,5vh,52px);width:min(24%,330px,calc((100% - 730px)/2 - 18px));height:auto;display:block;opacity:var(--art-opacity);animation:weHomeArtReveal .9s ease-out both}
 html#we-site body .we-home-art__left{left:0;animation-delay:.28s!important}
 html#we-site body .we-home-art__right{right:0;animation-delay:.42s!important}
-@keyframes weHomeArtReveal{from{opacity:0;transform:translateY(10px)}to{opacity:.60;transform:translateY(0)}}
-@media(max-width:1240px){html#we-site body .we-home-art>svg{width:min(19%,230px);opacity:.48}}
-@media(max-width:1050px){html#we-site body section.hero .main>.we-home-art{display:none}}
+@keyframes weHomeArtReveal{from{opacity:0;transform:translateY(10px)}to{opacity:var(--art-opacity);transform:translateY(0)}}
+@media(max-width:1240px){html#we-site body .we-home-art>svg{--art-opacity:.62}}
+@media(max-width:1100px){html#we-site body section.hero .main>.we-home-art{display:none}}
 @media(prefers-reduced-motion:reduce){html#we-site body .we-home-art>svg{animation:none!important;transform:none}}
 """
         # Exact brand red for all solid brand accents, including interaction states.
