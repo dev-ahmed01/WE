@@ -587,6 +587,10 @@ def patch_workspaces(b):
         if count != 1:
             raise SystemExit("Missing gallery category trigger: "+label)
     b = b[:pill_match.start()] + pills + b[pill_match.end():]
+    # Preview gallery tabs open the selected category, even if it is already active.
+    # The lightbox's own category tabs only switch photos within the open dialog.
+    dock_click = "el.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(b)setCat(b.dataset.cat);});"
+    b = rep(b, dock_click, "if(el===gDock)el.querySelectorAll('button[data-cat]').forEach(btn=>{btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','lightbox');});\n  el.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;setCat(b.dataset.cat);if(el===gDock)openLB(0,b);});", label="gallery dock opens lightbox")
     gallery_anchor = "document.fonts&&document.fonts.ready.then(()=>syncDocks(false));"
     b = rep(b, gallery_anchor, gallery_anchor + """
 const heroGalleryMap={'Private Office':'Private Offices','Coworking':'Coworking','Meeting Rooms':'Meeting Rooms'};

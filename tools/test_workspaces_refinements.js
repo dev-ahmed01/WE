@@ -72,6 +72,26 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         await page.locator('#lbClose').click();
         await page.locator('#lightbox').waitFor({state:'hidden'});
       }
+      // All preview tabs, including the already selected category, open the lightbox.
+      const galleryTabs=page.locator('#gDock button[data-cat]');
+      for(const category of ['All Photos','Private Offices','Coworking','Meeting Rooms','Meeting Rooms']){
+        const tab=galleryTabs.filter({hasText:category==='All Photos'?/All photos/i:category==='Private Offices'?/Private offices/i:category==='Meeting Rooms'?/Meeting rooms/i:/Coworking/i});
+        await tab.click();
+        await page.locator('#lightbox.is-open').waitFor({state:'visible'});
+        assert.equal(await page.locator('#lbDock button[aria-pressed=true]').getAttribute('data-cat'),category);
+        assert.match(await page.locator('#lbCount').innerText(),/^01\s*\//,'preview tab opens first category photo');
+        assert.equal(await tab.getAttribute('aria-haspopup'),'dialog');
+        await page.locator('#lbClose').click();
+        await page.locator('#lightbox').waitFor({state:'hidden'});
+        assert.ok(await tab.evaluate(e=>document.activeElement===e),'focus returns to gallery tab');
+      }
+      await galleryTabs.first().click();
+      await page.locator('#lightbox.is-open').waitFor({state:'visible'});
+      await page.locator('#lbDock button[data-cat="Coworking"]').click();
+      assert.equal(await page.locator('#lbDock button[aria-pressed=true]').getAttribute('data-cat'),'Coworking');
+      assert.ok(await page.locator('#lightbox').isVisible(),'internal category changes stay in the lightbox');
+      await page.keyboard.press('Escape');
+      await page.locator('#lightbox').waitFor({state:'hidden'});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow');
       assert.match(await page.locator('#locations h2').innerText(), /Jayanagar workspace/);
       assert.equal(await page.locator('#locations .we-lc__bar').isVisible(), false,
