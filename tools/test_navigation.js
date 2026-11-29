@@ -434,9 +434,9 @@ async function checkSharedForm(page,route,mobile){
       assert.deepEqual(state.routes, ['Locations','Workspace solutions','Who we serve'], route + ': three mega menu triggers');
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
-      assert.equal(state.callHref, 'https://admin.workspacebyemlen.co.uk/', route + ': Login points to existing admin sign-in');
-      assert.equal(state.callText, 'Login', route + ': Login visible');
-      assert.equal(state.enquireHref, '/workspaces/#solutions', route + ': Find Office opens catalogue');
+      assert.equal(state.callHref, 'tel:+919814953954', route + ': Call now dials existing business number');
+      assert.equal(state.callText, 'Call now', route + ': Call now visible');
+      assert.equal(state.enquireHref, route === '/' ? '#enquire' : '#enquiry', route + ': Enquire now opens enquiry');
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
       assert.ok(state.glassBackdrop.includes('blur('), route + ': liquid glass blur enabled');
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
@@ -511,7 +511,7 @@ async function checkSharedForm(page,route,mobile){
               await header.waitFor({state:'visible'});
               assert.equal(await header.count(),1);
               assert.equal(await header.locator('.em-nav__brand').getAttribute('href'),'/');
-              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#solutions');
+              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
               await legal.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
               assert.ok(await legal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'legal route has no horizontal overflow');
               if(slug){
@@ -554,7 +554,7 @@ async function checkSharedForm(page,route,mobile){
 
       // Existing enquiry link remains a local section jump, not a cross-page redirect.
       const enquire = desktop.locator('.em-nav__cta');
-      assert.equal(await enquire.getAttribute('href'),'/workspaces/#solutions');
+      assert.equal(await enquire.getAttribute('href'),route === '/' ? '#enquire' : '#enquiry');
 
       await desktop.close();
 
@@ -576,9 +576,9 @@ async function checkSharedForm(page,route,mobile){
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
-      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'), 'https://admin.workspacebyemlen.co.uk/', route + ': mobile Login');
+      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'), 'tel:+919814953954', route + ': mobile Call now');
       assert.equal(await mobile.locator('.em-nav__mobile-cta').getAttribute('href'),
-        '/workspaces/#solutions', route + ': mobile Find Office link');
+        route === '/' ? '#enquire' : '#enquiry', route + ': mobile enquiry link');
 
       if (route === '/managed-office/south-bangalore/') {
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });
