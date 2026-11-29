@@ -29,7 +29,8 @@
   function start() {
     var path = window.location.pathname.replace(/\/index\.html$/, '/');
     if (path !== '/' && !path.endsWith('/')) path += '/';
-    var config = byPage[path];
+    // All standalone legal policies inherit the legal directory's shared header.
+    var config = byPage[path] || (path.indexOf('/legal/') === 0 ? byPage['/legal/'] : null);
     if (!config) return;
 
     var original = document.querySelector(config.original);

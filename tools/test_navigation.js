@@ -495,6 +495,30 @@ async function checkSharedForm(page,route,mobile){
             await legal.locator('.legal-back').click();
             await legal.waitForURL('**/legal/');
           }
+          // Verify the shared header actually renders on every legal route, not just the directory.
+          for(const size of [{width:1440,height:900},{width:390,height:844}]){
+            await legal.setViewportSize(size);
+            for(const slug of ['',...expected]){
+              await legal.goto(new URL('/legal/'+(slug?slug+'/':''),desktop.url()).href,{waitUntil:'domcontentloaded'});
+              const header=legal.locator('#we-global-nav');
+              await header.waitFor({state:'visible'});
+              assert.equal(await header.count(),1);
+              assert.equal(await header.locator('.em-nav__brand').getAttribute('href'),'/');
+              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
+              await legal.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
+              assert.ok(await legal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'legal route has no horizontal overflow');
+              if(size.width<760){
+                const toggle=header.locator('.em-nav__toggle');
+                await toggle.click();
+                assert.ok(await header.locator('.em-nav__mobile').isVisible(),'legal mobile navigation opens');
+                await legal.keyboard.press('Escape');
+                assert.equal(await header.locator('.em-nav__mobile').isVisible(),false);
+              }else{
+                assert.ok(await header.locator('.em-nav__links').isVisible());
+                assert.ok(await header.locator('.em-nav__call').isVisible());
+              }
+            }
+          }
         }finally{await legal.close();}
       }
       if (route === '/') {
