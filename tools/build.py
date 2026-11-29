@@ -479,6 +479,45 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
               '<li><a href="/managed-office/one-person-office/">One Person Office</a></li>')
 
 def patch_home(b):
+    # Decorative, independently scalable SVGs; intentionally absent from the accessibility tree.
+    home_art = """<div class="we-home-art" aria-hidden="true">
+  <svg class="we-home-art__left" viewBox="0 0 350 235" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g stroke="#77736F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 222H345" opacity=".7"/>
+      <path d="M22 222l5-35h30l5 35M23 187h38M42 187v-75"/>
+      <path d="M42 166Q13 165 8 141Q33 141 42 166ZM42 151Q65 131 81 137Q68 159 42 164M42 139Q19 128 19 106Q39 114 42 139ZM42 128Q62 111 62 91Q44 101 42 128ZM42 112Q31 92 42 73Q53 91 42 112Z"/>
+      <path d="M42 166L15 146M42 164l31-22M42 139l-18-25M42 128l15-29"/>
+      <rect x="98" y="36" width="76" height="59" rx="3" opacity=".64"/><path d="M108 48h56M110 81l16-14 12 9 19-17" opacity=".64"/>
+      <path d="M85 170h245v7H85zM99 177v45M316 177v45"/>
+      <path d="M108 166h28M122 166v-43l23-18 13 12M140 99l12-8 15 20-14 9z"/>
+      <rect x="174" y="118" width="61" height="42" rx="4"/><path d="M181 125h47M204 160v9M189 170h30"/>
+      <path d="M263 168l5-28q1-4 5-4h28q4 0 5 4l5 28M257 168h59v2h-59z"/>
+      <path d="M238 169h12v-14h-12zM250 158h3a3 3 0 0 1 0 6h-3"/>
+      <rect x="176" y="180" width="42" height="22" rx="6"/><path d="M171 208h52M197 202v15M183 217h28M185 217v4M209 217v4"/>
+      <rect x="267" y="180" width="38" height="22" rx="6"/><path d="M262 208h48M286 202v15M273 217h26M275 217v4M297 217v4"/>
+    </g>
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M154 119l8 12" stroke="#FFB900"/><path d="M113 82l13-12 10 7" stroke="#ED2024" opacity=".85"/><path d="M238 155h12" stroke="#ED2024"/>
+    </g>
+  </svg>
+  <svg class="we-home-art__right" viewBox="0 0 350 235" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g stroke="#77736F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 222H345" opacity=".7"/>
+      <path d="M19 222V98l18-18h121l18 18v124M19 98h157M37 80v142M158 80v142"/>
+      <path d="M97 80v38M81 132a16 16 0 0 1 32 0zM65 180h64v4H65zM97 184v35M84 222l13-4 13 4"/>
+      <path d="M48 171v25h25v4H48zM52 200v22M69 200v22M145 171v25h-25v4h25zM124 200v22M141 200v22"/>
+      <path d="M186 207v-30q0-12 12-12h75q12 0 12 12v30M194 198v-17q0-8 8-8h33v25M241 198v-25h28q8 0 8 8v17M194 198h83v12h-83zM199 210v12M273 210v12"/>
+      <path d="M299 222V142h42v80M299 168h42M299 193h42M305 168v-17M313 168v-15M328 193v-16M336 193v-12M305 222v-18M312 222v-15"/>
+      <path d="M313 142l2-13h13l2 13M321 129v-26M321 116q-14-3-15-16 11 2 15 16ZM321 120q13-4 16-16-13 2-16 16ZM321 107q-6-10 0-19 6 9 0 19Z"/>
+      <path d="M218 36h60v42h-60zM228 68l13-13 11 8 16-15" opacity=".65"/>
+      <path d="M221 222h42" opacity=".65"/>
+    </g>
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M85 135h24" stroke="#FFB900"/><path d="M154 101v55" stroke="#ED2024" opacity=".7"/><path d="M209 193h17v5h-17z" stroke="#ED2024"/><path d="M253 193h15M324 193h15" stroke="#FFB900"/>
+    </g>
+  </svg>
+</div>"""
+    b = rep(b, '<div class="main">', '<div class="main">\n' + home_art, label="home architectural hero scenes")
     b = rep(b, '<a class="brand" href="#"><img', '<a class="brand" href="/" aria-label="Workspace by Emlen home"><img', label="home brand")
     b = rep(b, '<a href="#why">Solutions</a><a href="#locations">Locations</a><a href="#">Resources</a><a href="#">About Us</a>',
             '<a href="/workspaces/">Solutions</a><a href="#locations">Locations</a><a href="/workspaces/#faqs">Resources</a><a href="#why">About Us</a>',
@@ -834,6 +873,18 @@ def main():
             css += "\n/* Client-approved Managed Offices review */\n" + (SRC / "managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (SRC / "site-polish.css").read_text(encoding="utf-8")
         css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "quadrant-highlights.css").read_text(encoding="utf-8")
+        if page["key"] == "home":
+            css += """\n/* Home only: architectural illustrations frame the promise, never the navigation or ticker. */
+html#we-site body section.hero .main:has(>.we-home-art){isolation:isolate}
+html#we-site body section.hero .main>.we-home-art{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+html#we-site body .we-home-art>svg{position:absolute;bottom:clamp(22px,4vh,44px);width:min(22%,320px);height:auto;display:block;opacity:.60;animation:weHomeArtReveal .9s ease-out both}
+html#we-site body .we-home-art__left{left:0;animation-delay:.28s!important}
+html#we-site body .we-home-art__right{right:0;animation-delay:.42s!important}
+@keyframes weHomeArtReveal{from{opacity:0;transform:translateY(10px)}to{opacity:.60;transform:translateY(0)}}
+@media(max-width:1240px){html#we-site body .we-home-art>svg{width:min(19%,230px);opacity:.48}}
+@media(max-width:1050px){html#we-site body section.hero .main>.we-home-art{display:none}}
+@media(prefers-reduced-motion:reduce){html#we-site body .we-home-art>svg{animation:none!important;transform:none}}
+"""
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
