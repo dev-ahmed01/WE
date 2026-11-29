@@ -26,15 +26,15 @@
   var chevron = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
   var userIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>';
   var menus = [
-    {id:'locations',label:'Locations',intro:'Find a workspace closer to you.',groups:[
+    {id:'locations',label:'Locations',groups:[
       {title:'South Bengaluru',links:[['Jayanagar','/#location-jayanagar','Explore Jayanagar 3rd Block'],['JP Nagar','/#location-jp-nagar','Explore JP Nagar']]},
-      {title:'More locations',links:[['Bannerghatta Road','/#location-bannerghatta-road','Explore Bannerghatta Road'],['Arekere','/#location-arekere','Explore Arekere']]}],action:['View all locations','/#locations']},
-    {id:'solutions',label:'Workspace solutions',intro:'The right space for the way you work.',groups:[
+      {title:'More locations',links:[['Bannerghatta Road','/#location-bannerghatta-road','Explore Bannerghatta Road'],['Arekere','/#location-arekere','Explore Arekere']]}]},
+    {id:'solutions',label:'Workspace solutions',groups:[
       {title:'Office space',links:[['Managed Offices','/managed-office/south-bangalore/','Move-in ready private offices'],['One-Person Office','/managed-office/one-person-office/','A dedicated space of your own']]},
-      {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions','Flexible shared workspaces'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions','Space to meet and collaborate'],['Additional solutions','/workspaces/?solution=Additional#solutions','Explore additional workspace options']]}],action:['Explore all solutions','/workspaces/#solutions']},
-    {id:'audiences',label:'Who we serve',intro:'Workspace for every stage of your business.',groups:[
+      {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions','Flexible shared workspaces'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions','Space to meet and collaborate'],['Additional solutions','/workspaces/?solution=Additional#solutions','Explore additional workspace options']]}]},
+    {id:'audiences',label:'Who we serve',groups:[
       {title:'Individuals & small teams',links:[['Freelancers & independent professionals','/managed-office/one-person-office/','A place to focus'],['Startups & small businesses','/managed-office/south-bangalore/','Ready-to-use offices for your team']]},
-      {title:'Growing organisations',links:[['Growing teams','/managed-office/south-bangalore/','Flexible space as your team grows'],['Established businesses','/workspaces/#solutions','Explore workspace options for your business']]}],action:['Find your fit','/#find-fit']}
+      {title:'Growing organisations',links:[['Growing teams','/managed-office/south-bangalore/','Flexible space as your team grows'],['Established businesses','/workspaces/#solutions','Explore workspace options for your business']]}]}
   ];
 
   function start() {
@@ -63,14 +63,12 @@
     }
     function desktopPanels(){
       return menus.map(function(menu){
-        var title=menu.id==='locations'?'Find<br>a workspace<br>closer<br>to you':menu.intro;
-        var action=menu.id==='locations'?'':'<a class="em-mega__all" href="'+menu.action[1]+'">'+menu.action[0]+' <span aria-hidden="true">→</span></a>';
-        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden><div class="em-mega__intro"><div class="em-mega__title">'+title+'</div>'+action+'</div>'+groups(menu,false)+'</div>';
+        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden>'+groups(menu,false)+'</div>';
       }).join('');
     }
     function mobileGroups(){
       return menus.map(function(menu){
-        return '<details class="em-mega-mobile"><summary>'+menu.label+chevron+'</summary><div class="em-mega-mobile__content">'+groups(menu,true)+'<a class="em-mega__all" href="'+menu.action[1]+'">'+menu.action[0]+'</a></div></details>';
+        return '<details class="em-mega-mobile"><summary>'+menu.label+chevron+'</summary><div class="em-mega-mobile__content">'+groups(menu,true)+'</div></details>';
       }).join('');
     }
 
