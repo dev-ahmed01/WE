@@ -902,7 +902,7 @@ def main():
     policy_links = "".join(f'<a href="#{html.escape(pid, quote=True)}">{html.escape(html.unescape(re.sub(r"<[^>]+>", "", label).strip()))}</a>' for pid,label in policies)
     legal_body = rep(legal_body,"<!-- LEGAL_POLICY_LINKS -->",policy_links,label="legal policy index")
     legal_body = extract_scripts(legal_body,"legal")
-    legal_head = make_head(legal_page,{"description":"Website privacy, cookies, terms of use, booking and cancellation information, and contact details for Workspace by Emlen."},legal_path,font_url,"Legal & Policies | Workspace by Emlen") + json_ld(legal_page)
+    legal_head = make_head(legal_page,{"description":"Privacy, terms of use, payments and refunds, house rules, equal opportunity, meeting room and internet access policies for Workspace by Emlen."},legal_path,font_url,"Legal & Policies | Workspace by Emlen") + json_ld(legal_page)
     write("legal/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+legal_head+'</head><body>'+legal_body+'</body></html>')
     htaccess = ROOT / "deploy" / ".htaccess"
     if htaccess.exists():

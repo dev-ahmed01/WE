@@ -462,6 +462,22 @@ async function checkSharedForm(page,route,mobile){
       assert.equal(await call.locator('svg').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)',route+': white phone icon on red hover');
       await desktop.mouse.move(2,130);
       assert.equal(await desktop.locator('footer a[href="/legal/"]').count(),1);
+       if(route==='/'){
+         const legal=await desktop.context().newPage();
+         try{
+           await legal.goto(new URL('/legal/',desktop.url()).href,{waitUntil:'domcontentloaded'});
+           const expected=[["privacy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms","https://workspacebyemlen.com/legal/terms-of-use/"],["booking","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","https://workspacebyemlen.com/meeting-policy"],["internet-access","https://workspacebyemlen.com/legal/internet-access-tos/"]];
+           assert.equal(await legal.locator('.legal-policy').count(),expected.length);
+           assert.equal(await legal.locator('.legal-index-links a').count(),expected.length);
+           for(const [id,url] of expected){
+             const policy=legal.locator('#'+id);
+             assert.equal(await policy.locator('.legal-source-link').getAttribute('href'),url);
+             assert.equal(await legal.locator('.legal-index-links a[href="#'+id+'"]').count(),1);
+           }
+           await legal.locator('.legal-index-links a[href="#house-rules"]').click();
+           assert.equal(await legal.locator('#house-rules').evaluate(e=>e.open),true);
+         }finally{await legal.close();}
+       }
       if (route === '/') {
         await desktop.screenshot({ path: path.join(SHOTS, 'home-desktop.png'), animations: 'disabled' });
       }

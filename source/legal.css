@@ -30,3 +30,7 @@ html#we-site body .legal-policy summary{display:flex;justify-content:space-betwe
   .legal-content{padding:0 18px 18px}
 }
 @media(prefers-reduced-motion:reduce){html#we-site body .legal-index-links a{transition:none}}
+
+/* Original policy links within the established FAQ-style design. */
+html#we-site body .legal-source-link{display:inline-flex;align-items:center;gap:8px;color:#ED2024!important;font:600 14px/1.5 var(--we-type-body)!important;text-decoration:underline;text-underline-offset:4px}
+.legal-source-link svg{flex:none}
