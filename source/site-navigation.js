@@ -27,8 +27,8 @@
   var userIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>';
   var menus = [
     {id:'locations',label:'Locations',intro:'Find a workspace closer to you.',groups:[
-      {title:'South Bengaluru',links:[['Jayanagar','/\#location-jayanagar','Explore Jayanagar 3rd Block'],['JP Nagar','/\#location-jp-nagar','Explore JP Nagar']]},
-      {title:'More locations',links:[['Bannerghatta Road','/\#location-bannerghatta-road','Explore Bannerghatta Road'],['Arekere','/\#location-arekere','Explore Arekere']]}],action:['View all locations','/#locations']},
+      {title:'South Bengaluru',links:[['Jayanagar','/#location-jayanagar','Explore Jayanagar 3rd Block'],['JP Nagar','/#location-jp-nagar','Explore JP Nagar']]},
+      {title:'More locations',links:[['Bannerghatta Road','/#location-bannerghatta-road','Explore Bannerghatta Road'],['Arekere','/#location-arekere','Explore Arekere']]}],action:['View all locations','/#locations']},
     {id:'solutions',label:'Workspace solutions',intro:'The right space for the way you work.',groups:[
       {title:'Office space',links:[['Managed Offices','/managed-office/south-bangalore/','Move-in ready private offices'],['One-Person Office','/managed-office/one-person-office/','A dedicated space of your own']]},
       {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions','Flexible shared workspaces'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions','Space to meet and collaborate'],['Additional solutions','/workspaces/?solution=Additional#solutions','Explore additional workspace options']]}],action:['Explore all solutions','/workspaces/#solutions']},
@@ -114,21 +114,26 @@
     var triggers=Array.from(header.querySelectorAll('.em-nav__trigger'));
     var megaPanels=Array.from(header.querySelectorAll('.em-mega'));
     var activeTrigger=null;
+    var pinnedTrigger=null;
     var hoverTimer;
     function setMega(id){
       activeTrigger=triggers.find(function(t){return t.dataset.mega===id;})||null;
+      if(pinnedTrigger!==activeTrigger)pinnedTrigger=null;
       triggers.forEach(function(t){t.setAttribute('aria-expanded',String(t===activeTrigger));});
       megaPanels.forEach(function(p){p.hidden=p.id!=='em-mega-'+id;});
     }
     triggers.forEach(function(t){
       t.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){clearTimeout(hoverTimer);setMega(t.dataset.mega);}});
-      t.addEventListener('click',function(){setMega(activeTrigger===t?null:t.dataset.mega);});
+      t.addEventListener('click',function(){
+        if(pinnedTrigger===t){setMega(null);return;}
+        setMega(t.dataset.mega);pinnedTrigger=t;
+      });
       t.addEventListener('keydown',function(e){
         if(e.key==='ArrowDown'){e.preventDefault();setMega(t.dataset.mega);header.querySelector('#em-mega-'+t.dataset.mega+' a').focus();}
       });
     });
     header.addEventListener('pointerenter',function(){clearTimeout(hoverTimer);});
-    header.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hoverTimer=setTimeout(function(){if(!header.contains(document.activeElement))setMega(null);},180);});
+    header.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hoverTimer=setTimeout(function(){if(!pinnedTrigger&&!header.contains(document.activeElement))setMega(null);},180);});
     header.addEventListener('focusout',function(e){if(!header.contains(e.relatedTarget))setMega(null);});
     document.addEventListener('pointerdown',function(e){if(!header.contains(e.target))setMega(null);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&activeTrigger){var t=activeTrigger;setMega(null);t.focus();}});
