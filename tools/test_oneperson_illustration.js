@@ -19,6 +19,7 @@ fs.mkdirSync(SHOTS,{recursive:true});
      const label=await offer.locator('.ticket-kicker').evaluate(e=>{const s=getComputedStyle(e);return {text:e.textContent.trim(),background:s.backgroundColor,padding:s.padding,radius:s.borderRadius};});
      assert.deepEqual(label,{text:'Special offer',background:'rgba(0, 0, 0, 0)',padding:'0px',radius:'0px'},'plain offer label');
      assert.equal(await offer.locator('#unlock-offer').count(),1,'offer action retained');
+     assert.ok(await offer.locator('.ticket-title').evaluate(e=>e.getBoundingClientRect().bottom<=e.parentElement.querySelector('.ticket-small').getBoundingClientRect().top+1),'offer headline above terms');
      const stage=page.locator('#how-it-works .hs-stage');
      await stage.waitFor({state:'attached'});
      const props=await stage.evaluate(el=>({

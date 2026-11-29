@@ -208,7 +208,8 @@ async function checkCardFamilies(page,route,mobile){
     const origin=await first.evaluate(e=>{const s=e.style,p=getComputedStyle(e,'::before');return {x:parseFloat(s.getPropertyValue('--we-fill-x')),y:parseFloat(s.getPropertyValue('--we-fill-y')),duration:p.transitionDuration}});
     assert.ok(Math.abs(origin.x-15)<=2&&Math.abs(origin.y-20)<=2&&origin.duration.includes('0.8s'),route+': pointer-origin fill '+JSON.stringify(origin));
     await page.waitForFunction(()=>{const e=document.querySelector('[data-card-variant="quadrant"] .we-hl__card');return Math.abs(new DOMMatrix(getComputedStyle(e,'::before').transform).a-1)<.001&&getComputedStyle(e.querySelector('.we-q-highlight')).strokeDashoffset==='0px'&&getComputedStyle(e.querySelector('h3')).color==='rgb(255, 255, 255)'&&getComputedStyle(e.querySelector('.we-hl__art')).backgroundColor==='rgb(201, 22, 27)'});
-    const state=await first.evaluate(e=>({panel:getComputedStyle(e.querySelector('.we-hl__art')).backgroundColor,ink:getComputedStyle(e.querySelector('h3')).color,desc:getComputedStyle(e.querySelector('p')).color,yellow:getComputedStyle(e.querySelector('.we-q-highlight')).stroke}));
+    await page.waitForFunction(()=>{const e=document.querySelector('[data-card-variant="quadrant"] .we-hl__card');return ['.we-q-horizontal','.we-q-vertical'].every(s=>getComputedStyle(e.querySelector(s)).stroke==='rgb(255, 255, 255)')});
+     const state=await first.evaluate(e=>({panel:getComputedStyle(e.querySelector('.we-hl__art')).backgroundColor,ink:getComputedStyle(e.querySelector('h3')).color,desc:getComputedStyle(e.querySelector('p')).color,yellow:getComputedStyle(e.querySelector('.we-q-highlight')).stroke}));
     assert.deepEqual(state,{panel:'rgb(201, 22, 27)',ink:'rgb(255, 255, 255)',desc:'rgb(255, 255, 255)',yellow:'rgb(255, 185, 0)'},route+': reference hover colours');
     await page.mouse.move(0,0);await page.waitForFunction(()=>{const e=document.querySelector('[data-card-variant="quadrant"] .we-hl__card');return Math.abs(new DOMMatrix(getComputedStyle(e,'::before').transform).a)<.001&&getComputedStyle(e.querySelector('h3')).color==='rgb(22, 22, 22)'});
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -339,16 +340,17 @@ async function checkSharedForm(page,route,mobile){
       const nav=document.querySelector('.em-nav'),s=getComputedStyle(nav),r=getComputedStyle(nav,'::before'),b=getComputedStyle(nav,'::after');
       return els.map(el=>{
         const p=getComputedStyle(el),pr=getComputedStyle(el,'::before'),pb=getComputedStyle(el,'::after');
-        return {cls:el.className,match:['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter'].every(k=>p[k]===s[k]),reflection:pr.backgroundImage===r.backgroundImage&&pr.zIndex===r.zIndex,rim:['borderTopColor','borderBottomColor','borderTopWidth','borderBottomWidth','opacity','zIndex'].every(k=>pb[k]===b[k]),radius:p.borderRadius};
+        return {cls:el.className,clean:p.borderTopColor==='rgba(0, 0, 0, 0)'&&pr.display==='none'&&pb.display==='none',surface:p.backgroundImage===s.backgroundImage&&p.backdropFilter===s.backdropFilter,match:['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter'].every(k=>p[k]===s[k]),reflection:pr.backgroundImage===r.backgroundImage&&pr.zIndex===r.zIndex,rim:['borderTopColor','borderBottomColor','borderTopWidth','borderBottomWidth','opacity','zIndex'].every(k=>pb[k]===b[k]),radius:p.borderRadius};
       });
     });
     assert.equal(materials.length,10,'hero, four options, four locations, form');
-    assert.ok(materials.every(m=>m.match&&m.reflection&&m.rim),'One Person Office exact glass '+JSON.stringify(materials));
-    assert.ok(materials.filter(m=>m.cls==='location-label').every(m=>m.radius==='999px'),'location capsules');
+    assert.ok(materials.every(m=>m.cls==='location-label'?(m.clean&&m.surface):(m.match&&m.reflection&&m.rim)),'One Person Office exact glass '+JSON.stringify(materials));
+    assert.ok(materials.filter(m=>m.cls==='location-label').every(m=>m.radius==='13px'),'location rounded rectangles');
     const locPills=page.locator('#locations .location-label');
     assert.equal(await locPills.locator('.we-office-shine').count(),4);
     assert.equal(await page.locator('#options .sol-glass>.we-office-shine').count(),4);
-    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).borderRadius),'8px');
+    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).borderRadius),'0px');
+    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
     if(!mobile){
       await page.emulateMedia({reducedMotion:'no-preference'});
       await locPills.first().hover();

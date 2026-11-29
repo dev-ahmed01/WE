@@ -89,15 +89,15 @@ fs.mkdirSync(SHOTS, {recursive:true});
      const nav=document.querySelector('.em-nav'),ns=getComputedStyle(nav),nr=getComputedStyle(nav,'::before'),ne=getComputedStyle(nav,'::after');
      return els.map(e=>{
        const s=getComputedStyle(e),r=getComputedStyle(e,'::before'),edge=getComputedStyle(e,'::after');
-       const keys=['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter'];
+       const keys=['backgroundImage','backgroundColor','backdropFilter'];
        const actual=keys.map(k=>[k,s[k],ns[k]]);
        const reflections=['backgroundImage','top','bottom','left','right','zIndex'].map(k=>[k,r[k],nr[k]]);
        const rim=['borderTopColor','borderBottomColor','borderTopWidth','borderBottomWidth','opacity','zIndex'].map(k=>[k,edge[k],ne[k]]);
-       return {actual,reflections,rim,shine:e.querySelector('.we-office-shine')?.getAttribute('aria-hidden'),color:getComputedStyle(e.querySelector('strong')).color,special:e.closest('.office-tile').classList.contains('office-special')};
+       return {actual,reflections,rim,clean:s.borderTopColor==='rgba(0, 0, 0, 0)'&&r.display==='none'&&edge.display==='none',shine:e.querySelector('.we-office-shine')?.getAttribute('aria-hidden'),color:getComputedStyle(e.querySelector('strong')).color,special:e.closest('.office-tile').classList.contains('office-special')};
      });
    });
    for(const o of overlays){
-     assert.ok([...o.actual,...o.reflections,...o.rim].every(([,a,b])=>a===b),'exact navigation glass '+JSON.stringify(o));
+     assert.ok(o.actual.every(([,a,b])=>a===b)&&o.clean,'frosted glass without reflective outline '+JSON.stringify(o));
      assert.equal(o.shine,'true');assert.equal(o.color,o.special?'rgb(255, 255, 255)':'rgb(22, 22, 22)');
    }
    if(!mobile){
@@ -128,7 +128,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
      assert.ok(Math.abs(g.right-7)<=1&&g.center<=1,'aligned nested arrow '+JSON.stringify(g));
      assert.equal(g.height,44);assert.equal(g.width,44);
    }
-   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'500',red:'rgb(237, 32, 36)',radius:'7px',path:'M9 5l7 7-7 7'});
+   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'500',red:'rgba(0, 0, 0, 0)',radius:'0px',path:'M9 5l7 7-7 7'});
    assert.equal(await page.locator('#other-title .other-highlight').innerText(),'different office solution');
    assert.equal(await page.locator('#other-title .other-highlight').evaluate(e=>getComputedStyle(e,'::after').display),'none','decorative underline removed');
    if(!mobile)assert.ok(await page.locator('#other-title').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+7),'single-line other services');

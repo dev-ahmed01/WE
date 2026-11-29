@@ -48,14 +48,14 @@ html#we-site body [data-card-variant="quadrant"] .we-hl__card:focus-visible{outl
 html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active)>.we-hl__art{background:#c9161b!important}
 html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active) :is(h3,p){color:#fff!important}
 html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active) .we-hl__art::before{opacity:.15!important}
-[data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active) .we-q-vertical{stroke:#161616}
+[data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active) :is(.we-q-horizontal,.we-q-vertical){stroke:#fff}
 [data-card-variant="quadrant"] .we-hl__card:is(:focus-visible,.is-active) .we-q-highlight{stroke-dashoffset:0;opacity:1}
 @media(hover:hover) and (pointer:fine){
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"]>.we-hl__card:hover{background:#fff!important;color:#fff!important;border-color:#ED2024!important;box-shadow:0 16px 32px #ed20242b!important;transform:none!important}
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:hover>.we-hl__art{background:#c9161b!important}
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:hover :is(h3,p){color:#fff!important}
  html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"] .we-hl__card:hover .we-hl__art::before{opacity:.15!important}
- [data-card-variant="quadrant"] .we-hl__card:hover .we-q-vertical{stroke:#161616}
+ [data-card-variant="quadrant"] .we-hl__card:hover :is(.we-q-horizontal,.we-q-vertical){stroke:#fff}
  [data-card-variant="quadrant"] .we-hl__card:hover .we-q-highlight{stroke-dashoffset:0;opacity:1}
 }
 @media(max-width:1100px){html#we-site body :is(#homeHighlights,#weHl,#managedHl)[data-card-variant="quadrant"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}}
@@ -110,3 +110,6 @@ html#we-site body #managedHl[data-card-variant="quadrant"]{width:var(--we-highli
 @media(max-width:1250px){html#we-site body{--we-highlight-frame:min(1200px,calc(100% - 54px))}}
 @media(max-width:900px){html#we-site body{--we-highlight-frame:calc(100% - 38px)}}
 @media(max-width:650px){html#we-site body{--we-highlight-frame:calc(100% - 28px)}}
+
+/* One Person Office values use the same Workspaces frame and minimum heights. */
+html#we-site body #values:has(> .container > #weHl[data-card-variant="quadrant"])>.container{width:var(--we-highlight-frame)!important;max-width:none!important;padding-inline:0!important;margin-inline:auto!important}

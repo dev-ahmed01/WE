@@ -732,6 +732,11 @@ from managed_review import patch_managed_review
 from site_polish import apply_site_polish
 
 def patch_one_person(b):
+    # Offer hierarchy: headline before the terms, with the label first.
+    offer_order = r'(<div class="ticket-meta">\s*<span class="ticket-kicker">Special offer</span>)\s*(<span class="ticket-small">[^<]+</span>)\s*</div>\s*(<div class="ticket-title">[\s\S]*?</div>)'
+    b, offer_count = re.subn(offer_order, r'\1</div>\n      \3\n      \2', b, count=1)
+    if offer_count != 1:
+        raise SystemExit("One Person Office hero offer marker changed")
     b = rep(b, '<h1 id="heroTitle">One Person Office</h1>', '<h1 id="heroTitle"><span class="red">One Person</span> Office</h1>', label="one person hero accent")
     b = rep(b, '<a aria-label="Workspace by Emlen home" class="brand" href="#home">', '<a aria-label="Workspace by Emlen home" class="brand" href="/">', label="sol brand")
     nav_old = '<a href="#locations">Locations</a><a href="#options">Workspaces</a><a href="#benefits">Benefits</a><a href="#why-us">Why us</a><a href="#faqs">FAQs</a>'
