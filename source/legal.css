@@ -43,5 +43,18 @@ html#we-site body .legal-directory a:is(:hover,:focus-visible){border-color:#ED2
 .legal-article{max-width:960px;margin-top:28px;line-height:1.8;overflow-wrap:anywhere}
 html#we-site body .legal-article h2{font:600 21px/1.35 var(--we-type-heading)!important;letter-spacing:-.02em!important;margin:30px 0 12px}
 .legal-article p{margin:0 0 16px}.legal-article ul{margin:0 0 18px;padding-left:24px}.legal-article li{margin:0 0 10px}.legal-article a,.legal-back{color:#ED2024;text-underline-offset:4px}
-.legal-back{display:inline-block;margin-top:14px;font-weight:500}
+/* Secondary navigation: a quiet, compact, real link with a leading vector arrow. */
+html#we-site body .legal-back{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
+ box-sizing:border-box;min-height:44px;max-width:100%;margin:8px 0 0;padding:10px 16px;
+ border:1px solid #dedbd8;border-radius:var(--we-button-radius,13px);
+ background:#fff;color:#161616!important;text-decoration:none!important;
+ font:600 13px/1.5 var(--we-type-body)!important;
+ transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.legal-back svg{width:18px;height:18px;flex:0 0 18px;transition:transform .2s ease}
+html#we-site body .legal-back:is(:hover,:focus-visible){background:#fff5f4;border-color:#ED2024;color:#ED2024!important}
+.legal-back:hover svg{transform:translateX(-2px)}
+html#we-site body .legal-back:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.legal-back,.legal-back svg{transition:none!important;transform:none!important}}
 @media(max-width:760px){.legal-directory{gap:12px}.legal-directory a{width:100%}.legal-article{margin-top:20px}}

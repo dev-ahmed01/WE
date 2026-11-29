@@ -507,6 +507,20 @@ async function checkSharedForm(page,route,mobile){
               assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
               await legal.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
               assert.ok(await legal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'legal route has no horizontal overflow');
+              if(slug){
+                const back=legal.locator('.legal-back');
+                assert.equal(await back.getAttribute('href'),'/legal/');
+                assert.equal(await back.innerText(),'All policies');
+                assert.equal(await back.locator('svg path').getAttribute('d'),'M19 12H5m7-7-7 7 7 7');
+                const style=await back.evaluate(e=>{const s=getComputedStyle(e);return {display:s.display,decoration:s.textDecorationLine,radius:s.borderRadius,size:s.fontSize,height:e.getBoundingClientRect().height};});
+                assert.equal(style.display,'inline-flex');
+                assert.equal(style.decoration,'none');
+                assert.equal(style.radius,'13px');
+                assert.equal(style.size,'13px');
+                assert.ok(style.height>=44);
+                await back.click();
+                await legal.waitForURL('**/legal/');
+              }
               if(size.width<760){
                 const toggle=header.locator('.em-nav__toggle');
                 await toggle.click();
