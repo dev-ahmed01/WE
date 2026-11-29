@@ -95,8 +95,15 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
 
       await page.locator('#viewAmenities').click();
       await page.locator('#weAmPop.is-open').waitFor({ timeout: 8000 });
-      const modalHeading=await page.locator('#amenityModalTitle').evaluate(e=>{const s=getComputedStyle(e);return [s.fontSize,s.fontWeight]});
-      assert.deepEqual(modalHeading,['21px','600']);
+      assert.equal(await page.locator('#amenityModalTitle').count(),0,'no redundant amenities modal title');
+      assert.equal(await page.locator('#weAmPop').getAttribute('aria-label'),'All amenities');
+      assert.equal(await page.locator('#weAmPop .we-pop__foot p').count(),0,'no disclaimer');
+      const close=page.locator('#closeAmenities');
+      assert.equal((await close.textContent()).trim(),'','icon-only close');
+      assert.equal(await close.locator('svg').count(),1);
+      assert.equal(await close.getAttribute('aria-label'),'Close all amenities');
+      assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)','transparent close');
+      assert.equal(await page.locator('#weAmPop .we-pop__cta').count(),1,'enquiry CTA retained');
       const groups = page.locator('#weAmPop .we-pop__column');
       assert.equal(await groups.count(), 4, 'four semantic amenity groups');
       assert.deepEqual(await groups.locator('.we-pop__category').allInnerTexts(),
