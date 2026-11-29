@@ -13,6 +13,12 @@ fs.mkdirSync(SHOTS,{recursive:true});
    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
      const page=await browser.newPage({viewport,reducedMotion:'reduce'});
      await page.goto(BASE+'/managed-office/one-person-office/',{waitUntil:'domcontentloaded',timeout:45000});
+     const offer=page.locator('#home .hero-ticket');
+     assert.equal(await offer.locator('.ticket-body').evaluate(e=>getComputedStyle(e).maskImage),'none','offer has no perforated cutouts');
+     assert.equal(await offer.locator('.ticket-perf').evaluate(e=>getComputedStyle(e).display),'none','offer divider removed');
+     const label=await offer.locator('.ticket-kicker').evaluate(e=>{const s=getComputedStyle(e);return {text:e.textContent.trim(),background:s.backgroundColor,padding:s.padding,radius:s.borderRadius};});
+     assert.deepEqual(label,{text:'Special offer',background:'rgba(0, 0, 0, 0)',padding:'0px',radius:'0px'},'plain offer label');
+     assert.equal(await offer.locator('#unlock-offer').count(),1,'offer action retained');
      const stage=page.locator('#how-it-works .hs-stage');
      await stage.waitFor({state:'attached'});
      const props=await stage.evaluate(el=>({
