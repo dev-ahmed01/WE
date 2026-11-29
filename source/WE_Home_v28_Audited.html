@@ -56,7 +56,6 @@ transform:scaleX(0) rotate(-2.2deg);transform-origin:left center;animation:strik
 .cl{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:clamp(22px,3.2vh,32px) clamp(16px,3vw,44px) clamp(32px,4.4vh,46px)}
 .cl::before{content:'';position:absolute;left:clamp(16px,3vw,44px);right:clamp(16px,3vw,44px);top:0;height:1px;background:var(--line)}
 .cl-cap{display:flex;align-items:center;justify-content:center;gap:10px;font:700 11.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
-.cl-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(237,32,36,.14);flex:none}
 .cl-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cl-track{display:flex;align-items:center;gap:clamp(30px,3.4vw,52px);width:max-content;animation:marq 30s linear infinite}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -67,6 +66,8 @@ transform:scaleX(0) rotate(-2.2deg);transform-origin:left center;animation:strik
 .home-panorama{position:relative;flex:0 0 auto;width:100%;margin:0 0 8px;pointer-events:none;overflow:hidden}
 .home-panorama__drawing{display:block;width:100%;height:auto;aspect-ratio:1280/180;opacity:.30!important;shape-rendering:geometricPrecision}
 .home-panorama__drawing>g{opacity:.90}
+.home-panorama__drawing>g,.home-panorama__drawing>g use{stroke-width:1.15px}
+.home-panorama__drawing>g [stroke-width="1.9"],.home-panorama__drawing>g [stroke-width="2"]{stroke-width:1.5px}
 .home-panorama__drawing :is(path,rect,circle,use){vector-effect:non-scaling-stroke}
 @media(max-width:760px){.home-panorama__drawing{height:100px;aspect-ratio:auto}.home-panorama{margin-bottom:6px}}
 @media(max-width:380px){.home-panorama__drawing{height:84px}}
@@ -459,9 +460,9 @@ section[id]{scroll-margin-top:96px}
     <g id="hp-envelope"><rect width="19" height="13" rx="1"/><path d="M0 1L9.5 7L19 1"/></g>
     <g id="hp-chair"><rect x="-10" y="-27" width="21" height="18" rx="2"/><path d="M-9-9H10M-8-9V6M8-9V6"/></g>
   </defs>
-  <g stroke="#191919" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#191919" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
     <!-- A continuous workspace elevation: private office, coworking, meeting room, training, lounge and reception. -->
-    <path d="M0 178H1280" stroke-width="1.6"/>
+    <path d="M0 178H1280" stroke-width="1.15"/>
     <g opacity=".32"><path d="M213 9V178M428 9V178M640 9V178M853 9V178M1066 9V178"/></g>
     <!-- Private office -->
     <use href="#hp-plant" x="4"/>
@@ -516,7 +517,7 @@ section[id]{scroll-margin-top:96px}
 </div>
 
 <div class="cl rv" style="--d:.9s">
-<div class="cl-cap"><span class="cl-dot"></span>Trusted by growing teams</div>
+<div class="cl-cap">Trusted by growing teams</div>
 <div class="cl-marq" aria-label="Clientele"><div class="cl-track"><span class="cl-it">Henry Harvin Education</span><span class="cl-sep"></span><span class="cl-it"><b>4.9<em>★</em></b> rated on Google</span><span class="cl-sep"></span><span class="cl-it">Upman Placements Pvt Ltd</span><span class="cl-sep"></span><span class="cl-it"><b>81+</b> businesses trust us</span><span class="cl-sep"></span><span class="cl-it"><b>2+</b> years of managed workspaces</span><span class="cl-sep"></span><span class="cl-it">Henry Harvin Education</span><span class="cl-sep"></span><span class="cl-it"><b>4.9<em>★</em></b> rated on Google</span><span class="cl-sep"></span><span class="cl-it">Upman Placements Pvt Ltd</span><span class="cl-sep"></span><span class="cl-it"><b>81+</b> businesses trust us</span><span class="cl-sep"></span><span class="cl-it"><b>2+</b> years of managed workspaces</span><span class="cl-sep"></span></div></div>
 </div>
 </section><section class="feat" id="why"><div class="feat-g"><article class="cd rv" style="--d:0.0s"><div class="cd-h"><h3>Move in,<br>switch on</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 3V27" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Step into a furnished, internet-ready office with nothing to buy, wire or assemble. Your team starts working on day one.</p></article><article class="cd rv" style="--d:0.1s"><div class="cd-h"><h3>Everything<br>handled for you</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 27H51" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Housekeeping, front desk and daily upkeep are looked after, so nobody on your team has to run the office.</p></article><article class="cd rv" style="--d:0.2s"><div class="cd-h"><h3>Focus on<br>the business</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 27V51" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Spend your hours on clients, product and hiring while the everyday office essentials quietly take care of themselves.</p></article><article class="cd rv" style="--d:0.3s"><div class="cd-h"><h3>Space that<br>grows with you</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M3 27H27" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Start with the seats you need today and revisit your workspace as your team and plans evolve.</p></article></div></section><section class="lm" id="find-fit"><div class="lm-w">
