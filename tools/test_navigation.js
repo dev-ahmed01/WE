@@ -418,7 +418,7 @@ async function checkSharedForm(page,route,mobile){
         const box = nav.getBoundingClientRect();
         const old = document.querySelector('.em-nav-replaced');
         return {
-          routes: [...nav.querySelectorAll('.em-nav__links a')].map(a => a.getAttribute('href')),
+          routes: [...nav.querySelectorAll('.em-nav__trigger')].map(a => a.textContent.trim()),
           selected: [...nav.querySelectorAll('.em-nav__links [aria-current="page"]')].map(a => a.getAttribute('href')),
           originalHidden: !!old && old.hasAttribute('inert') && old.getAttribute('aria-hidden') === 'true',
           withinViewport: box.left >= 0 && box.right <= window.innerWidth + 2,
@@ -431,16 +431,14 @@ async function checkSharedForm(page,route,mobile){
           navFont: getComputedStyle(nav.querySelector('.em-nav__link')).fontFamily
         };
       });
-      assert.deepEqual(state.routes, routes, route + ': links to all four pages');
-      assert.deepEqual(state.selected, [route], route + ': active page highlighted');
+      assert.deepEqual(state.routes, ['Locations','Workspace solutions','Who we serve'], route + ': three mega menu triggers');
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
-      assert.equal(state.callHref, 'tel:+919814953954', route + ': Call now dials existing business number');
-      assert.equal(state.callText, 'Call now', route + ': Call now visible');
-      assert.ok(state.enquireHref.startsWith('#'), route + ': enquiry CTA preserved');
+      assert.equal(state.callHref, 'https://admin.workspacebyemlen.co.uk/', route + ': Login points to existing admin sign-in');
+      assert.equal(state.callText, 'Login', route + ': Login visible');
+      assert.equal(state.enquireHref, '/workspaces/#solutions', route + ': Find Office opens catalogue');
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
       assert.ok(state.glassBackdrop.includes('blur('), route + ': liquid glass blur enabled');
-      assert.equal(await desktop.locator('.em-nav__link.is-current').evaluate(e=>getComputedStyle(e,'::after').display),'none',route+': active underline removed');
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
       assert.ok(state.navFont.includes('Poppins'), route + ': original navigation typography');
       const wordmark=await desktop.locator('.em-nav__wordmark').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily,tm:!!el.querySelector('.em-nav__tm')};});
@@ -452,11 +450,20 @@ async function checkSharedForm(page,route,mobile){
           const links=[...nav.querySelectorAll('.em-nav__link')],brand=nav.querySelector('.em-nav__brand').getBoundingClientRect(),actions=nav.querySelector('.em-nav__actions').getBoundingClientRect();
           return {types:links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}),fit:links[0].getBoundingClientRect().left>=brand.right-1&&links.at(-1).getBoundingClientRect().right<=actions.left+1};
         });
-        assert.deepEqual(metrics.types,Array(4).fill(['14px','500']),route+': navigation font '+width);
+        assert.deepEqual(metrics.types,Array(3).fill(['14px','500']),route+': navigation font '+width);
         assert.ok(metrics.fit,route+': navigation labels fit '+width);
       }
       await desktop.setViewportSize({width:1440,height:900});
 
+      for(const label of ['locations','solutions','audiences']){
+        const trigger=desktop.locator('.em-nav__trigger[data-mega="'+label+'"]');
+        await trigger.hover();
+        const mega=desktop.locator('#em-mega-'+label);
+        assert.ok(await mega.isVisible(),route+': '+label+' mega panel visible');
+        assert.ok(await mega.locator('a').count()>=3,route+': populated links');
+        await desktop.keyboard.press('Escape');
+        assert.equal(await mega.isVisible(),false,route+': Escape closes panel');
+      }
       const call=desktop.locator('.em-nav__call');await call.hover();
       await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__call'));return s.backgroundColor==='rgb(237, 32, 36)'&&s.backgroundImage==='none'&&s.color==='rgb(255, 255, 255)'},{},{timeout:5000});
       assert.equal(await call.locator('svg').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)',route+': white phone icon on red hover');
@@ -504,7 +511,7 @@ async function checkSharedForm(page,route,mobile){
               await header.waitFor({state:'visible'});
               assert.equal(await header.count(),1);
               assert.equal(await header.locator('.em-nav__brand').getAttribute('href'),'/');
-              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
+              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#solutions');
               await legal.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
               assert.ok(await legal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'legal route has no horizontal overflow');
               if(slug){
@@ -547,7 +554,7 @@ async function checkSharedForm(page,route,mobile){
 
       // Existing enquiry link remains a local section jump, not a cross-page redirect.
       const enquire = desktop.locator('.em-nav__cta');
-      assert.ok((await enquire.getAttribute('href')).startsWith('#'));
+      assert.equal(await enquire.getAttribute('href'),'/workspaces/#solutions');
 
       await desktop.close();
 
@@ -569,19 +576,22 @@ async function checkSharedForm(page,route,mobile){
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
-      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'), 'tel:+919814953954', route + ': mobile Call now');
+      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'), 'https://admin.workspacebyemlen.co.uk/', route + ': mobile Login');
       assert.equal(await mobile.locator('.em-nav__mobile-cta').getAttribute('href'),
-        route === '/' ? '#enquire' : '#enquiry', route + ': mobile enquiry link');
+        '/workspaces/#solutions', route + ': mobile Find Office link');
 
       if (route === '/managed-office/south-bangalore/') {
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });
       }
-      const destination = routes[(i + 1) % routes.length];
+      const mobileMenu=mobile.locator('.em-mega-mobile').nth(1);
+      await mobileMenu.locator('summary').click();
+      assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
       const mobileFonts=await mobile.locator('.em-nav__mobile-link').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
-      assert.deepEqual(mobileFonts,Array(4).fill(['14px','500']),route+': mobile navigation font');
-      await mobile.locator('.em-nav__mobile-link[href="' + destination + '"]').click();
-      await mobile.waitForURL('**' + destination, { timeout: 15000 });
-      assert.equal(new URL(mobile.url()).pathname, destination, route + ': mobile cross-page link works');
+      assert.ok(mobileFonts.length>=10&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
+      const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
+      await mobileMenu.locator('.em-nav__mobile-link[href="'+destination+'"]').click();
+      await mobile.waitForURL('**'+destination,{timeout:15000});
+      assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
       await mobile.close();
       console.log('BROWSER NAVIGATION OK: ' + route);
     }
