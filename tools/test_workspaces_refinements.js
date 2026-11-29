@@ -34,15 +34,20 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.deepEqual(layout,{background:'rgb(255, 255, 255)',gradient:'none',descBg:'none',shadow:'none',blur:'none',leftBorder:'2px',columns:width>1100?2:1,headingAboveSub:true,subSize:'16px',subWeight:'600'},'approved plain editorial layout');
       assert.equal(await hero.locator('.we-pills').evaluate(e=>getComputedStyle(e).marginTop),width>1100?'72px':width>640?'56px':'48px','pills lowered 20px');
       await page.evaluate(()=>document.fonts.ready);
-      const aligned=await page.evaluate(()=>{
-        const a=document.querySelector('#top.hp-b .hp-desc'),b=document.querySelector('#photos .we-ph__head .right-copy');
-        const metrics=e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {x:r.left,left:s.borderLeftWidth,top:s.borderTopWidth,pad:s.paddingLeft,padTop:s.paddingTop,padBottom:s.paddingBottom,font:s.fontSize,line:s.lineHeight}};
-        return [metrics(a),metrics(b)];
+      assert.equal(await page.locator('#photos .we-ph__head,#photos h2,#photos .right-copy').count(),0,'gallery editorial header removed');
+      assert.equal(await page.locator('#photos').getAttribute('aria-label'),'Workspace photo gallery');
+      assert.equal(await page.locator('#photos > .container > #weGal:first-child').count(),1,'gallery starts the section');
+      const rhythm=await page.evaluate(()=>{
+        const sections=[...document.querySelectorAll('main > section')];
+        const gaps=sections.slice(1).map((s,i)=>{
+          const prev=sections[i],a=getComputedStyle(prev),b=getComputedStyle(s);
+          return {from:prev.id,to:s.id,gap:s.getBoundingClientRect().top-prev.getBoundingClientRect().bottom+parseFloat(a.paddingBottom)+parseFloat(b.paddingTop)};
+        });
+        const hero=document.querySelector('#top .hp-wrap'),gallery=document.querySelector('#photos > .container');
+        return {gaps,first:gallery.getBoundingClientRect().top-hero.getBoundingClientRect().bottom};
       });
-      assert.ok(Math.abs(aligned[0].x-aligned[1].x)<=1,'shared editorial rule alignment '+JSON.stringify(aligned));
-      for(const key of ['left','top','pad','padTop','padBottom','font','line'])assert.equal(aligned[0][key],aligned[1][key],'matching description '+key);
-      const spacing=await page.evaluate(()=>{const h=document.querySelector('#top.hp-b'),p=document.querySelector('#photos');return parseFloat(getComputedStyle(h).paddingBottom)+parseFloat(getComputedStyle(p).paddingTop)});
-      assert.equal(spacing,90,'90px between hero and gallery content areas');
+      assert.ok(Math.abs(rhythm.first-90)<=2,'actual hero-to-gallery gap '+JSON.stringify(rhythm));
+      for(const pair of rhythm.gaps)assert.ok(Math.abs(pair.gap-90)<=2,'consistent section spacing '+JSON.stringify(pair));
       if(width>1100){
         const panel=page.locator('#enquiry .form-card');
         const geometry=await panel.evaluate(p=>{const g=p.closest('.enquiry-grid'),s=getComputedStyle(p),r=g.getBoundingClientRect();return {pos:s.position,top:parseFloat(s.top),height:p.getBoundingClientRect().height,gridTop:r.top+scrollY,gridHeight:r.height};});

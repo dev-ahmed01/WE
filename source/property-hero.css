@@ -85,6 +85,9 @@ html#we-site body:has(#top.hp-b) main>section.section{
   padding-block:45px!important;margin-block:0!important;
 }
 html#we-site body #top.hp-b{margin-bottom:0!important;padding-bottom:45px!important}
+/* No additional gallery header spacing: use the same 45 + 45 section rhythm. */
+html#we-site body #photos>.container{padding-block:0!important;margin-block:0!important}
+html#we-site body #photos #weGal{margin-block:0!important}
 /* Four semantic amenity groups; all sixteen existing tiles and handlers remain. */
 html#we-site body #weAmPop #amenityModalTitle,
 html#we-site body #weAmPop .we-pop__category{
