@@ -20,11 +20,12 @@
     '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' }
   };
 
-  // Existing administrative sign-in. No separate member portal is configured in this site.
-  var login = 'https://admin.workspacebyemlen.co.uk/';
-  var findOffice = '/workspaces/#solutions';
+  // Public contact number is already used by the site's existing Call now links.
+  var phone = 'tel:+919814953954';
+  var phoneIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.7 19.7 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.5 2.9a2 2 0 0 1-.6 1.8L8.4 11a16 16 0 0 0 4.6 4.6l1.6-1.5a2 2 0 0 1 1.8-.6l2.9.5a2 2 0 0 1 1.7 2.9Z"/>' +
+    '</svg>';
   var chevron = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
-  var userIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>';
   var menus = [
     {id:'locations',label:'Locations',groups:[
       {title:'South Bengaluru',links:[['Jayanagar','/#location-jayanagar','Explore Jayanagar 3rd Block'],['JP Nagar','/#location-jp-nagar','Explore JP Nagar']]},
@@ -84,8 +85,9 @@
         triggerLinks() +
       '</nav>' +
       '<div class="em-nav__actions">' +
-        '<a class="em-nav__cta" href="' + findOffice + '">Find Office</a>' +
-        '<a class="em-nav__call em-nav__login" href="' + login + '">' + userIcon + '<span>Login</span></a>' +
+        '<a class="em-nav__call" href="' + phone + '" aria-label="Call Workspace by Emlen">' +
+          phoneIcon + '<span>Call now</span></a>' +
+        '<a class="em-nav__cta" href="' + config.enquire + '">Enquire now</a>' +
         '<button type="button" class="em-nav__toggle" aria-controls="em-nav-mobile-panel"' +
           ' aria-expanded="false" aria-label="Open navigation">' +
           '<span></span><span></span><span></span>' +
@@ -98,8 +100,8 @@
           mobileGroups() +
         '</nav>' +
         '<div class="em-nav__mobile-actions">' +
-          '<a class="em-nav__mobile-cta" href="' + findOffice + '">Find Office</a>' +
-          '<a class="em-nav__mobile-call" href="' + login + '">' + userIcon + 'Login</a>' +
+          '<a class="em-nav__mobile-call" href="' + phone + '">' + phoneIcon + 'Call now</a>' +
+          '<a class="em-nav__mobile-cta" href="' + config.enquire + '">Enquire now</a>' +
         '</div>' +
       '</div>';
 
