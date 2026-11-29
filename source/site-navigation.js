@@ -63,7 +63,9 @@
     }
     function desktopPanels(){
       return menus.map(function(menu){
-        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden><div class="em-mega__intro"><div class="em-mega__title">'+menu.intro+'</div><a class="em-mega__all" href="'+menu.action[1]+'">'+menu.action[0]+' <span aria-hidden="true">→</span></a></div>'+groups(menu,false)+'</div>';
+        var title=menu.id==='locations'?'Find<br>a workspace<br>closer<br>to you':menu.intro;
+        var action=menu.id==='locations'?'':'<a class="em-mega__all" href="'+menu.action[1]+'">'+menu.action[0]+' <span aria-hidden="true">→</span></a>';
+        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden><div class="em-mega__intro"><div class="em-mega__title">'+title+'</div>'+action+'</div>'+groups(menu,false)+'</div>';
       }).join('');
     }
     function mobileGroups(){
