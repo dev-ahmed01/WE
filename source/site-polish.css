@@ -371,3 +371,18 @@ html#we-site body #benefits.benefits-section:not(.bn-live) .bn-inner{padding-blo
 html#we-site body #benefits.bn-live .bn-inner{padding-bottom:var(--we-section-space)!important}
 /* The process CTA stands on its own; keep it centered above its connector. */
 html#we-site body #how-it-works .hs-cta{gap:0!important}
+
+/* Match the rounded-rectangle CTA silhouette instead of a capsule surrounding a square.
+   The red arrow stays within the single clickable glass label, with concentric corners. */
+html#we-site body #offices .office-tile .office-glass{
+ border-radius:var(--we-button-radius,13px)!important;
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:12px!important;
+ min-height:58px!important;height:auto!important;max-height:none!important;
+ padding:6px 6px 6px 14px!important;
+}
+html#we-site body #offices .office-tile .office-glass>.office-arrow{
+ flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;
+ border-radius:calc(var(--we-button-radius,13px) - 6px)!important;
+ display:grid!important;place-items:center!important;box-shadow:none!important;
+}

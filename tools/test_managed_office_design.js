@@ -89,7 +89,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
      const nav=document.querySelector('.em-nav'),ns=getComputedStyle(nav),nr=getComputedStyle(nav,'::before'),ne=getComputedStyle(nav,'::after');
      return els.map(e=>{
        const s=getComputedStyle(e),r=getComputedStyle(e,'::before'),edge=getComputedStyle(e,'::after');
-       const keys=['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter','borderRadius'];
+       const keys=['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter'];
        const actual=keys.map(k=>[k,s[k],ns[k]]);
        const reflections=['backgroundImage','top','bottom','left','right','zIndex'].map(k=>[k,r[k],nr[k]]);
        const rim=['borderTopColor','borderBottomColor','borderTopWidth','borderBottomWidth','opacity','zIndex'].map(k=>[k,edge[k],ne[k]]);
@@ -119,7 +119,16 @@ fs.mkdirSync(SHOTS, {recursive:true});
      assert.equal(await sweep.evaluate(e=>getComputedStyle(e).animationName),'none','respect reduced motion');
      await page.mouse.move(0,0);
    }
-   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'500',red:'rgb(237, 32, 36)',radius:'8px',path:'M9 5l7 7-7 7'});
+   const geometryLabels=await officePills.evaluateAll(els=>els.map(e=>{
+     const s=getComputedStyle(e),a=e.querySelector('.office-arrow'),r=e.getBoundingClientRect(),ar=a.getBoundingClientRect();
+     return {radius:s.borderRadius,token:s.getPropertyValue('--we-button-radius').trim(),right:r.right-ar.right,center:Math.abs((r.top+r.bottom)/2-(ar.top+ar.bottom)/2),height:ar.height,width:ar.width};
+   }));
+   for(const g of geometryLabels){
+     assert.equal(g.radius,g.token,'glass label follows primary CTA radius');
+     assert.ok(Math.abs(g.right-7)<=1&&g.center<=1,'aligned nested arrow '+JSON.stringify(g));
+     assert.equal(g.height,44);assert.equal(g.width,44);
+   }
+   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'500',red:'rgb(237, 32, 36)',radius:'7px',path:'M9 5l7 7-7 7'});
    assert.equal(await page.locator('#other-title .other-highlight').innerText(),'different office solution');
    assert.equal(await page.locator('#other-title .other-highlight').evaluate(e=>getComputedStyle(e,'::after').display),'none','decorative underline removed');
    if(!mobile)assert.ok(await page.locator('#other-title').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+7),'single-line other services');
