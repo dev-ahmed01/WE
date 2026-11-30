@@ -332,8 +332,8 @@ html#we-site body .em-nav__trigger[aria-expanded=true]{color:#ED2024!important}
    Gold-only glass ticket, adapted from the existing consultation offer. */
 html#we-site body #we-global-nav .em-mega{width:100%;left:0;transform:none;grid-template-columns:1.04fr .87fr .87fr 1.2fr;align-items:stretch;gap:0;padding:34px;border:1px solid #fff;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,253,249,.96));backdrop-filter:blur(28px) saturate(145%);box-shadow:0 22px 65px #2e1f1920,inset 0 1px 0 #fff;animation:em-mega-reveal .24s cubic-bezier(.22,1,.36,1) both}
 @keyframes em-mega-reveal{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
-html#we-site body #we-global-nav .em-mega__intro{display:flex!important;flex-direction:column;align-items:flex-start;padding:7px 28px 12px 2px;min-width:0}
-html#we-site body #we-global-nav .em-mega__title{display:block;align-self:flex-start;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:700!important;font-size:36px!important;line-height:1.12!important;letter-spacing:-.04em!important;color:#161616!important}
+html#we-site body #we-global-nav .em-mega__intro{display:flex!important;flex-direction:column;align-items:flex-start;padding:9px 28px 12px 2px;min-width:0}
+html#we-site body #we-global-nav .em-mega__title{display:block;align-self:flex-start;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:600!important;font-size:21px!important;line-height:1.2!important;letter-spacing:-.035em!important;color:#161616!important}
 html#we-site body #we-global-nav .em-mega__intro p{font:400 14px/1.7 Poppins,sans-serif;color:#68615e;max-width:240px;margin:15px 0 0}
 html#we-site body #we-global-nav .em-mega>.em-mega__group{border-left:1px solid #eae5df;padding:9px 24px 12px}
 html#we-site body #we-global-nav .em-mega__label{font:600 21px/1.2 'Bricolage Grotesque',sans-serif;color:#161616;letter-spacing:-.035em;text-transform:none;padding:0;margin:0 0 13px}
@@ -346,18 +346,13 @@ html#we-site body #we-global-nav .em-mega__item:hover{background:transparent;pad
 .em-mega__magnet::before{content:'';position:absolute;top:-80%;left:-50%;width:38%;height:240%;background:linear-gradient(90deg,transparent,#ffffff65,transparent);transform:rotate(20deg);transition:left .65s;pointer-events:none}
 .em-mega__magnet:hover::before{left:135%}
 .em-mega__offer-top{position:relative;display:flex;align-items:center;justify-content:space-between;font:600 14px/1.3 Poppins,sans-serif}
-.em-mega__offer-top svg{width:23px;height:23px;color:#ed2024;flex:none}
 .em-mega__discount{position:relative;font:800 clamp(42px,4.7vw,76px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.075em;margin:10px 0 9px;white-space:nowrap;color:#161616}
 .em-mega__discount span{font-size:.48em;letter-spacing:-.04em;margin-left:5px}
 html#we-site body #we-global-nav .em-mega__copy{position:relative;font:500 12px/1.5 Poppins,sans-serif;color:#4a3721;margin:0}
 html#we-site body #we-global-nav .em-mega__talk{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:20px;padding:11px 13px;border-radius:10px;background:#161616;color:white;font:600 13px/1.4 Poppins,sans-serif;position:relative;width:100%;box-shadow:0 5px 13px #16161620;transition:background .2s}
 .em-mega__talk svg{width:17px;height:17px;flex:none}
 html#we-site body #we-global-nav .em-mega__talk:hover{background:#ed2024;color:white}
-.em-mega__magnet--alt .em-mega__discount{font-size:clamp(28px,2.8vw,42px);line-height:1.04;white-space:normal;letter-spacing:-.05em}
-.em-mega__magnet--alt .em-mega__discount em{font-style:normal;color:#ed2024}
-html#we-site body #we-global-nav .em-mega__magnet--alt .em-mega__talk{background:linear-gradient(125deg,#ffdc79,#ffb900);color:#161616}
 @media(max-width:1360px){html#we-site body #we-global-nav .em-mega{padding:26px}html#we-site body #we-global-nav .em-mega>.em-mega__group{padding:9px 16px}.em-mega__magnet{padding:20px;margin-left:6px}}
-@media(max-width:1180px){html#we-site body #we-global-nav .em-mega{display:none!important}.em-mega__magnet{margin:8px 0 0;min-height:0;padding:20px}.em-mega__discount{font-size:60px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__label{margin:8px 0 4px;font-size:18px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__item strong{font-size:14px}.em-mega__magnet--alt .em-mega__discount{font-size:34px}}
+@media(max-width:1180px){html#we-site body #we-global-nav .em-mega{display:none!important}.em-mega__magnet{margin:8px 0 0;min-height:0;padding:20px}.em-mega__discount{font-size:60px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__label{margin:8px 0 4px;font-size:18px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__item strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html#we-site body #we-global-nav .em-mega{animation:none}.em-mega__magnet::before{transition:none}}
 
-@media(min-width:1181px) and (max-width:1360px){html#we-site body #we-global-nav .em-mega .em-mega__intro .em-mega__title{font-size:30px!important}}
