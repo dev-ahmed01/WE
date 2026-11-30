@@ -363,7 +363,7 @@ html#we-site body #we-global-nav .em-mega__intro .em-mega__all-products{display:
 html#we-site body #we-global-nav .em-mega__category-list{gap:5px}
 html#we-site body #we-global-nav .em-mega__category{appearance:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border:0;border-radius:13px;background:transparent;text-align:left;padding:13px 12px;color:#161616;width:100%;cursor:pointer}
 html#we-site body #we-global-nav .em-mega__category>span{display:grid;gap:6px;min-width:0}
-html#we-site body #we-global-nav .em-mega__category .em-mega__label{margin:0;font:600 21px/1.2 var(--we-type-heading,'Bricolage Grotesque',sans-serif)!important}
+html#we-site body #we-global-nav .em-mega__category .em-mega__label{margin:0;font:600 21px/1.2 'Bricolage Grotesque',sans-serif!important}
 html#we-site body #we-global-nav .em-mega__category small{font:400 12px/1.55 var(--we-type-body,Poppins,sans-serif);color:#68615e}
 html#we-site body #we-global-nav .em-mega__category svg{width:16px;height:16px;flex:none;margin-top:4px;color:#8b817b}
 html#we-site body #we-global-nav .em-mega__category[aria-expanded=true]{background:rgba(237,32,36,.065)}
