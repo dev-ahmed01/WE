@@ -89,8 +89,32 @@ background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 1
 .hero-tag:focus-visible{outline:none}
 .hero-tag:focus-visible .hero-tag__card{outline:2px solid var(--red);outline-offset:3px}
 .hero:has(.hero-tag:is(:hover,:focus-visible)) .hero-tag:not(:hover,:focus-visible){opacity:.16}
-@container (max-height:75px){.hero-tags--mid .hero-tag{display:none}}
-@media(max-width:1279px),(max-height:719px){.hero-tags{display:none}}
+/* Keep the full composition on laptop viewports, including browser zoom.
+   Reserve room for the two middle cards instead of hiding them by height. */
+@media(min-width:1180px){
+  .hero-tags--mid{flex:1 0 110px;min-height:110px;margin-top:12px}
+  .hero-tags--mid .hero-tag{top:calc(12px + 24px * var(--y))}
+  .hero-tag{opacity:max(var(--o,.4),.78)}
+  .hero-tag__card{background-color:rgba(255,255,255,.58);border-color:rgba(255,255,255,.9)}
+}
+@media(min-width:1180px) and (max-height:719px),(min-width:1180px) and (max-width:1279px){
+  .hero-tags:not(.hero-tags--mid){--w1:218px}
+  .hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(116px + 200px * var(--k,0))}
+  .hero-tag--l{left:clamp(20px,var(--x),5vw)}
+  .hero-tag--r{right:clamp(20px,var(--x),5vw)}
+  .hero-tags--mid{--w1:218px}
+}
+/* On smaller tablets and zoomed-in desktops retain every service in a
+   compact, in-flow grid; avoid floating cards over the main message. */
+@media(min-width:761px) and (max-width:1179px){
+  .hero-tags,.hero-tags--mid{position:relative;inset:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(92%,720px);margin:12px auto;flex:none;min-height:0;container-type:normal;--w1:100%}
+  .hero-tags--mid{grid-template-columns:repeat(2,minmax(0,1fr));width:min(92%,480px)}
+  .hero-tag,.hero-tag--m{position:relative;inset:auto;display:block;opacity:.86;animation:none;min-width:0;align-self:start}
+  .hero-tag__card,.hero-tag:is(:hover,:focus-visible) .hero-tag__card{width:100%;transform:none;background-color:rgba(255,255,255,.58);border-color:rgba(255,255,255,.9)}
+  .hero-tag__label{white-space:normal}
+  .hero-tag__desc{width:auto}
+}
+@media(max-width:760px){.hero-tags{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-tag{animation:none}.hero-tag *{transition-duration:.01ms!important;transition-delay:0s!important}}
 /* clientele (marquee from option A) */
 .cl{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:clamp(22px,3.2vh,32px) clamp(16px,3vw,44px) clamp(32px,4.4vh,46px)}
@@ -494,11 +518,12 @@ section[id]{scroll-margin-top:96px}
   function measure(){
     document.querySelectorAll('.hero-tag__card').forEach(function(card){
       card.style.removeProperty('--w0');
-      card.style.setProperty('--w0',card.offsetWidth+'px');
+      if(card.offsetWidth>0)card.style.setProperty('--w0',card.offsetWidth+'px');
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',measure,{once:true});else measure();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  window.addEventListener('resize',function(){if(!document.querySelector('.hero-tag:is(:hover,:focus-visible)'))measure();},{passive:true});
 })();
 </script>
 <div class="home-panorama" aria-hidden="true">
