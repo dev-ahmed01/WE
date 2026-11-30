@@ -1055,7 +1055,7 @@ def main():
         # Only WE 1001 has an existing property detail. Other locations use
         # the real enquiry flow until their own detail pages are published.
         destination = "/workspaces/" if location_id == "location-jayanagar" else "/#enquire"
-        label = "Explore this workspace" if location_id == "location-jayanagar" else "Enquire now"
+        label = "Explore this workspace"
         card, n = re.subn(r'<button\b[^>]*class="lk-c"[^>]*><span>Explore this workspace</span>([\s\S]*?)</button>',
                           lambda m: '<a class="lk-c" href="'+destination+'"><span>'+label+'</span>'+m.group(1)+'</a>', card, count=1)
         if n != 1:
