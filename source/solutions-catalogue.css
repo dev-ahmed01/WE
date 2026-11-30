@@ -1,19 +1,20 @@
-/* Catalogue layout only. Existing option-B photo and glass card family and
-   global typography are inherited; no new card material or visual tokens. */
+/* Reuse the approved Managed Office photo-card family. Section headings sit
+   above a full-width grid; labels are in normal flow, never over the photos. */
 .we-catalogue .legal-intro{margin-bottom:45px}
-.we-catalogue .catalogue-category{display:grid;grid-template-columns:minmax(180px,.88fr) minmax(0,3fr);gap:28px;padding:45px 0;border-top:1px solid var(--we-card-line);scroll-margin-top:var(--legal-anchor-offset)}
-.we-catalogue .catalogue-category h2{margin:0 0 12px}
-.we-catalogue .catalogue-category p{margin:0;max-width:28ch}
-.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.we-catalogue .office-tile{display:flex;position:relative;min-width:0;min-height:248px;aspect-ratio:1.05;isolation:isolate;overflow:hidden;text-decoration:none;color:var(--we-card-ink);background:var(--we-card-white)}
-.we-catalogue .office-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .4s}
-.we-catalogue .office-tile:hover>img{transform:scale(1.035)}
-.we-catalogue .office-glass{position:absolute;inset:auto 9px 9px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px}
-.we-catalogue .office-glass>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
-.we-catalogue .office-glass small{font:400 12px/1.45 var(--we-type-body);color:#161616}
-.we-catalogue .office-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.we-catalogue .catalogue-category{display:block;padding:45px 0;border-top:1px solid var(--we-card-line);scroll-margin-top:var(--legal-anchor-offset)}
+.we-catalogue .catalogue-category>div:first-child{margin-bottom:26px}
+.we-catalogue .catalogue-category h2{margin:0 0 10px}
+.we-catalogue .catalogue-category p{margin:0;max-width:65ch}
+.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.we-catalogue .office-tile{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;isolation:isolate;overflow:hidden;text-decoration:none;color:var(--we-card-ink);background:var(--we-card-white,#fff);border:1px solid var(--we-card-line)}
+.we-catalogue .office-tile>img{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;flex:none;z-index:auto}
+.we-catalogue .office-glass{position:relative;inset:auto;display:flex;flex:1;justify-content:space-between;align-items:center;gap:10px;min-height:64px;margin:10px;padding:12px 14px;box-sizing:border-box}
+.we-catalogue .office-glass>strong{min-width:0;overflow-wrap:anywhere}
+html#we-site body .we-catalogue .office-tile:not(.office-special) .office-arrow{width:24px!important;height:24px!important;flex:0 0 24px;border-radius:0;background:none!important;color:#161616!important}
+.we-catalogue .office-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.we-catalogue .office-tile:hover .office-arrow svg{transform:translateX(3px)}
 .we-catalogue .office-tile:focus-visible{outline:2px solid var(--we-button-red);outline-offset:3px}
-@media(max-width:1050px){.we-catalogue .catalogue-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.we-catalogue .legal-intro{margin-bottom:24px}.we-catalogue .catalogue-category{grid-template-columns:1fr;gap:18px;padding:30px 0}.we-catalogue .catalogue-category p{max-width:none}.we-catalogue .catalogue-cards{gap:12px}.we-catalogue .office-tile{min-height:235px;aspect-ratio:auto}.we-catalogue .office-glass{padding:12px}}
-@media(max-width:480px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}.we-catalogue .office-tile{aspect-ratio:1.25}}
-@media(prefers-reduced-motion:reduce){.we-catalogue .office-tile>img{transition:none;transform:none!important}}
+@media(max-width:1100px){.we-catalogue .catalogue-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:760px){.we-catalogue .legal-intro{margin-bottom:24px}.we-catalogue .catalogue-category{padding:30px 0}.we-catalogue .catalogue-category>div:first-child{margin-bottom:20px}.we-catalogue .catalogue-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.we-catalogue .office-glass{margin:8px;padding:10px}}
+@media(max-width:480px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}.we-catalogue .office-tile>img{aspect-ratio:1.4}}
+@media(prefers-reduced-motion:reduce){.we-catalogue .office-arrow svg{transition:none;transform:none!important}}
