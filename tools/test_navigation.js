@@ -397,6 +397,7 @@ async function checkHomeHero(page,mobile){
   assert.equal(await hero.locator('.hero-tag__plus,.hero-tag__cta').count(),0);
   if(mobile){assert.equal(await hero.locator('.hero-tag:visible').count(),0);return;}
   await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await hero.locator('.hero-tag:visible').count(),8,'all desktop solution tags visible');
   await hero.locator('.hero-tag--l').first().focus();
   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
   const card=await hero.locator('.hero-tag--l').first().evaluate(el=>({width:el.querySelector('.hero-tag__card').offsetWidth,glass:getComputedStyle(el.querySelector('.hero-tag__card')).backdropFilter}));
@@ -696,6 +697,23 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
       await mobile.close();
       console.log('BROWSER NAVIGATION OK: ' + route);
+    }
+
+    // Short laptop windows and browser zoom must not hide the approved floating services.
+    for(const [width,height] of [[1536,720],[1440,650],[1280,640],[1200,680],[1024,650]]){
+      const laptop=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+      await laptop.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+      await laptop.locator('.em-nav').waitFor();
+      await laptop.evaluate(()=>document.fonts.ready);
+      const tags=laptop.locator('section.hero .hero-tag');
+      assert.equal(await laptop.locator('section.hero .hero-tag:visible').count(),8,'all eight services visible at '+width+'x'+height);
+      const geometry=await tags.evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,opacity:Number(getComputedStyle(el).opacity)})));
+      assert.ok(geometry.every(r=>r.width>20&&r.height>15&&r.opacity>=.75),'visible, readable pills '+JSON.stringify(geometry));
+      await laptop.locator('.hero-tag--l').first().focus();
+      await laptop.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
+      const fit=await laptop.locator('.hero-tag--l').first().evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth});
+      assert.ok(fit,'open card fits viewport');
+      await laptop.close();
     }
 
     // Dedicated product catalogue reuses shared navigation, photo/glass cards and footer.
