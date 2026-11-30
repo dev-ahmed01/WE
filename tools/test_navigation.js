@@ -390,6 +390,32 @@ async function checkSharedForm(page,route,mobile){
   assert.deepEqual(submit,{size:'13px',weight:'600',radius:'13px'},route+': common CTA typography');
 }
 
+async function checkHomeDiscovery(page,mobile){
+  const section=page.locator('#locations.lc');
+  const rail=section.locator('#lcTr');
+  assert.equal(await rail.locator('.lk').count(),4,'existing property cards retained');
+  assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
+  assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere']);
+  assert.deepEqual(await rail.locator('.lk-c').allTextContents(),Array(4).fill('Explore this workspace'));
+  assert.equal(await rail.locator('button.lk-c[aria-disabled="true"]').count(),4,'all detail CTAs are inactive');
+  assert.equal(await rail.locator('a.lk-c').count(),0,'no map or placeholder navigation');
+  const layout=await section.evaluate(e=>{const h=e.querySelector('.lc-hd').getBoundingClientRect(),r=e.querySelector('.lc-rail').getBoundingClientRect(),card=e.querySelector('.lk'),pic=card.querySelector('img').getBoundingClientRect(),copy=card.querySelector('.lk-g').getBoundingClientRect();return {left:h.right<=r.left+1,above:h.bottom<=r.top+1,stack:pic.bottom<=copy.top+1,glass:getComputedStyle(card.querySelector('.lk-g')).backdropFilter}});
+  assert.ok(mobile?layout.above:layout.left,'responsive split layout');
+  assert.ok(layout.stack&&layout.glass==='none','image above clean text content');
+  await section.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>!document.getElementById('lcNext').disabled);
+  await section.locator('#lcNext').click();
+  await page.waitForFunction(()=>document.getElementById('lcTr').scrollLeft>20);
+  await section.locator('#lcLocation').selectOption('location-arekere');
+  await page.waitForFunction(()=>document.getElementById('lcNext').disabled);
+  await section.locator('#lcLocation').selectOption('');
+  await page.waitForFunction(()=>document.getElementById('lcPrev').disabled);
+  const url=page.url();
+  await rail.locator('.lk-c').first().evaluate(el=>el.click());
+  assert.equal(page.url(),url,'placeholder CTA does not navigate');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -413,6 +439,7 @@ async function checkSharedForm(page,route,mobile){
       await checkSectionPanels(desktop,route,false);
       await checkFaqIndicators(desktop,route);
       await checkFinalConsistency(desktop,route,false);
+      if(route==='/')await checkHomeDiscovery(desktop,false);
       const state = await desktop.evaluate(() => {
         const nav = document.querySelector('.em-nav');
         const box = nav.getBoundingClientRect();
@@ -601,6 +628,7 @@ async function checkSharedForm(page,route,mobile){
       await checkSectionPanels(mobile,route,true);
       await checkFaqIndicators(mobile,route);
       await checkFinalConsistency(mobile,route,true);
+      if(route==='/')await checkHomeDiscovery(mobile,true);
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
