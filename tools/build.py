@@ -1091,6 +1091,12 @@ def main():
         else:
             content += '<p>The full published policy is available on the original Workspace by Emlen website.</p><p><a class="legal-source-link" href="'+html.escape(source,quote=True)+'">Read the published policy '+chevron+'</a></p>'
         write_legal("/legal/"+slug+"/",page_title,content+"</article>")
+    # Publish the standalone Emlen legal package without modifying Workspace policies.
+    # Its top-level HTML files remain the single editable source of truth.
+    for filename in ("index.html", "privacy-policy.html", "terms-of-use.html", "payment-policy.html", "house-rules.html", "meeting-policy.html", "internet-access-tos.html", "equal-opportunity-statement.html"):
+        policy = (ROOT / "emlen-legal" / filename).read_text(encoding="utf-8")
+        policy = rep(policy, "</head>", f'<meta name="robots" content="{ROBOTS_POLICY}"></head>', label="Emlen legal robots metadata")
+        write("emlen-legal/" + filename, policy)
     htaccess = ROOT / "deploy" / ".htaccess"
     if htaccess.exists():
         write(".htaccess", htaccess.read_bytes())

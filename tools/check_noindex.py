@@ -16,6 +16,14 @@ pages = [
     "managed-office/south-bangalore/index.html",
     "managed-office/one-person-office/index.html",
     "legal/index.html",
+    "emlen-legal/index.html",
+    "emlen-legal/privacy-policy.html",
+    "emlen-legal/terms-of-use.html",
+    "emlen-legal/payment-policy.html",
+    "emlen-legal/house-rules.html",
+    "emlen-legal/meeting-policy.html",
+    "emlen-legal/internet-access-tos.html",
+    "emlen-legal/equal-opportunity-statement.html",
     "404.html",
 ]
 required = {"noindex", "nofollow", "noarchive", "nosnippet", "noimageindex"}
