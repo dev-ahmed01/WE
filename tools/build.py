@@ -216,10 +216,10 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
         parts.append(f'<link rel="stylesheet" href="{html.escape(font_url, quote=True)}">')
     parts.append(f'<link rel="stylesheet" href="{css_path}">')
     parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
-    parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(NAV_STYLE)}.css">')
+    parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
-    parts.append(f'<script src="/assets/js/site-navigation.{sha(NAV_SCRIPT)}.js" defer></script>')
+    parts.append(f'<script src="/assets/js/site-navigation.{sha(normalize_brand_red(NAV_SCRIPT))}.js" defer></script>')
     return "\n".join(parts)
 
 def json_ld(page):

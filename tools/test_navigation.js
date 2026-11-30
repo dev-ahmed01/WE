@@ -461,6 +461,18 @@ async function checkSharedForm(page,route,mobile){
         const mega=desktop.locator('#em-mega-'+label);
         assert.ok(await mega.isVisible(),route+': '+label+' mega panel visible');
         assert.ok(await mega.locator('a').count()>=3,route+': populated links');
+        assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
+        assert.equal(await mega.locator('.em-mega__intro svg').count(),1,'heading arrow only, no location artwork');
+        assert.equal(await mega.locator('.em-mega__magnet').count(),1);
+        assert.equal(await mega.locator('.mega-foot,.em-mega__foot,.location-art').count(),0);
+        const panelStyle=await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).backgroundImage);
+        assert.ok(panelStyle.includes('gradient')&&!panelStyle.includes('237, 32, 36')&&!panelStyle.includes('247, 176, 172'));
+        assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),route==='/'?'#enquire':'#enquiry');
+        if(label==='locations'){
+          assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['United Kingdom','India']);
+          assert.deepEqual(await mega.locator('.em-mega__item strong').allTextContents(),['Birmingham','Bangalore']);
+          assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
+        }
         await desktop.keyboard.press('Escape');
         assert.equal(await mega.isVisible(),false,route+': Escape closes panel');
       }
@@ -589,7 +601,7 @@ async function checkSharedForm(page,route,mobile){
       const mobileFonts=await mobile.locator('.em-nav__mobile-link').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
       assert.ok(mobileFonts.length>=10&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
       const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
-      await mobileMenu.locator('.em-nav__mobile-link[href="'+destination+'"]').click();
+      await mobileMenu.getByRole('link',{name:destination.includes('one-person-office')?'One-Person Office':'Managed Offices',exact:true}).click();
       await mobile.waitForURL('**'+destination,{timeout:15000});
       assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
       await mobile.close();
