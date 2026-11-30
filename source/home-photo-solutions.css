@@ -1,5 +1,5 @@
 /* Homepage photographic solution groups; use the approved glass card tokens. */
-html#we-site body #why.home-photo-solutions{display:block;width:100%;max-width:none;box-sizing:border-box}
+html#we-site body #why.home-photo-solutions{display:block;width:100%;max-width:none;box-sizing:border-box;padding-inline:0;background:#fff}
 .home-solutions-wrap{width:min(1324px,calc(100% - 96px));margin:auto}
 .home-solutions-wrap>h2{margin:0 0 32px;letter-spacing:-.04em;text-align:left}
 .home-solutions-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -17,5 +17,5 @@ html#we-site body #why .home-solution-group-link{display:flex;justify-content:sp
 .home-solution-tile:focus-visible,.home-solution-group-link:focus-visible{outline:2px solid var(--we-type-red);outline-offset:3px}
 .home-solutions-all{display:flex;justify-content:center;margin-top:28px}
 @media(max-width:900px){.home-solutions-groups{grid-template-columns:1fr;gap:18px}.home-solutions-wrap{width:calc(100% - 36px)}.home-solution-tile>img{height:clamp(120px,22vw,190px)}}
-@media(max-width:480px){html#we-site body #why .home-solution-group{padding:12px;gap:14px}.home-solution-tiles{gap:9px}.home-solution-tile>img{height:110px}html#we-site body #why .home-solution-tile h3{font-size:16px!important;padding:10px}.home-solutions-wrap>h2{margin-bottom:22px}}
+@media(max-width:480px){html#we-site body #why .home-solution-group{padding:12px;gap:14px}.home-solution-tiles{gap:9px}.home-solution-tile>img{height:110px}html#we-site body #why .home-solution-tile h3{padding:10px}.home-solutions-wrap>h2{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.home-solution-plus,.home-solution-tile{transition:none;transform:none!important}}
