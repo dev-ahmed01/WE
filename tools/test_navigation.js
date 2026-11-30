@@ -404,6 +404,9 @@ async function checkHomeHero(page,mobile){
   const logos=await hero.locator('.cl-logo-strip').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt})));
   assert.equal(logos[0].src,logos[1].src);assert.ok(logos[0].alt.includes('Upman Placements'));assert.equal(logos[1].alt,'');
   assert.equal(await hero.locator('.cl-track').evaluate(el=>getComputedStyle(el).animationName),'marq');
+  const clarity=await hero.locator('.cl-logo-strip').evaluateAll(imgs=>imgs.map(img=>({width:img.getBoundingClientRect().width,natural:img.naturalWidth,height:img.getBoundingClientRect().height,naturalHeight:img.naturalHeight}))); 
+  assert.ok(clarity.every(img=>img.width<=img.natural+1&&img.height<=img.naturalHeight+1),'clientele never enlarged beyond source resolution '+JSON.stringify(clarity));
+  assert.ok(await hero.locator('.cl-marq').evaluate(el=>el.getBoundingClientRect().width<=1441),'rail fits native strip width for a seamless loop');
 
   assert.equal(await hero.locator('.hero-tag__plus,.hero-tag__cta').count(),0);
   if(mobile){assert.equal(await hero.locator('.hero-tag:visible').count(),0);return;}
@@ -726,6 +729,8 @@ async function checkHomeDiscovery(page,mobile){
       await checkPageBackground(mobile,route);
       const toggle = mobile.locator('.em-nav__toggle');
       await toggle.waitFor({ state: 'visible', timeout: 15000 });
+      const navGeometry=await toggle.evaluate(el=>{const r=el.getBoundingClientRect(),n=el.closest('.em-nav').getBoundingClientRect();return {w:r.width,h:r.height,left:n.left,right:n.right,viewport:innerWidth};});
+      assert.ok(navGeometry.w>=43.5&&navGeometry.h>=43.5&&navGeometry.left>=-1&&navGeometry.right<=navGeometry.viewport+1,route+': mobile menu touch target and header fit '+JSON.stringify(navGeometry));
       await checkTypography(mobile,route,true);
       await checkTypographyCoverage(mobile,route,true);
       await checkSharedForm(mobile,route,true);

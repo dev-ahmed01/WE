@@ -373,3 +373,10 @@ html#we-site body #we-global-nav .em-mega__products[hidden]{display:none!importa
 html#we-site body #we-global-nav .em-mega__products{display:flex;flex-direction:column}
 html#we-site body #we-global-nav .em-mega-mobile-category summary{font-weight:600}
 html#we-site body #we-global-nav .em-mega-mobile__content>.em-mega__all-products{width:max-content;max-width:100%}
+
+/* Mobile navigation: preserve the compact header but provide a full touch target. */
+@media(max-width:600px){
+  html#we-site body #we-global-nav .em-nav__toggle{flex-basis:44px;width:44px;height:44px;min-height:44px}
+  html#we-site body #we-global-nav .em-mega-mobile>summary{min-height:44px}
+  html#we-site body #we-global-nav .em-nav__cta{min-height:44px}
+}
