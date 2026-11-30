@@ -395,7 +395,7 @@ async function checkHomeHero(page,mobile){
   assert.equal(await hero.locator('h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Workspace, built for business.');
   assert.equal(await hero.locator('.hero-tag').count(),8);
   assert.equal(await hero.locator('.home-panorama').count(),0,'architectural panorama removed');
-  assert.equal(await hero.locator('.cl-cap').innerText(),'Trusted by teams across our locations');
+  assert.equal(await hero.locator('.cl-cap').textContent(),'Trusted by teams across our locations');
   assert.equal(await hero.locator('.cl-logo-strip').count(),2,'two identical logo strips for continuous movement');
   assert.equal(await hero.locator('.cl-it,.cl-sep').count(),0,'no rotating statistics or yellow separators');
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cl-logo-strip')).every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===60));
