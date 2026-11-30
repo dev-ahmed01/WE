@@ -464,6 +464,11 @@ async function checkSharedForm(page,route,mobile){
         assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
         assert.equal(await mega.locator('.em-mega__intro svg').count(),1,'heading arrow only, no location artwork');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
+        assert.equal(await mega.locator('.em-mega__ticket,.em-mega__perforation,.em-mega__note').count(),0,'single promotional card without inner wrapper, dashed line or note');
+        assert.equal(await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).alignSelf),'start','lead magnet aligned to top');
+        assert.ok(await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).backdropFilter.includes('blur(')),'frosted yellow surface');
+        assert.ok(!(await mega.locator('.em-mega__magnet').innerText()).includes('Selected plans'));
+
         assert.equal(await mega.locator('.mega-foot,.em-mega__foot,.location-art').count(),0);
         const panelStyle=await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).backgroundImage);
         assert.ok(panelStyle.includes('gradient')&&!panelStyle.includes('237, 32, 36')&&!panelStyle.includes('247, 176, 172'));
