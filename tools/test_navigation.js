@@ -141,6 +141,7 @@ async function checkButtons(page,route,mobile){
       }else assert.ok(i.img.includes('rgb(237, 32, 36)'),label+' directional brand fill');
     }
     if(i.role.startsWith('pill'))assert.equal(i.radius,'999px',label+' pill radius');
+    if(i.role==='fit-choice')assert.equal(i.radius,'10px',label+' rectangular choice radius');
   }
   assert.equal(await page.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 185, 0)',route+': yellow enquiry navigation CTA');
   const c=page.locator('.we-form-main button[type=submit]');
@@ -225,7 +226,7 @@ async function checkCardFamilies(page,route,mobile){
 
 
 async function checkSectionPanels(page,route,mobile){
-  const items=await page.evaluate(()=>Array.from(document.querySelectorAll('#find-fit .qb,.ap .dp,#other-solutions,.cz-panel,.we-gal__shell,.we-lc__mapcard,.we-form-panel:not(#speak-dialog *)')).map(el=>{
+  const items=await page.evaluate(()=>Array.from(document.querySelectorAll('#find-fit .mm,.ap .dp,#other-solutions,.cz-panel,.we-gal__shell,.we-lc__mapcard,.we-form-panel:not(#speak-dialog *)')).map(el=>{
     const s=getComputedStyle(el);return {cls:el.className,role:s.getPropertyValue('--we-section-panel').trim(),radius:s.borderRadius,bg:s.backgroundImage};
   }));
   for(const item of items){
@@ -432,12 +433,33 @@ async function checkHomePhotoSolutions(page,mobile){
   assert.equal(await section.locator('.home-solution-tile img').count(),15);
   assert.equal(await section.locator('.home-solution-plus').count(),0);
   assert.equal(await section.locator('.home-solution-tile h3 .home-solution-arrow').count(),15);
-  assert.equal(await section.locator('.home-solution-group-link .home-solution-arrow').count(),6);
+  assert.equal(await section.locator('.home-solution-group > h3').count(),6);
+  assert.equal(await section.locator('.home-solution-group > h3 .home-solution-arrow').count(),0);
   assert.equal(await section.locator('.we-hl__card').count(),0);
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,photoLabels:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.querySelector('img').getBoundingClientRect().bottom<=a.querySelector('h3').getBoundingClientRect().top+1),links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),icon:[...e.querySelectorAll('.home-solution-arrow')].every(icon=>{const r=icon.getBoundingClientRect(),label=icon.previousElementSibling.getBoundingClientRect(),style=getComputedStyle(icon);return icon.querySelectorAll('svg path').length===1&&label.right<=r.left+1&&style.backgroundColor==='rgb(255, 255, 255)'&&style.color==='rgb(237, 32, 36)'}),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.photoLabels&&styles.links&&styles.icon&&styles.glass.includes('blur('));
-  assert.equal(await section.locator('.home-solutions-all a').getAttribute('href'),'/solutions/');
+  assert.equal(await section.locator('.home-solutions-all').count(),0);
+  const geometry=await section.evaluate(e=>({headings:[...e.querySelectorAll('.home-solution-group')].every(g=>g.querySelector('h3').getBoundingClientRect().bottom<=g.querySelector('.home-solution-tiles').getBoundingClientRect().top),filled:[...e.querySelectorAll('.home-solution-tile')].every(c=>{const h=c.querySelector('h3').getBoundingClientRect(),r=c.getBoundingClientRect();return r.bottom-h.bottom<=3&&h.top-c.querySelector('img').getBoundingClientRect().bottom<=2})}));
+  assert.ok(geometry.headings&&geometry.filled,'category heading above cards; no blank stretched card bodies '+JSON.stringify(geometry));
 }
+async function checkHomeFit(page,mobile){
+  const fit=page.locator('#find-fit');
+  assert.equal(await fit.locator('.pts,.lm-l .eb').count(),0);
+  assert.equal(await fit.locator('.qb button').count(),11);
+  const layout=await fit.evaluate(e=>{const h=e.querySelector('.lm-l').getBoundingClientRect(),p=e.querySelector('.mm').getBoundingClientRect(),q=e.querySelector('.mq').getBoundingClientRect(),r=e.querySelector('.rz').getBoundingClientRect();return {above:h.bottom<=p.top,side:q.right<=r.left+1,stack:q.bottom<=r.top+1,questionClean:[...e.querySelectorAll('.qb')].every(x=>getComputedStyle(x).boxShadow==='none'),radius:[...e.querySelectorAll('.qb button')].every(x=>getComputedStyle(x).borderRadius==='10px'),overflow:e.scrollWidth>e.clientWidth+2}});
+  assert.ok(layout.above&&(mobile?layout.stack:layout.side)&&layout.questionClean&&layout.radius&&!layout.overflow,'structured fit panel '+JSON.stringify(layout));
+  const result=fit.locator('#rm');
+  const before=await result.innerText();
+  const size=fit.locator('[data-q="size"] button').first();
+  await size.click();assert.equal(await size.getAttribute('aria-pressed'),'true');assert.notEqual(await result.innerText(),before);
+  const need=fit.locator('[data-q="need"] button').first(),when=fit.locator('[data-q="when"] button').first();
+  await need.click();await when.click();
+  assert.equal(await need.getAttribute('aria-pressed'),'true');assert.equal(await when.getAttribute('aria-pressed'),'true');
+  assert.equal(await fit.locator('#open').count(),1,'match enquiry CTA retained');
+  await size.click();await need.click();await when.click();
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+}
+
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
@@ -492,7 +514,7 @@ async function checkHomeDiscovery(page,mobile){
       await checkSectionPanels(desktop,route,false);
       await checkFaqIndicators(desktop,route);
       await checkFinalConsistency(desktop,route,false);
-      if(route==='/'){await checkHomeHero(desktop,false);await checkHomePhotoSolutions(desktop,false);await checkHomeDiscovery(desktop,false);}
+      if(route==='/'){await checkHomeHero(desktop,false);await checkHomePhotoSolutions(desktop,false);await checkHomeFit(desktop,false);await checkHomeDiscovery(desktop,false);}
       const state = await desktop.evaluate(() => {
         const nav = document.querySelector('.em-nav');
         const box = nav.getBoundingClientRect();
@@ -700,7 +722,7 @@ async function checkHomeDiscovery(page,mobile){
       await checkSectionPanels(mobile,route,true);
       await checkFaqIndicators(mobile,route);
       await checkFinalConsistency(mobile,route,true);
-      if(route==='/'){await checkHomeHero(mobile,true);await checkHomePhotoSolutions(mobile,true);await checkHomeDiscovery(mobile,true);}
+      if(route==='/'){await checkHomeHero(mobile,true);await checkHomePhotoSolutions(mobile,true);await checkHomeFit(mobile,true);await checkHomeDiscovery(mobile,true);}
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
