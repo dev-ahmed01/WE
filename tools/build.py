@@ -491,7 +491,8 @@ def patch_home(b):
     end = b.index('</section>', start) + len('</section>')
     locations = b[start:end]
     locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
-    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">Bengaluru</option><option value="location-jayanagar">Jayanagar</option><option value="location-jp-nagar">JP Nagar</option><option value="location-bannerghatta-road">Bannerghatta Road</option><option value="location-arekere">Arekere</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
+    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Find the right space for you and your team, across Bengaluru and Birmingham.', label="international location copy")
+    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">Bengaluru</option><option value="location-jp-nagar">JP Nagar</option><option value="location-bannerghatta-road">Bannerghatta Road</option><option value="location-arekere">Arekere</option><option value="location-birmingham">Birmingham</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
     locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
     def location_cta(match):
         name = match.group(1)
@@ -499,9 +500,23 @@ def patch_home(b):
     locations, count = re.subn(r'<a class="lk-c"[^>]*aria-label="Get directions to ([^"]+)"[^>]*>[\s\S]*?</a>', location_cta, locations)
     if count != 4:
         raise SystemExit("Location CTA markers changed")
+    # Stable property codes; preserve the existing locality addresses.
+    for name, code in [('Jayanagar', 'WE 1001'), ('JP Nagar', 'WE 1002'), ('Bannerghatta Road', 'WE 1003'), ('Arekere', 'WE 1004')]:
+        locations = rep(locations, '<h3>'+name+'</h3>', '<h3>'+code+'</h3>', label="workspace property code")
+    # Birmingham has no confirmed address or property photo in the current source.
+    # Use a deliberately labelled photo placeholder, not an unrelated property photo.
+    birmingham = (
+        '<article class="lk" id="location-birmingham">'
+        '<div class="lc-photo-placeholder" role="img" aria-label="Birmingham workspace photo coming soon">'
+        '<span>Workspace by Emlen</span><strong>Birmingham</strong><small>Photos coming soon</small></div>'
+        '<div class="lk-g"><h3>WE - 1111</h3><p class="lk-a">Birmingham, United Kingdom</p>'
+        '<button type="button" class="lk-c" aria-disabled="true" aria-label="Explore this workspace: Birmingham (coming soon)"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div></article>'
+    )
+    locations = rep(locations, '</article></div></div></section>', '</article>'+birmingham+'</div></div></section>', label="Birmingham workspace card")
     controls = '<div class="lc-controls"><button type="button" id="lcPrev" aria-label="Previous workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="lcNext" aria-label="Next workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>'
     locations = rep(locations, '</article></div></div></section>', '</article></div>'+controls+'</div></div></section>', label="location carousel controls")
     b = b[:start] + locations + b[end:]
+    b = rep(b, '<div class="tm-hd rv"><span class="bar"></span>', '<div class="tm-hd rv">', label="remove yellow testimonials marker")
     old_rail = r"<script>\(function\(\)\{var t=document.getElementById\('lcTr'\),bar=document.getElementById\('lcBar'\);[\s\S]*?</script>"
     rail = (SRC / "home-location-discovery.js").read_text(encoding="utf-8")
     b, count = re.subn(old_rail, lambda _: '<script>'+rail+'</script>', b)
