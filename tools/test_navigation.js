@@ -601,7 +601,7 @@ async function checkSharedForm(page,route,mobile){
       const mobileFonts=await mobile.locator('.em-nav__mobile-link').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
       assert.ok(mobileFonts.length>=10&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
       const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
-      await mobileMenu.locator('.em-nav__mobile-link[href="'+destination+'"]').click();
+      await mobileMenu.getByRole('link',{name:destination.includes('one-person-office')?'One-Person Office':'Managed Offices',exact:true}).click();
       await mobile.waitForURL('**'+destination,{timeout:15000});
       assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
       await mobile.close();
