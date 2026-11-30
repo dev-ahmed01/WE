@@ -394,6 +394,15 @@ async function checkHomeHero(page,mobile){
   const hero=page.locator('section.hero').first();
   assert.equal(await hero.locator('h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Workspace, built for business.');
   assert.equal(await hero.locator('.hero-tag').count(),8);
+  assert.equal(await hero.locator('.home-panorama').count(),0,'architectural panorama removed');
+  assert.equal(await hero.locator('.cl-cap').innerText(),'Trusted by teams across our locations');
+  assert.equal(await hero.locator('.cl-logo-strip').count(),2,'two identical logo strips for continuous movement');
+  assert.equal(await hero.locator('.cl-it,.cl-sep').count(),0,'no rotating statistics or yellow separators');
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cl-logo-strip')).every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===60));
+  const logos=await hero.locator('.cl-logo-strip').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt})));
+  assert.equal(logos[0].src,logos[1].src);assert.ok(logos[0].alt.includes('Upman Placements'));assert.equal(logos[1].alt,'');
+  assert.equal(await hero.locator('.cl-track').evaluate(el=>getComputedStyle(el).animationName),'marq');
+
   assert.equal(await hero.locator('.hero-tag__plus,.hero-tag__cta').count(),0);
   if(mobile){assert.equal(await hero.locator('.hero-tag:visible').count(),0);return;}
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -709,6 +718,13 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await laptop.locator('section.hero .hero-tag:visible').count(),8,'all eight services visible at '+width+'x'+height);
       const geometry=await tags.evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,opacity:Number(getComputedStyle(el).opacity)})));
       assert.ok(geometry.every(r=>r.width>20&&r.height>15&&r.opacity>=.75),'visible, readable pills '+JSON.stringify(geometry));
+      const positions=await laptop.locator('section.hero').evaluate(hero=>{
+        const heading=hero.querySelector('h1').getBoundingClientRect(),desc=hero.querySelector('.desc').getBoundingClientRect(),clientele=hero.querySelector('.cl').getBoundingClientRect();
+        const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>4&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4;
+        return [...hero.querySelectorAll('.hero-tag')].map(el=>{const r=el.getBoundingClientRect();return {label:el.querySelector('.hero-tag__label').textContent,clear:!overlap(r,heading)&&!overlap(r,desc),above:r.bottom<=clientele.top+2}});
+      });
+      assert.ok(positions.every(p=>p.clear&&p.above),'pills clear of hero text and clientele '+JSON.stringify(positions));
+
       await laptop.locator('.hero-tag--l').first().focus();
       await laptop.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
       const fit=await laptop.locator('.hero-tag--l').first().evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth});
