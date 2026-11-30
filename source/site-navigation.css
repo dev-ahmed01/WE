@@ -356,3 +356,20 @@ html#we-site body #we-global-nav .em-mega__talk:hover{background:#ed2024;color:w
 @media(max-width:1180px){html#we-site body #we-global-nav .em-mega{display:none!important}.em-mega__magnet{margin:8px 0 0;min-height:0;padding:20px}.em-mega__discount{font-size:60px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__label{margin:8px 0 4px;font-size:18px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__item strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html#we-site body #we-global-nav .em-mega{animation:none}.em-mega__magnet::before{transition:none}}
 
+
+/* Reuse the approved four-column glass panel. Product choices are progressive,
+   not two unrelated lists; selected categories use our existing red accent. */
+html#we-site body #we-global-nav .em-mega__intro .em-mega__all-products{display:inline-flex;width:max-content;max-width:100%;margin-top:24px}
+html#we-site body #we-global-nav .em-mega__category-list{gap:5px}
+html#we-site body #we-global-nav .em-mega__category{appearance:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border:0;border-radius:13px;background:transparent;text-align:left;padding:13px 12px;color:#161616;width:100%;cursor:pointer}
+html#we-site body #we-global-nav .em-mega__category>span{display:grid;gap:6px;min-width:0}
+html#we-site body #we-global-nav .em-mega__category .em-mega__label{margin:0;font:600 21px/1.2 var(--we-type-heading,'Bricolage Grotesque',sans-serif)!important}
+html#we-site body #we-global-nav .em-mega__category small{font:400 12px/1.55 var(--we-type-body,Poppins,sans-serif);color:#68615e}
+html#we-site body #we-global-nav .em-mega__category svg{width:16px;height:16px;flex:none;margin-top:4px;color:#8b817b}
+html#we-site body #we-global-nav .em-mega__category[aria-expanded=true]{background:rgba(237,32,36,.065)}
+html#we-site body #we-global-nav .em-mega__category[aria-expanded=true] svg{color:#ED2024}
+html#we-site body #we-global-nav .em-mega__category:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+html#we-site body #we-global-nav .em-mega__products[hidden]{display:none!important}
+html#we-site body #we-global-nav .em-mega__products{display:flex;flex-direction:column}
+html#we-site body #we-global-nav .em-mega-mobile-category summary{font-weight:600}
+html#we-site body #we-global-nav .em-mega-mobile__content>.em-mega__all-products{width:max-content;max-width:100%}
