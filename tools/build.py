@@ -1042,6 +1042,43 @@ def main():
     catalogue_body = extract_scripts(catalogue_body, "solutions")
     catalogue_head = make_head(dict(key="solutions",url="/solutions/"), {"description":"Explore managed offices, private offices, coworking, meeting rooms and additional workspace solutions."}, catalogue_path, font_url, "Workspace Solutions | Workspace by Emlen")
     write("solutions/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+catalogue_head+'</head><body>'+catalogue_body+'</body></html>')
+    # Location directory: reuse the actual built homepage cards, including their
+    # fingerprinted photos and approved property codes. Never invent a new property.
+    home_markup = (OUT / "index.html").read_text(encoding="utf-8")
+    location_cards = {}
+    for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
+        pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
+        matches = re.findall(pattern, home_markup)
+        if len(matches) != 1:
+            raise SystemExit("Location card missing or duplicated: " + location_id)
+        card = matches[0]
+        # Only WE 1001 has an existing property detail. Other locations use
+        # the real enquiry flow until their own detail pages are published.
+        destination = "/workspaces/" if location_id == "location-jayanagar" else "/#enquire"
+        label = "Explore this workspace" if location_id == "location-jayanagar" else "Enquire now"
+        card, n = re.subn(r'<button\b[^>]*class="lk-c"[^>]*><span>Explore this workspace</span>([\s\S]*?)</button>',
+                          lambda m: '<a class="lk-c" href="'+destination+'"><span>'+label+'</span>'+m.group(1)+'</a>', card, count=1)
+        if n != 1:
+            raise SystemExit("Location action marker changed: " + location_id)
+        location_cards[location_id] = card
+    location_parts = [
+        '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bengaluru and Birmingham and find the right workspace for your team.</p></div>',
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Location</span><select id="directoryLocation" aria-label="Filter locations"><option value="">All locations</option><option value="india">India — Bangalore</option><option value="uk">United Kingdom — Birmingham</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
+    ]
+    for country_id, country, city_id, city, ids in (
+        ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
+        ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
+    ):
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+country+'</h2><div class="we-location-city" id="'+city_id+'"><h3>'+city+'</h3><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+    location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
+    location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
+    location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
+    location_body = apply_shared_footer(location_body, "legal")
+    location_body = extract_scripts(location_body, "locations")
+    location_css = legal_css + "\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "locations-directory.css").read_text(encoding="utf-8")
+    location_path = asset("css", "locations", location_css)
+    location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
+    write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
     directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1></div><nav class="legal-directory" aria-label="Legal policies">'
     directory += "".join(f'<a href="/legal/{slug}/">{html.escape(label)}{chevron}</a>' for slug,label,source in legal_policies) + '</nav>'
     write_legal("/legal/","Terms & Policies",directory)

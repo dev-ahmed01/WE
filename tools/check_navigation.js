@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(process.argv[2] || 'public');
 const nav = fs.readFileSync(path.resolve('source/site-navigation.js'), 'utf8');
-const routes = ['/', '/workspaces/', '/solutions/', '/managed-office/south-bangalore/', '/managed-office/one-person-office/'];
+const routes = ['/', '/workspaces/', '/locations/', '/solutions/', '/managed-office/south-bangalore/', '/managed-office/one-person-office/'];
 
 function matchOne(pattern, label) {
   const found = nav.match(pattern);

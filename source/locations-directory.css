@@ -1,0 +1,21 @@
+/* All locations — reuse homepage photo cards, picker and shared WE tokens. */
+html#we-site body #workspace-locations-directory{padding-bottom:72px}
+html#we-site body #workspace-locations-directory .legal-intro{margin-bottom:36px}
+html#we-site body #workspace-locations-directory .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
+html#we-site body #workspace-locations-directory #locations.lc{overflow:visible;margin:0;padding:0!important}
+.we-location-filters{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0 0 38px}
+.we-location-filters .lc-picker{width:min(100%,265px);margin:0}
+.we-location-count{margin:0;color:#645f5b;font:400 14px/1.5 var(--we-type-body)}
+.we-location-country{margin:0 0 54px;min-width:0}
+.we-location-country:last-child{margin-bottom:0}
+.we-location-country[hidden],.we-location-city[hidden]{display:none!important}
+.we-location-country h2{margin:0 0 12px}
+.we-location-city{scroll-margin-top:110px;min-width:0}
+html#we-site body #workspace-locations-directory .we-location-city>h3{margin:0 0 20px;font:600 var(--we-type-card)/1.25 var(--we-type-heading)!important}
+.we-location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+html#we-site body #workspace-locations-directory #locations.lc .lk{position:relative;overflow:hidden;margin:0;width:100%;scroll-margin-top:110px;box-sizing:border-box}
+html#we-site body #workspace-locations-directory #locations.lc .lk-c{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;min-height:44px!important}
+.we-location-grid .lk-c i{display:grid;place-items:center;flex:none}
+.we-location-grid .lk-c svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.we-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html#we-site body #workspace-locations-directory{padding-bottom:44px}.we-location-grid{grid-template-columns:minmax(0,1fr);gap:16px}.we-location-country{margin-bottom:36px}.we-location-filters{gap:12px;margin-bottom:26px}html#we-site body #workspace-locations-directory .legal-intro{margin-bottom:26px}}

@@ -8,6 +8,7 @@
   var pages = [
     { path: '/', label: 'Home' },
     { path: '/workspaces/', label: 'Workspaces' },
+    { path: '/locations/', label: 'All locations' },
     { path: '/solutions/', label: 'Workspace solutions' },
     { path: '/managed-office/south-bangalore/', label: 'Managed Offices' },
     { path: '/managed-office/one-person-office/', label: 'One-Person Office' }
@@ -17,6 +18,7 @@
     '/': { original: 'header.nav', enquire: '#enquire' },
     '/workspaces/': { original: 'header.we-nav', enquire: '#enquiry' },
     '/solutions/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
+    '/locations/': { original: 'header.legal-original', enquire: '/#enquire' },
     '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
     '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
     '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' }
@@ -32,9 +34,9 @@
   var rightChevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
   var solutionGroups = /* SOLUTION_CATALOGUE */ [];
   var menus = [
-    {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/workspaces/',groups:[
-      {title:'United Kingdom',links:[['Birmingham','/workspaces/#enquiry']]},
-      {title:'India',links:[['Bangalore','/workspaces/']]}]},
+    {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/locations/',groups:[
+      {title:'United Kingdom',links:[['Birmingham','/locations/#birmingham']]},
+      {title:'India',links:[['Bangalore','/locations/#bangalore']]}]},
     {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/solutions/',groups:solutionGroups},
     {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/solutions/',groups:[
       {id:'business-solutions',title:'Business solutions',products:[
@@ -60,7 +62,7 @@
 
     function triggerLinks() {
       return menus.map(function(menu){
-        var active=menu.id==='solutions'&&(path.indexOf('/managed-office/')===0||path==='/solutions/');
+        var active=(menu.id==='locations'&&path==='/locations/')||(menu.id==='solutions'&&(path.indexOf('/managed-office/')===0||path==='/solutions/'));
         return '<button type="button" class="em-nav__link em-nav__trigger'+(active?' is-current':'')+'" data-mega="'+menu.id+'" aria-expanded="false" aria-controls="em-mega-'+menu.id+'">'+menu.label+chevron+'</button>';
       }).join('');
     }
@@ -75,14 +77,14 @@
           return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+(g.desc?'<small>'+g.desc+'</small>':'')+'</span>'+rightChevron+'</button>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
-      return menu.groups.map(function(group){
+      return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">View all locations</a>':'')+menu.groups.map(function(group){
         return '<div class="em-mega__group"><div class="em-mega__label">'+group.title+'</div>'+group.links.map(function(link){
           return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+link[1]+'"><strong>'+link[0]+'</strong>'+rightChevron+'</a>';
         }).join('')+'</div>';
       }).join('');
     }
     function intro(menu){
-      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'View all products':'Explore solutions')+'</a>':'')+'</div>';
+      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='locations')?'<a class="btn-line em-mega__all-products" href="/locations/">View all locations</a>':(menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'View all products':'Explore solutions')+'</a>':'')+'</div>';
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
