@@ -25,8 +25,8 @@ html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solut
 .home-solution-tiles{min-height:0}
 html#we-site body #why .home-solution-tile{min-height:calc(clamp(110px,12vw,165px) + 54px)}
 .home-solution-tile>img{min-width:0;max-width:100%;flex:1 1 0;height:0}
-@media(max-width:900px){.home-solutions-groups{align-items:start}.home-solution-tiles{grid-auto-rows:auto}html#we-site body #why .home-solution-tile{min-height:0}.home-solution-tile>img{flex:none;height:clamp(120px,22vw,190px)}}
-@media(max-width:480px){.home-solution-tile>img{height:110px}}
+@media(max-width:900px){.home-solutions-groups{align-items:start}.home-solution-tiles{grid-auto-rows:auto}html#we-site body #why .home-solution-tile{min-height:calc(clamp(120px,22vw,190px) + 54px)}.home-solution-tile>img{min-height:clamp(120px,22vw,190px);flex:1 1 0;height:0}}
+@media(max-width:480px){html#we-site body #why .home-solution-tile{min-height:164px}.home-solution-tile>img{min-height:110px;height:0}}
 /* Find your fit: one clear heading and a single glass panel with a structured
    questionnaire beside its live result. No decorative steps or nested pills. */
 html#we-site body #find-fit.lm{min-height:0;display:block}
