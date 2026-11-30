@@ -29,7 +29,8 @@ BRAND_RED = "#ED2024"
 # The .co.uk preview is not intended for crawler visits. Deny crawling through
 # robots.txt and retain noindex/nofollow metadata if the pages are accessed.
 ROBOTS_POLICY = "noindex, nofollow, noarchive, nosnippet, noimageindex"
-NAV_SCRIPT = (ROOT / "source/site-navigation.js").read_text(encoding="utf-8")
+SOLUTION_GROUPS = json.loads((SRC / "solution-catalogue.json").read_text(encoding="utf-8"))
+NAV_SCRIPT = (SRC / "site-navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(SOLUTION_GROUPS, ensure_ascii=False))
 NAV_STYLE = (ROOT / "source/site-navigation.css").read_text(encoding="utf-8")
 
 PAGES = [
@@ -957,6 +958,24 @@ def main():
         body = extract_scripts(body,"legal")
         head = make_head(page,{"description":title+" | Workspace by Emlen"},legal_path,font_url,title+" | Workspace by Emlen")
         write(url.strip("/")+"/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+    # Product catalogue: use the exact same inventory as the interactive mega menu.
+    catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
+    catalogue_path = asset("css", "solutions", normalize_brand_red(catalogue_css))
+    parts = ['<div class="legal-intro"><h1>Workspace <span class="red">solutions.</span></h1><p>Find the right space for the way you work.</p></div>']
+    for group in SOLUTION_GROUPS:
+        parts.append('<section class="catalogue-category" id="'+html.escape(group["id"],quote=True)+'"><div><h2>'+html.escape(group["title"])+'</h2><p>'+html.escape(group["desc"])+'</p></div><div class="catalogue-cards">')
+        for product in group["products"]:
+            name = html.escape(product["name"])
+            img = html.escape(product["img"], quote=True)
+            href = html.escape(product["href"], quote=True)
+            parts.append('<a class="office-tile" href="'+href+'" aria-label="Explore '+html.escape(product["name"],quote=True)+'"><img src="'+img+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span><strong>'+name+'</strong><small>'+html.escape(product["desc"])+'</small></span><span class="office-arrow" aria-hidden="true">'+chevron+'</span></span></a>')
+        parts.append('</div></section>')
+    catalogue_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(parts), label="solutions catalogue content")
+    catalogue_body = rep(catalogue_body, 'class="legal-main"', 'class="legal-main we-catalogue"', label="catalogue layout")
+    catalogue_body = apply_shared_footer(catalogue_body, "legal")
+    catalogue_body = extract_scripts(catalogue_body, "solutions")
+    catalogue_head = make_head(dict(key="solutions",url="/solutions/"), {"description":"Explore managed offices, private offices, coworking, meeting rooms and additional workspace solutions."}, catalogue_path, font_url, "Workspace Solutions | Workspace by Emlen")
+    write("solutions/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+catalogue_head+'</head><body>'+catalogue_body+'</body></html>')
     directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1></div><nav class="legal-directory" aria-label="Legal policies">'
     directory += "".join(f'<a href="/legal/{slug}/">{html.escape(label)}{chevron}</a>' for slug,label,source in legal_policies) + '</nav>'
     write_legal("/legal/","Terms & Policies",directory)

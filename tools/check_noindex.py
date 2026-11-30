@@ -12,6 +12,7 @@ root = Path(sys.argv[1] if len(sys.argv) > 1 else "public")
 pages = [
     "index.html",
     "workspaces/index.html",
+    "solutions/index.html",
     "managed-office/south-bangalore/index.html",
     "managed-office/one-person-office/index.html",
     "legal/index.html",
