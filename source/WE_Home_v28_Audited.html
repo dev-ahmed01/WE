@@ -118,8 +118,8 @@ background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 1
 @media(prefers-reduced-motion:reduce){.hero-tag{animation:none}.hero-tag *{transition-duration:.01ms!important;transition-delay:0s!important}}
 /* Compact photo-free hero with floating solution pills and a seamless logo rail. */
 .hero{min-height:0}
-.hero>.main{flex:0 0 auto;padding-bottom:22px}
-.cl{position:relative;z-index:1;width:100%;max-width:none;margin:0 auto;padding:21px 0 8px;background:rgba(255,255,255,.78)}
+.hero>.main{flex:0 0 auto;padding-bottom:14px}
+.cl{position:relative;z-index:1;width:100%;max-width:none;margin:0 auto;padding:15px 0 8px;background:rgba(255,255,255,.78)}
 .cl-cap{display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px/1.4 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 15px 13px}
 .cl-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .cl-track{display:flex;align-items:center;width:max-content;animation:marq 40s linear infinite}
@@ -128,14 +128,16 @@ background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 1
 @media(min-width:1180px){
   .hero>.main{padding-inline:clamp(20px,3vw,44px)}
   .hero>.main>.hero-tags:not(.hero-tags--mid){position:absolute;inset:0;--w1:250px}
-  .hero>.main>.hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(var(--home-heading-offset,100px) - 8px + 174px * var(--k,0))}
+  .hero>.main>.hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(var(--home-heading-offset,100px) - 24px + 156px * var(--k,0))}
   .hero>.main .hero-tag--l{left:clamp(25px,var(--x),7.5vw)}
   .hero>.main .hero-tag--r{right:clamp(25px,var(--x),7.5vw)}
-  .hero>.main .hero-tags--mid{width:min(100%,600px);min-height:92px;flex:0 0 92px;margin-top:24px}
-  .hero>.main .hero-tags--mid .hero-tag{top:calc(5px + 16px * var(--y))}
+  .hero>.main .hero-tags--mid{width:min(100%,600px);min-height:82px;flex:0 0 82px;margin-top:13px}
+  .hero>.main .hero-tags--mid .hero-tag{top:calc(3px + 12px * var(--y))}
   .hero>.main .hero-tag--m:first-child{left:14%}
   .hero>.main .hero-tag--m:nth-child(2){left:57%}
   .hero>.main .hero-tags--mid .hero-tag{--w1:218px}
+  .hero>.main .hero-tags--mid:has(.hero-tag:is(:hover,:focus-visible)){min-height:118px}
+  .hero>.main h1,.hero>.main .desc{position:relative;z-index:1}
 }
 @media(min-width:761px) and (max-width:1179px){.hero>.main>.hero-tags:not(.hero-tags--mid){margin-top:4px}.hero>.main{padding-bottom:20px}}
 @media(max-width:760px){.hero>.main{padding-bottom:18px}.cl{padding:17px 0 4px}.cl-cap{font-size:10px!important;margin-bottom:8px}.cl-logo-strip{width:1440px}}
