@@ -20,11 +20,11 @@ html#we-site body .we-catalogue .office-tile:not(.office-special) .office-arrow{
 @media(prefers-reduced-motion:reduce){.we-catalogue .office-arrow svg{transition:none;transform:none!important}}
 
 /* Brand red glass label, scoped to the all-solutions catalogue. */
-html#we-site body .we-catalogue .office-tile:not(.office-special) .office-glass{
+html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass{
   background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,0) 62%),#ED2024!important;
   border:1px solid rgba(255,255,255,.28)!important;
   box-shadow:0 6px 16px rgba(237,32,36,.15),inset 0 1px 0 rgba(255,255,255,.2)!important;
   color:#fff!important;
 }
-html#we-site body .we-catalogue .office-tile:not(.office-special) .office-glass strong,
-html#we-site body .we-catalogue .office-tile:not(.office-special) .office-glass>.office-arrow{color:#fff!important}
+html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass strong,
+html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass>.office-arrow{color:#fff!important}
