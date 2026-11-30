@@ -52,3 +52,27 @@ html#we-site body #find-fit .rz h3{margin-top:8px}
 
 /* Keep managed and enterprise cards stacked. */
 html#we-site body #why .home-solution-group--stacked .home-solution-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+
+/* Clientele: the embedded WebP is 1440 x 60. Never magnify its compressed
+   pixels; both copies must stay the same width for the seamless loop. */
+html#we-site body .hero .cl-marq{width:min(100%,1440px);margin-inline:auto}
+html#we-site body .hero .cl-logo-strip{width:1440px;height:60px;max-width:none;flex:0 0 1440px;mix-blend-mode:normal}
+html#we-site body .hero .cl-track{animation-duration:48s}
+@media(hover:hover){html#we-site body .hero .cl-marq:hover .cl-track{animation-play-state:paused}}
+@media(max-width:760px){
+  html#we-site body .hero .cl-marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  html#we-site body .hero .cl-marq{overflow-x:auto;overscroll-behavior-inline:contain;-webkit-mask-image:none;mask-image:none}
+  html#we-site body .hero .cl-track{animation:none}
+  html#we-site body .hero .cl-logo-strip[aria-hidden=true]{display:none}
+}
+/* Keep floating solution pills clear of the fixed header at page entry. */
+@media(min-width:1180px){
+  html#we-site body .hero>.main>.hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(max(112px,var(--home-heading-offset,100px) - 24px) + 156px * var(--k,0))}
+}
+/* Avoid splitting long product names unnecessarily on narrow handsets. */
+@media(max-width:360px){
+  html#we-site body #why .home-solution-group{padding:10px}
+  html#we-site body #why .home-solution-tile h3{gap:5px;padding:9px 7px}
+}
