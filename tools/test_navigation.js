@@ -620,6 +620,8 @@ async function checkHomeDiscovery(page,mobile){
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['United Kingdom','India']);
           assert.deepEqual(await mega.locator('.em-mega__item strong').allTextContents(),['Birmingham','Bangalore']);
+          assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
+          assert.deepEqual(await mega.locator('.em-mega__item').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/locations/#birmingham','/locations/#bangalore']);
           assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
         }
         await desktop.keyboard.press('Escape');
@@ -827,6 +829,42 @@ async function checkHomeDiscovery(page,mobile){
       if(width===1440){await one.click();await catalogue.waitForURL('**/managed-office/one-person-office/');}
       await catalogue.close();
     }
+
+    // Location directory: navigate from the shared header, test filters and card destinations.
+    for(const width of [1440,768,390]){
+      const locations=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+      await locations.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+      await locations.locator('.em-nav').waitFor();
+      if(width>1180){
+        await locations.locator('[data-mega="locations"]').click();
+        await locations.locator('#em-mega-locations .em-mega__all-products').click();
+      }else{
+        await locations.locator('.em-nav__toggle').click();
+        const menu=locations.locator('.em-nav__mobile-pages > .em-mega-mobile').first();
+        await menu.locator(':scope > summary').click();
+        await menu.locator('.em-mega__all-products').click();
+      }
+      await locations.waitForURL('**/locations/');
+      await locations.locator('#workspace-locations-directory').waitFor();
+      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.equal(await locations.locator('.we-location-grid img').count(),4);
+      assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
+      assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
+      assert.equal(await locations.locator('a.lk-c[href="/#enquire"]').count(),4);
+      const filter=locations.locator('#directoryLocation');
+      await filter.selectOption('uk');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
+      assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
+      await filter.selectOption('india');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),4);
+      await filter.selectOption('');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),5);
+      assert.equal(await locations.locator('#directoryCount').textContent(),'5 workspaces');
+      assert.ok(await locations.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'locations directory fits viewport');
+      await locations.screenshot({path:path.join(SHOTS,'locations-'+width+'.png'),fullPage:true});
+      await locations.close();
+    }
+    console.log('BROWSER NAVIGATION OK: All Locations directory and filters');
 
     // The category's One-Person Office card must open the page, not the enquiry form.
     const category = await browser.newPage({ viewport: { width: 1440, height: 900 } });
