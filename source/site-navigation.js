@@ -69,7 +69,7 @@
       }).join('');
     }
     function intro(menu){
-      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+arrow+'</a><p>'+menu.description+'</p></div>';
+      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p></div>';
     }
     function magnet(menu){
       var c=menu.offer;

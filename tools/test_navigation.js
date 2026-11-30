@@ -462,7 +462,11 @@ async function checkSharedForm(page,route,mobile){
         assert.ok(await mega.isVisible(),route+': '+label+' mega panel visible');
         assert.ok(await mega.locator('a').count()>=3,route+': populated links');
         assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
-        assert.equal(await mega.locator('.em-mega__intro svg').count(),1,'heading arrow only, no location artwork');
+        assert.equal(await mega.locator('.em-mega__intro svg').count(),0,'no heading arrow or artwork');
+        const titleStyle=await mega.locator('.em-mega__title').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
+        assert.equal(titleStyle.size,'36px','mega heading uses section heading size');
+        assert.equal(titleStyle.weight,'700','mega heading is bold');
+        assert.ok(titleStyle.family.includes('Bricolage Grotesque'),'mega heading uses brand face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         assert.equal(await mega.locator('.em-mega__ticket,.em-mega__perforation,.em-mega__note').count(),0,'single promotional card without inner wrapper, dashed line or note');
         assert.equal(await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).alignSelf),'start','lead magnet aligned to top');
