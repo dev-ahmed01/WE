@@ -694,6 +694,16 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await catalogue.locator('footer.we-universal-footer').count(),1);
       const styles=await catalogue.locator('.office-tile').first().evaluate(el=>({family:getComputedStyle(el).getPropertyValue('--we-card-family').trim(),glass:getComputedStyle(el.querySelector('.office-glass')).backdropFilter,overflow:document.documentElement.scrollWidth>innerWidth+2}));
       assert.equal(styles.family,'option-b');assert.ok(styles.glass.includes('blur('));assert.ok(!styles.overflow);
+      const layout=await catalogue.locator('.catalogue-category').first().evaluate(section=>{
+        const heading=section.querySelector('h2').getBoundingClientRect(),grid=section.querySelector('.catalogue-cards'),g=grid.getBoundingClientRect();
+        const cards=Array.from(grid.querySelectorAll('.office-tile'));
+        return {headingAbove:heading.bottom<=g.top,aligned:Math.abs(heading.left-g.left)<2,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,noOverlap:cards.every(card=>card.querySelector('img').getBoundingClientRect().bottom<=card.querySelector('.office-glass').getBoundingClientRect().top),descriptions:section.querySelectorAll('.office-glass small').length};
+      });
+      assert.ok(layout.headingAbove&&layout.aligned,'category heading is above the full-width photo grid');
+      assert.equal(layout.columns,width===1440?4:1);
+      assert.ok(layout.noOverlap,'glass text labels never overlap images');
+      assert.equal(layout.descriptions,0,'compact title-only cards');
+
       assert.equal(await catalogue.locator('.office-tile').filter({hasText:'One-Person Office'}).getAttribute('href'),'/managed-office/one-person-office/');
       await catalogue.screenshot({path:path.join(SHOTS,'solutions-catalogue-'+width+'.png'),fullPage:true});
       await catalogue.close();
