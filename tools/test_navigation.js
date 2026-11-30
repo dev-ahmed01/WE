@@ -494,7 +494,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await mega.isVisible(),route+': '+label+' mega panel visible');
         assert.ok(await mega.locator('a').count()>=3,route+': populated links');
         assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
-        assert.equal(await mega.locator('.em-mega__intro svg').count(),0,'no heading arrow or artwork');
+        assert.equal(await mega.locator('.em-mega__title svg').count(),0,'no heading arrow or artwork');
         const titleStyle=await mega.locator('.em-mega__title').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.equal(titleStyle.size,'21px','mega heading matches country heading size');
         assert.equal(titleStyle.weight,'600','mega heading matches country heading weight');
@@ -523,6 +523,17 @@ async function checkHomeDiscovery(page,mobile){
           assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Dedicated Desk','Coworking Access Plans','Day Pass']);
           await mega.locator('[data-solution-group="office-spaces"]').click();
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),8);
+        }
+        if(label==='audiences'){
+          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),['Business solutions','Real estate partnerships']);
+          assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category descriptions');
+          assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
+          await mega.locator('[data-solution-group="business-solutions"]').hover();
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Enterprise','Small to mid-size businesses','Individuals']);
+          await mega.locator('[data-solution-group="real-estate-partnerships"]').click();
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Landlords','Brokers']);
+          assert.equal(await desktop.locator('#em-mega-solutions .em-mega__category[aria-expanded=true]').count(),1,'independent solution selection');
+          await mega.locator('[data-solution-group="business-solutions"]').click();
         }
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['United Kingdom','India']);
@@ -652,7 +663,14 @@ async function checkHomeDiscovery(page,mobile){
       if (route === '/managed-office/south-bangalore/') {
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });
       }
-      const mobileMenu=mobile.locator('.em-mega-mobile').nth(1);
+      const audienceMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(2);
+      await audienceMenu.locator(':scope > summary').click();
+      const partnership=audienceMenu.locator('.em-mega-mobile-category').nth(1);
+      await partnership.locator(':scope > summary').click();
+      assert.deepEqual(await partnership.locator('.em-mega__item strong').allTextContents(),['Landlords','Brokers']);
+      assert.equal(await audienceMenu.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
+      await audienceMenu.locator(':scope > summary').click();
+      const mobileMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(1);
       await mobileMenu.locator(':scope > summary').click();
       await mobileMenu.locator('.em-mega-mobile-category').first().locator('summary').click();
       assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
