@@ -493,7 +493,11 @@ def home_photo_solutions(body):
     parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">Explore our <span class="red">workspace solutions.</span></h2><div class="home-solutions-groups">']
     arrow = '<span class="home-solution-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>'
     for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
-        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><h3 id="home-title-'+group_id+'">'+html.escape(group_title)+'</h3><div class="home-solution-tiles">')
+        if group_id == "additional-solutions":
+            product = products["Virtual Office"]
+            parts.append('<a class="home-solution-tile home-solution-standalone" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3><span>Virtual Office</span>'+arrow+'</h3></a>')
+            continue
+        parts.append('<section class="home-solution-group'+(' home-solution-group--stacked' if group_id == "managed-enterprise" else '')+'" aria-labelledby="home-title-'+group_id+'"><h3 id="home-title-'+group_id+'">'+html.escape(group_title)+'</h3><div class="home-solution-tiles">')
         for name in names:
             product = products[name]
             parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
