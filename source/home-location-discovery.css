@@ -1,0 +1,28 @@
+/* Home location discovery — photo-first cards, editorial split, manual rail. */
+html#we-site body #locations.lc{overflow:hidden;padding-inline:0!important}
+html#we-site body #locations.lc .lc-w{display:grid;grid-template-columns:minmax(230px, .88fr) minmax(0,2.35fr);align-items:center;gap:clamp(24px,4.5vw,72px);width:100%;max-width:none;margin:0;padding-left:max(28px,calc((100vw - 1324px)/2));padding-right:0}
+html#we-site body #locations.lc .lc-hd{text-align:left;max-width:340px;width:100%;margin:0;min-width:0}
+html#we-site body #locations.lc .lc-hd h2{margin:0;max-width:310px;text-wrap:balance;letter-spacing:-.04em}
+html#we-site body #locations.lc .lc-hd p{margin:14px 0 25px;max-width:300px;font:400 14px/1.65 Poppins,sans-serif!important;color:#645f5b}
+.lc-picker{position:relative;display:block;max-width:265px;margin-top:18px}
+.lc-picker>span{position:absolute;top:-8px;left:12px;background:#fff;padding:0 5px;color:#6c6560;font:500 11px/1.4 Poppins,sans-serif;z-index:1}
+.lc-picker select{width:100%;border:1px solid #ded9d5;border-radius:10px;padding:14px 36px 14px 15px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:#161616;font:500 14px/1.4 Poppins,sans-serif;cursor:pointer}
+.lc-picker select:focus-visible,.lc-controls button:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+.lc-rail{min-width:0;width:100%}
+html#we-site body #locations.lc .lc-tr{gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 14px 2px;margin:0;cursor:auto;align-items:stretch;scroll-padding-inline:2px 28px}
+html#we-site body #locations.lc .lk{flex:0 0 clamp(250px,25vw,350px);aspect-ratio:auto;display:flex;flex-direction:column;padding:8px;min-width:0;background:#fff;border:1px solid #eae5e1;box-shadow:0 8px 24px rgba(22,22,22,.06)!important}
+html#we-site body #locations.lc .lk::after{content:none;display:none}
+html#we-site body #locations.lc .lk>img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.47;object-fit:cover;border-radius:12px;z-index:0;transform:none}
+html#we-site body #locations.lc .lk-g{position:static;inset:auto;flex:1;display:flex;flex-direction:column;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:15px 10px 10px}
+html#we-site body #locations.lc .lk h3{margin:0;font:600 21px/1.25 'Bricolage Grotesque',sans-serif!important;letter-spacing:-.025em}
+html#we-site body #locations.lc .lk-a{margin:5px 0 19px;color:#666!important;font:400 14px/1.55 Poppins,sans-serif!important}
+html#we-site body #locations.lc .lk-c{width:max-content;max-width:100%;margin:auto 0 0;min-height:43px!important;padding:10px 14px!important;gap:10px;text-align:left;cursor:default;box-shadow:none!important}
+html#we-site body #locations.lc .lk-c i{width:17px;height:17px;background:none;border-radius:0}
+html#we-site body #locations.lc .lk-c svg{width:15px;height:15px;transform:none}
+.lc-controls{display:flex;gap:9px;margin:10px 0 0 2px}
+.lc-controls button{width:43px;height:43px;border-radius:50%;border:1px solid #ded9d5;background:#fff;display:grid;place-items:center;color:#161616;cursor:pointer;transition:background .2s,color .2s}
+.lc-controls button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lc-controls button:not(:disabled):hover{background:#161616;color:#fff}
+.lc-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:850px){html#we-site body #locations.lc .lc-w{grid-template-columns:minmax(0,1fr);gap:24px;padding-left:22px}html#we-site body #locations.lc .lc-hd{max-width:none;padding-right:22px}html#we-site body #locations.lc .lc-hd h2{max-width:100%}html#we-site body #locations.lc .lc-hd p{max-width:420px;margin-bottom:18px}html#we-site body #locations.lc .lk{flex-basis:clamp(255px,74vw,345px)}html#we-site body #locations.lc .lc-tr{padding-right:22px;scroll-padding-right:22px}.lc-controls{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){html#we-site body #locations.lc .lc-tr{scroll-behavior:auto}.lc-controls button{transition:none}}
