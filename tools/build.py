@@ -961,15 +961,47 @@ def main():
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
     catalogue_path = asset("css", "solutions", normalize_brand_red(catalogue_css))
-    parts = ['<div class="legal-intro"><h1>Workspace <span class="red">solutions.</span></h1><p>Find the right space for the way you work.</p></div>']
-    for group in SOLUTION_GROUPS:
-        parts.append('<section class="catalogue-category" id="'+html.escape(group["id"],quote=True)+'"><div><h2>'+html.escape(group["title"])+'</h2><p>'+html.escape(group["desc"])+'</p></div><div class="catalogue-cards">')
-        for product in group["products"]:
-            name = html.escape(product["name"])
-            img = html.escape(product["img"], quote=True)
-            href = html.escape(product["href"], quote=True)
-            parts.append('<a class="office-tile" href="'+href+'" aria-label="Explore '+html.escape(product["name"],quote=True)+'"><img src="'+img+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><strong>'+name+'</strong><span class="office-arrow" aria-hidden="true">'+chevron+'</span></span></a>')
-        parts.append('</div></section>')
+    parts = ['<div class="legal-intro"><h1>Workspace <span class="red">solutions.</span></h1><p>From a desk for the day to a fully managed office, find a space that fits your business.</p></div><div class="catalogue-groups">']
+    # Presentation-only grouping: keep the navigation inventory and product URLs unchanged.
+    products = {p["name"]: p for g in SOLUTION_GROUPS for p in g["products"]}
+    catalogue_groups = [
+        ("office-spaces", "Office spaces", "/managed-office/south-bangalore/#offices", ["One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office"]),
+        ("coworking-spaces", "Coworking", "/workspaces/?solution=Coworking#solutions", ["Dedicated Desk", "Day Pass", "Coworking Access Plans"]),
+        ("flexible-offices", "Flexible offices", "/managed-office/south-bangalore/#offices", ["Private Offices", "Day Office"]),
+        ("additional-solutions", "Virtual offices", "/workspaces/?solution=Additional&product=Virtual%20Office#solutions", ["Virtual Office"]),
+        ("meeting-events", "Meeting rooms & events", "/workspaces/?solution=Meeting%20Rooms#solutions", ["Meeting Rooms", "Training Rooms", "Event Space"]),
+        ("managed-enterprise", "Managed & enterprise offices", "/managed-office/south-bangalore/", ["Managed Offices", "Enterprise & GCC"]),
+    ]
+    # Small architectural line icons follow the existing brand's outlined icon language.
+    icon_shapes = {
+        "One-Person Office": '<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3Z"/>',
+        "Small Team Office": '<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
+        "Large Team Office": '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="m10 7-3 3m7-3 3 3m0 4-3 3m-4 0-3-3"/>',
+        "Full Floor Office": '<path d="M3 3h18v18H3ZM3 12h10V3m0 9h8m-8 0v9M7 12v9"/>',
+        "Dedicated Desk": '<rect x="4" y="3" width="12" height="9" rx="1"/><path d="M10 12v4m-4 0h8M2 17h20M4 17v5m16-5v5"/>',
+        "Day Pass": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 3 3 5-5"/>',
+        "Coworking Access Plans": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
+        "Private Offices": '<path d="M3 21h18M6 21V3h12v18M14 12h1"/>',
+        "Day Office": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m-9 3v4l3 2"/>',
+        "Virtual Office": '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-5-9 5-4 5 4v3H7Z"/>',
+        "Meeting Rooms": '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3h4m-4 18h4M3 10v4m18-4v4"/>',
+        "Training Rooms": '<rect x="3" y="3" width="18" height="11" rx="1"/><path d="M12 14v4m-4 3 4-3 4 3M7 7h10m-10 3h6"/>',
+        "Event Space": '<path d="m3 21 4-13 9 9-13 4ZM14 3v3m7 3-3 1m-1-6 2-2m-7 10 2-3"/>',
+        "Managed Offices": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
+        "Enterprise & GCC": '<path d="M3 21V7h8v14m2 0V3h8v18M6 11h2m-2 4h2m8-8h2m-2 4h2m-2 4h2M2 21h20"/>',
+    }
+    used = []
+    for group_id, group_title, group_href, names in catalogue_groups:
+        parts.append('<section class="catalogue-category" id="'+html.escape(group_id,quote=True)+'" aria-labelledby="title-'+group_id+'"><div class="catalogue-cards">')
+        for name in names:
+            product = products[name]
+            used.append(name)
+            icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[name]+'</svg>'
+            parts.append('<a class="catalogue-tile" href="'+html.escape(product["href"],quote=True)+'">'+icon+'<span>'+html.escape(name)+'</span></a>')
+        parts.append('</div><h2 id="title-'+group_id+'"><a class="catalogue-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2></section>')
+    if sorted(used) != sorted(products):
+        raise SystemExit("Catalogue groups must cover each existing product exactly once")
+    parts.append('</div>')
     catalogue_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(parts), label="solutions catalogue content")
     catalogue_body = rep(catalogue_body, 'class="legal-main"', 'id="workspace-solutions-catalogue" class="legal-main we-catalogue"', label="catalogue layout")
     catalogue_body = apply_shared_footer(catalogue_body, "legal")
