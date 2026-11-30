@@ -499,7 +499,7 @@ def home_photo_solutions(body):
         plus = '<svg class="home-solution-plus" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M3 24H45" stroke="#161616" stroke-width="5"/><path d="M24 3V45" stroke="#ED2024" stroke-width="5"/></svg>'
         parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span>'+plus+'</a></h3></section>')
     parts.append('</div><div class="home-solutions-all"><a class="btn-line" href="/solutions/">View all products</a></div></div></section>')
-    pattern = r'<section\\b(?=[^>]*\\bid="why")[^>]*>[\\s\\S]*?</section>'
+    pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
     if count != 1:
         raise SystemExit("Homepage solution section marker changed")
