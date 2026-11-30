@@ -49,3 +49,10 @@ html#we-site body #find-fit .rz-m{min-width:0;align-items:center;gap:18px}
 html#we-site body #find-fit .rz h3{margin-top:8px}
 @media(max-width:900px){html#we-site body #find-fit .lm-w{width:calc(100% - 36px)}html#we-site body #find-fit .mm{grid-template-columns:1fr}html#we-site body #find-fit .rz{border-left:0;border-top:1px solid #eae5e1}html#we-site body #find-fit .mq,html#we-site body #find-fit .rz{padding:22px}}
 @media(max-width:640px){html#we-site body #find-fit .mm{border-radius:25px}html#we-site body #find-fit .lm-l{margin-bottom:22px}html#we-site body #find-fit .mq,html#we-site body #find-fit .rz{padding:18px}html#we-site body #find-fit .seg.s4{grid-template-columns:repeat(2,minmax(0,1fr))}html#we-site body #find-fit .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}html#we-site body #find-fit .pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* One service needs no redundant category wrapper. Match the neighbouring
+   panel height with its photo, retaining the standard product label and CTA. */
+html#we-site body #why .home-solution-standalone{align-self:stretch;min-height:0;border-radius:var(--we-card-radius-large);box-shadow:var(--we-card-shadow)}
+html#we-site body #why .home-solution-standalone>img{min-height:165px;flex:1 1 0;height:0}
+html#we-site body #why .home-solution-group--stacked .home-solution-tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+@media(max-width:900px){html#we-site body #why .home-solution-standalone>img{flex:none;height:clamp(160px,36vw,260px)}}
