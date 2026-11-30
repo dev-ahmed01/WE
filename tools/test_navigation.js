@@ -724,6 +724,17 @@ async function checkHomeDiscovery(page,mobile){
         return [...hero.querySelectorAll('.hero-tag')].map(el=>{const r=el.getBoundingClientRect();return {label:el.querySelector('.hero-tag__label').textContent,clear:!overlap(r,heading)&&!overlap(r,desc),above:r.bottom<=clientele.top+2}});
       });
       assert.ok(positions.every(p=>p.clear&&p.above),'pills clear of hero text and clientele '+JSON.stringify(positions));
+      if(width>=1180){
+        const spacing=await laptop.locator('section.hero').evaluate(hero=>{
+          const desc=hero.querySelector('.desc').getBoundingClientRect();
+          const mid=hero.querySelector('.hero-tags--mid').getBoundingClientRect();
+          const main=hero.querySelector('.main');
+          return {gap:mid.top-desc.bottom,padding:parseFloat(getComputedStyle(main).paddingBottom),height:mid.height};
+        });
+        assert.ok(spacing.gap>=0&&spacing.gap<=20,'compact spacing below headline '+JSON.stringify(spacing));
+        assert.ok(spacing.height<=84&&spacing.padding<=15,'compact collapsed hero pills '+JSON.stringify(spacing));
+      }
+
 
       await laptop.locator('.hero-tag--l').first().focus();
       await laptop.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
