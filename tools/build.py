@@ -491,13 +491,13 @@ def home_photo_solutions(body):
     """Replace homepage benefit cards with the shared solution catalogue, using existing photos."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
     parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">Explore our <span class="red">workspace solutions.</span></h2><div class="home-solutions-groups">']
+    arrow = '<span class="home-solution-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>'
     for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
         parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">')
         for name in names:
             product = products[name]
-            parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3>'+html.escape(name)+'</h3></a>')
-        plus = '<svg class="home-solution-plus" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M3 24H45" stroke="#161616" stroke-width="5"/><path d="M24 3V45" stroke="#ED2024" stroke-width="5"/></svg>'
-        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span>'+plus+'</a></h3></section>')
+            parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
+        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span>'+arrow+'</a></h3></section>')
     parts.append('</div><div class="home-solutions-all"><a class="btn-line" href="/solutions/">View all products</a></div></div></section>')
     pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
