@@ -1,30 +1,23 @@
-/* Reuse the approved Managed Office photo-card family. Section headings sit
-   above a full-width grid; labels are in normal flow, never over the photos. */
-.we-catalogue .legal-intro{margin-bottom:45px}
-.we-catalogue .catalogue-category{display:block;padding:45px 0;border-top:1px solid var(--we-card-line);scroll-margin-top:var(--legal-anchor-offset)}
-.we-catalogue .catalogue-category>div:first-child{margin-bottom:26px}
-.we-catalogue .catalogue-category h2{margin:0 0 10px}
-.we-catalogue .catalogue-category p{margin:0;max-width:65ch}
-.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
-.we-catalogue .office-tile{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;isolation:isolate;overflow:hidden;text-decoration:none;color:var(--we-card-ink);background:var(--we-card-white,#fff);border:1px solid var(--we-card-line)}
-.we-catalogue .office-tile>img{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;flex:none;z-index:auto}
-.we-catalogue .office-glass{position:relative;inset:auto;display:flex;flex:1;justify-content:space-between;align-items:center;gap:10px;min-height:64px;margin:10px;padding:12px 14px;box-sizing:border-box}
-.we-catalogue .office-glass>strong{min-width:0;overflow-wrap:anywhere}
-html#we-site body .we-catalogue .office-tile:not(.office-special) .office-arrow{width:24px!important;height:24px!important;flex:0 0 24px;border-radius:0;background:none!important;color:#161616!important}
-.we-catalogue .office-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.we-catalogue .office-tile:hover .office-arrow svg{transform:translateX(3px)}
-.we-catalogue .office-tile:focus-visible{outline:2px solid var(--we-button-red);outline-offset:3px}
-@media(max-width:1100px){.we-catalogue .catalogue-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-@media(max-width:760px){.we-catalogue .legal-intro{margin-bottom:24px}.we-catalogue .catalogue-category{padding:30px 0}.we-catalogue .catalogue-category>div:first-child{margin-bottom:20px}.we-catalogue .catalogue-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.we-catalogue .office-glass{margin:8px;padding:10px}}
-@media(max-width:480px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}.we-catalogue .office-tile>img{aspect-ratio:1.4}}
-@media(prefers-reduced-motion:reduce){.we-catalogue .office-arrow svg{transition:none;transform:none!important}}
-
-/* Brand red glass label, scoped to the all-solutions catalogue. */
-html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass{
-  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,0) 62%),#ED2024!important;
-  border:1px solid rgba(255,255,255,.28)!important;
-  box-shadow:0 6px 16px rgba(237,32,36,.15),inset 0 1px 0 rgba(255,255,255,.2)!important;
-  color:#fff!important;
-}
-html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass strong,
-html#we-site body #workspace-solutions-catalogue .office-tile:not(.office-special) .office-glass>.office-arrow{color:#fff!important}
+/* Grouped solution directory: the existing WE glass surfaces, type scale and
+   outline icon treatment, in a two-column category matrix. */
+html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:45px}
+html#we-site body #workspace-solutions-catalogue .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
+.we-catalogue .catalogue-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+html#we-site body #workspace-solutions-catalogue .catalogue-category{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0;box-sizing:border-box;padding:20px;margin:0;scroll-margin-top:var(--legal-anchor-offset);border-radius:var(--we-card-radius-large);border:1px solid var(--we-card-line);background:linear-gradient(145deg,#fff 0%,#f9f6f2 100%);box-shadow:var(--we-card-shadow);isolation:isolate}
+.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;grid-auto-rows:minmax(118px,1fr)}
+.we-catalogue .catalogue-tile:last-child:nth-child(odd){grid-column:1/-1}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:28px;min-width:0;padding:18px;box-sizing:border-box;border-radius:var(--we-card-radius-inner);border:1px solid var(--we-card-glass-line);background:var(--we-card-glass);backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);box-shadow:0 3px 12px rgba(22,22,22,.045),inset 0 1px 0 #fff;color:var(--we-type-ink);text-decoration:none;font:500 var(--we-type-copy)/1.5 var(--we-type-body)!important;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.we-catalogue .catalogue-tile>svg{width:28px;height:28px;flex:none;color:var(--we-type-red);transition:color .2s}
+.we-catalogue .catalogue-tile>span{overflow-wrap:anywhere}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,#fff3df,#ffebba);border-color:rgba(255,185,0,.5);box-shadow:0 5px 15px rgba(22,22,22,.06)}
+html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:0 4px 4px;line-height:1.14;letter-spacing:-.04em}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--we-type-ink);font-family:var(--we-type-heading)!important;font-size:var(--we-type-section)!important;font-weight:700!important;line-height:1.14;letter-spacing:inherit}
+.we-catalogue .catalogue-group-link>span{min-width:0;overflow-wrap:anywhere}
+.we-catalogue .catalogue-group-link svg{width:26px;height:26px;flex:0 0 26px;color:var(--we-type-red);transition:transform .2s}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{color:var(--we-type-red)}
+.we-catalogue .catalogue-group-link:hover svg{transform:translate(2px,-2px)}
+.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid var(--we-type-red);outline-offset:3px}
+@media(max-width:900px){.we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:30px}html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:14px;gap:20px}.we-catalogue .catalogue-cards{gap:10px;grid-auto-rows:minmax(106px,1fr)}html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:13px;gap:20px}.we-catalogue .catalogue-tile>svg{width:25px;height:25px}}
+@media(max-width:350px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.we-catalogue :is(.catalogue-tile,.catalogue-group-link svg){transition:none;transform:none!important}}

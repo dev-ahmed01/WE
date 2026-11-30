@@ -743,31 +743,30 @@ async function checkHomeDiscovery(page,mobile){
       await laptop.close();
     }
 
-    // Dedicated product catalogue reuses shared navigation, photo/glass cards and footer.
-    for(const width of [1440,390]){
+    // Grouped directory: existing products, glass tiles, approved typography and links.
+    for(const width of [1440,768,390]){
       const catalogue=await browser.newPage({viewport:{width,height:900}});
       await catalogue.goto(BASE+'/solutions/',{waitUntil:'domcontentloaded'});
       await catalogue.locator('.em-nav').waitFor();
-      assert.equal(await catalogue.locator('.catalogue-category').count(),4);
-      assert.equal(await catalogue.locator('.office-tile').count(),15);
+      assert.equal(await catalogue.locator('.catalogue-category').count(),6);
+      assert.equal(await catalogue.locator('.catalogue-tile').count(),15);
+      assert.equal(await catalogue.locator('.catalogue-group-link').count(),6);
       assert.equal(await catalogue.locator('footer.we-universal-footer').count(),1);
-      const styles=await catalogue.locator('.office-tile').first().evaluate(el=>({family:getComputedStyle(el).getPropertyValue('--we-card-family').trim(),glass:getComputedStyle(el.querySelector('.office-glass')).backdropFilter,overflow:document.documentElement.scrollWidth>innerWidth+2}));
-      assert.equal(styles.family,'option-b');assert.ok(styles.glass.includes('blur('));assert.ok(!styles.overflow);
-      const layout=await catalogue.locator('.catalogue-category').first().evaluate(section=>{
-        const heading=section.querySelector('h2').getBoundingClientRect(),grid=section.querySelector('.catalogue-cards'),g=grid.getBoundingClientRect();
-        const cards=Array.from(grid.querySelectorAll('.office-tile'));
-        return {headingAbove:heading.bottom<=g.top,aligned:Math.abs(heading.left-g.left)<2,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,noOverlap:cards.every(card=>card.querySelector('img').getBoundingClientRect().bottom<=card.querySelector('.office-glass').getBoundingClientRect().top),descriptions:section.querySelectorAll('.office-glass small').length};
+      assert.equal(await catalogue.locator('.catalogue-tile img').count(),0,'no repetitive photo cards');
+      assert.equal(await catalogue.locator('.catalogue-tile svg').count(),15);
+      const layout=await catalogue.locator('.catalogue-groups').evaluate(grid=>{
+        const tiles=[...grid.querySelectorAll('.catalogue-tile')], title=grid.querySelector('.catalogue-group-link'), ts=getComputedStyle(title), tile=getComputedStyle(tiles[0]);
+        return {columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,glass:tile.backdropFilter,copySize:tile.fontSize,titleSize:ts.fontSize,titleWeight:ts.fontWeight,titleFamily:ts.fontFamily,overflow:document.documentElement.scrollWidth>innerWidth+2,labels:tiles.map(t=>t.textContent.trim()),allLinks:tiles.every(t=>t.getAttribute('href')?.startsWith('/')),headingsBelow:[...grid.querySelectorAll('.catalogue-category')].every(g=>g.querySelector('.catalogue-cards').getBoundingClientRect().bottom<=g.querySelector('h2').getBoundingClientRect().top)};
       });
-      assert.ok(layout.headingAbove&&layout.aligned,'category heading is above the full-width photo grid');
-      assert.equal(layout.columns,width===1440?4:1);
-      assert.ok(layout.noOverlap,'glass text labels never overlap images');
-      assert.equal(layout.descriptions,0,'compact title-only cards');
-      const colors=await catalogue.locator('.office-tile').evaluateAll(cards=>cards.map(card=>{const glass=card.querySelector('.office-glass');return [getComputedStyle(glass).backgroundColor,getComputedStyle(glass.querySelector('strong')).color,getComputedStyle(glass.querySelector('.office-arrow')).color]}));
-      assert.ok(colors.every(c=>c[0]==='rgb(237, 32, 36)'&&c[1]==='rgb(255, 255, 255)'&&c[2]==='rgb(255, 255, 255)'),'every catalogue label uses brand red and white text and chevron: '+JSON.stringify(colors));
-
-
-      assert.equal(await catalogue.locator('.office-tile').filter({hasText:'One-Person Office'}).getAttribute('href'),'/managed-office/one-person-office/');
+      assert.equal(layout.columns,width===1440?2:1);assert.ok(layout.glass.includes('blur('));assert.equal(layout.copySize,'14px');
+      assert.equal(layout.titleWeight,'700');assert.ok(layout.titleFamily.includes('Bricolage Grotesque'));
+      if(width===1440)assert.equal(layout.titleSize,'36px');
+      assert.ok(!layout.overflow&&layout.allLinks&&layout.headingsBelow);
+      assert.equal(new Set(layout.labels).size,15,'no duplicate products');
+      const one=catalogue.locator('.catalogue-tile').filter({hasText:'One-Person Office'});
+      assert.equal(await one.getAttribute('href'),'/managed-office/one-person-office/');
       await catalogue.screenshot({path:path.join(SHOTS,'solutions-catalogue-'+width+'.png'),fullPage:true});
+      if(width===1440){await one.click();await catalogue.waitForURL('**/managed-office/one-person-office/');}
       await catalogue.close();
     }
 
