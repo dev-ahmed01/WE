@@ -851,6 +851,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
       assert.equal(await locations.locator('a.lk-c[href="/#enquire"]').count(),4);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'),'all property cards have identical CTA labels');
+      const ctaWidths=await locations.locator('.we-location-grid .lk-c').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().width));
+      assert.ok(ctaWidths.every(w=>Math.abs(w-ctaWidths[0])<=1),'all property CTAs have matching widths');
       const filter=locations.locator('#directoryLocation');
       await filter.selectOption('uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
