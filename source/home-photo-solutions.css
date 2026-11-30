@@ -37,8 +37,8 @@ html#we-site body #find-fit .lm-l p{margin:12px 0 0;max-width:65ch;font:400 var(
 html#we-site body #find-fit .mm{--we-section-panel:lead-magnet;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:stretch;max-width:none;width:100%;margin:0;box-sizing:border-box;border:1px solid var(--we-glass-edge);border-radius:30px;background:var(--we-glass-surface);box-shadow:var(--we-glass-shadow);backdrop-filter:blur(var(--we-glass-strong-blur));overflow:hidden}
 html#we-site body #find-fit .mq{min-width:0;padding:30px}
 html#we-site body #find-fit .mq h3.t{margin:0 0 24px}
-html#we-site body #find-fit .qb{margin:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
-html#we-site body #find-fit .qb+.qb{margin-top:20px;padding-top:20px!important;border-top:1px solid #eae5e1!important}
+html#we-site body section#find-fit.lm .mm .qb{margin:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html#we-site body section#find-fit.lm .mm .qb+.qb{margin-top:20px;padding-top:20px!important;border-top:1px solid #eae5e1!important}
 html#we-site body #find-fit .ql h4{margin:0 0 12px;text-transform:none;color:#161616}
 html#we-site body #find-fit :is(.seg,.pr){gap:10px}
 html#we-site body #find-fit :is(.seg,.pr) button{--we-control-role:fit-choice;border-radius:10px!important;border:1px solid #ded9d5!important;background:#fff!important;color:#161616!important;box-shadow:none!important;min-height:46px!important;padding:10px 12px!important;font:600 13px/1.4 var(--we-type-body)!important;white-space:normal}
