@@ -516,6 +516,14 @@ async function checkHomeDiscovery(page,mobile){
         const panelStyle=await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).backgroundImage);
         assert.ok(panelStyle.includes('gradient')&&!panelStyle.includes('237, 32, 36')&&!panelStyle.includes('247, 176, 172'));
         assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),route==='/'?'#enquire':'#enquiry');
+        if(label==='solutions'){
+          assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
+          assert.equal(await mega.locator('.em-mega__category').count(),4);
+          await mega.locator('[data-solution-group="coworking-spaces"]').hover();
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Dedicated Desk','Coworking Access Plans','Day Pass']);
+          await mega.locator('[data-solution-group="office-spaces"]').click();
+          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),8);
+        }
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['United Kingdom','India']);
           assert.deepEqual(await mega.locator('.em-mega__item strong').allTextContents(),['Birmingham','Bangalore']);
@@ -645,9 +653,10 @@ async function checkHomeDiscovery(page,mobile){
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });
       }
       const mobileMenu=mobile.locator('.em-mega-mobile').nth(1);
-      await mobileMenu.locator('summary').click();
+      await mobileMenu.locator(':scope > summary').click();
+      await mobileMenu.locator('.em-mega-mobile-category').first().locator('summary').click();
       assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
-      const mobileFonts=await mobile.locator('.em-nav__mobile-link').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
+      const mobileFonts=await mobile.locator('.em-nav__mobile-link:not(.em-mega__all-products)').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
       assert.ok(mobileFonts.length>=10&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
       const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
       await mobileMenu.getByRole('link',{name:destination.includes('one-person-office')?'One-Person Office':'Managed Offices',exact:true}).click();
@@ -655,6 +664,21 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
       await mobile.close();
       console.log('BROWSER NAVIGATION OK: ' + route);
+    }
+
+    // Dedicated product catalogue reuses shared navigation, photo/glass cards and footer.
+    for(const width of [1440,390]){
+      const catalogue=await browser.newPage({viewport:{width,height:900}});
+      await catalogue.goto(BASE+'/solutions/',{waitUntil:'domcontentloaded'});
+      await catalogue.locator('.em-nav').waitFor();
+      assert.equal(await catalogue.locator('.catalogue-category').count(),4);
+      assert.equal(await catalogue.locator('.office-tile').count(),15);
+      assert.equal(await catalogue.locator('footer.we-universal-footer').count(),1);
+      const styles=await catalogue.locator('.office-tile').first().evaluate(el=>({family:getComputedStyle(el).getPropertyValue('--we-card-family').trim(),glass:getComputedStyle(el.querySelector('.office-glass')).backdropFilter,overflow:document.documentElement.scrollWidth>innerWidth+2}));
+      assert.equal(styles.family,'option-b');assert.ok(styles.glass.includes('blur('));assert.ok(!styles.overflow);
+      assert.equal(await catalogue.locator('.office-tile').filter({hasText:'One-Person Office'}).getAttribute('href'),'/managed-office/one-person-office/');
+      await catalogue.screenshot({path:path.join(SHOTS,'solutions-catalogue-'+width+'.png'),fullPage:true});
+      await catalogue.close();
     }
 
     // The category's One-Person Office card must open the page, not the enquiry form.
