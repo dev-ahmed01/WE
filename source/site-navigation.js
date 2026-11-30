@@ -33,15 +33,15 @@
     {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/workspaces/',groups:[
       {title:'United Kingdom',links:[['Birmingham','/workspaces/#enquiry']]},
       {title:'India',links:[['Bangalore','/workspaces/']]}],
-      offer:['Save up to','30%<span>OFF</span>','on your next workspace.','Selected plans · Subject to availability and terms.']},
+      offer:['Save up to','30%<span>OFF</span>','on your next workspace.']},
     {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/workspaces/#solutions',groups:[
       {title:'Office spaces',links:[['Managed Offices','/managed-office/south-bangalore/'],['Private Offices','/managed-office/south-bangalore/'],['One-Person Office','/managed-office/one-person-office/']]},
       {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions'],['Event Space','/workspaces/?solution=Additional#solutions'],['Day Pass','/workspaces/?solution=Additional#solutions'],['Virtual Office','/workspaces/?solution=Additional#solutions']]}],
-      offer:['Find your perfect fit','The right space.<br><em>Less overhead.</em>','Explore options that work for your budget.','']},
+      offer:['Find your perfect fit','The right space.<br><em>Less overhead.</em>','Explore options that work for your budget.']},
     {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/workspaces/#solutions',groups:[
       {title:'Individuals & small teams',links:[['Freelancers & professionals','/managed-office/one-person-office/'],['Startups & small businesses','/managed-office/south-bangalore/']]},
       {title:'Growing organisations',links:[['Growing teams','/managed-office/south-bangalore/'],['Established businesses','/workspaces/#solutions']]}],
-      offer:['Make room for growth','Your team.<br><em>Your space.</em>','Find a workspace that fits the way you work.','']}
+      offer:['Make room for growth','Your team.<br><em>Your space.</em>','Find a workspace that fits the way you work.']}
   ];
 
   function start() {
@@ -73,7 +73,7 @@
     }
     function magnet(menu){
       var c=menu.offer;
-      return '<div class="em-mega__magnet'+(menu.id==='locations'?'':' em-mega__magnet--alt')+'"><div class="em-mega__ticket"><div class="em-mega__offer-top">'+c[0]+tagIcon+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><div class="em-mega__perforation"></div><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div>'+(c[3]?'<p class="em-mega__note">'+c[3]+'</p>':'')+'</div>';
+      return '<div class="em-mega__magnet'+(menu.id==='locations'?'':' em-mega__magnet--alt')+'"><div class="em-mega__offer-top">'+c[0]+tagIcon+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){

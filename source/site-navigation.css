@@ -344,28 +344,20 @@ html#we-site body #we-global-nav .em-mega__item:last-child{border-bottom:0}
 html#we-site body #we-global-nav .em-mega__item strong{font:500 16px/1.45 Poppins,sans-serif}
 .em-mega__item svg{width:14px;height:14px;flex:none;color:#968f88}
 html#we-site body #we-global-nav .em-mega__item:hover{background:transparent;padding-left:5px}
-.em-mega__magnet{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:15px 16px 16px;margin-left:10px;min-height:250px;border:1px solid #ffffffcc;border-radius:23px;background:radial-gradient(ellipse at 0 0,#ffefb8 0,transparent 66%),radial-gradient(ellipse at 100% 95%,#ffdc86 0,transparent 63%),linear-gradient(142deg,#fffaf0,#fff1ce 58%,#ffe8ac);overflow:hidden;box-shadow:0 9px 25px #8b691c12,inset 0 1px 0 white}
-.em-mega__magnet::before{content:'';position:absolute;z-index:-1;right:-20px;top:6px;width:125px;height:125px;border:1px solid #ffffffa0;border-radius:24px;background:linear-gradient(140deg,#ffb90038,#ffffff28);transform:rotate(-24deg);filter:blur(2px)}
-.em-mega__magnet::after{content:'';position:absolute;z-index:-1;left:-35px;bottom:-55px;width:145px;height:145px;border:1px solid #fff;border-radius:50%;background:#ffb9003d;filter:blur(8px)}
-.em-mega__ticket{position:relative;border-radius:17px;border:1px solid #ffffffed;padding:19px 19px 15px;backdrop-filter:blur(14px) saturate(170%);background:linear-gradient(112deg,rgba(255,250,226,.91),rgba(255,221,120,.78) 60%,rgba(255,200,48,.72));box-shadow:0 10px 22px #8c561719,inset 0 1px 0 #fff;overflow:hidden}
-.em-mega__ticket::before{content:'';position:absolute;top:-80%;left:-35%;width:45%;height:240%;background:linear-gradient(90deg,transparent,#ffffff6b,transparent);transform:rotate(20deg);transition:left .65s;pointer-events:none}
-.em-mega__magnet:hover .em-mega__ticket::before{left:130%}
+.em-mega__magnet{position:relative;isolation:isolate;display:flex;flex-direction:column;align-self:start;justify-content:flex-start;min-width:0;margin:0 0 0 10px;padding:23px 24px 22px;border:1px solid rgba(255,255,255,.92);border-radius:23px;background:radial-gradient(ellipse at 10% 4%,rgba(255,255,255,.72),transparent 58%),radial-gradient(ellipse at 100% 100%,rgba(255,185,0,.45),transparent 66%),linear-gradient(128deg,#fff6d9 0%,#ffe298 49%,#ffce50 100%);backdrop-filter:blur(18px) saturate(145%);box-shadow:0 12px 28px rgba(143,104,21,.12),inset 0 1px 0 #fff;overflow:hidden}
+.em-mega__magnet::before{content:'';position:absolute;top:-80%;left:-50%;width:38%;height:240%;background:linear-gradient(90deg,transparent,#ffffff65,transparent);transform:rotate(20deg);transition:left .65s;pointer-events:none}
+.em-mega__magnet:hover::before{left:135%}
 .em-mega__offer-top{position:relative;display:flex;align-items:center;justify-content:space-between;font:600 14px/1.3 Poppins,sans-serif}
 .em-mega__offer-top svg{width:23px;height:23px;color:#ed2024;flex:none}
-.em-mega__discount{position:relative;font:800 clamp(42px,4.7vw,76px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.075em;margin:9px 0 4px;white-space:nowrap;color:#161616}
+.em-mega__discount{position:relative;font:800 clamp(42px,4.7vw,76px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.075em;margin:10px 0 9px;white-space:nowrap;color:#161616}
 .em-mega__discount span{font-size:.48em;letter-spacing:-.04em;margin-left:5px}
 html#we-site body #we-global-nav .em-mega__copy{position:relative;font:500 12px/1.5 Poppins,sans-serif;color:#4a3721;margin:0}
-.em-mega__perforation{position:relative;border-top:1.5px dashed #6c4e3b60;margin:16px -19px 13px}
-.em-mega__perforation::before,.em-mega__perforation::after{content:'';position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;background:#ffedc1}
-.em-mega__perforation::before{left:-7px}.em-mega__perforation::after{right:-7px}
-html#we-site body #we-global-nav .em-mega__talk{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:11px 13px;border-radius:10px;background:#161616;color:white;font:600 13px/1.4 Poppins,sans-serif;position:relative;width:100%;box-shadow:0 5px 13px #16161620;transition:background .2s}
+html#we-site body #we-global-nav .em-mega__talk{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:20px;padding:11px 13px;border-radius:10px;background:#161616;color:white;font:600 13px/1.4 Poppins,sans-serif;position:relative;width:100%;box-shadow:0 5px 13px #16161620;transition:background .2s}
 .em-mega__talk svg{width:17px;height:17px;flex:none}
 html#we-site body #we-global-nav .em-mega__talk:hover{background:#ed2024;color:white}
-html#we-site body #we-global-nav .em-mega__note{position:relative;margin:9px 2px 0;color:#68534a;font:400 10px/1.5 Poppins,sans-serif}
-.em-mega__magnet--alt .em-mega__ticket{background:linear-gradient(140deg,#ffffffdf,#fff3ce99)}
 .em-mega__magnet--alt .em-mega__discount{font-size:clamp(28px,2.8vw,42px);line-height:1.04;white-space:normal;letter-spacing:-.05em}
 .em-mega__magnet--alt .em-mega__discount em{font-style:normal;color:#ed2024}
 html#we-site body #we-global-nav .em-mega__magnet--alt .em-mega__talk{background:linear-gradient(125deg,#ffdc79,#ffb900);color:#161616}
-@media(max-width:1360px){html#we-site body #we-global-nav .em-mega{padding:26px}html#we-site body #we-global-nav .em-mega>.em-mega__group{padding:9px 16px}.em-mega__magnet{padding:12px;margin-left:6px}.em-mega__ticket{padding:15px}.em-mega__perforation{margin-inline:-15px}}
-@media(max-width:1180px){html#we-site body #we-global-nav .em-mega{display:none!important}.em-mega__magnet{margin:10px 0 0;min-height:0}.em-mega__discount{font-size:60px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__label{margin:8px 0 4px;font-size:18px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__item strong{font-size:14px}.em-mega__magnet--alt .em-mega__discount{font-size:34px}}
-@media(prefers-reduced-motion:reduce){html#we-site body #we-global-nav .em-mega{animation:none}.em-mega__ticket::before,.em-mega__title svg{transition:none}}
+@media(max-width:1360px){html#we-site body #we-global-nav .em-mega{padding:26px}html#we-site body #we-global-nav .em-mega>.em-mega__group{padding:9px 16px}.em-mega__magnet{padding:20px;margin-left:6px}}
+@media(max-width:1180px){html#we-site body #we-global-nav .em-mega{display:none!important}.em-mega__magnet{margin:8px 0 0;min-height:0;padding:20px}.em-mega__discount{font-size:60px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__label{margin:8px 0 4px;font-size:18px}html#we-site body #we-global-nav .em-mega-mobile__content .em-mega__item strong{font-size:14px}.em-mega__magnet--alt .em-mega__discount{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html#we-site body #we-global-nav .em-mega{animation:none}.em-mega__magnet::before,.em-mega__title svg{transition:none}}
