@@ -703,6 +703,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(layout.columns,width===1440?4:1);
       assert.ok(layout.noOverlap,'glass text labels never overlap images');
       assert.equal(layout.descriptions,0,'compact title-only cards');
+      const colors=await catalogue.locator('.office-tile').evaluateAll(cards=>cards.map(card=>{const glass=card.querySelector('.office-glass');return [getComputedStyle(glass).backgroundColor,getComputedStyle(glass.querySelector('strong')).color,getComputedStyle(glass.querySelector('.office-arrow')).color]}));
+      assert.ok(colors.every(c=>c[0]==='rgb(237, 32, 36)'&&c[1]==='rgb(255, 255, 255)'&&c[2]==='rgb(255, 255, 255)'),'every catalogue label uses brand red and white text and chevron');
+
 
       assert.equal(await catalogue.locator('.office-tile').filter({hasText:'One-Person Office'}).getAttribute('href'),'/managed-office/one-person-office/');
       await catalogue.screenshot({path:path.join(SHOTS,'solutions-catalogue-'+width+'.png'),fullPage:true});
