@@ -28,20 +28,16 @@
   var chevron = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
   var arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
   var rightChevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
-  var tagIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13 13 20a2 2 0 0 1-3 0L3 13V3h10l7 7a2 2 0 0 1 0 3Z"/><circle cx="8" cy="8" r="1.2"/></svg>';
   var menus = [
     {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/workspaces/',groups:[
       {title:'United Kingdom',links:[['Birmingham','/workspaces/#enquiry']]},
-      {title:'India',links:[['Bangalore','/workspaces/']]}],
-      offer:['Save up to','30%<span>OFF</span>','on your next workspace.']},
+      {title:'India',links:[['Bangalore','/workspaces/']]}]},
     {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/workspaces/#solutions',groups:[
       {title:'Office spaces',links:[['Managed Offices','/managed-office/south-bangalore/'],['Private Offices','/managed-office/south-bangalore/'],['One-Person Office','/managed-office/one-person-office/']]},
-      {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions'],['Event Space','/workspaces/?solution=Additional#solutions'],['Day Pass','/workspaces/?solution=Additional#solutions'],['Virtual Office','/workspaces/?solution=Additional#solutions']]}],
-      offer:['Find your perfect fit','The right space.<br><em>Less overhead.</em>','Explore options that work for your budget.']},
+      {title:'Flexible workspaces',links:[['Coworking','/workspaces/?solution=Coworking#solutions'],['Meeting Rooms','/workspaces/?solution=Meeting%20Rooms#solutions'],['Event Space','/workspaces/?solution=Additional#solutions'],['Day Pass','/workspaces/?solution=Additional#solutions'],['Virtual Office','/workspaces/?solution=Additional#solutions']]}]},
     {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/workspaces/#solutions',groups:[
       {title:'Individuals & small teams',links:[['Freelancers & professionals','/managed-office/one-person-office/'],['Startups & small businesses','/managed-office/south-bangalore/']]},
-      {title:'Growing organisations',links:[['Growing teams','/managed-office/south-bangalore/'],['Established businesses','/workspaces/#solutions']]}],
-      offer:['Make room for growth','Your team.<br><em>Your space.</em>','Find a workspace that fits the way you work.']}
+      {title:'Growing organisations',links:[['Growing teams','/managed-office/south-bangalore/'],['Established businesses','/workspaces/#solutions']]}]}
   ];
 
   function start() {
@@ -71,18 +67,18 @@
     function intro(menu){
       return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p></div>';
     }
-    function magnet(menu){
-      var c=menu.offer;
-      return '<div class="em-mega__magnet'+(menu.id==='locations'?'':' em-mega__magnet--alt')+'"><div class="em-mega__offer-top">'+c[0]+tagIcon+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div>';
+    function magnet(){
+      var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
+      return '<div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){
-        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden>'+intro(menu)+groups(menu,false)+magnet(menu)+'</div>';
+        return '<div class="em-mega" id="em-mega-'+menu.id+'" hidden>'+intro(menu)+groups(menu,false)+magnet()+'</div>';
       }).join('');
     }
     function mobileGroups(){
       return menus.map(function(menu){
-        return '<details class="em-mega-mobile"><summary>'+menu.label+chevron+'</summary><div class="em-mega-mobile__content">'+groups(menu,true)+magnet(menu)+'</div></details>';
+        return '<details class="em-mega-mobile"><summary>'+menu.label+chevron+'</summary><div class="em-mega-mobile__content">'+groups(menu,true)+magnet()+'</div></details>';
       }).join('');
     }
 
