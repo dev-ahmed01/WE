@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(process.argv[2] || 'public');
 const nav = fs.readFileSync(path.resolve('source/site-navigation.js'), 'utf8');
-const routes = ['/', '/workspaces/', '/managed-office/south-bangalore/', '/managed-office/one-person-office/'];
+const routes = ['/', '/workspaces/', '/solutions/', '/managed-office/south-bangalore/', '/managed-office/one-person-office/'];
 
 function matchOne(pattern, label) {
   const found = nav.match(pattern);
@@ -23,7 +23,8 @@ for (const route of routes) {
   if (!pages.some(p => p.path === route)) throw new Error(route + ': missing global navigation route');
   if (!/href="\/assets\/css\/site-navigation\.[a-f0-9]{10}\.css"/.test(html)) throw new Error(route + ': versioned navigation CSS missing');
   if (!/src="\/assets\/js\/site-navigation\.[a-f0-9]{10}\.js"/.test(html)) throw new Error(route + ': versioned navigation JS missing');
-  if (!html.includes('id="' + cfg.enquire.slice(1) + '"')) throw new Error(route + ': enquiry anchor missing');
+  const enquiryPage=cfg.enquire.startsWith('/')?fs.readFileSync(path.join(root,cfg.enquire.split('#')[0].slice(1),'index.html'),'utf8'):html;
+  if (!enquiryPage.includes('id="' + cfg.enquire.split('#')[1] + '"')) throw new Error(route + ': enquiry anchor missing');
   if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('config.enquire')) {
     throw new Error(route + ': Call now or Enquire now destination missing');
   }
