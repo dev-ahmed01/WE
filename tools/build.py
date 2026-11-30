@@ -968,7 +968,7 @@ def main():
             name = html.escape(product["name"])
             img = html.escape(product["img"], quote=True)
             href = html.escape(product["href"], quote=True)
-            parts.append('<a class="office-tile" href="'+href+'" aria-label="Explore '+html.escape(product["name"],quote=True)+'"><img src="'+img+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span><strong>'+name+'</strong><small>'+html.escape(product["desc"])+'</small></span><span class="office-arrow" aria-hidden="true">'+chevron+'</span></span></a>')
+            parts.append('<a class="office-tile" href="'+href+'" aria-label="Explore '+html.escape(product["name"],quote=True)+'"><img src="'+img+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><strong>'+name+'</strong><span class="office-arrow" aria-hidden="true">'+chevron+'</span></span></a>')
         parts.append('</div></section>')
     catalogue_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(parts), label="solutions catalogue content")
     catalogue_body = rep(catalogue_body, 'class="legal-main"', 'class="legal-main we-catalogue"', label="catalogue layout")
