@@ -30,6 +30,14 @@ BRAND_RED = "#ED2024"
 # robots.txt and retain noindex/nofollow metadata if the pages are accessed.
 ROBOTS_POLICY = "noindex, nofollow, noarchive, nosnippet, noimageindex"
 SOLUTION_GROUPS = json.loads((SRC / "solution-catalogue.json").read_text(encoding="utf-8"))
+CATALOGUE_GROUPS = [
+    ("office-spaces", "Office spaces", "/managed-office/south-bangalore/#offices", ["One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office"]),
+    ("coworking-spaces", "Coworking", "/workspaces/?solution=Coworking#solutions", ["Dedicated Desk", "Day Pass", "Coworking Access Plans"]),
+    ("flexible-offices", "Flexible offices", "/managed-office/south-bangalore/#offices", ["Private Offices", "Day Office"]),
+    ("additional-solutions", "Virtual offices", "/workspaces/?solution=Additional&product=Virtual%20Office#solutions", ["Virtual Office"]),
+    ("meeting-events", "Meeting rooms & events", "/workspaces/?solution=Meeting%20Rooms#solutions", ["Meeting Rooms", "Training Rooms", "Event Space"]),
+    ("managed-enterprise", "Managed & enterprise offices", "/managed-office/south-bangalore/", ["Managed Offices", "Enterprise & GCC"]),
+]
 NAV_SCRIPT = (SRC / "site-navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(SOLUTION_GROUPS, ensure_ascii=False))
 NAV_STYLE = (ROOT / "source/site-navigation.css").read_text(encoding="utf-8")
 
@@ -479,6 +487,24 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
               '<li><a href="/managed-office/south-bangalore/">Managed offices</a></li>'
               '<li><a href="/managed-office/one-person-office/">One Person Office</a></li>')
 
+def home_photo_solutions(body):
+    """Replace homepage benefit cards with the shared solution catalogue, using existing photos."""
+    products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
+    parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">Explore our <span class="red">workspace solutions.</span></h2><div class="home-solutions-groups">']
+    for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
+        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">')
+        for name in names:
+            product = products[name]
+            parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3>'+html.escape(name)+'</h3></a>')
+        plus = '<svg class="home-solution-plus" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M3 24H45" stroke="#161616" stroke-width="5"/><path d="M24 3V45" stroke="#ED2024" stroke-width="5"/></svg>'
+        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span>'+plus+'</a></h3></section>')
+    parts.append('</div><div class="home-solutions-all"><a class="btn-line" href="/solutions/">View all products</a></div></div></section>')
+    pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
+    body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
+    if count != 1:
+        raise SystemExit("Homepage solution section marker changed")
+    return body
+
 def patch_home(b):
     # The hero illustration ("the overhead, dismantling" / "steady & simple") now lives
     # directly in source/WE_Home_v28_Audited.html as the .ill-l/.ill-r composition, so it
@@ -876,6 +902,7 @@ def main():
         css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8")
+            css += "\n/* Homepage photographic solution groups */\n" + (SRC / "home-photo-solutions.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -922,6 +949,8 @@ def main():
         if page["key"] == "category":
             body = patch_managed_review(body)
         body = apply_site_polish(body, page["key"])
+        if page["key"] == "home":
+            body = home_photo_solutions(body)
         # Inline vector handset instead of a platform-dependent telephone glyph.
         phone_icon = '<svg class="we-phone-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.1a2 2 0 0 1-.6 2.1L8 10.2a16 16 0 0 0 5.8 5.8l1.3-1.2a2 2 0 0 1 2.1-.6l3.1.7a2 2 0 0 1 1.7 2Z"/></svg>'
         body, phone_count = re.subn(r'(?:☎(?:\ufe0f)?|&#9742;|&#x260e;)(?:\s|&nbsp;|&#160;)*Call now', lambda _: phone_icon+' <span>Call now</span>', body, flags=re.I)
@@ -964,14 +993,7 @@ def main():
     parts = ['<div class="legal-intro"><h1>Workspace <span class="red">solutions.</span></h1><p>From a desk for the day to a fully managed office, find a space that fits your business.</p></div><div class="catalogue-groups">']
     # Presentation-only grouping: keep the navigation inventory and product URLs unchanged.
     products = {p["name"]: p for g in SOLUTION_GROUPS for p in g["products"]}
-    catalogue_groups = [
-        ("office-spaces", "Office spaces", "/managed-office/south-bangalore/#offices", ["One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office"]),
-        ("coworking-spaces", "Coworking", "/workspaces/?solution=Coworking#solutions", ["Dedicated Desk", "Day Pass", "Coworking Access Plans"]),
-        ("flexible-offices", "Flexible offices", "/managed-office/south-bangalore/#offices", ["Private Offices", "Day Office"]),
-        ("additional-solutions", "Virtual offices", "/workspaces/?solution=Additional&product=Virtual%20Office#solutions", ["Virtual Office"]),
-        ("meeting-events", "Meeting rooms & events", "/workspaces/?solution=Meeting%20Rooms#solutions", ["Meeting Rooms", "Training Rooms", "Event Space"]),
-        ("managed-enterprise", "Managed & enterprise offices", "/managed-office/south-bangalore/", ["Managed Offices", "Enterprise & GCC"]),
-    ]
+
     # Small architectural line icons follow the existing brand's outlined icon language.
     icon_shapes = {
         "One-Person Office": '<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3Z"/>',
@@ -991,7 +1013,7 @@ def main():
         "Enterprise & GCC": '<path d="M3 21V7h8v14m2 0V3h8v18M6 11h2m-2 4h2m8-8h2m-2 4h2m-2 4h2M2 21h20"/>',
     }
     used = []
-    for group_id, group_title, group_href, names in catalogue_groups:
+    for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
         parts.append('<section class="catalogue-category" id="'+html.escape(group_id,quote=True)+'" aria-labelledby="title-'+group_id+'"><div class="catalogue-cards">')
         for name in names:
             product = products[name]

@@ -131,6 +131,13 @@ background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 1
   .hero>.main>.hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(var(--home-heading-offset,100px) - 24px + 156px * var(--k,0))}
   .hero>.main .hero-tag--l{left:clamp(25px,var(--x),7.5vw)}
   .hero>.main .hero-tag--r{right:clamp(25px,var(--x),7.5vw)}
+  /* Match right-side expansion: keep the collapsed trailing edge anchored
+     wherever the viewport permits, and never push a card off the left edge. */
+  .hero>.main .hero-tag--l{--tag-left:clamp(25px,var(--x),7.5vw);left:var(--tag-left);width:max-content}
+  .hero>.main .hero-tag--l .hero-tag__card{--tag-origin:right top;position:relative;left:0;transition:left .34s var(--tag-ease) .12s,width .34s var(--tag-ease) .12s,transform .42s var(--tag-ease),background-color .3s ease,box-shadow .4s ease}
+  .hero>.main .hero-tag--l:is(:hover,:focus-visible) .hero-tag__card{left:max(calc(16px - var(--tag-left)),calc(var(--w0,140px) - var(--w1)));transition-delay:0s}
+  .hero>.main .hero-tag--l:is(:hover,:focus-visible){width:var(--w1)}
+
   .hero>.main .hero-tags--mid{width:min(100%,600px);min-height:82px;flex:0 0 82px;margin-top:13px}
   .hero>.main .hero-tags--mid .hero-tag{top:calc(3px + 12px * var(--y))}
   .hero>.main .hero-tag--m:first-child{left:14%}
