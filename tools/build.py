@@ -493,12 +493,12 @@ def home_photo_solutions(body):
     parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">Explore our <span class="red">workspace solutions.</span></h2><div class="home-solutions-groups">']
     arrow = '<span class="home-solution-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>'
     for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
-        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">')
+        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><h3 id="home-title-'+group_id+'">'+html.escape(group_title)+'</h3><div class="home-solution-tiles">')
         for name in names:
             product = products[name]
             parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
-        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span>'+arrow+'</a></h3></section>')
-    parts.append('</div><div class="home-solutions-all"><a class="btn-line" href="/solutions/">View all products</a></div></div></section>')
+        parts.append('</div></section>')
+    parts.append('</div></div></section>')
     pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
     if count != 1:
@@ -951,6 +951,11 @@ def main():
         body = apply_site_polish(body, page["key"])
         if page["key"] == "home":
             body = home_photo_solutions(body)
+            # Remove decorative process pills; retain question and result DOM/handlers.
+            body, changed = re.subn(r'<ol class="pts">[\s\S]*?</ol>', '', body, count=1)
+            if changed != 1:
+                raise SystemExit("Find your fit process marker changed")
+            body = rep(body, '<span class="eb">Find your fit</span>', '', label="remove redundant fit eyebrow")
         # Inline vector handset instead of a platform-dependent telephone glyph.
         phone_icon = '<svg class="we-phone-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.1a2 2 0 0 1-.6 2.1L8 10.2a16 16 0 0 0 5.8 5.8l1.3-1.2a2 2 0 0 1 2.1-.6l3.1.7a2 2 0 0 1 1.7 2Z"/></svg>'
         body, phone_count = re.subn(r'(?:☎(?:\ufe0f)?|&#9742;|&#x260e;)(?:\s|&nbsp;|&#160;)*Call now', lambda _: phone_icon+' <span>Call now</span>', body, flags=re.I)
