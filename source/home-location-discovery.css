@@ -26,3 +26,9 @@ html#we-site body #locations.lc .lk-c svg{width:15px;height:15px;transform:none}
 .lc-controls button:disabled{opacity:.4;cursor:default}
 @media(max-width:850px){html#we-site body #locations.lc .lc-w{grid-template-columns:minmax(0,1fr);gap:24px;padding-left:22px}html#we-site body #locations.lc .lc-hd{max-width:none;padding-right:22px}html#we-site body #locations.lc .lc-hd h2{max-width:100%}html#we-site body #locations.lc .lc-hd p{max-width:420px;margin-bottom:18px}html#we-site body #locations.lc .lk{flex-basis:clamp(255px,74vw,345px)}html#we-site body #locations.lc .lc-tr{padding-right:22px;scroll-padding-right:22px}.lc-controls{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){html#we-site body #locations.lc .lc-tr{scroll-behavior:auto}.lc-controls button{transition:none}}
+
+/* Honest placeholder until the Birmingham property photography is supplied. */
+html#we-site body #locations.lc .lc-photo-placeholder{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;width:100%;aspect-ratio:1.47;padding:24px;border-radius:12px;box-sizing:border-box;background:linear-gradient(145deg,#fff9ed,#f2efea);color:#161616;overflow:hidden}
+html#we-site body #locations.lc .lc-photo-placeholder>span{font:500 12px/1.4 Poppins,sans-serif;color:#ED2024}
+html#we-site body #locations.lc .lc-photo-placeholder>strong{font:700 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+html#we-site body #locations.lc .lc-photo-placeholder>small{font:400 12px/1.4 Poppins,sans-serif;color:#645f5b}
