@@ -116,29 +116,33 @@ background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 1
 }
 @media(max-width:760px){.hero-tags{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-tag{animation:none}.hero-tag *{transition-duration:.01ms!important;transition-delay:0s!important}}
-/* clientele (marquee from option A) */
-.cl{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:clamp(22px,3.2vh,32px) clamp(16px,3vw,44px) clamp(32px,4.4vh,46px)}
-.cl::before{content:'';position:absolute;left:clamp(16px,3vw,44px);right:clamp(16px,3vw,44px);top:0;height:1px;background:var(--line)}
-.cl-cap{display:flex;align-items:center;justify-content:center;gap:10px;font:700 11.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
-.cl-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cl-track{display:flex;align-items:center;gap:clamp(30px,3.4vw,52px);width:max-content;animation:marq 30s linear infinite}
-@keyframes marq{to{transform:translateX(-50%)}}
-.cl-it{font:700 clamp(21px,2vw,28px)/1.2 var(--heading);letter-spacing:-.02em;color:rgba(22,22,22,.78);white-space:nowrap}
-.cl-it b{color:var(--red);font-weight:800}.cl-it em{font-style:normal;color:var(--yellow)}
-.cl-sep{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
-/* Homepage: continuous service panorama; lighter opacity optically matches the Managed Offices reference. */
-.home-panorama{position:relative;flex:0 0 auto;width:100%;margin:0 0 8px;pointer-events:none;overflow:hidden}
-.home-panorama__drawing{display:block;width:100%;height:auto;aspect-ratio:1280/180;opacity:.30!important;shape-rendering:geometricPrecision}
-.home-panorama__drawing>g{opacity:.90}
-.home-panorama__drawing>g,.home-panorama__drawing>g use{stroke-width:1.15px}
-.home-panorama__drawing>g [stroke-width="1.9"],.home-panorama__drawing>g [stroke-width="2"]{stroke-width:1.5px}
-.home-panorama__drawing :is(path,rect,circle,use){vector-effect:non-scaling-stroke}
-@media(max-width:760px){.home-panorama__drawing{height:100px;aspect-ratio:auto}.home-panorama{margin-bottom:6px}}
-@media(max-width:380px){.home-panorama__drawing{height:84px}}
-
-.cl-cap{font-size:13px!important}
+/* Compact photo-free hero with floating solution pills and a seamless logo rail. */
+.hero{min-height:0}
+.hero>.main{flex:0 0 auto;padding-bottom:22px}
+.cl{position:relative;z-index:1;width:100%;max-width:none;margin:0 auto;padding:21px 0 8px;background:rgba(255,255,255,.78)}
+.cl-cap{display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px/1.4 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 15px 13px}
+.cl-marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.cl-track{display:flex;align-items:center;width:max-content;animation:marq 40s linear infinite}
+.cl-logo-strip{display:block;width:clamp(1440px,200vw,2800px);height:auto;flex:none;mix-blend-mode:multiply}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(min-width:1180px){
+  .hero>.main{padding-inline:clamp(20px,3vw,44px)}
+  .hero>.main>.hero-tags:not(.hero-tags--mid){position:absolute;inset:0;--w1:218px}
+  .hero>.main>.hero-tags:not(.hero-tags--mid) .hero-tag{top:calc(var(--home-heading-offset,100px) - 8px + 174px * var(--k,0))}
+  .hero>.main .hero-tag--l{left:clamp(25px,var(--x),7.5vw)}
+  .hero>.main .hero-tag--r{right:clamp(25px,var(--x),7.5vw)}
+  .hero>.main .hero-tags--mid{width:min(100%,600px);min-height:92px;flex:0 0 92px;margin-top:24px}
+  .hero>.main .hero-tags--mid .hero-tag{top:calc(5px + 16px * var(--y))}
+  .hero>.main .hero-tag--m:first-child{left:14%}
+  .hero>.main .hero-tag--m:nth-child(2){left:57%}
+  .hero>.main .hero-tags--mid .hero-tag{--w1:218px}
+}
+@media(min-width:761px) and (max-width:1179px){.hero>.main>.hero-tags:not(.hero-tags--mid){margin-top:4px}.hero>.main{padding-bottom:20px}}
+@media(max-width:760px){.hero>.main{padding-bottom:18px}.cl{padding:17px 0 4px}.cl-cap{font-size:10px!important;margin-bottom:8px}.cl-logo-strip{width:1440px}}
+@media(prefers-reduced-motion:reduce){.cl-track{animation:none}}
+.cl-cap{font-size:11px!important}
 @media(prefers-reduced-motion:reduce){.strike::after{transform:scaleX(1) rotate(-2.2deg);animation:none}.cl-track{animation:none}}
-@media(max-width:560px){h1{font-size:clamp(40px,11.5vw,52px)}.cl-track{gap:22px}.cl{padding-top:14px;padding-bottom:20px}.cl-cap{margin-bottom:12px;letter-spacing:.12em;text-align:left;justify-content:flex-start}.cl-it{font-size:19px}}
+@media(max-width:560px){h1{font-size:clamp(40px,11.5vw,52px)}.cl{padding-top:14px;padding-bottom:12px}.cl-cap{margin-bottom:8px;letter-spacing:.12em;text-align:center;justify-content:center}}
 
 .feat{position:relative;padding:clamp(40px,5vw,72px) clamp(16px,3vw,44px) clamp(56px,7vw,104px);background:#fdf6f0}
 .feat-g{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px)}
@@ -451,6 +455,7 @@ section[id]{scroll-margin-top:96px}
 <h1><span class="wmask"><i style="--d:0.15s">Workspace,</i></span><br><span class="hero-accent"><span class="wmask"><i style="--d:0.26s">built</i></span> <span class="wmask"><i style="--d:0.33s">for</i></span> <span class="wmask"><i style="--d:0.40s">business.</i></span></span></h1>
 <p class="desc rv" style="--d:.7s">Coworking, private offices and meeting rooms &mdash; ready wherever your business takes you.</p>
 <div class="hero-tags hero-tags--mid" role="group" aria-label="More workspace solutions"><a class="hero-tag hero-tag--m hero-tag--a" href="/workspaces/?solution=Coworking&amp;product=Day%20Pass#solutions" style="--x:23%;--y:.34;--t:12s;--dl:-7s;--o:.36;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Day Pass</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional workspace for the day, whenever you need one.</span></span></span></span></a><a class="hero-tag hero-tag--m hero-tag--b" href="/workspaces/?solution=Coworking&amp;product=Dedicated%20Desk#solutions" style="--x:63%;--y:.82;--t:13s;--dl:-8s;--o:.36;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Dedicated Desk</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Your own regular desk in a shared workspace.</span></span></span></span></a></div>
+<div class="hero-tags" role="group" aria-label="Workspace solutions"><a class="hero-tag hero-tag--l hero-tag--a" href="/managed-office/south-bangalore/#offices" style="--x:2vw;--k:0;--t:9s;--dl:0s;--o:.44;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Private Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Dedicated, fully furnished offices for your team, ready to move in.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--b" href="/workspaces/?solution=Coworking&amp;product=Coworking%20Access%20Plans#solutions" style="--x:7.5vw;--k:.5;--t:11s;--dl:-3s;--o:.38;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Coworking Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible access to a shared, professionally run workspace.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--c" href="/workspaces/?solution=Additional&amp;product=Virtual%20Office#solutions" style="--x:3vw;--k:1;--t:10s;--dl:-5s;--o:.42;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Virtual Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional business address and presence, without a desk.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--b" href="/workspaces/?solution=Meeting%20Rooms&amp;product=Meeting%20Rooms#solutions" style="--x:3vw;--k:.06;--t:10s;--dl:-2s;--o:.40;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Meeting Rooms</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional setting for client meetings, reviews and calls.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--c" href="/managed-office/south-bangalore/" style="--x:8vw;--k:.52;--t:9s;--dl:-4s;--o:.44;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Managed Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Fully managed spaces for growing teams, with operations handled for you.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--a" href="/workspaces/?solution=Additional&amp;product=Event%20Space#solutions" style="--x:2.5vw;--k:.96;--t:11s;--dl:-6s;--o:.38;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Event Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible spaces for launches, trainings and professional gatherings.</span></span></span></span></a></div>
 </div>
 
 <script>
@@ -511,7 +516,7 @@ section[id]{scroll-margin-top:96px}
   else initHomeHeadingGap();
 })();
 </script>
-<div class="hero-tags" role="group" aria-label="Workspace solutions"><a class="hero-tag hero-tag--l hero-tag--a" href="/managed-office/south-bangalore/#offices" style="--x:2vw;--k:0;--t:9s;--dl:0s;--o:.44;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Private Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Dedicated, fully furnished offices for your team, ready to move in.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--b" href="/workspaces/?solution=Coworking&amp;product=Coworking%20Access%20Plans#solutions" style="--x:7.5vw;--k:.5;--t:11s;--dl:-3s;--o:.38;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Coworking Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible access to a shared, professionally run workspace.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--c" href="/workspaces/?solution=Additional&amp;product=Virtual%20Office#solutions" style="--x:3vw;--k:1;--t:10s;--dl:-5s;--o:.42;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Virtual Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional business address and presence, without a desk.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--b" href="/workspaces/?solution=Meeting%20Rooms&amp;product=Meeting%20Rooms#solutions" style="--x:3vw;--k:.06;--t:10s;--dl:-2s;--o:.40;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Meeting Rooms</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional setting for client meetings, reviews and calls.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--c" href="/managed-office/south-bangalore/" style="--x:8vw;--k:.52;--t:9s;--dl:-4s;--o:.44;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Managed Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Fully managed spaces for growing teams, with operations handled for you.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--a" href="/workspaces/?solution=Additional&amp;product=Event%20Space#solutions" style="--x:2.5vw;--k:.96;--t:11s;--dl:-6s;--o:.38;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Event Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible spaces for launches, trainings and professional gatherings.</span></span></span></span></a></div>
+
 <script>
 (function(){
   /* Record each solution tag's collapsed width so the hover card can animate between two real widths. */
@@ -526,80 +531,7 @@ section[id]{scroll-margin-top:96px}
   window.addEventListener('resize',function(){if(!document.querySelector('.hero-tag:is(:hover,:focus-visible)'))measure();},{passive:true});
 })();
 </script>
-<div class="home-panorama" aria-hidden="true">
-<svg class="home-panorama__drawing" viewBox="0 0 1280 180" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-  <defs>
-    <g id="hp-plant">
-      <path d="M24 178l4-26h18l4 26Z" fill="#ED2024" fill-opacity=".09"/><path d="M37 152V83M37 151Q5 140 3 130Q28 126 37 151ZM37 150Q63 127 83 130Q70 145 37 150ZM37 143Q10 123 8 101Q30 110 37 143ZM37 141Q65 117 74 103Q73 127 37 141ZM37 133Q17 110 23 82Q39 99 37 133ZM37 132Q57 105 58 88Q69 105 37 132ZM37 121Q29 97 39 78Q48 99 37 121Z"/>
-      <path d="M37 150L10 133M37 150L74 133M37 141L14 110M37 141L68 111M37 132L27 92M37 132L58 97"/>
-    </g>
-    <g id="hp-laptop"><path d="M0 0H23L27 20H-5Z" fill="#fff" fill-opacity=".28"/><path d="M-8 20H30V23H-8Z"/></g>
-    <g id="hp-stool"><path d="M-11 0H11M-7 0L-9 28M7 0L9 28M-9 19H9"/></g>
-    <g id="hp-pendant"><path d="M0 -48V0M-19 12Q0-12 19 12Z" fill="#FFB900" fill-opacity=".13"/><path d="M-14 13H14" stroke="#FFB900" stroke-width="1.8"/></g>
-    <g id="hp-clock"><circle r="16"/><path d="M0-11V0L9 5" stroke="#ED2024"/></g>
-    <g id="hp-envelope"><rect width="19" height="13" rx="1"/><path d="M0 1L9.5 7L19 1"/></g>
-    <g id="hp-chair"><rect x="-10" y="-27" width="21" height="18" rx="2"/><path d="M-9-9H10M-8-9V6M8-9V6"/></g>
-  </defs>
-  <g stroke="#191919" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-    <!-- A continuous workspace elevation: private office, coworking, meeting room, training, lounge and reception. -->
-    <path d="M0 178H1280" stroke-width="1.15"/>
-    <g opacity=".32"><path d="M213 9V178M428 9V178M640 9V178M853 9V178M1066 9V178"/></g>
-    <!-- Private office: independent plant, monitor, and wall clock with clear breathing room. -->
-    <use href="#hp-plant" transform="translate(5 29) scale(.83)"/>
-    <rect x="94" y="23" width="66" height="37" rx="1"/>
-    <path d="M103 35H151M103 43H143M103 51H131" opacity=".42"/>
-    <use href="#hp-clock" transform="translate(189 36) scale(.77)"/>
-    <path d="M87 120H195V125H87ZM92 125V178M190 125V178M99 133H131V166H99ZM99 149H131"/>
-    <path d="M109 138H121" stroke="#FFB900" stroke-width="1.5"/>
-    <rect x="100" y="80" width="55" height="30" rx="3"/><path d="M127 110V119M115 119H140"/>
-    <path d="M175 119V99L187 87M182 86L187 80L200 87L195 94Z" fill="#FFB900" fill-opacity=".10"/>
-    <path d="M145 131V148Q145 156 154 156H177M145 148H173Q179 148 179 155M163 156V174M153 174H174"/>
-    <circle cx="154" cy="176" r="2"/><circle cx="173" cy="176" r="2"/>
-        <!-- Coworking benches -->
-    <use href="#hp-pendant" x="282" y="57"/><use href="#hp-pendant" x="364" y="57"/>
-    <path d="M229 129H414V134H229ZM240 134L237 178M403 134L407 178"/>
-    <use href="#hp-laptop" x="250" y="105"/><use href="#hp-laptop" x="307" y="105"/><use href="#hp-laptop" x="365" y="105"/>
-    <path d="M309 115H324" stroke="#ED2024" stroke-width="2"/>
-    <use href="#hp-stool" x="269" y="150"/><use href="#hp-stool" x="325" y="150"/><use href="#hp-stool" x="382" y="150"/>
-    <!-- Glass meeting room -->
-    <path d="M439 178V34L451 22H615L627 34V178M439 34H627M451 22V178M615 22V178"/>
-    <path d="M469 47L495 73M469 58L485 74M584 95L597 82M568 111L597 82" opacity=".35"/>
-    <path d="M609 55V146" stroke="#ED2024" stroke-width="1.9"/>
-    <use href="#hp-pendant" x="533" y="69"/>
-    <path d="M486 136H580V141H486ZM533 141V175M519 178Q533 174 547 178"/>
-    <path d="M470 129Q475 129 475 134V153H500V157H475ZM478 157V178M496 157V178M597 129Q592 129 592 134V153H567V157H592ZM588 157V178M570 157V178"/>
-    <!-- Presentation and training -->
-    <path d="M668 15H826" opacity=".45"/>
-    <path d="M708 15V22M700 22H716L718 32H698ZM787 15V22M779 22H795L797 32H777Z" fill="#FFB900" fill-opacity=".12"/>
-    <rect x="668" y="43" width="127" height="67"/><rect x="675" y="50" width="113" height="53" opacity=".47"/><path d="M684 61H779M684 72H764M684 83H747" opacity=".48"/>
-    <path d="M684 95H724" stroke="#FFB900" stroke-width="1.9"/><path d="M731 110V117"/>
-    <use href="#hp-chair" x="668" y="172"/><use href="#hp-chair" x="701" y="172"/><use href="#hp-chair" x="734" y="172"/><use href="#hp-chair" x="767" y="172"/>
-    <path d="M791 129H838V134H791ZM796 134V178H833V134M811 129L804 116L796 112" />
-    <path d="M802 153H826" stroke="#ED2024" stroke-width="1.9"/>
-    <!-- Lounge and refreshments -->
-    <use href="#hp-clock" x="931" y="57"/>
-    <path d="M868 165V143Q868 128 884 128H979Q994 128 994 143V165M875 157H987V169H875ZM881 169V178M982 169V178M878 157V143Q878 134 887 134H929V157M935 157V134H976Q984 134 984 143V157"/>
-    <rect x="899" y="133" width="24" height="20" rx="3" fill="#ED2024" fill-opacity=".11"/>
-    <rect x="945" y="133" width="23" height="20" rx="3" fill="#FFB900" fill-opacity=".14"/>
-    <path d="M1006 147H1049V152H1006ZM1027 152V178M1018 178H1037"/>
-    <path d="M1020 137H1030V145H1020ZM1030 138H1034Q1038 141 1034 144H1030M1023 132Q1019 129 1023 124M1029 132Q1025 129 1029 124" opacity=".7"/>
-    <path d="M1062 178V68M1055 52H1069L1072 68H1052Z" fill="#FFB900" fill-opacity=".11"/>
-    <!-- Front desk and business address -->
-    <rect x="1095" y="21" width="110" height="67"/><path d="M1132 21V88M1168 21V88M1095 43H1205M1095 65H1205"/>
-    <use href="#hp-envelope" x="1104" y="26" fill="#ED2024" fill-opacity=".09"/><use href="#hp-envelope" x="1141" y="26"/><use href="#hp-envelope" x="1141" y="48" fill="#ED2024" fill-opacity=".07"/><use href="#hp-envelope" x="1177" y="48" fill="#FFB900" fill-opacity=".10"/><use href="#hp-envelope" x="1104" y="70"/><use href="#hp-envelope" x="1177" y="70"/>
-    <path d="M1082 119H1213V125H1082ZM1089 125V178M1207 125V178M1097 143H1198" />
-    <path d="M1098 149H1155" stroke="#ED2024" stroke-width="1.9"/>
-    <path d="M1110 119V117Q1110 110 1119 110Q1128 110 1128 117V119M1119 110V105" fill="#FFB900" fill-opacity=".11"/>
-    <path d="M1143 117H1160M1171 119V98H1195V117M1183 117V119"/>
-    <use href="#hp-plant" transform="translate(1280 0) scale(-1 1)"/>
-  </g>
-</svg>
-</div>
-
-<div class="cl rv" style="--d:.9s">
-<div class="cl-cap">Trusted by growing teams</div>
-<div class="cl-marq" aria-label="Clientele"><div class="cl-track"><span class="cl-it">Henry Harvin Education</span><span class="cl-sep"></span><span class="cl-it"><b>4.9<em>★</em></b> rated on Google</span><span class="cl-sep"></span><span class="cl-it">Upman Placements Pvt Ltd</span><span class="cl-sep"></span><span class="cl-it"><b>81+</b> businesses trust us</span><span class="cl-sep"></span><span class="cl-it"><b>2+</b> years of managed workspaces</span><span class="cl-sep"></span><span class="cl-it">Henry Harvin Education</span><span class="cl-sep"></span><span class="cl-it"><b>4.9<em>★</em></b> rated on Google</span><span class="cl-sep"></span><span class="cl-it">Upman Placements Pvt Ltd</span><span class="cl-sep"></span><span class="cl-it"><b>81+</b> businesses trust us</span><span class="cl-sep"></span><span class="cl-it"><b>2+</b> years of managed workspaces</span><span class="cl-sep"></span></div></div>
-</div>
+<div class="cl" aria-label="Clientele"><div class="cl-cap">Trusted by teams across our locations</div><div class="cl-marq"><div class="cl-track"><img class="cl-logo-strip" src="data:image/webp;base64,CLIENTELE_STRIP_BASE64" width="1440" height="60" alt="Asego, DocPulse, Semantic WebTech, Skaas, GPSTEK, Upman Placements, Ambition Foreign Education, Airborne Visa, Ultra Biochem India, Usha, Yellow Diamond and Ornate Solar" decoding="async"><img class="cl-logo-strip" src="data:image/webp;base64,CLIENTELE_STRIP_BASE64" width="1440" height="60" alt="" aria-hidden="true" decoding="async"></div></div></div>
 </section><section class="feat" id="why"><div class="feat-g"><article class="cd rv" style="--d:0.0s"><div class="cd-h"><h3>Move in,<br>switch on</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 3V27" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Step into a furnished, internet-ready office with nothing to buy, wire or assemble. Your team starts working on day one.</p></article><article class="cd rv" style="--d:0.1s"><div class="cd-h"><h3>Everything<br>handled for you</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 27H51" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Housekeeping, front desk and daily upkeep are looked after, so nobody on your team has to run the office.</p></article><article class="cd rv" style="--d:0.2s"><div class="cd-h"><h3>Focus on<br>the business</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M27 27V51" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Spend your hours on clients, product and hiring while the everyday office essentials quietly take care of themselves.</p></article><article class="cd rv" style="--d:0.3s"><div class="cd-h"><h3>Space that<br>grows with you</h3><svg class="pl" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3v48M3 27h48" stroke="#161616" stroke-width="3.4" stroke-linecap="butt"/><path d="M3 27H27" stroke="#FFB900" stroke-width="3.4"/></svg></div><p>Start with the seats you need today and revisit your workspace as your team and plans evolve.</p></article></div></section><section class="lm" id="find-fit"><div class="lm-w">
 <div class="lm-l rv"><span class="eb">Find your fit</span><h2>Find the space <em>that fits you.</em></h2><p>From your team's size to the finer details, tell us what matters and we'll point you to the right workspace.</p><ol class="pts"><li data-s="1" style="--i:0"><span>Share your needs</span></li><i class="ar" aria-hidden="true"><svg viewBox="0 0 40 12"><path class="b" d="M1 6h36M32 1.5L37.5 6 32 10.5" fill="none" stroke="#cbbfb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="f" d="M1 6h36M32 1.5L37.5 6 32 10.5" fill="none" stroke="#ED2024" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg></i><li data-s="2" style="--i:1"><span>Get your match</span></li><i class="ar" aria-hidden="true"><svg viewBox="0 0 40 12"><path class="b" d="M1 6h36M32 1.5L37.5 6 32 10.5" fill="none" stroke="#cbbfb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="f" d="M1 6h36M32 1.5L37.5 6 32 10.5" fill="none" stroke="#ED2024" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg></i><li data-s="3" style="--i:2"><span>Unlock your offer</span></li></ol></div>
 <div class="mm rv" style="--d:.1s"><div class="mq">
