@@ -333,7 +333,7 @@ html#we-site body :is(.we-form button[type=submit],.cz-cta,.we-lc__nbtn,.we-lb__
 html#we-site body :is(button,a):focus-visible{outline:2px solid var(--we-button-red);outline-offset:3px}
 @media(max-width:600px){
   html#we-site body .em-nav__cta{min-height:40px!important;padding:8px 12px!important}
-  html#we-site body .em-nav__toggle{width:40px!important;height:40px!important;min-height:40px!important}
+  html#we-site body .em-nav__toggle{width:44px!important;height:44px!important;min-height:44px!important}
   html#we-site body :is(.em-nav__mobile-call,.em-nav__mobile-cta){padding-inline:10px!important}
   html#we-site body :is(.consult-call,.lm-cta){padding-inline:14px!important;gap:8px!important;white-space:normal}
 }
