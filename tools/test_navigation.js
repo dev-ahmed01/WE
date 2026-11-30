@@ -393,11 +393,16 @@ async function checkSharedForm(page,route,mobile){
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
-  assert.equal(await rail.locator('.lk').count(),4,'existing property cards retained');
+  assert.equal(await rail.locator('.lk').count(),5,'four existing cards and Birmingham');
   assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
-  assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere']);
-  assert.deepEqual(await rail.locator('.lk-c').allTextContents(),Array(4).fill('Explore this workspace'));
-  assert.equal(await rail.locator('button.lk-c[aria-disabled="true"]').count(),4,'all detail CTAs are inactive');
+  assert.equal(await page.locator('#stories .tm-hd .bar').count(),0,'remove yellow testimonial marker');
+  assert.equal(await section.locator('.lc-hd p').innerText(),'Find the right space for you and your team, across Bengaluru and Birmingham.');
+  assert.deepEqual(await rail.locator('.lk-a').allTextContents(),['Jayanagar 3rd Block, Bengaluru','JP Nagar, Bengaluru','Bannerghatta Road, Bengaluru','Arekere, Bengaluru','Birmingham, United Kingdom']);
+  assert.equal(await rail.locator('#location-birmingham .lc-photo-placeholder').count(),1,'no invented property photography');
+
+  assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+  assert.deepEqual(await rail.locator('.lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
+  assert.equal(await rail.locator('button.lk-c[aria-disabled="true"]').count(),5,'all detail CTAs are inactive');
   assert.equal(await rail.locator('a.lk-c').count(),0,'no map or placeholder navigation');
   const layout=await section.evaluate(e=>{const h=e.querySelector('.lc-hd').getBoundingClientRect(),r=e.querySelector('.lc-rail').getBoundingClientRect(),card=e.querySelector('.lk'),pic=card.querySelector('img').getBoundingClientRect(),copy=card.querySelector('.lk-g').getBoundingClientRect();return {left:h.right<=r.left+1,above:h.bottom<=r.top+1,stack:pic.bottom<=copy.top+1,glass:getComputedStyle(card.querySelector('.lk-g')).backdropFilter}});
   assert.ok(mobile?layout.above:layout.left,'responsive split layout');
@@ -406,7 +411,7 @@ async function checkHomeDiscovery(page,mobile){
   await page.waitForFunction(()=>!document.getElementById('lcNext').disabled);
   await section.locator('#lcNext').click();
   await page.waitForFunction(()=>document.getElementById('lcTr').scrollLeft>20);
-  await section.locator('#lcLocation').selectOption('location-arekere');
+  await section.locator('#lcLocation').selectOption('location-birmingham');
   await page.waitForFunction(()=>document.getElementById('lcNext').disabled);
   await section.locator('#lcLocation').selectOption('');
   await page.waitForFunction(()=>document.getElementById('lcPrev').disabled);
