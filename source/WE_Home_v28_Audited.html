@@ -52,6 +52,46 @@ h1{margin:0;font:800 clamp(44px,6.1vw,96px)/1.03 var(--heading);letter-spacing:-
 transform:scaleX(0) rotate(-2.2deg);transform-origin:left center;animation:strike .7s cubic-bezier(.3,.9,.3,1) 1.25s forwards;box-shadow:0 2px 10px rgba(237,32,36,.35)}
 @keyframes strike{to{transform:scaleX(1) rotate(-2.2deg)}}
 .desc{margin:clamp(20px,3vh,30px) auto 0;font:400 clamp(15.5px,1.2vw,18px)/1.75 var(--body);color:var(--muted);max-width:620px}
+/* Hero: accent line and floating glass solution tags (decorative, desktop only). */
+.hero-accent{color:var(--red)}
+.hero .desc{text-wrap:balance}
+.hero-tags{position:absolute;inset:0;z-index:2;pointer-events:none;--tag-ease:cubic-bezier(.22,1,.36,1);--w1:250px}
+.hero-tags--mid{position:relative;inset:auto;flex:1 1 0;width:100%;min-height:0;container-type:size}
+.hero-tag{position:absolute;top:calc(118px + (50vh - 168px) * var(--k,0));z-index:1;pointer-events:auto;text-decoration:none;color:var(--ink);text-align:left;
+opacity:var(--o,.4);animation:var(--hero-tag-anim) var(--t,10s) ease-in-out var(--dl,0s) infinite;transition:opacity .35s ease}
+.hero-tag--l{left:var(--x)}
+.hero-tag--r{right:var(--x)}
+.hero-tag--m{left:var(--x);top:calc((100% - 36px) * var(--y))}
+.hero-tag--a{--hero-tag-anim:heroTagA}
+.hero-tag--b{--hero-tag-anim:heroTagB}
+.hero-tag--c{--hero-tag-anim:heroTagC}
+@keyframes heroTagA{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-10px)}}
+@keyframes heroTagB{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,-9px)}}
+@keyframes heroTagC{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,10px)}}
+.hero-tag__card{display:block;box-sizing:border-box;width:var(--w0,max-content);padding:11px 18px;border-radius:18px;
+background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.62);box-shadow:0 1px 0 rgba(22,22,22,.04),0 8px 22px rgba(92,52,32,.05);
+transform:rotate(var(--rot,0deg));transform-origin:var(--tag-origin,left top);
+transition:width .34s var(--tag-ease) .12s,transform .42s var(--tag-ease),background-color .3s ease,box-shadow .4s ease}
+.hero-tag--r .hero-tag__card{--tag-origin:right top}
+.hero-tag__label{display:block;white-space:nowrap;font:500 13px/1 var(--body);letter-spacing:.01em}
+.hero-tag__more{display:grid;grid-template-rows:0fr;contain:inline-size;transition:grid-template-rows .3s var(--tag-ease) 0s}
+.hero-tag__inner{overflow:hidden;min-height:0}
+.hero-tag__desc{display:block;width:calc(var(--w1) - 38px);padding-top:9px;font:400 13px/1.55 var(--body);color:var(--muted);white-space:normal;text-wrap:pretty;
+opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+/* Open: the same glass pill straightens, widens, then unfolds downward to reveal the description. */
+.hero-tag:is(:hover,:focus-visible){z-index:3;opacity:1;animation-play-state:paused}
+.hero-tag:is(:hover,:focus-visible) .hero-tag__card{width:var(--w1);transform:rotate(0deg);transition-delay:0s,0s,0s,0s;
+background-color:rgba(255,255,255,.46);box-shadow:0 1px 0 rgba(22,22,22,.04),0 12px 30px rgba(92,52,32,.08)}
+.hero-tag:is(:hover,:focus-visible) .hero-tag__label{font-weight:600}
+.hero-tag:is(:hover,:focus-visible) .hero-tag__more{grid-template-rows:1fr;transition:grid-template-rows .46s var(--tag-ease) .14s}
+.hero-tag:is(:hover,:focus-visible) .hero-tag__desc{opacity:1;transform:none;transition:opacity .32s ease .3s,transform .4s var(--tag-ease) .3s}
+.hero-tag:focus-visible{outline:none}
+.hero-tag:focus-visible .hero-tag__card{outline:2px solid var(--red);outline-offset:3px}
+.hero:has(.hero-tag:is(:hover,:focus-visible)) .hero-tag:not(:hover,:focus-visible){opacity:.16}
+@container (max-height:75px){.hero-tags--mid .hero-tag{display:none}}
+@media(max-width:1279px),(max-height:719px){.hero-tags{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-tag{animation:none}.hero-tag *{transition-duration:.01ms!important;transition-delay:0s!important}}
 /* clientele (marquee from option A) */
 .cl{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:clamp(22px,3.2vh,32px) clamp(16px,3vw,44px) clamp(32px,4.4vh,46px)}
 .cl::before{content:'';position:absolute;left:clamp(16px,3vw,44px);right:clamp(16px,3vw,44px);top:0;height:1px;background:var(--line)}
@@ -384,8 +424,9 @@ section[id]{scroll-margin-top:96px}
 
 
 <div class="main">
-<h1><span class="wmask"><i style="--d:0.15s">Your</i></span> <span class="wmask"><i style="--d:0.22s">office,</i></span><br><span class="wmask"><i style="--d:0.30s">minus</i></span> <span class="wmask"><i style="--d:0.37s">the</i></span> <span class="wmask"><i style="--d:.5s"><span class="strike">overhead.</span></i></span></h1>
-<p class="desc rv" style="--d:.7s">Walk into a fully managed workspace &mdash; furniture, internet, housekeeping and front desk handled &mdash; so your team only has to show up and build.</p>
+<h1><span class="wmask"><i style="--d:0.15s">Workspace,</i></span><br><span class="hero-accent"><span class="wmask"><i style="--d:0.26s">built</i></span> <span class="wmask"><i style="--d:0.33s">for</i></span> <span class="wmask"><i style="--d:0.40s">business.</i></span></span></h1>
+<p class="desc rv" style="--d:.7s">Coworking, private offices and meeting rooms &mdash; ready wherever your business takes you.</p>
+<div class="hero-tags hero-tags--mid" role="group" aria-label="More workspace solutions"><a class="hero-tag hero-tag--m hero-tag--a" href="/workspaces/?solution=Coworking&amp;product=Day%20Pass#solutions" style="--x:23%;--y:.34;--t:12s;--dl:-7s;--o:.36;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Day Pass</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional workspace for the day, whenever you need one.</span></span></span></span></a><a class="hero-tag hero-tag--m hero-tag--b" href="/workspaces/?solution=Coworking&amp;product=Dedicated%20Desk#solutions" style="--x:63%;--y:.82;--t:13s;--dl:-8s;--o:.36;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Dedicated Desk</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Your own regular desk in a shared workspace.</span></span></span></span></a></div>
 </div>
 
 <script>
@@ -444,6 +485,20 @@ section[id]{scroll-margin-top:96px}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHomeHeadingGap,{once:true});
   else initHomeHeadingGap();
+})();
+</script>
+<div class="hero-tags" role="group" aria-label="Workspace solutions"><a class="hero-tag hero-tag--l hero-tag--a" href="/managed-office/south-bangalore/#offices" style="--x:2vw;--k:0;--t:9s;--dl:0s;--o:.44;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Private Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Dedicated, fully furnished offices for your team, ready to move in.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--b" href="/workspaces/?solution=Coworking&amp;product=Coworking%20Access%20Plans#solutions" style="--x:7.5vw;--k:.5;--t:11s;--dl:-3s;--o:.38;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Coworking Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible access to a shared, professionally run workspace.</span></span></span></span></a><a class="hero-tag hero-tag--l hero-tag--c" href="/workspaces/?solution=Additional&amp;product=Virtual%20Office#solutions" style="--x:3vw;--k:1;--t:10s;--dl:-5s;--o:.42;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Virtual Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional business address and presence, without a desk.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--b" href="/workspaces/?solution=Meeting%20Rooms&amp;product=Meeting%20Rooms#solutions" style="--x:3vw;--k:.06;--t:10s;--dl:-2s;--o:.40;--rot:2deg"><span class="hero-tag__card"><span class="hero-tag__label">Meeting Rooms</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">A professional setting for client meetings, reviews and calls.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--c" href="/managed-office/south-bangalore/" style="--x:8vw;--k:.52;--t:9s;--dl:-4s;--o:.44;--rot:-1deg"><span class="hero-tag__card"><span class="hero-tag__label">Managed Office</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Fully managed spaces for growing teams, with operations handled for you.</span></span></span></span></a><a class="hero-tag hero-tag--r hero-tag--a" href="/workspaces/?solution=Additional&amp;product=Event%20Space#solutions" style="--x:2.5vw;--k:.96;--t:11s;--dl:-6s;--o:.38;--rot:-2deg"><span class="hero-tag__card"><span class="hero-tag__label">Event Space</span><span class="hero-tag__more"><span class="hero-tag__inner"><span class="hero-tag__desc">Flexible spaces for launches, trainings and professional gatherings.</span></span></span></span></a></div>
+<script>
+(function(){
+  /* Record each solution tag's collapsed width so the hover card can animate between two real widths. */
+  function measure(){
+    document.querySelectorAll('.hero-tag__card').forEach(function(card){
+      card.style.removeProperty('--w0');
+      card.style.setProperty('--w0',card.offsetWidth+'px');
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',measure,{once:true});else measure();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 })();
 </script>
 <div class="home-panorama" aria-hidden="true">
