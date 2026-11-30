@@ -486,6 +486,27 @@ def patch_home(b):
     b = rep(b, '<a href="#why">Solutions</a><a href="#locations">Locations</a><a href="#">Resources</a><a href="#">About Us</a>',
             '<a href="/workspaces/">Solutions</a><a href="#locations">Locations</a><a href="/workspaces/#faqs">Resources</a><a href="#why">About Us</a>',
             label="home nav")
+    # Location discovery: editorial introduction and compact photo-first cards.
+    start = b.index('<section class="lc" id="locations">')
+    end = b.index('</section>', start) + len('</section>')
+    locations = b[start:end]
+    locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
+    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">Bengaluru</option><option value="location-jayanagar">Jayanagar</option><option value="location-jp-nagar">JP Nagar</option><option value="location-bannerghatta-road">Bannerghatta Road</option><option value="location-arekere">Arekere</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
+    locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
+    def location_cta(match):
+        name = match.group(1)
+        return '<button type="button" class="lk-c" aria-disabled="true" aria-label="Explore this workspace: ' + name + ' (coming soon)"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button>'
+    locations, count = re.subn(r'<a class="lk-c"[^>]*aria-label="Get directions to ([^"]+)"[^>]*>[\s\S]*?</a>', location_cta, locations)
+    if count != 4:
+        raise SystemExit("Location CTA markers changed")
+    controls = '<div class="lc-controls"><button type="button" id="lcPrev" aria-label="Previous workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="lcNext" aria-label="Next workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>'
+    locations = rep(locations, '</article></div></div></section>', '</article></div>'+controls+'</div></div></section>', label="location carousel controls")
+    b = b[:start] + locations + b[end:]
+    old_rail = r"<script>\(function\(\)\{var t=document.getElementById\('lcTr'\),bar=document.getElementById\('lcBar'\);[\s\S]*?</script>"
+    rail = (SRC / "home-location-discovery.js").read_text(encoding="utf-8")
+    b, count = re.subn(old_rail, lambda _: '<script>'+rail+'</script>', b)
+    if count != 1:
+        raise SystemExit("Location carousel script marker changed")
     # lead handling
     b = rep(b, "var send=CONFIG.leadEndpoint?fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error('bad')}):new Promise(function(r){setTimeout(r,600)});",
             "var send=EmlenLead.submit(payload,{intro:'Hello Workspace by Emlen, I would like help finding a workspace.'});", label="home send")
@@ -837,6 +858,8 @@ def main():
             css += "\n/* Client-approved Managed Offices review */\n" + (SRC / "managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (SRC / "site-polish.css").read_text(encoding="utf-8")
         css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "quadrant-highlights.css").read_text(encoding="utf-8")
+        if page["key"] == "home":
+            css += "\n/* Homepage location discovery rail */\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
