@@ -971,7 +971,7 @@ def main():
             parts.append('<a class="office-tile" href="'+href+'" aria-label="Explore '+html.escape(product["name"],quote=True)+'"><img src="'+img+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><strong>'+name+'</strong><span class="office-arrow" aria-hidden="true">'+chevron+'</span></span></a>')
         parts.append('</div></section>')
     catalogue_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(parts), label="solutions catalogue content")
-    catalogue_body = rep(catalogue_body, 'class="legal-main"', 'class="legal-main we-catalogue"', label="catalogue layout")
+    catalogue_body = rep(catalogue_body, 'class="legal-main"', 'id="workspace-solutions-catalogue" class="legal-main we-catalogue"', label="catalogue layout")
     catalogue_body = apply_shared_footer(catalogue_body, "legal")
     catalogue_body = extract_scripts(catalogue_body, "solutions")
     catalogue_head = make_head(dict(key="solutions",url="/solutions/"), {"description":"Explore managed offices, private offices, coworking, meeting rooms and additional workspace solutions."}, catalogue_path, font_url, "Workspace Solutions | Workspace by Emlen")

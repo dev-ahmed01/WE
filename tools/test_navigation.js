@@ -390,6 +390,20 @@ async function checkSharedForm(page,route,mobile){
   assert.deepEqual(submit,{size:'13px',weight:'600',radius:'13px'},route+': common CTA typography');
 }
 
+async function checkHomeHero(page,mobile){
+  const hero=page.locator('section.hero').first();
+  assert.equal(await hero.locator('h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Workspace, built for business.');
+  assert.equal(await hero.locator('.hero-tag').count(),8);
+  assert.equal(await hero.locator('.hero-tag__plus,.hero-tag__cta').count(),0);
+  if(mobile){assert.equal(await hero.locator('.hero-tag:visible').count(),0);return;}
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await hero.locator('.hero-tag--l').first().focus();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
+  const card=await hero.locator('.hero-tag--l').first().evaluate(el=>({width:el.querySelector('.hero-tag__card').offsetWidth,glass:getComputedStyle(el.querySelector('.hero-tag__card')).backdropFilter}));
+  assert.equal(card.width,250);assert.ok(card.glass.includes('blur('));
+  await hero.locator('.hero-tag--l').first().evaluate(el=>el.blur());
+  await page.emulateMedia({reducedMotion:'no-preference'});
+}
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
@@ -444,7 +458,7 @@ async function checkHomeDiscovery(page,mobile){
       await checkSectionPanels(desktop,route,false);
       await checkFaqIndicators(desktop,route);
       await checkFinalConsistency(desktop,route,false);
-      if(route==='/')await checkHomeDiscovery(desktop,false);
+      if(route==='/'){await checkHomeHero(desktop,false);await checkHomeDiscovery(desktop,false);}
       const state = await desktop.evaluate(() => {
         const nav = document.querySelector('.em-nav');
         const box = nav.getBoundingClientRect();
@@ -652,7 +666,7 @@ async function checkHomeDiscovery(page,mobile){
       await checkSectionPanels(mobile,route,true);
       await checkFaqIndicators(mobile,route);
       await checkFinalConsistency(mobile,route,true);
-      if(route==='/')await checkHomeDiscovery(mobile,true);
+      if(route==='/'){await checkHomeHero(mobile,true);await checkHomeDiscovery(mobile,true);}
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
@@ -704,7 +718,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(layout.noOverlap,'glass text labels never overlap images');
       assert.equal(layout.descriptions,0,'compact title-only cards');
       const colors=await catalogue.locator('.office-tile').evaluateAll(cards=>cards.map(card=>{const glass=card.querySelector('.office-glass');return [getComputedStyle(glass).backgroundColor,getComputedStyle(glass.querySelector('strong')).color,getComputedStyle(glass.querySelector('.office-arrow')).color]}));
-      assert.ok(colors.every(c=>c[0]==='rgb(237, 32, 36)'&&c[1]==='rgb(255, 255, 255)'&&c[2]==='rgb(255, 255, 255)'),'every catalogue label uses brand red and white text and chevron');
+      assert.ok(colors.every(c=>c[0]==='rgb(237, 32, 36)'&&c[1]==='rgb(255, 255, 255)'&&c[2]==='rgb(255, 255, 255)'),'every catalogue label uses brand red and white text and chevron: '+JSON.stringify(colors));
 
 
       assert.equal(await catalogue.locator('.office-tile').filter({hasText:'One-Person Office'}).getAttribute('href'),'/managed-office/one-person-office/');
