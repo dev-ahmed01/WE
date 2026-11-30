@@ -578,12 +578,14 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
         assert.equal(await mega.locator('.em-mega__title svg').count(),0,'no heading arrow or artwork');
         const titleStyle=await mega.locator('.em-mega__title').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
-        assert.equal(titleStyle.size,'21px','mega heading matches country heading size');
+        assert.equal(titleStyle.size,'24px','mega heading matches approved 24px size');
         assert.equal(titleStyle.weight,'600','mega heading matches country heading weight');
         assert.ok(titleStyle.family.includes('Bricolage Grotesque'),'mega heading uses brand face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');
+        const groupSizes=await mega.locator('.em-mega__label').evaluateAll(els=>els.map(el=>getComputedStyle(el).fontSize));
+        assert.ok(groupSizes.every(size=>size==='24px'),'all mega menu category headings use 24px');
         assert.equal(await mega.locator('.em-mega__offer-top svg').count(),0,'no tag icon');
         assert.equal(await mega.locator('.em-mega__offer-top').innerText(),'Save up to');
         assert.match(await mega.locator('.em-mega__discount').innerText(),/30%\s*OFF/);
