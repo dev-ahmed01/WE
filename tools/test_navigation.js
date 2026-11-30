@@ -430,9 +430,11 @@ async function checkHomePhotoSolutions(page,mobile){
   assert.equal(await section.locator('.home-solution-group').count(),6);
   assert.equal(await section.locator('.home-solution-tile').count(),15);
   assert.equal(await section.locator('.home-solution-tile img').count(),15);
-  assert.equal(await section.locator('.home-solution-plus').count(),6);
+  assert.equal(await section.locator('.home-solution-plus').count(),0);
+  assert.equal(await section.locator('.home-solution-tile h3 .home-solution-arrow').count(),15);
+  assert.equal(await section.locator('.home-solution-group-link .home-solution-arrow').count(),6);
   assert.equal(await section.locator('.we-hl__card').count(),0);
-  const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,photoLabels:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.querySelector('img').getBoundingClientRect().bottom<=a.querySelector('h3').getBoundingClientRect().top+1),links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),icon:[...e.querySelectorAll('.home-solution-plus')].every(svg=>svg.querySelectorAll('path').length===2),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter}));
+  const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,photoLabels:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.querySelector('img').getBoundingClientRect().bottom<=a.querySelector('h3').getBoundingClientRect().top+1),links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),icon:[...e.querySelectorAll('.home-solution-arrow')].every(icon=>{const r=icon.getBoundingClientRect(),label=icon.previousElementSibling.getBoundingClientRect(),style=getComputedStyle(icon);return icon.querySelectorAll('svg path').length===1&&label.right<=r.left+1&&style.backgroundColor==='rgb(255, 255, 255)'&&style.color==='rgb(237, 32, 36)'}),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.photoLabels&&styles.links&&styles.icon&&styles.glass.includes('blur('));
   assert.equal(await section.locator('.home-solutions-all a').getAttribute('href'),'/solutions/');
 }
