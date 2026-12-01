@@ -411,6 +411,11 @@ async function checkHomeHero(page,mobile){
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
   assert.equal(await hero.locator('button.hero-amenity[aria-expanded=false]').count(),8);
+  // The ambient floating animation intentionally never settles. Use the real
+  // reduced-motion preference for deterministic pointer/keyboard interaction tests,
+  // after separately checking the normal marquee animation above.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>[...document.querySelectorAll('.hero-amenity')].every(el=>getComputedStyle(el).animationName==='none'));
   const tag=hero.locator('button.hero-amenity').first();
   if(mobile){
     await tag.tap();
@@ -429,6 +434,7 @@ async function checkHomeHero(page,mobile){
     assert.equal(await tag.getAttribute('aria-expanded'),'false');
     await tag.blur();
   }
+  await page.emulateMedia({reducedMotion:'no-preference'});
 
 
 }
