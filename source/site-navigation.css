@@ -297,7 +297,7 @@ html.em-site-navigation-ready { scroll-padding-top: 104px; }
 }
 
 /* Header-only typographic wordmark. Keep the original brand assets and reserved layout. */
-html#we-site body #we-global-nav .em-nav__wordmark{display:inline-flex;align-items:baseline;white-space:nowrap;position:relative;gap:.24em;font:500 14px/1.5 'Poppins',system-ui,sans-serif!important;letter-spacing:0;color:#161616}
+html#we-site body #we-global-nav .em-nav__wordmark{display:inline-flex;align-items:baseline;white-space:nowrap;position:relative;gap:.24em;font:500 16px/1.5 'Poppins',system-ui,sans-serif!important;letter-spacing:0;color:#161616}
 html#we-site body #we-global-nav .em-nav__wordmark-name{color:#ED2024}
 html#we-site body #we-global-nav .em-nav__tm{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:9px;height:9px;border:0.6px solid currentColor;border-radius:50%;font:500 4.5px/1 'Poppins',sans-serif;letter-spacing:-.2px;margin-left:-2px;margin-top:0;color:#161616}
 
