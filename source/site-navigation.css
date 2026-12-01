@@ -426,10 +426,10 @@ html#we-site body #we-global-nav .em-mega__magnets{
 }
 html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__magnet,.em-mega__thought){
   display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;min-width:0;
-  box-sizing:border-box;border-radius:14px;padding:13px 14px;align-self:start;justify-content:flex-start;gap:0;
+  box-sizing:border-box;border-radius:14px;padding:17px 14px;min-height:190px;align-self:start;justify-content:flex-start;gap:0;
 }
 html#we-site body #we-global-nav .em-mega__magnets .em-mega__discount{
-  font-size:clamp(32px,3.1vw,44px);margin:7px 0 5px
+  font-size:clamp(32px,3.1vw,44px);margin:10px 0 7px
 }
 html#we-site body #we-global-nav .em-mega__magnets .em-mega__thought{
   background:radial-gradient(ellipse at 4% 3%,rgba(255,255,255,.68),transparent 62%),linear-gradient(135deg,#fff1ef 0%,#ffd4d0 60%,#ffb7b0 100%);
@@ -437,7 +437,7 @@ html#we-site body #we-global-nav .em-mega__magnets .em-mega__thought{
   backdrop-filter:blur(18px) saturate(145%);
 }
 html#we-site body #we-global-nav .em-mega__thought-kicker{font:600 12px/1.3 Poppins,sans-serif;color:#161616}
-html#we-site body #we-global-nav .em-mega__thought-title{font:800 clamp(28px,2.5vw,37px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em;color:#161616;margin:7px 0 5px}
+html#we-site body #we-global-nav .em-mega__thought-title{font:800 clamp(28px,2.5vw,37px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em;color:#161616;margin:10px 0 7px}
 html#we-site body #we-global-nav .em-mega__thought-copy{font:500 12px/1.5 Poppins,sans-serif;color:#50322f;margin:0 0 8px}
 html#we-site body #we-global-nav .em-mega__magnets .em-mega__copy{margin-bottom:8px}
 html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__talk,.em-mega__thought-link){
@@ -452,3 +452,5 @@ html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__talk,.em-mega__
 @media(max-width:540px){
   html#we-site body #we-global-nav .em-mega__magnets{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
 }
+
+@media(max-width:540px){html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__magnet,.em-mega__thought){min-height:178px}}

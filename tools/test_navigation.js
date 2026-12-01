@@ -603,7 +603,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__thought-link').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(22, 22, 22)','both lead magnets use black CTA');
         assert.equal(await mega.locator('.em-mega__all-products').innerText(),label==='locations'?'Explore all locations':label==='solutions'?'Explore all products':'Explore solutions');
         assert.ok(await mega.locator('.em-mega__item svg path').evaluateAll(paths=>paths.every(p=>p.getAttribute('d')==='M4 12h15m-6-6 6 6-6 6')),'page links use a directional arrow');
-        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&a.height<220&&b.height<220&&Math.abs(a.height-b.height)<2&&Math.abs(a.width-b.width)<2}),'two equal-sized side-by-side cards');
+        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&a.height>=189&&b.height>=189&&a.height<220&&b.height<220&&Math.abs(a.height-b.height)<2&&Math.abs(a.width-b.width)<2}),'two equal-sized side-by-side cards');
 
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');
