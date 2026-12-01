@@ -38,7 +38,29 @@ CATALOGUE_GROUPS = [
     ("meeting-events", "Meeting rooms & events", "/workspaces/?solution=Meeting%20Rooms#solutions", ["Meeting Rooms", "Training Rooms", "Event Space"]),
     ("managed-enterprise", "Managed & enterprise offices", "/managed-office/south-bangalore/", ["Managed Offices", "Enterprise & GCC"]),
 ]
-NAV_SCRIPT = (SRC / "site-navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(SOLUTION_GROUPS, ensure_ascii=False))
+HOME_SOLUTION_GROUPS = [["managed-office","Managed Office Solutions",[["One person offices","One-Person Office"],["Small team offices","Small Team Office"],["Large team offices","Large Team Office"],["Access plans",None,"Coworking Access Plans"]]],["coworking","Coworking Solutions",[["Dedicated desk","Dedicated Desk"],["Meeting rooms","Meeting Rooms"],["Day coworking","Day Pass"],["Access plans","Coworking Access Plans"]]],["meeting-events","Meeting & Event Spaces",[["Meeting rooms","Meeting Rooms"],["Conference rooms",None,"Meeting Rooms"],["Interview rooms",None,"Meeting Rooms"],["Event spaces","Event Space"]]],["virtual-office","Virtual Office Solutions",[["Business address","Virtual Office"],["Company registration","Virtual Office"],["Call answering",None,"Virtual Office"],["VO pro plans",None,"Virtual Office"]]],["on-demand","On Demand Workspace Access",[["Day offices","Day Office"],["Day coworking","Day Pass"],["Hourly meetings",None,"Meeting Rooms"],["Part-time office",None,"Day Office"]]],["enterprise","Enterprises & GCC Solutions",[["Full floor offices","Full Floor Office"],["Entire building",None,"Enterprise & GCC"],["Specialist office",None,"Managed Offices"],["Emergency office",None,"Private Offices"]]]]
+
+def navigation_solution_groups():
+    """Keep the original six homepage categories; retain existing product pages in navigation."""
+    products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
+    # Existing dedicated destinations remain discoverable, without adding categories.
+    extras = {
+        "managed-office": ["Managed Offices", "Private Offices"],
+        "meeting-events": ["Training Rooms"],
+        "enterprise": ["Enterprise & GCC"],
+    }
+    labels = {"One-Person Office": "One-Person Office", "Dedicated Desk": "Dedicated Desk",
+              "Coworking Access Plans": "Access plans", "Day Pass": "Day coworking"}
+    groups = []
+    for group_id, title, entries in HOME_SOLUTION_GROUPS:
+        links = [{"name": name, "href": products[name]["href"]} for name in extras.get(group_id, [])]
+        for entry in entries:
+            name, key = entry[:2]
+            links.append({"name": labels.get(key, name), "href": products[key]["href"] if key else "/#enquire"})
+        groups.append({"id": group_id, "title": title, "products": links})
+    return groups
+
+NAV_SCRIPT = (SRC / "site-navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
 NAV_STYLE = (ROOT / "source/site-navigation.css").read_text(encoding="utf-8")
 
 PAGES = [
@@ -490,7 +512,7 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
 def home_photo_solutions(body):
     """Homepage-only category matrix matching the original Emlen offering."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
-    groups = [["managed-office","Managed Office Solutions",[["One person offices","One-Person Office"],["Small team offices","Small Team Office"],["Large team offices","Large Team Office"],["Access plans",None,"Coworking Access Plans"]]],["coworking","Coworking Solutions",[["Dedicated desk","Dedicated Desk"],["Meeting rooms","Meeting Rooms"],["Day coworking","Day Pass"],["Access plans","Coworking Access Plans"]]],["meeting-events","Meeting & Event Spaces",[["Meeting rooms","Meeting Rooms"],["Conference rooms",None,"Meeting Rooms"],["Interview rooms",None,"Meeting Rooms"],["Event spaces","Event Space"]]],["virtual-office","Virtual Office Solutions",[["Business address","Virtual Office"],["Company registration","Virtual Office"],["Call answering",None,"Virtual Office"],["VO pro plans",None,"Virtual Office"]]],["on-demand","On Demand Workspace Access",[["Day offices","Day Office"],["Day coworking","Day Pass"],["Hourly meetings",None,"Meeting Rooms"],["Part-time office",None,"Day Office"]]],["enterprise","Enterprises & GCC Solutions",[["Full floor offices","Full Floor Office"],["Entire building",None,"Enterprise & GCC"],["Specialist office",None,"Managed Offices"],["Emergency office",None,"Private Offices"]]]]
+    groups = HOME_SOLUTION_GROUPS
     icon_shapes = {
         "One-Person Office": '<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3Z"/>',
         "Small Team Office": '<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',

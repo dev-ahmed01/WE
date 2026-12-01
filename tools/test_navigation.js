@@ -42,7 +42,11 @@ async function checkPageBackground(page,route){
       assert.ok(colors.some(([r,g,b,a])=>r===255&&g===185&&b===0&&Math.abs(a-.065)<.006),route+': restrained yellow wash '+surface.image);
       assert.ok(colors.some(([r,g,b,a])=>r===237&&g===32&&b===36&&Math.abs(a-.055)<.006),route+': restrained red wash '+surface.image);
     }else{
-      assert.equal(surface.image,'none',route+': white section without competing gradient '+surface.element);
+      if(route==='/'&&surface.element.startsWith('SECTION#why.')){
+        assert.ok(surface.image.includes('gradient')&&surface.image.includes('237, 32, 36'), 'homepage solutions use the approved blush-red gradient');
+      }else{
+        assert.equal(surface.image,'none',route+': white section without competing gradient '+surface.element);
+      }
       if(surface.element.startsWith('SECTION'))assert.ok(['cards','lead-magnet','subsection'].includes(surface.role),route+': section family '+surface.element);
     }
   }
@@ -449,6 +453,8 @@ async function checkHomePhotoSolutions(page,mobile){
   for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),4);
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
+  assert.equal(await section.locator('.home-solution-tile:visible').count(),24,'all categories remain visible without filters or carousels');
+  assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
 }
 async function checkHomeFit(page,mobile){
   const fit=page.locator('#find-fit');
@@ -596,11 +602,15 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),route==='/'?'#enquire':'#enquiry');
         if(label==='solutions'){
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
-          assert.equal(await mega.locator('.em-mega__category').count(),4);
-          await mega.locator('[data-solution-group="coworking-spaces"]').hover();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Dedicated Desk','Coworking Access Plans','Day Pass']);
-          await mega.locator('[data-solution-group="office-spaces"]').click();
-          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),8);
+          assert.equal(await mega.locator('.em-mega__category').count(),6);
+          assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category subheadings');
+          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
+          await mega.locator('[data-solution-group="coworking"]').hover();
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Dedicated Desk','Meeting rooms','Day coworking','Access plans']);
+          await mega.locator('[data-solution-group="managed-office"]').click();
+          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),6);
+          assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
+          assert.ok(await mega.evaluate(e=>e.scrollHeight<=e.clientHeight+2),'compact menu does not require vertical scrolling');
         }
         if(label==='audiences'){
           assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),['Business solutions','Real estate partnerships']);

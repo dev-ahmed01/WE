@@ -382,3 +382,13 @@ html#we-site body #we-global-nav :is(.em-mega__title,.em-mega__label,.em-mega__c
   line-height:1.5!important;
   letter-spacing:0!important;
 }
+
+/* Compact solutions flyout: six category names, no supporting copy. */
+html#we-site body #we-global-nav #em-mega-solutions{padding:24px 30px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+html#we-site body #we-global-nav #em-mega-solutions>.em-mega__group{padding:3px 18px 3px;gap:3px}
+html#we-site body #we-global-nav #em-mega-solutions .em-mega__category{align-items:center;padding:10px 11px;min-height:39px;border-radius:10px}
+html#we-site body #we-global-nav #em-mega-solutions .em-mega__category svg{margin-top:0}
+html#we-site body #we-global-nav #em-mega-solutions .em-mega__item{padding:10px 0;min-height:39px;box-sizing:border-box}
+html#we-site body #we-global-nav #em-mega-solutions .em-mega__item:hover{padding-left:5px}
+html#we-site body #we-global-nav #em-mega-solutions .em-mega__intro{padding-top:4px}
+@media(max-width:1360px){html#we-site body #we-global-nav #em-mega-solutions{padding:20px 24px}html#we-site body #we-global-nav #em-mega-solutions>.em-mega__group{padding-inline:12px}}

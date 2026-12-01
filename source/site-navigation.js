@@ -74,7 +74,7 @@
         var catalogue=menu.groups, cta=menu.id==='solutions'?'View all products':'Explore solutions';
         if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/solutions/">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="Workspace categories">'+catalogue.map(function(g,i){
-          return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+(g.desc?'<small>'+g.desc+'</small>':'')+'</span>'+rightChevron+'</button>';
+          return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+'</span>'+rightChevron+'</button>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
       return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">View all locations</a>':'')+menu.groups.map(function(group){
