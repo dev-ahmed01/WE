@@ -407,9 +407,29 @@ async function checkHomeHero(page,mobile){
 
   assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
   assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
-  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printing & scanning","Meeting facilities","High-speed Wi-Fi","Power backup","Air conditioning","Reception","Tea & coffee","Parking space"]);
+  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air-conditioned offices","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
+  assert.equal(await hero.locator('button.hero-amenity[aria-expanded=false]').count(),8);
+  const tag=hero.locator('button.hero-amenity').first();
+  if(mobile){
+    await tag.tap();
+  }else{
+    await tag.hover();
+  }
+  await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true'&&getComputedStyle(el.querySelector('.hero-tag__desc')).opacity==='1',await tag.elementHandle());
+  assert.ok(await tag.locator('.hero-tag__desc').isVisible(),'amenity detail unfolds');
+  if(mobile){await tag.tap();}else{await page.mouse.move(0,0);}
+  await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='false',await tag.elementHandle());
+  if(!mobile){
+    await page.keyboard.press('Tab');
+    await tag.focus();
+    await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await tag.elementHandle());
+    await page.keyboard.press('Escape');
+    assert.equal(await tag.getAttribute('aria-expanded'),'false');
+    await tag.blur();
+  }
+
 
 }
 async function checkHomePhotoSolutions(page,mobile){
@@ -548,9 +568,9 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await mega.locator('.em-mega__intro').isVisible(), 'four-column introduction visible');
         assert.equal(await mega.locator('.em-mega__title svg').count(),0,'no heading arrow or artwork');
         const titleStyle=await mega.locator('.em-mega__title').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
-        assert.equal(titleStyle.size,'21px','mega heading matches country heading size');
-        assert.equal(titleStyle.weight,'600','mega heading matches country heading weight');
-        assert.ok(titleStyle.family.includes('Bricolage Grotesque'),'mega heading uses brand face');
+        assert.equal(titleStyle.size,'14px','mega heading matches navbar size');
+        assert.equal(titleStyle.weight,'500','mega heading matches navbar weight');
+        assert.ok(titleStyle.family.includes('Poppins'),'mega heading uses navbar face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');

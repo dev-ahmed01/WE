@@ -373,3 +373,12 @@ html#we-site body #we-global-nav .em-mega__products[hidden]{display:none!importa
 html#we-site body #we-global-nav .em-mega__products{display:flex;flex-direction:column}
 html#we-site body #we-global-nav .em-mega-mobile-category summary{font-weight:600}
 html#we-site body #we-global-nav .em-mega-mobile__content>.em-mega__all-products{width:max-content;max-width:100%}
+
+/* Mega-menu labels use the exact navbar typography, not oversized headings. */
+html#we-site body #we-global-nav :is(.em-mega__title,.em-mega__label,.em-mega__category .em-mega__label,.em-mega__item strong,.em-mega-mobile__content .em-mega__label,.em-mega-mobile__content .em-mega__item strong,.em-mega-mobile-category summary){
+  font-family:var(--we-type-body,Poppins,sans-serif)!important;
+  font-size:var(--we-type-nav,14px)!important;
+  font-weight:500!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+}
