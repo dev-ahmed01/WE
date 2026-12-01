@@ -584,11 +584,13 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(titleStyle.family.includes('Poppins'),'mega heading uses navbar face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         assert.equal(await mega.locator('.em-mega__thought').count(),1,'second lead magnet');
-        assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Workspace insights');
+        assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Not sure where to start?');
         assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/#find-fit');
+        assert.equal(await mega.locator('.em-mega__thought-title').innerText(),'Find your fit.');
+        assert.equal(await mega.locator('.em-mega__thought-link').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(22, 22, 22)','both lead magnets use black CTA');
         assert.equal(await mega.locator('.em-mega__all-products').innerText(),label==='locations'?'Explore all locations':label==='solutions'?'Explore all products':'Explore solutions');
         assert.ok(await mega.locator('.em-mega__item svg path').evaluateAll(paths=>paths.every(p=>p.getAttribute('d')==='M4 12h15m-6-6 6 6-6 6')),'page links use a directional arrow');
-        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.bottom<=b.top+1&&a.height<200&&b.height<200&&Math.abs(a.height-b.height)<2&&Math.abs(a.width-b.width)<2}),'two compact vertically stacked cards');
+        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&a.height<220&&b.height<220&&Math.abs(a.height-b.height)<2&&Math.abs(a.width-b.width)<2}),'two equal-sized side-by-side cards');
 
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');

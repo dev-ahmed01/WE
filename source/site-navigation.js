@@ -88,7 +88,7 @@
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and advice"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Workspace insights</span><strong class="em-mega__thought-title">Is your workspace working for you?</strong><a class="em-mega__thought-link" href="/#find-fit">Find your fit '+arrow+'</a></div></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and advice"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Not sure where to start?</span><strong class="em-mega__thought-title">Find your fit.</strong><p class="em-mega__thought-copy">A workspace built around you.</p><a class="em-mega__thought-link" href="/#find-fit">Explore your options '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){
