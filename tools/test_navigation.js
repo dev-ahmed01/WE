@@ -819,8 +819,8 @@ async function checkHomeDiscovery(page,mobile){
         return {columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,glass:tile.backdropFilter,copySize:tile.fontSize,titleSize:ts.fontSize,titleWeight:ts.fontWeight,titleFamily:ts.fontFamily,overflow:document.documentElement.scrollWidth>innerWidth+2,labels:tiles.map(t=>t.textContent.trim()),allLinks:tiles.every(t=>t.getAttribute('href')?.startsWith('/')),headingsBelow:[...grid.querySelectorAll('.catalogue-category')].every(g=>g.querySelector('.catalogue-cards').getBoundingClientRect().bottom<=g.querySelector('h2').getBoundingClientRect().top)};
       });
       assert.equal(layout.columns,width===1440?2:1);assert.ok(layout.glass.includes('blur('));assert.equal(layout.copySize,'14px');
-      assert.equal(layout.titleWeight,'700');assert.ok(layout.titleFamily.includes('Bricolage Grotesque'));
-      if(width===1440)assert.equal(layout.titleSize,'36px');
+      assert.equal(layout.titleWeight,'600');assert.ok(layout.titleFamily.includes('Bricolage Grotesque'));
+      assert.equal(layout.titleSize,'21px','category heading matches homepage category scale');
       assert.ok(!layout.overflow&&layout.allLinks&&layout.headingsBelow);
       assert.equal(new Set(layout.labels).size,15,'no duplicate products');
       const one=catalogue.locator('.catalogue-tile').filter({hasText:'One-Person Office'});

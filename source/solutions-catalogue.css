@@ -10,10 +10,10 @@ html#we-site body #workspace-solutions-catalogue .catalogue-tile{display:flex;fl
 .we-catalogue .catalogue-tile>svg{width:28px;height:28px;flex:none;color:var(--we-type-red);transition:color .2s}
 .we-catalogue .catalogue-tile>span{overflow-wrap:anywhere}
 html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,#fff3df,#ffebba);border-color:rgba(255,185,0,.5);box-shadow:0 5px 15px rgba(22,22,22,.06)}
-html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:0 4px 4px;line-height:1.14;letter-spacing:-.04em}
-html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--we-type-ink);font-family:var(--we-type-heading)!important;font-size:var(--we-type-section)!important;font-weight:700!important;line-height:1.14;letter-spacing:inherit}
+html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:0 4px 4px;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--we-type-ink);font-family:var(--we-type-heading)!important;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25;letter-spacing:-.025em}
 .we-catalogue .catalogue-group-link>span{min-width:0;overflow-wrap:anywhere}
-.we-catalogue .catalogue-group-link svg{width:26px;height:26px;flex:0 0 26px;color:var(--we-type-red);transition:transform .2s}
+.we-catalogue .catalogue-group-link svg{width:22px;height:22px;flex:0 0 22px;color:var(--we-type-red);transition:transform .2s}
 html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{color:var(--we-type-red)}
 .we-catalogue .catalogue-group-link:hover svg{transform:translate(2px,-2px)}
 .we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid var(--we-type-red);outline-offset:3px}
