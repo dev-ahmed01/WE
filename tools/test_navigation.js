@@ -283,10 +283,14 @@ async function checkFinalConsistency(page,route,mobile){
     return {footer:!!footer,footerLinks:[...footer.querySelectorAll('nav a')].map(e=>e.getAttribute('href')),marker,sections,special,faq,scrollWidth:document.documentElement.scrollWidth,width:innerWidth};
   });
   assert.ok(state.footer,route+': common footer');
+  if(route==='/'){
+    assert.equal(await page.locator('#enquire .eq-l > .bar').count(),0,'no yellow enquiry heading marker');
+    assert.equal(await page.locator('footer.we-universal-footer').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px','clean footer transition without top divider');
+  }
   assert.deepEqual(state.footerLinks,['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/'],route+': common footer links');
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
-  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,'45px',route+': section bottom '+s.id);}
+  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,route==='/'&&s.id==='enquire'?(mobile?'60px':'75px'):'45px',route+': section bottom '+s.id);}
   for(const s of state.special){assert.equal(s.bottom,'45px',route+': section end '+s.id);if(!s.hero)assert.equal(s.top,'45px',route+': section start '+s.id);}
   for(const f of state.faq)assert.equal(f,mobile?'12px 16px':'12px 20px',route+': common FAQ padding');
   assert.ok(state.scrollWidth<=state.width+2,route+': no horizontal overflow');

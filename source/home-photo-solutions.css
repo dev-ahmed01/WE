@@ -86,3 +86,8 @@ html#we-site body #why .home-solution-group{background:linear-gradient(135deg,#f
 html#we-site body #why .home-solution-tile{background:#fff;box-shadow:0 3px 12px rgba(22,22,22,.035);transition:border-color .18s;animation:none;transform:none}
 html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){background:#fff;border-color:rgba(237,32,36,.30);box-shadow:0 3px 12px rgba(22,22,22,.035);transform:none}
 html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solution-arrow{background:#fff;color:var(--we-type-red);transform:none}
+
+/* Homepage enquiry-to-footer transition: use whitespace instead of a divider. */
+html#we-site body section.eq#enquire{padding-bottom:75px!important}
+html#we-site body:has(section.eq#enquire) footer.we-universal-footer{border-top:0!important}
+@media(max-width:760px){html#we-site body section.eq#enquire{padding-bottom:60px!important}}

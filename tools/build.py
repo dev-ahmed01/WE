@@ -600,6 +600,7 @@ def patch_home(b):
     locations = rep(locations, '</article></div></div></section>', '</article></div>'+controls+'</div></div></section>', label="location carousel controls")
     b = b[:start] + locations + b[end:]
     b = rep(b, '<div class="tm-hd rv"><span class="bar"></span>', '<div class="tm-hd rv">', label="remove yellow testimonials marker")
+    b = rep(b, '<div class="eq-l rv"><span class="bar"></span>', '<div class="eq-l rv">', label="remove yellow homepage enquiry marker")
     old_rail = r"<script>\(function\(\)\{var t=document.getElementById\('lcTr'\),bar=document.getElementById\('lcBar'\);[\s\S]*?</script>"
     rail = (SRC / "home-location-discovery.js").read_text(encoding="utf-8")
     b, count = re.subn(old_rail, lambda _: '<script>'+rail+'</script>', b)
