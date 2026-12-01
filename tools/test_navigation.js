@@ -402,12 +402,12 @@ async function checkHomeHero(page,mobile){
   assert.equal(await hero.locator('.hero-tag').count(),8);
   assert.equal(await hero.locator('.home-panorama').count(),0,'architectural panorama removed');
   assert.equal(await hero.locator('.cl-cap').textContent(),'Trusted by teams across our locations');
-  assert.equal(await hero.locator('.cl-logo-strip').count(),2,'two identical logo strips for continuous movement');
-  assert.equal(await hero.locator('.cl-it,.cl-sep').count(),0,'no rotating statistics or yellow separators');
-  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cl-logo-strip')).every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===60));
-  const logos=await hero.locator('.cl-logo-strip').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt})));
-  assert.equal(logos[0].src,logos[1].src);assert.ok(logos[0].alt.includes('Upman Placements'));assert.equal(logos[1].alt,'');
-  assert.equal(await hero.locator('.cl-track').evaluate(el=>getComputedStyle(el).animationName),'marq');
+  assert.equal(await hero.locator('.cl-logo-cell').count(),12,'twelve static logos');
+  assert.equal(await hero.locator('.cl-track,.cl-logo-strip').count(),0,'no scrolling strip');
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cl-logo-cell img')).every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===60));
+  assert.equal(new Set(await hero.locator('.cl-logo-cell img').evaluateAll(imgs=>imgs.map(i=>i.alt))).size,12);
+  assert.ok(await hero.locator('.cl-logo-cell').evaluateAll(cells=>cells.every(c=>getComputedStyle(c).animationName==='none'&&c.getBoundingClientRect().width>0)));
+  assert.equal(await hero.locator('.cl-logo-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),mobile?3:6);
 
   assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
   assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
@@ -488,8 +488,7 @@ async function checkHomeDiscovery(page,mobile){
 
   assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
   assert.deepEqual(await rail.locator('.lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
-  assert.equal(await rail.locator('button.lk-c[aria-disabled="true"]').count(),5,'all detail CTAs are inactive');
-  assert.equal(await rail.locator('a.lk-c').count(),0,'no map or placeholder navigation');
+  assert.equal(await rail.locator('a.lk-c[href="/workspaces/"]').count(),5,'temporary shared workspace destination');
   const layout=await section.evaluate(e=>{const h=e.querySelector('.lc-hd').getBoundingClientRect(),r=e.querySelector('.lc-rail').getBoundingClientRect(),card=e.querySelector('.lk'),pic=card.querySelector('img').getBoundingClientRect(),copy=card.querySelector('.lk-g').getBoundingClientRect();return {left:h.right<=r.left+1,above:h.bottom<=r.top+1,stack:pic.bottom<=copy.top+1,glass:getComputedStyle(card.querySelector('.lk-g')).backdropFilter}});
   assert.ok(mobile?layout.above:layout.left,'responsive split layout');
   assert.ok(layout.stack&&layout.glass==='none','image above clean text content');
@@ -501,9 +500,7 @@ async function checkHomeDiscovery(page,mobile){
   await page.waitForFunction(()=>document.getElementById('lcNext').disabled);
   await section.locator('#lcLocation').selectOption('');
   await page.waitForFunction(()=>document.getElementById('lcPrev').disabled);
-  const url=page.url();
-  await rail.locator('.lk-c').first().evaluate(el=>el.click());
-  assert.equal(page.url(),url,'placeholder CTA does not navigate');
+  assert.ok(await rail.locator('a.lk-c').evaluateAll(links=>links.every(a=>a.getAttribute('href')==='/workspaces/')));
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
 }
 
@@ -587,11 +584,11 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(titleStyle.family.includes('Poppins'),'mega heading uses navbar face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         assert.equal(await mega.locator('.em-mega__thought').count(),1,'second lead magnet');
-        assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Food for thought');
+        assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Workspace insights');
         assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/#find-fit');
         assert.equal(await mega.locator('.em-mega__all-products').innerText(),label==='locations'?'Explore all locations':label==='solutions'?'Explore all products':'Explore solutions');
         assert.ok(await mega.locator('.em-mega__item svg path').evaluateAll(paths=>paths.every(p=>p.getAttribute('d')==='M4 12h15m-6-6 6 6-6 6')),'page links use a directional arrow');
-        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.bottom<=b.top+1&&a.height<200&&b.height<160}),'two compact vertically stacked cards');
+        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.bottom<=b.top+1&&a.height<200&&b.height<200&&Math.abs(a.height-b.height)<2&&Math.abs(a.width-b.width)<2}),'two compact vertically stacked cards');
 
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');
@@ -636,7 +633,7 @@ async function checkHomeDiscovery(page,mobile){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['United Kingdom','India']);
           assert.deepEqual(await mega.locator('.em-mega__item strong').allTextContents(),['Birmingham','Bangalore']);
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
-          assert.deepEqual(await mega.locator('.em-mega__item').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/locations/#birmingham','/locations/#bangalore']);
+          assert.deepEqual(await mega.locator('.em-mega__item').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/locations/?location=birmingham','/locations/?location=bangalore']);
           assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
         }
         await desktop.keyboard.press('Escape');
@@ -851,7 +848,17 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
-      assert.equal(await locations.locator('a.lk-c[href="/#enquire"]').count(),4);
+      assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),5);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
+      assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['India — Bangalore','United Kingdom — Birmingham']);
+      await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
+      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
+      assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
+      assert.ok(await locations.evaluate(()=>scrollY<10),'direct city filter does not jump to section');
+      await locations.goto(BASE+'/locations/?location=bangalore',{waitUntil:'domcontentloaded'});
+      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='india');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),4);
       const filter=locations.locator('#directoryLocation');
       await filter.selectOption('uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);

@@ -569,17 +569,26 @@ def patch_home(b):
     b = rep(b, '<a href="#why">Solutions</a><a href="#locations">Locations</a><a href="#">Resources</a><a href="#">About Us</a>',
             '<a href="/workspaces/">Solutions</a><a href="#locations">Locations</a><a href="/workspaces/#faqs">Resources</a><a href="#why">About Us</a>',
             label="home nav")
+    # Static clientele: reuse the twelve equal 120x60 cells of the existing logo asset.
+    clientele = re.compile(r'<div class="cl" aria-label="Clientele"><div class="cl-cap">([^<]+)</div><div class="cl-marq"><div class="cl-track"><img class="cl-logo-strip" src="([^"]+)"[^>]*><img class="cl-logo-strip"[^>]*></div></div></div>')
+    names = ["Asego","DocPulse","Semantic WebTech","Skaas","GPSTEK","Upman Placements","Ambition Foreign Education","Airborne Visa","Ultra Biochem India","Usha","Yellow Diamond","Ornate Solar"]
+    def static_clientele(m):
+        tiles = ''.join('<li class="cl-logo-cell" style="--logo-index:'+str(i)+'"><img src="'+m.group(2)+'" alt="'+html.escape(name,quote=True)+'" width="1440" height="60" decoding="async"></li>' for i,name in enumerate(names))
+        return '<div class="cl" aria-label="Clientele"><div class="cl-cap">'+m.group(1)+'</div><ul class="cl-logo-grid">'+tiles+'</ul></div>'
+    b, n = clientele.subn(static_clientele, b, count=1)
+    if n != 1:
+        raise SystemExit("Clientele strip marker changed")
     # Location discovery: editorial introduction and compact photo-first cards.
     start = b.index('<section class="lc" id="locations">')
     end = b.index('</section>', start) + len('</section>')
     locations = b[start:end]
     locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
     locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Find the right space for you and your team, across Bengaluru and Birmingham.', label="international location copy")
-    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">Bengaluru</option><option value="location-jp-nagar">JP Nagar</option><option value="location-bannerghatta-road">Bannerghatta Road</option><option value="location-arekere">Arekere</option><option value="location-birmingham">Birmingham</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
+    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">India — Jayanagar, Bengaluru</option><option value="location-jp-nagar">India — JP Nagar, Bengaluru</option><option value="location-bannerghatta-road">India — Bannerghatta Road, Bengaluru</option><option value="location-arekere">India — Arekere, Bengaluru</option><option value="location-birmingham">United Kingdom — Birmingham</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
     locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
     def location_cta(match):
         name = match.group(1)
-        return '<button type="button" class="lk-c" aria-disabled="true" aria-label="Explore this workspace: ' + name + ' (coming soon)"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button>'
+        return '<a class="lk-c" href="/workspaces/"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></a>'
     locations, count = re.subn(r'<a class="lk-c"[^>]*aria-label="Get directions to ([^"]+)"[^>]*>[\s\S]*?</a>', location_cta, locations)
     if count != 4:
         raise SystemExit("Location CTA markers changed")
@@ -593,7 +602,7 @@ def patch_home(b):
         '<div class="lc-photo-placeholder" role="img" aria-label="Birmingham workspace photo coming soon">'
         '<span>Workspace by Emlen</span><strong>Birmingham</strong><small>Photos coming soon</small></div>'
         '<div class="lk-g"><h3>WE - 1111</h3><p class="lk-a">Birmingham, United Kingdom</p>'
-        '<button type="button" class="lk-c" aria-disabled="true" aria-label="Explore this workspace: Birmingham (coming soon)"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button></div></article>'
+        '<a class="lk-c" href="/workspaces/"><span>Explore this workspace</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></a></div></article>'
     )
     locations = rep(locations, '</article></div></div></section>', '</article>'+birmingham+'</div></div></section>', label="Birmingham workspace card")
     controls = '<div class="lc-controls"><button type="button" id="lcPrev" aria-label="Previous workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="lcNext" aria-label="Next workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>'
@@ -1103,13 +1112,8 @@ def main():
         if len(matches) != 1:
             raise SystemExit("Location card missing or duplicated: " + location_id)
         card = matches[0]
-        # Only WE 1001 has an existing property detail. Other locations use
-        # the real enquiry flow until their own detail pages are published.
-        destination = "/workspaces/" if location_id == "location-jayanagar" else "/#enquire"
-        label = "Explore this workspace" if location_id == "location-jayanagar" else "Enquire now"
-        card, n = re.subn(r'<button\b[^>]*class="lk-c"[^>]*><span>Explore this workspace</span>([\s\S]*?)</button>',
-                          lambda m: '<a class="lk-c" href="'+destination+'"><span>'+label+'</span>'+m.group(1)+'</a>', card, count=1)
-        if n != 1:
+        # Temporary shared destination, per client request.
+        if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
         location_cards[location_id] = card
     location_parts = [
@@ -1120,7 +1124,7 @@ def main():
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
-        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+country+'</h2><div class="we-location-city" id="'+city_id+'"><h3>'+city+'</h3><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+country+' <span class="we-location-city-name">— '+city+'</span></h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
     location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")

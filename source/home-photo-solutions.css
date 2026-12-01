@@ -91,3 +91,11 @@ html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solut
 html#we-site body section.eq#enquire{--we-section-end-space:75px}
 html#we-site body:has(section.eq#enquire) footer.we-universal-footer{border-top:0!important}
 @media(max-width:760px){html#we-site body section.eq#enquire{--we-section-end-space:60px}}
+
+/* Static clientele grid: each image is clipped to its own original logo cell. */
+html#we-site body .hero .cl{background:#fff;padding:18px 0 12px}
+html#we-site body .hero .cl-logo-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px;width:min(1100px,calc(100% - 64px));margin:16px auto 0;padding:0}
+html#we-site body .hero .cl-logo-cell{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;max-width:150px;margin:0 auto}
+html#we-site body .hero .cl-logo-cell img{position:absolute;display:block;top:0;left:calc(var(--logo-index) * -100%);width:1200%;max-width:none;height:100%;object-fit:fill;animation:none;transform:none}
+@media(max-width:900px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;width:calc(100% - 40px)}}
+@media(max-width:540px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;width:calc(100% - 36px)}}

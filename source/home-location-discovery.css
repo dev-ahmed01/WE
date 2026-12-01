@@ -32,3 +32,6 @@ html#we-site body #locations.lc .lc-photo-placeholder{display:flex;flex-directio
 html#we-site body #locations.lc .lc-photo-placeholder>span{font:500 12px/1.4 Poppins,sans-serif;color:#ED2024}
 html#we-site body #locations.lc .lc-photo-placeholder>strong{font:700 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
 html#we-site body #locations.lc .lc-photo-placeholder>small{font:400 12px/1.4 Poppins,sans-serif;color:#645f5b}
+
+html#we-site body #locations.lc a.lk-c{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+html#we-site body #locations.lc .lc-picker{max-width:100%;width:min(100%,340px)}

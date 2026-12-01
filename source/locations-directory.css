@@ -19,3 +19,7 @@ html#we-site body #workspace-locations-directory #locations.lc .lk-c{display:inl
 .we-location-grid .lk-c svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.we-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){html#we-site body #workspace-locations-directory{padding-bottom:44px}.we-location-grid{grid-template-columns:minmax(0,1fr);gap:16px}.we-location-country{margin-bottom:36px}.we-location-filters{gap:12px;margin-bottom:26px}html#we-site body #workspace-locations-directory .legal-intro{margin-bottom:26px}}
+
+html#we-site body #workspace-locations-directory .we-location-country h2{margin:0 0 22px}
+html#we-site body #workspace-locations-directory .we-location-city-name{color:inherit;font:inherit}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{width:min(100%,340px)}

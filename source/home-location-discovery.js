@@ -12,7 +12,5 @@
   window.addEventListener('resize',update,{passive:true});
   rail.addEventListener('keydown',function(e){if(e.target!==rail)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
   picker.addEventListener('change',function(){var item=document.getElementById(picker.value);if(!item){rail.scrollTo({left:0,behavior:behavior()});return}rail.scrollTo({left:rail.scrollLeft+item.getBoundingClientRect().left-rail.getBoundingClientRect().left-2,behavior:behavior()})});
-  // The detail pages are not published yet: buttons have no navigation or submission.
-  rail.querySelectorAll('.lk-c').forEach(function(button){button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()})});
   update();
 })();
