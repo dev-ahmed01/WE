@@ -273,7 +273,21 @@ async function checkFaqIndicators(page,route){
 }
 
 
+async function checkSharedFooter(page){
+  const footer=page.locator('footer.we-universal-footer');
+  assert.equal(await footer.count(),1,'exactly one shared footer');
+  const s=await footer.evaluate(e=>{const c=getComputedStyle(e),grid=e.querySelector('.we-footer-grid'),bottom=e.querySelector('.we-footer-bottom');return {top:c.borderTopWidth,space:c.paddingTop,bg:c.backgroundColor,align:c.textAlign,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,bottom:getComputedStyle(bottom).borderTopWidth,width:innerWidth,overflow:e.scrollWidth>e.clientWidth+2}});
+  assert.equal(s.top,'0px','footer has no top separator');
+  assert.equal(s.space,s.width<=640?'47px':s.width<=760?'63px':'78px','consistent responsive footer clearance');
+  assert.equal(s.bg,'rgb(255, 255, 255)');
+  assert.equal(s.align,'left');
+  assert.equal(s.columns,s.width<=900?2:4);
+  assert.equal(s.bottom,'1px','retain copyright divider');
+  assert.ok(!s.overflow,'footer fits viewport');
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Explore','Locations','Contact']);
+}
 async function checkFinalConsistency(page,route,mobile){
+  await checkSharedFooter(page);
   const state=await page.evaluate(()=>{
     const footer=document.querySelector('footer.we-universal-footer');
     const marker=[...document.querySelectorAll('.we-hl__art')].map(e=>({width:getComputedStyle(e,'::after').width,bg:getComputedStyle(e,'::after').backgroundImage,stroke:e.querySelector('svg[stroke-width],svg [stroke-width]')?getComputedStyle(e.querySelector('svg[stroke-width],svg [stroke-width]')).strokeWidth:null}));
@@ -285,12 +299,11 @@ async function checkFinalConsistency(page,route,mobile){
   assert.ok(state.footer,route+': common footer');
   if(route==='/'){
     assert.equal(await page.locator('#enquire .eq-l > .bar').count(),0,'no yellow enquiry heading marker');
-    assert.equal(await page.locator('footer.we-universal-footer').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px','clean footer transition without top divider');
   }
   assert.deepEqual(state.footerLinks,['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/'],route+': common footer links');
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
-  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,route==='/'&&s.id==='enquire'?(mobile?'60px':'75px'):'45px',route+': section bottom '+s.id);}
+  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,'45px',route+': section bottom '+s.id);}
   for(const s of state.special){assert.equal(s.bottom,'45px',route+': section end '+s.id);if(!s.hero)assert.equal(s.top,'45px',route+': section start '+s.id);}
   for(const f of state.faq)assert.equal(f,mobile?'12px 16px':'12px 20px',route+': common FAQ padding');
   assert.ok(state.scrollWidth<=state.width+2,route+': no horizontal overflow');
@@ -686,6 +699,7 @@ async function checkHomeDiscovery(page,mobile){
               await legal.goto(new URL('/legal/'+(slug?slug+'/':''),desktop.url()).href,{waitUntil:'domcontentloaded'});
               const header=legal.locator('#we-global-nav');
               await header.waitFor({state:'visible'});
+              await checkSharedFooter(legal);
               assert.equal(await header.count(),1);
               assert.equal(await header.locator('.em-nav__brand').getAttribute('href'),'/');
               assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
@@ -811,7 +825,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await catalogue.locator('.catalogue-category').count(),6);
       assert.equal(await catalogue.locator('.catalogue-tile').count(),15);
       assert.equal(await catalogue.locator('.catalogue-group-link').count(),6);
-      assert.equal(await catalogue.locator('footer.we-universal-footer').count(),1);
+      await checkSharedFooter(catalogue);
       assert.equal(await catalogue.locator('.catalogue-tile img').count(),0,'no repetitive photo cards');
       assert.equal(await catalogue.locator('.catalogue-tile svg').count(),15);
       const layout=await catalogue.locator('.catalogue-groups').evaluate(grid=>{
@@ -846,6 +860,7 @@ async function checkHomeDiscovery(page,mobile){
       }
       await locations.waitForURL('**/locations/');
       await locations.locator('#workspace-locations-directory').waitFor();
+      await checkSharedFooter(locations);
       assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);

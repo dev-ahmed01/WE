@@ -27,7 +27,7 @@ html#we-site body #how-it-works .hs-inner{padding-block:var(--we-section-space)!
    pages with a route-local enquiry destination. No legacy footer inheritance. */
 html#we-site body footer.we-universal-footer{
   display:block!important;width:100%;background:#fff!important;color:#161616!important;
-  border-top:1px solid #e6e6e6!important;padding:48px 0 24px!important;margin:0!important;
+  border-top:0!important;padding:78px 0 24px!important;margin:0!important;box-sizing:border-box;text-align:left;
 }
 html#we-site body .we-footer-inner{width:min(1324px,calc(100% - 96px));margin:0 auto}
 html#we-site body .we-footer-grid{
@@ -144,12 +144,13 @@ html#we-site body :is(.we-form-panel,.em-nav){
   html#we-site body .we-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   html#we-site body :is(#office-checklist .consult-card,#consultation .lm-banner){grid-template-columns:1fr!important;gap:28px!important}
 }
+@media(max-width:760px){html#we-site body footer.we-universal-footer{padding-top:63px!important}}
 @media(max-width:640px){
   :root{--we-section-space:var(--we-section-space-mobile);--we-faq-pad-x:16px;--we-faq-pad-y:12px;--we-faq-gap:8px}
   html#we-site body .we-footer-inner{width:calc(100% - 36px)}
   html#we-site body .we-footer-grid{gap:24px 18px}
   html#we-site body .we-footer-brand{grid-column:1/-1}
-  html#we-site body footer.we-universal-footer{padding:32px 0 20px!important}
+  html#we-site body footer.we-universal-footer{padding:47px 0 20px!important}
   html#we-site body .faq-item :is(summary,button.faq-q,button.faq-toggle){min-height:54px!important;gap:12px!important}
   html#we-site body :is(#office-checklist>.frame,#consultation>.container){width:calc(100% - 36px)!important}
   html#we-site body #office-checklist .consult-art{height:238px!important}
