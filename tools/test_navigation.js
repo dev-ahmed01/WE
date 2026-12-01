@@ -143,7 +143,7 @@ async function checkButtons(page,route,mobile){
     if(i.role.startsWith('pill'))assert.equal(i.radius,'999px',label+' pill radius');
     if(i.role==='fit-choice')assert.equal(i.radius,'10px',label+' rectangular choice radius');
   }
-  assert.equal(await page.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 185, 0)',route+': yellow enquiry navigation CTA');
+  assert.equal(await page.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)',route+': red Find Office navigation CTA');
   const c=page.locator('.we-form-main button[type=submit]');
   assert.equal(await c.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)',route+': primary callback red');
   console.log('BUTTON SYSTEM OK: '+route+' '+(mobile?'mobile':'desktop')+' ('+items.length+' controls)');
@@ -562,9 +562,11 @@ async function checkHomeDiscovery(page,mobile){
       assert.deepEqual(state.routes, ['Locations','Workspace solutions','Who we serve'], route + ': three mega menu triggers');
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
-      assert.equal(state.callHref, 'tel:+919814953954', route + ': Call now dials existing business number');
-      assert.equal(state.callText, 'Call now', route + ': Call now visible');
-      assert.equal(state.enquireHref, route === '/' ? '#enquire' : '#enquiry', route + ': Enquire now opens enquiry');
+      assert.equal(state.callHref, null, route + ': no unverified login URL');
+      assert.equal(state.callText, 'Login', route + ': Login visible');
+      assert.equal(state.enquireHref, '/locations/', route + ': Find Office opens locations');
+      assert.equal(await desktop.locator('.em-nav__cta').innerText(),'Find Office');
+      assert.ok(await desktop.locator('.em-nav__call').isDisabled());
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
       assert.ok(state.glassBackdrop.includes('blur('), route + ': liquid glass blur enabled');
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
@@ -654,9 +656,7 @@ async function checkHomeDiscovery(page,mobile){
         await desktop.keyboard.press('Escape');
         assert.equal(await mega.isVisible(),false,route+': Escape closes panel');
       }
-      const call=desktop.locator('.em-nav__call');await call.hover();
-      await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__call'));return s.backgroundColor==='rgb(237, 32, 36)'&&s.backgroundImage==='none'&&s.color==='rgb(255, 255, 255)'},{},{timeout:5000});
-      assert.equal(await call.locator('svg').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)',route+': white phone icon on red hover');
+      assert.equal(await desktop.locator('.em-nav__call').getAttribute('title'),'Member login coming soon');
       await desktop.mouse.move(2,130);
       assert.equal(await desktop.locator('footer a[href="/legal/"]').count(),1);
       if(route==='/'){
@@ -702,7 +702,7 @@ async function checkHomeDiscovery(page,mobile){
               await checkSharedFooter(legal);
               assert.equal(await header.count(),1);
               assert.equal(await header.locator('.em-nav__brand').getAttribute('href'),'/');
-              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/workspaces/#enquiry');
+              assert.equal(await header.locator('.em-nav__cta').getAttribute('href'),'/locations/');
               await legal.waitForFunction(()=>Math.abs(Number(document.querySelector('.legal-main').dataset.visibleNavGap)-80)<=1);
               assert.ok(await legal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'legal route has no horizontal overflow');
               if(slug){
@@ -745,7 +745,7 @@ async function checkHomeDiscovery(page,mobile){
 
       // Existing enquiry link remains a local section jump, not a cross-page redirect.
       const enquire = desktop.locator('.em-nav__cta');
-      assert.equal(await enquire.getAttribute('href'),route === '/' ? '#enquire' : '#enquiry');
+      assert.equal(await enquire.getAttribute('href'),'/locations/');
 
       await desktop.close();
 
@@ -768,9 +768,11 @@ async function checkHomeDiscovery(page,mobile){
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
-      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'), 'tel:+919814953954', route + ': mobile Call now');
+      assert.equal(await mobile.locator('.em-nav__mobile-call').innerText(), 'Login');
+      assert.ok(await mobile.locator('.em-nav__mobile-call').isDisabled());
       assert.equal(await mobile.locator('.em-nav__mobile-cta').getAttribute('href'),
-        route === '/' ? '#enquire' : '#enquiry', route + ': mobile enquiry link');
+        '/locations/', route + ': mobile Find Office link');
+      assert.equal(await mobile.locator('.em-nav__mobile-cta').innerText(),'Find Office');
 
       if (route === '/managed-office/south-bangalore/') {
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });

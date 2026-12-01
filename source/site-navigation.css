@@ -454,3 +454,14 @@ html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__talk,.em-mega__
 }
 
 @media(max-width:540px){html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__magnet,.em-mega__thought){min-height:178px}}
+
+/* Public header actions: red office discovery; member login reserved until portal is confirmed. */
+html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta){
+  --we-control-bg:var(--we-button-red,#ED2024);--we-control-hover:var(--we-button-red-hover,#ED2024);
+  --we-control-fg:#fff;--we-control-shadow:var(--we-button-glow,0 8px 18px rgba(237,32,36,.16));
+}
+html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):disabled{
+  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.38))!important;
+  color:#161616!important;border:1px solid rgba(22,22,22,.22)!important;
+  box-shadow:var(--we-button-shadow)!important;cursor:default!important;opacity:1;
+}

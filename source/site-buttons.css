@@ -97,8 +97,6 @@ html#we-site body :is(.btn-red,
   transition:background-color .22s ease,color .22s ease,box-shadow .22s ease!important;
 }
 html#we-site body :is(.btn-yellow,
-  .em-nav__cta,
-  .em-nav__mobile-cta,
   .nav-cta:not(div)) {
   --we-control-bg:var(--we-button-yellow);--we-control-hover:var(--we-button-yellow-hover);
   --we-control-fg:var(--we-button-ink);--we-control-shadow:0 8px 18px rgba(255,185,0,.18);
