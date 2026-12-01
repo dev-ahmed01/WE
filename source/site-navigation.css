@@ -392,3 +392,20 @@ html#we-site body #we-global-nav #em-mega-solutions .em-mega__item{padding:10px 
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__item:hover{padding-left:5px}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__intro{padding-top:4px}
 @media(max-width:1360px){html#we-site body #we-global-nav #em-mega-solutions{padding:20px 24px}html#we-site body #we-global-nav #em-mega-solutions>.em-mega__group{padding-inline:12px}}
+
+/* Two compact lead magnets, retaining the approved gold offer as the first card. */
+html#we-site body #we-global-nav .em-mega__magnets{display:grid;gap:10px;min-width:0;align-self:start;margin-left:10px}
+html#we-site body #we-global-nav .em-mega__magnets .em-mega__magnet{margin:0;padding:14px 16px;border-radius:18px;align-self:start}
+html#we-site body #we-global-nav .em-mega__magnets .em-mega__offer-top{font-size:12px}
+html#we-site body #we-global-nav .em-mega__magnets .em-mega__discount{font-size:clamp(36px,3.5vw,50px);margin:5px 0 4px}
+html#we-site body #we-global-nav .em-mega__magnets .em-mega__talk{margin-top:10px;padding:8px 11px;box-sizing:border-box;min-height:34px;font-size:13px}
+html#we-site body #we-global-nav .em-mega__thought{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;box-sizing:border-box;padding:13px 16px;border:1px solid rgba(237,32,36,.12);border-radius:18px;background:linear-gradient(135deg,#fff0ef,#fff9f7);box-shadow:0 4px 14px rgba(22,22,22,.04)}
+html#we-site body #we-global-nav .em-mega__thought-kicker{font:500 11px/1.4 var(--we-type-body,Poppins,sans-serif);color:#ad2427}
+html#we-site body #we-global-nav .em-mega__thought-title{font:600 17px/1.2 var(--we-type-heading,'Bricolage Grotesque',sans-serif);letter-spacing:-.02em;color:#161616}
+html#we-site body #we-global-nav .em-mega__thought-link{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;font:500 13px/1.4 var(--we-type-body,Poppins,sans-serif);color:#161616;text-decoration:none}
+html#we-site body #we-global-nav .em-mega__thought-link:hover{color:var(--we-type-red,#ED2024)}
+html#we-site body #we-global-nav .em-mega__thought-link svg{width:16px;height:16px;flex:none}
+html#we-site body #we-global-nav .em-mega__item svg{width:16px;height:16px;color:#716966}
+html#we-site body #we-global-nav .em-mega__item:is(:hover,:focus-visible) svg{color:var(--we-type-red,#ED2024)}
+@media(max-width:1360px){html#we-site body #we-global-nav .em-mega__magnets{margin-left:6px}}
+@media(max-width:1180px){html#we-site body #we-global-nav .em-mega__magnets{margin:8px 0 0}html#we-site body #we-global-nav .em-mega__magnets .em-mega__discount{font-size:44px}}

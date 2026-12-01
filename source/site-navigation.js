@@ -67,28 +67,28 @@
       }).join('');
     }
     function productLinks(group,mobile){
-      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+rightChevron+'</a>';}).join('');
+      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('');
     }
     function groups(menu,mobile){
       if(menu.id==='solutions'||menu.id==='audiences'){
-        var catalogue=menu.groups, cta=menu.id==='solutions'?'View all products':'Explore solutions';
+        var catalogue=menu.groups, cta=menu.id==='solutions'?'Explore all products':'Explore solutions';
         if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/solutions/">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="Workspace categories">'+catalogue.map(function(g,i){
           return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+'</span>'+rightChevron+'</button>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
-      return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">View all locations</a>':'')+menu.groups.map(function(group){
+      return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">Explore all locations</a>':'')+menu.groups.map(function(group){
         return '<div class="em-mega__group"><div class="em-mega__label">'+group.title+'</div>'+group.links.map(function(link){
-          return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+link[1]+'"><strong>'+link[0]+'</strong>'+rightChevron+'</a>';
+          return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+link[1]+'"><strong>'+link[0]+'</strong>'+arrow+'</a>';
         }).join('')+'</div>';
       }).join('');
     }
     function intro(menu){
-      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='locations')?'<a class="btn-line em-mega__all-products" href="/locations/">View all locations</a>':(menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'View all products':'Explore solutions')+'</a>':'')+'</div>';
+      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='locations')?'<a class="btn-line em-mega__all-products" href="/locations/">Explore all locations</a>':(menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'Explore all products':'Explore solutions')+'</a>':'')+'</div>';
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and advice"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Food for thought</span><strong class="em-mega__thought-title">Is your workspace working for you?</strong><a class="em-mega__thought-link" href="/#find-fit">Find your fit '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){

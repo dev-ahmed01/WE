@@ -42,11 +42,7 @@ async function checkPageBackground(page,route){
       assert.ok(colors.some(([r,g,b,a])=>r===255&&g===185&&b===0&&Math.abs(a-.065)<.006),route+': restrained yellow wash '+surface.image);
       assert.ok(colors.some(([r,g,b,a])=>r===237&&g===32&&b===36&&Math.abs(a-.055)<.006),route+': restrained red wash '+surface.image);
     }else{
-      if(route==='/'&&surface.element.startsWith('SECTION#why.')){
-        assert.ok(surface.image.includes('gradient')&&surface.image.includes('237, 32, 36'), 'homepage solutions use the approved blush-red gradient');
-      }else{
-        assert.equal(surface.image,'none',route+': white section without competing gradient '+surface.element);
-      }
+      assert.equal(surface.image,'none',route+': white section without competing gradient '+surface.element);
       if(surface.element.startsWith('SECTION'))assert.ok(['cards','lead-magnet','subsection'].includes(surface.role),route+': section family '+surface.element);
     }
   }
@@ -454,6 +450,8 @@ async function checkHomePhotoSolutions(page,mobile){
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
   assert.equal(await section.locator('.home-solution-tile:visible').count(),24,'all categories remain visible without filters or carousels');
+  assert.ok(await section.locator('.home-solution-group').evaluateAll(groups=>groups.every(g=>getComputedStyle(g).backgroundImage.includes('linear-gradient'))),'gradient belongs to category cards');
+  assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(t).backgroundImage==='none')),'individual tiles remain white');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
 }
 async function checkHomeFit(page,mobile){
@@ -584,6 +582,13 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(titleStyle.weight,'500','mega heading matches navbar weight');
         assert.ok(titleStyle.family.includes('Poppins'),'mega heading uses navbar face');
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
+        assert.equal(await mega.locator('.em-mega__thought').count(),1,'second lead magnet');
+        assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Food for thought');
+        assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/#find-fit');
+        assert.equal(await mega.locator('.em-mega__all-products').innerText(),label==='locations'?'Explore all locations':label==='solutions'?'Explore all products':'Explore solutions');
+        assert.ok(await mega.locator('.em-mega__item svg path').evaluateAll(paths=>paths.every(p=>p.getAttribute('d')==='M4 12h15m-6-6 6 6-6 6')),'page links use a directional arrow');
+        assert.ok(await mega.locator('.em-mega__magnets').evaluate(e=>{const [a,b]=[...e.children].map(c=>c.getBoundingClientRect());return a.bottom<=b.top+1&&a.height<200&&b.height<160}),'two compact vertically stacked cards');
+
         const groupStyle=await mega.locator('.em-mega__label').first().evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily}});
         assert.deepEqual(titleStyle,groupStyle,'all heading typography matches');
         assert.equal(await mega.locator('.em-mega__offer-top svg').count(),0,'no tag icon');
