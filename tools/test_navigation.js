@@ -570,7 +570,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
       assert.ok(state.navFont.includes('Poppins'), route + ': original navigation typography');
       const wordmark=await desktop.locator('.em-nav__wordmark').evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,weight:s.fontWeight,family:s.fontFamily,tm:!!el.querySelector('.em-nav__tm')};});
-      assert.equal(wordmark.size,'14px');assert.equal(wordmark.weight,'500');assert.ok(wordmark.family.includes('Poppins')&&wordmark.tm,route+': typographic wordmark');
+      assert.equal(wordmark.size,'16px');assert.equal(wordmark.weight,'500');assert.ok(wordmark.family.includes('Poppins')&&wordmark.tm,route+': typographic wordmark');
       for(const width of [1440,1264,1181]){
         await desktop.setViewportSize({width,height:900});
         await desktop.evaluate(()=>document.fonts.ready);
