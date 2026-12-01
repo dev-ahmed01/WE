@@ -1,32 +1,34 @@
-/* Homepage photographic solution groups; use the approved glass card tokens. */
+/* Homepage: reuse the established glass card palette, without photography. */
 html#we-site body #why.home-photo-solutions{display:block;width:100%;max-width:none;box-sizing:border-box;padding-inline:0;background:#fff}
 .home-solutions-wrap{width:min(1324px,calc(100% - 96px));margin:auto}
-.home-solutions-wrap>h2{margin:0 0 32px;letter-spacing:-.04em;text-align:left}
+.home-solutions-wrap>h2{margin:0 0 10px;letter-spacing:-.04em;text-align:left}
+.home-solutions-intro{margin:0 0 32px;font:400 var(--we-type-copy)/1.65 var(--we-type-body);color:var(--we-type-ink)}
 .home-solutions-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-html#we-site body #why .home-solution-group{display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding:16px;min-width:0;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f9f6f2);border:1px solid var(--we-card-line);border-radius:var(--we-card-radius-large);box-shadow:var(--we-card-shadow)}
-.home-solution-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1 1 auto;align-items:stretch;grid-auto-rows:minmax(0,1fr)}
-.home-solution-tile:last-child:nth-child(odd){grid-column:1/-1}
-html#we-site body #why .home-solution-tile{display:flex;flex-direction:column;gap:0;min-width:0;overflow:hidden;border:1px solid var(--we-card-glass-line);border-radius:var(--we-card-radius-inner);background:var(--we-card-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--we-type-ink);text-decoration:none;box-shadow:0 4px 12px #16161609;transition:box-shadow .2s,border-color .2s}
-.home-solution-tile>img{display:block;width:100%;height:clamp(110px,12vw,165px);min-height:110px;flex:1 1 auto;object-fit:cover}
-html#we-site body #why .home-solution-tile h3{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:12px 13px;line-height:1.25;overflow-wrap:anywhere;font:600 var(--we-type-card)/1.25 var(--we-type-heading)!important}
-html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){border-color:var(--we-type-red);box-shadow:var(--we-card-shadow)}
+html#we-site body #why .home-solution-group{display:flex;flex-direction:column;gap:16px;padding:20px;min-width:0;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f9f6f2);border:1px solid var(--we-card-line);border-radius:var(--we-card-radius-large);box-shadow:var(--we-card-shadow)}
 html#we-site body #why .home-solution-group>h3{margin:0;padding:3px 4px 0}
+.home-solution-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;grid-auto-rows:minmax(102px,1fr)}
+html#we-site body #why .home-solution-tile{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:16px;box-sizing:border-box;border:1px solid var(--we-card-glass-line);border-radius:var(--we-card-radius-inner);background:var(--we-card-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--we-type-ink);text-decoration:none;box-shadow:0 4px 12px #16161609;transition:background .2s,border-color .2s,box-shadow .2s}
+.home-solution-icon{width:28px;height:28px;flex:none;color:var(--we-type-red)}
+html#we-site body #why .home-solution-tile h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;line-height:1.25;overflow-wrap:anywhere;font:600 var(--we-type-card)/1.25 var(--we-type-heading)!important}
 .home-solution-tile h3>span:first-child{min-width:0}
-html#we-site body #why .home-solution-arrow{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(237,32,36,.20);border-radius:9px;background:#fff;color:#ED2024;box-shadow:0 2px 6px rgba(22,22,22,.05);transition:background .22s,color .22s,transform .22s}
-.home-solution-arrow svg{display:block;width:19px;height:19px}
-html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solution-arrow{background:#ED2024;color:#fff;transform:translateX(2px)}
-@media(max-width:480px){html#we-site body #why .home-solution-arrow{width:26px;height:26px;flex-basis:26px;border-radius:8px}.home-solution-arrow svg{width:17px;height:17px}}
+html#we-site body #why .home-solution-arrow{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(237,32,36,.20);border-radius:9px;background:#fff;color:var(--we-type-red);box-shadow:0 2px 6px rgba(22,22,22,.05);transition:background .22s,color .22s,transform .22s}
+.home-solution-arrow svg{width:19px;height:19px}
+html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,#fff3df,#ffebba);border-color:rgba(255,185,0,.5);box-shadow:var(--we-card-shadow)}
+html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solution-arrow{background:var(--we-type-red);color:#fff;transform:translateX(2px)}
 .home-solution-tile:focus-visible{outline:2px solid var(--we-type-red);outline-offset:3px}
-@media(max-width:900px){.home-solutions-groups{grid-template-columns:1fr;gap:18px}.home-solutions-wrap{width:calc(100% - 36px)}.home-solution-tile>img{height:clamp(120px,22vw,190px)}}
-@media(max-width:480px){html#we-site body #why .home-solution-group{padding:12px;gap:14px}.home-solution-tiles{gap:9px}.home-solution-tile>img{height:110px}html#we-site body #why .home-solution-tile h3{padding:10px}.home-solutions-wrap>h2{margin-bottom:22px}}
+/* Informational amenity pills retain the original floating glass treatment. */
+html#we-site body .hero .hero-amenity{opacity:1;pointer-events:none}
+html#we-site body .hero .hero-amenity .hero-tag__card{display:flex;align-items:center;gap:8px;width:max-content;padding:11px 15px;border-radius:999px;background:rgba(255,255,255,.76);border-color:rgba(255,255,255,.92)}
+.hero-amenity .hero-tag__card>svg{width:16px;height:16px;flex:none;color:var(--we-type-red)}
+html#we-site body .hero .hero-amenity .hero-tag__label{color:var(--we-type-ink);font:500 13px/1.2 var(--we-type-body)}
+html#we-site body .hero>.main{padding-bottom:56px}
+@media(min-width:1180px){html#we-site body .hero>.main .hero-tags--mid .hero-tag--m:first-child{left:11%}html#we-site body .hero>.main .hero-tags--mid .hero-tag--m:nth-child(2){left:56%}}
+@media(max-width:1179px){html#we-site body .hero>.main>.home-amenities{position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:0;width:min(92%,720px);margin:10px auto 0;flex:none;container-type:normal}html#we-site body .hero>.main .hero-amenity{position:relative;inset:auto;width:auto;animation:none;transform:none}html#we-site body .hero>.main .hero-amenity .hero-tag__card{transform:none;left:auto}html#we-site body .hero>.main{padding-bottom:42px}}
+@media(max-width:900px){.home-solutions-groups{grid-template-columns:1fr;gap:18px}.home-solutions-wrap{width:calc(100% - 36px)}}
+@media(max-width:480px){html#we-site body #why .home-solution-group{padding:12px;gap:14px}.home-solution-tiles{gap:9px;grid-auto-rows:minmax(106px,1fr)}html#we-site body #why .home-solution-tile{padding:12px}html#we-site body #why .home-solution-arrow{width:24px;height:24px;flex-basis:24px;border-radius:8px}.home-solution-arrow svg{width:16px;height:16px}.home-solution-icon{width:24px;height:24px}.home-solutions-intro{margin-bottom:22px}html#we-site body .hero>.main>.home-amenities{width:100%;gap:8px}html#we-site body .hero .hero-amenity .hero-tag__card{padding:8px 11px}html#we-site body .hero .hero-amenity .hero-tag__label{font-size:12px}}
+@media(max-width:350px){.home-solution-tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.home-solution-arrow,.home-solution-tile{transition:none!important;transform:none!important}}
 
-/* Fill each matched row with photos rather than extending blank card bodies. */
-.home-solution-tiles{min-height:0}
-html#we-site body #why .home-solution-tile{min-height:calc(clamp(110px,12vw,165px) + 54px)}
-.home-solution-tile>img{min-width:0;max-width:100%;flex:1 1 0;height:0}
-@media(max-width:900px){.home-solutions-groups{align-items:start}.home-solution-tiles{grid-auto-rows:auto}html#we-site body #why .home-solution-tile{min-height:calc(clamp(120px,22vw,190px) + 54px)}.home-solution-tile>img{min-height:clamp(120px,22vw,190px);flex:1 1 0;height:0}}
-@media(max-width:480px){html#we-site body #why .home-solution-tile{min-height:164px}.home-solution-tile>img{min-height:110px;height:0}}
 /* Find your fit: one clear heading and a single glass panel with a structured
    questionnaire beside its live result. No decorative steps or nested pills. */
 html#we-site body #find-fit.lm{min-height:0;display:block}

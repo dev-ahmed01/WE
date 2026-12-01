@@ -488,28 +488,55 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
               '<li><a href="/managed-office/one-person-office/">One Person Office</a></li>')
 
 def home_photo_solutions(body):
-    """Replace homepage benefit cards with the shared solution catalogue, using existing photos."""
+    """Homepage-only category matrix matching the original Emlen offering."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
-    parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">Explore our <span class="red">workspace solutions.</span></h2><div class="home-solutions-groups">']
+    groups = [["managed-office","Managed Office Solutions",[["One person offices","One-Person Office"],["Small team offices","Small Team Office"],["Large team offices","Large Team Office"],["Access plans",None,"Coworking Access Plans"]]],["coworking","Coworking Solutions",[["Dedicated desk","Dedicated Desk"],["Meeting rooms","Meeting Rooms"],["Day coworking","Day Pass"],["Access plans","Coworking Access Plans"]]],["meeting-events","Meeting & Event Spaces",[["Meeting rooms","Meeting Rooms"],["Conference rooms",None,"Meeting Rooms"],["Interview rooms",None,"Meeting Rooms"],["Event spaces","Event Space"]]],["virtual-office","Virtual Office Solutions",[["Business address","Virtual Office"],["Company registration","Virtual Office"],["Call answering",None,"Virtual Office"],["VO pro plans",None,"Virtual Office"]]],["on-demand","On Demand Workspace Access",[["Day offices","Day Office"],["Day coworking","Day Pass"],["Hourly meetings",None,"Meeting Rooms"],["Part-time office",None,"Day Office"]]],["enterprise","Enterprises & GCC Solutions",[["Full floor offices","Full Floor Office"],["Entire building",None,"Enterprise & GCC"],["Specialist office",None,"Managed Offices"],["Emergency office",None,"Private Offices"]]]]
+    icon_shapes = {
+        "One-Person Office": '<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3Z"/>',
+        "Small Team Office": '<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>',
+        "Large Team Office": '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="m10 7-3 3m7-3 3 3m0 4-3 3m-4 0-3-3"/>',
+        "Full Floor Office": '<path d="M3 3h18v18H3ZM3 12h10V3m0 9h8m-8 0v9M7 12v9"/>',
+        "Dedicated Desk": '<rect x="4" y="3" width="12" height="9" rx="1"/><path d="M10 12v4m-4 0h8M2 17h20M4 17v5m16-5v5"/>',
+        "Day Pass": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 3 3 5-5"/>',
+        "Coworking Access Plans": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
+        "Private Offices": '<path d="M3 21h18M6 21V3h12v18M14 12h1"/>',
+        "Day Office": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18m-9 3v4l3 2"/>',
+        "Virtual Office": '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-5-9 5-4 5 4v3H7Z"/>',
+        "Meeting Rooms": '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3h4m-4 18h4M3 10v4m18-4v4"/>',
+        "Training Rooms": '<rect x="3" y="3" width="18" height="11" rx="1"/><path d="M12 14v4m-4 3 4-3 4 3M7 7h10m-10 3h6"/>',
+        "Event Space": '<path d="m3 21 4-13 9 9-13 4ZM14 3v3m7 3-3 1m-1-6 2-2m-7 10 2-3"/>',
+        "Managed Offices": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
+        "Enterprise & GCC": '<path d="M3 21V7h8v14m2 0V3h8v18M6 11h2m-2 4h2m8-8h2m-2 4h2m-2 4h2M2 21h20"/>',
+    }
+    parts = ['<section class="feat home-photo-solutions" id="why" aria-labelledby="home-solutions-title"><div class="home-solutions-wrap"><h2 id="home-solutions-title">What are you <span class="red">looking for?</span></h2><p class="home-solutions-intro">Find the workspace that fits your business.</p><div class="home-solutions-groups">']
     arrow = '<span class="home-solution-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>'
-    for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
-        if group_id == "additional-solutions":
-            # Two homepage entry points to the existing virtual-office service.
-            group_title = "Virtual Office"
-            virtual = products["Virtual Office"]
-            products["Register a business"] = {**virtual, "img": "/assets/img/one-person-office-dfb5956b.webp"}
-            products["Business address"] = {**virtual, "img": "/assets/img/welcome-area-712a74c1.webp"}
-            names = ["Register a business", "Business address"]
-        parts.append('<section class="home-solution-group'+(' home-solution-group--stacked' if group_id == "managed-enterprise" else '')+'" aria-labelledby="home-title-'+group_id+'"><h3 id="home-title-'+group_id+'">'+html.escape(group_title)+'</h3><div class="home-solution-tiles">')
-        for name in names:
-            product = products[name]
-            parts.append('<a class="home-solution-tile" href="'+html.escape(product["href"],quote=True)+'"><img src="'+html.escape(product["img"],quote=True)+'" alt="" loading="lazy" decoding="async"><h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
+    for group_id, title, entries in groups:
+        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><h3 id="home-title-'+group_id+'">'+html.escape(title)+'</h3><div class="home-solution-tiles">')
+        for entry in entries:
+            name, key = entry[:2]
+            icon_key = key or entry[2]
+            href = products[key]["href"] if key else "/#enquire"
+            icon = '<svg class="home-solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[icon_key]+'</svg>'
+            label = ' aria-label="'+html.escape(name+' — enquire about availability',quote=True)+'"' if not key else ''
+            parts.append('<a class="home-solution-tile" href="'+html.escape(href,quote=True)+'"'+label+'>'+icon+'<h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
         parts.append('</div></section>')
     parts.append('</div></div></section>')
     pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
     if count != 1:
         raise SystemExit("Homepage solution section marker changed")
+    return body
+
+def home_amenities(body):
+    groups = [
+        ('hero-tags hero-tags--mid', "<div class=\"hero-tags hero-tags--mid home-amenities\" role=\"group\" aria-label=\"Additional workspace amenities\"><span class=\"hero-tag hero-amenity hero-tag--m hero-tag--a\" style=\"--y:.34;--t:12s;--dl:-7s;--rot:-2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1\"/></svg><span class=\"hero-tag__label\">Printing &amp; scanning</span></span></span><span class=\"hero-tag hero-amenity hero-tag--m hero-tag--b\" style=\"--y:.82;--t:13s;--dl:-8s;--rot:2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M10 3h4m-4 18h4M3 10v4m18-4v4\"/></svg><span class=\"hero-tag__label\">Meeting facilities</span></span></span></div>"),
+        ('hero-tags', "<div class=\"hero-tags home-amenities\" role=\"group\" aria-label=\"Workspace amenities\"><span class=\"hero-tag hero-amenity hero-tag--l hero-tag--a\" style=\"--x:2vw;--k:0;--t:9s;--dl:-0s;--rot:-2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0\"/><circle cx=\"12\" cy=\"20\" r=\"1\"/></svg><span class=\"hero-tag__label\">High-speed Wi-Fi</span></span></span><span class=\"hero-tag hero-amenity hero-tag--l hero-tag--b\" style=\"--x:5vw;--k:0.5;--t:10s;--dl:-1s;--rot:2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m13 2-9 12h7l-1 8 10-12h-7Z\"/></svg><span class=\"hero-tag__label\">Power backup</span></span></span><span class=\"hero-tag hero-amenity hero-tag--l hero-tag--c\" style=\"--x:3vw;--k:1;--t:11s;--dl:-2s;--rot:-2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3\"/></svg><span class=\"hero-tag__label\">Air conditioning</span></span></span><span class=\"hero-tag hero-amenity hero-tag--r hero-tag--a\" style=\"--x:3vw;--k:0.06;--t:9s;--dl:-3s;--rot:2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M5 15v-1a7 7 0 0 1 14 0v1M3 16h18v5H3Z\"/></svg><span class=\"hero-tag__label\">Reception</span></span></span><span class=\"hero-tag hero-amenity hero-tag--r hero-tag--b\" style=\"--x:5vw;--k:0.52;--t:10s;--dl:-4s;--rot:-2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3\"/></svg><span class=\"hero-tag__label\">Tea &amp; coffee</span></span></span><span class=\"hero-tag hero-amenity hero-tag--r hero-tag--c\" style=\"--x:2.5vw;--k:0.96;--t:11s;--dl:-5s;--rot:2deg\"><span class=\"hero-tag__card\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/></svg><span class=\"hero-tag__label\">Parking space</span></span></span></div>"),
+    ]
+    for cls, markup in groups:
+        pattern = r'<div class="' + re.escape(cls) + r'"[^>]*>[\s\S]*?</div>'
+        body, count = re.subn(pattern, lambda _: markup, body, count=1)
+        if count != 1:
+            raise SystemExit("Homepage amenity marker changed: " + cls)
     return body
 
 def patch_home(b):
@@ -957,6 +984,7 @@ def main():
             body = patch_managed_review(body)
         body = apply_site_polish(body, page["key"])
         if page["key"] == "home":
+            body = home_amenities(body)
             body = home_photo_solutions(body)
             # Remove decorative process pills; retain question and result DOM/handlers.
             body, changed = re.subn(r'<ol class="pts">[\s\S]*?</ol>', '', body, count=1)

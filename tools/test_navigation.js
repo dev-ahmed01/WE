@@ -187,7 +187,7 @@ async function checkCardFamilies(page,route,mobile){
       assert.equal(c.art,1,label+' quadrant symbol only');assert.ok(c.titlePanel,label+' heading in dotted panel');
     }
   }
-  if(route==='/')return; // The homepage now has photographic solution groups; other pages retain quadrant cards.
+  if(route==='/')return; // The homepage now has icon-based solution groups; other pages retain quadrant cards.
   const cards=page.locator('[data-card-variant="quadrant"] .we-hl__card');
   const panels=await cards.evaluateAll(els=>els.map(el=>{
     const a=el.querySelector('.we-hl__art'),h=a.querySelector('h3'),p=el.querySelector('.we-hl__txt p'),q=a.querySelector('.we-quadrant-symbol'),ar=a.getBoundingClientRect(),hr=h.getBoundingClientRect(),pr=p.getBoundingClientRect(),qr=q.getBoundingClientRect();
@@ -405,54 +405,24 @@ async function checkHomeHero(page,mobile){
   assert.equal(logos[0].src,logos[1].src);assert.ok(logos[0].alt.includes('Upman Placements'));assert.equal(logos[1].alt,'');
   assert.equal(await hero.locator('.cl-track').evaluate(el=>getComputedStyle(el).animationName),'marq');
 
-  assert.equal(await hero.locator('.hero-tag__plus,.hero-tag__cta').count(),0);
-  if(mobile){assert.equal(await hero.locator('.hero-tag:visible').count(),0);return;}
-  await page.emulateMedia({reducedMotion:'reduce'});
-  assert.equal(await hero.locator('.hero-tag:visible').count(),8,'all desktop solution tags visible');
-  await hero.locator('.hero-tag--l').first().focus();
-  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
-  const card=await hero.locator('.hero-tag--l').first().evaluate(el=>({width:el.querySelector('.hero-tag__card').offsetWidth,glass:getComputedStyle(el.querySelector('.hero-tag__card')).backdropFilter}));
-  assert.equal(card.width,250);assert.ok(card.glass.includes('blur('));
-  await hero.locator('.hero-tag--l').first().evaluate(el=>el.blur());
-  for(const tag of await hero.locator('.hero-tag--l,.hero-tag--r').all()){
-    const before=await tag.locator('.hero-tag__card').boundingBox();
-    await tag.hover();
-    await page.waitForFunction(el=>getComputedStyle(el.querySelector('.hero-tag__desc')).opacity==='1',await tag.elementHandle());
-    const after=await tag.locator('.hero-tag__card').boundingBox();
-    assert.ok(after.x>=0&&after.x+after.width<=(await page.evaluate(()=>innerWidth))+1,'expanded card within viewport');
-    assert.ok(after.width>=before.width&&Math.abs(after.y-before.y)<12,'stable expansion');
-    await page.mouse.move(0,0);
-  }
+  assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
+  assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
+  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printing & scanning","Meeting facilities","High-speed Wi-Fi","Power backup","Air conditioning","Reception","Tea & coffee","Parking space"]);
+  const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
+  assert.ok(spacing,'all amenity pills fit above the clientele rail');
 
-  await page.emulateMedia({reducedMotion:'no-preference'});
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
   assert.equal(await section.locator('.home-solution-group').count(),6);
-  assert.equal(await section.locator('.home-solution-tile').count(),16);
-  assert.equal(await section.locator('.home-solution-tile img').count(),16);
-  assert.equal(await section.locator('.home-solution-plus').count(),0);
-  assert.equal(await section.locator('.home-solution-tile h3 .home-solution-arrow').count(),16);
-  assert.equal(await section.locator('.home-solution-group > h3').count(),6);
-  assert.equal(await section.locator('.home-solution-group > h3 .home-solution-arrow').count(),0);
-  assert.equal(await section.locator('.we-hl__card').count(),0);
-  const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,photoLabels:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.querySelector('img').getBoundingClientRect().bottom<=a.querySelector('h3').getBoundingClientRect().top+1),links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),icon:[...e.querySelectorAll('.home-solution-arrow')].every(icon=>{const r=icon.getBoundingClientRect(),label=icon.previousElementSibling.getBoundingClientRect(),style=getComputedStyle(icon);return icon.querySelectorAll('svg path').length===1&&label.right<=r.left+1&&style.backgroundColor==='rgb(255, 255, 255)'&&style.color==='rgb(237, 32, 36)'}),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter}));
-  assert.equal(styles.columns,mobile?1:2);assert.ok(styles.photoLabels&&styles.links&&styles.icon&&styles.glass.includes('blur('));
-  assert.equal(await section.locator('.home-solutions-all').count(),0);
-  assert.equal(await section.locator('.home-solution-standalone').count(),0);
-  const virtual=section.locator('.home-solution-group[aria-labelledby="home-title-additional-solutions"]');
-  assert.equal(await virtual.locator(':scope > h3').innerText(),'Virtual Office');
-  assert.deepEqual(await virtual.locator('.home-solution-tile h3').allTextContents(),['Register a business','Business address']);
-  const pair=await virtual.locator('.home-solution-tile').evaluateAll(tiles=>tiles.map(t=>{const r=t.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,href:t.getAttribute('href')}}));
-  assert.ok(Math.abs(pair[0].top-pair[1].top)<2&&pair[0].right<=pair[1].left,'virtual office options side by side');
-  assert.ok(pair.every(t=>t.href.includes('product=Virtual%20Office')),'virtual office options use existing product destination');
-  const managed=section.locator('.home-solution-group--stacked');
-  assert.equal(await managed.locator('.home-solution-tile').count(),2);
-  const stack=await managed.locator('.home-solution-tile').evaluateAll(tiles=>tiles.map(t=>{const r=t.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
-  assert.ok(Math.abs(stack[0].left-stack[1].left)<2&&Math.abs(stack[0].right-stack[1].right)<2&&stack[0].bottom<=stack[1].top,'managed and enterprise cards stacked vertically');
-
-  const geometry=await section.evaluate(e=>({headings:[...e.querySelectorAll('.home-solution-group')].every(g=>g.querySelector('h3').getBoundingClientRect().bottom<=g.querySelector('.home-solution-tiles').getBoundingClientRect().top),filled:[...e.querySelectorAll('.home-solution-tile')].every(c=>{const h=c.querySelector('h3').getBoundingClientRect(),r=c.getBoundingClientRect();return r.bottom-h.bottom<=3&&h.top-c.querySelector('img').getBoundingClientRect().bottom<=2})}));
-  assert.ok(geometry.headings&&geometry.filled,'category heading above cards; no blank stretched card bodies '+JSON.stringify(geometry));
+  assert.equal(await section.locator('.home-solution-tile').count(),24);
+  assert.equal(await section.locator('.home-solution-tile img').count(),0);
+  assert.equal(await section.locator('.home-solution-icon').count(),24);
+  assert.equal(await section.locator('.home-solution-arrow').count(),24);
+  assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
+  for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),4);
+  const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
+  assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
 }
 async function checkHomeFit(page,mobile){
   const fit=page.locator('#find-fit');
@@ -768,14 +738,14 @@ async function checkHomeDiscovery(page,mobile){
       console.log('BROWSER NAVIGATION OK: ' + route);
     }
 
-    // Short laptop windows and browser zoom must not hide the approved floating services.
+    // Short laptop windows and browser zoom must not hide the approved floating amenities.
     for(const [width,height] of [[1536,720],[1440,650],[1280,640],[1200,680],[1024,650]]){
       const laptop=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
       await laptop.goto(BASE+'/',{waitUntil:'domcontentloaded'});
       await laptop.locator('.em-nav').waitFor();
       await laptop.evaluate(()=>document.fonts.ready);
       const tags=laptop.locator('section.hero .hero-tag');
-      assert.equal(await laptop.locator('section.hero .hero-tag:visible').count(),8,'all eight services visible at '+width+'x'+height);
+      assert.equal(await laptop.locator('section.hero .hero-tag:visible').count(),8,'all eight amenities visible at '+width+'x'+height);
       const geometry=await tags.evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,opacity:Number(getComputedStyle(el).opacity)})));
       assert.ok(geometry.every(r=>r.width>20&&r.height>15&&r.opacity>=.75),'visible, readable pills '+JSON.stringify(geometry));
       const positions=await laptop.locator('section.hero').evaluate(hero=>{
@@ -784,22 +754,8 @@ async function checkHomeDiscovery(page,mobile){
         return [...hero.querySelectorAll('.hero-tag')].map(el=>{const r=el.getBoundingClientRect();return {label:el.querySelector('.hero-tag__label').textContent,clear:!overlap(r,heading)&&!overlap(r,desc),above:r.bottom<=clientele.top+2}});
       });
       assert.ok(positions.every(p=>p.clear&&p.above),'pills clear of hero text and clientele '+JSON.stringify(positions));
-      if(width>=1180){
-        const spacing=await laptop.locator('section.hero').evaluate(hero=>{
-          const desc=hero.querySelector('.desc').getBoundingClientRect();
-          const mid=hero.querySelector('.hero-tags--mid').getBoundingClientRect();
-          const main=hero.querySelector('.main');
-          return {gap:mid.top-desc.bottom,padding:parseFloat(getComputedStyle(main).paddingBottom),height:mid.height};
-        });
-        assert.ok(spacing.gap>=0&&spacing.gap<=20,'compact spacing below headline '+JSON.stringify(spacing));
-        assert.ok(spacing.height<=84&&spacing.padding<=15,'compact collapsed hero pills '+JSON.stringify(spacing));
-      }
-
-
-      await laptop.locator('.hero-tag--l').first().focus();
-      await laptop.waitForFunction(()=>getComputedStyle(document.querySelector('.hero-tag--l .hero-tag__desc')).opacity==='1');
-      const fit=await laptop.locator('.hero-tag--l').first().evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth});
-      assert.ok(fit,'open card fits viewport');
+      const clearance=await laptop.locator('section.hero').evaluate(hero=>{const c=hero.querySelector('.cl').getBoundingClientRect();return c.top-Math.max(...[...hero.querySelectorAll('.hero-amenity')].map(e=>e.getBoundingClientRect().bottom))});
+      assert.ok(clearance>=24,'clientele lowered beneath amenity pills');
       await laptop.close();
     }
 
