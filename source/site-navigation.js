@@ -113,7 +113,7 @@
         triggerLinks() +
       '</nav>' +
       '<div class="em-nav__actions">' +
-        '<a class="em-nav__cta" href="/locations/">Find Office</a>' +
+        '<a class="em-nav__cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
         '<button type="button" class="em-nav__call" disabled title="Member login coming soon">Login</button>' +
         '<button type="button" class="em-nav__toggle" aria-controls="em-nav-mobile-panel"' +
           ' aria-expanded="false" aria-label="Open navigation">' +
@@ -127,7 +127,7 @@
           mobileGroups() +
         '</nav>' +
         '<div class="em-nav__mobile-actions">' +
-          '<a class="em-nav__mobile-cta" href="/locations/">Find Office</a>' +
+          '<a class="em-nav__mobile-cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
           '<button type="button" class="em-nav__mobile-call" disabled title="Member login coming soon">Login</button>' +
         '</div>' +
       '</div>';

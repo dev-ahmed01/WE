@@ -455,18 +455,44 @@ html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__talk,.em-mega__
 
 @media(max-width:540px){html#we-site body #we-global-nav .em-mega__magnets :is(.em-mega__magnet,.em-mega__thought){min-height:178px}}
 
-/* Public header actions: red office discovery; member login reserved until portal is confirmed. */
+/* Header actions: the managed-office directional fill and frosted outlined treatment. */
 html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta){
   --we-control-bg:var(--we-button-red,#ED2024);--we-control-hover:var(--we-button-red-hover,#ED2024);
   --we-control-fg:#fff;--we-control-shadow:var(--we-button-glow,0 8px 18px rgba(237,32,36,.16));
-  background:var(--we-button-red,#ED2024)!important;color:#fff!important;
 }
 html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):is(:link,:visited,:hover,:focus,:focus-visible,:active,[aria-current]){
-  background:var(--we-button-red,#ED2024)!important;color:#fff!important;
-  -webkit-text-fill-color:#fff;
+  background-color:var(--we-button-red,#ED2024)!important;
+  background-image:linear-gradient(90deg,#fff,#fff)!important;
+  background-size:0% 100%!important;background-repeat:no-repeat!important;background-position:right center!important;
+  color:#fff!important;-webkit-text-fill-color:currentColor;
+  transition:background-size .32s cubic-bezier(.22,.68,.25,1),color .25s ease,box-shadow .25s ease!important;
 }
 html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):disabled{
-  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.38))!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.70))!important;
   color:var(--we-button-red,#ED2024)!important;border:1px solid var(--we-button-red,#ED2024)!important;
   box-shadow:var(--we-button-shadow)!important;cursor:default!important;opacity:1;
+  transition:background .25s ease,color .25s ease,box-shadow .25s ease,border-color .25s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):hover:not(:focus):not(:active):not([aria-current]){
+    background-size:100% 100%!important;color:var(--we-button-red,#ED2024)!important;
+    box-shadow:inset 0 0 0 1px var(--we-button-red,#ED2024),var(--we-button-glow)!important;
+  }
+  html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):disabled:hover{
+    background:linear-gradient(135deg,#fff,#fff5f4)!important;
+    box-shadow:0 7px 18px rgba(237,32,36,.15)!important;
+  }
+}
+/* Preserve a filled primary while clicking or on the location directory. */
+html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):is(:focus,:active,[aria-current]){
+  background-size:0% 100%!important;color:#fff!important;
+}
+@media(min-width:1181px){
+  html#we-site body #we-global-nav .em-nav__actions :is(.em-nav__cta,.em-nav__call){
+    min-height:44px!important;padding:8px 17px!important;
+  }
+  html#we-site body #we-global-nav .em-nav__actions .em-nav__call{min-width:88px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta,.em-nav__call,.em-nav__mobile-call){transition:none!important}
 }

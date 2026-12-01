@@ -571,6 +571,15 @@ async function checkHomeDiscovery(page,mobile){
       await desktop.locator('.em-nav__cta').focus();
       assert.equal(await desktop.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office remains red on focus');
       await desktop.locator('.em-nav__cta').blur();
+      const findOffice=desktop.locator('.em-nav__cta'), login=desktop.locator('.em-nav__call');
+      await findOffice.hover();
+      await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__cta'));return s.backgroundSize==='100% 100%'&&s.color==='rgb(237, 32, 36)'});
+      await login.hover();
+      await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__cta'));return s.backgroundSize==='0% 100%'&&s.color==='rgb(255, 255, 255)'});
+      assert.ok(await login.evaluate(e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width>=87&&parseFloat(s.paddingLeft)>=17&&s.borderTopColor==='rgb(237, 32, 36)'}),'Login has adequate padding and red outline');
+      assert.ok(await login.evaluate(e=>Math.abs(e.getBoundingClientRect().height-document.querySelector('.em-nav__cta').getBoundingClientRect().height)<1),'header CTAs equal height');
+      await desktop.mouse.move(0,0);
+
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
       assert.ok(state.glassBackdrop.includes('blur('), route + ': liquid glass blur enabled');
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
@@ -872,6 +881,8 @@ async function checkHomeDiscovery(page,mobile){
       // Navigate with the primary CTA, then verify its visited/destination state.
       await locations.locator('.em-nav__cta').waitFor({state:'attached'});
       assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office stays red on destination');
+      assert.equal(await locations.locator('.em-nav__cta').getAttribute('aria-current'),'page');
+      assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundSize),'0% 100%','destination remains solid red');
       if(width>1180){
         await locations.locator('.em-nav__cta').click();
         await locations.waitForURL('**/locations/');
