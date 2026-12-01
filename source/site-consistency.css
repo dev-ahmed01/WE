@@ -18,7 +18,7 @@
 html#we-site body section:is(.feat,.lc,.tm,#find-fit,section.ap#app,section.eq#enquire,
   #photos,#highlights,#amenities,#solutions,#locations,#testimonials,#enquiry,
   #offices,.other-wrap,#office-checklist,#values,#options,#customise,#consultation,#why-us,#faq,#faqs){
-  padding-block:var(--we-section-space)!important;
+  padding-block:var(--we-section-space) var(--we-section-end-space,var(--we-section-space))!important;
 }
 html#we-site body section#benefits:not(.benefits-section){padding-block:var(--we-section-space)!important}
 html#we-site body #benefits.benefits-section:not(.bn-live) .bn-inner{padding-block:var(--we-section-space)!important}

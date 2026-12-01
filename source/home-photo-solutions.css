@@ -88,6 +88,6 @@ html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){background:
 html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solution-arrow{background:#fff;color:var(--we-type-red);transform:none}
 
 /* Homepage enquiry-to-footer transition: use whitespace instead of a divider. */
-html#we-site body section.eq#enquire{padding-bottom:75px!important}
+html#we-site body section.eq#enquire{--we-section-end-space:75px}
 html#we-site body:has(section.eq#enquire) footer.we-universal-footer{border-top:0!important}
-@media(max-width:760px){html#we-site body section.eq#enquire{padding-bottom:60px!important}}
+@media(max-width:760px){html#we-site body section.eq#enquire{--we-section-end-space:60px}}
