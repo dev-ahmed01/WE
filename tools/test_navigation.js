@@ -567,6 +567,10 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(state.enquireHref, '/locations/', route + ': Find Office opens locations');
       assert.equal(await desktop.locator('.em-nav__cta').innerText(),'Find Office');
       assert.ok(await desktop.locator('.em-nav__call').isDisabled());
+      assert.deepEqual(await desktop.locator('.em-nav__call').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopColor,s.color,s.borderTopWidth]}),['rgb(237, 32, 36)','rgb(237, 32, 36)','1px'],'Login retains red outline');
+      await desktop.locator('.em-nav__cta').focus();
+      assert.equal(await desktop.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office remains red on focus');
+      await desktop.locator('.em-nav__cta').blur();
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
       assert.ok(state.glassBackdrop.includes('blur('), route + ': liquid glass blur enabled');
       assert.ok(state.translucentSurface.includes('linear-gradient('), route + ': translucent glass surface');
@@ -770,6 +774,8 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
       assert.equal(await mobile.locator('.em-nav__mobile-call').innerText(), 'Login');
       assert.ok(await mobile.locator('.em-nav__mobile-call').isDisabled());
+      assert.deepEqual(await mobile.locator('.em-nav__mobile-call').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopColor,s.color]}),['rgb(237, 32, 36)','rgb(237, 32, 36)']);
+      assert.equal(await mobile.locator('.em-nav__mobile-cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)');
       assert.equal(await mobile.locator('.em-nav__mobile-cta').getAttribute('href'),
         '/locations/', route + ': mobile Find Office link');
       assert.equal(await mobile.locator('.em-nav__mobile-cta').innerText(),'Find Office');
@@ -863,6 +869,15 @@ async function checkHomeDiscovery(page,mobile){
       await locations.waitForURL('**/locations/');
       await locations.locator('#workspace-locations-directory').waitFor();
       await checkSharedFooter(locations);
+      // Navigate with the primary CTA, then verify its visited/destination state.
+      await locations.locator('.em-nav__cta').waitFor({state:'attached'});
+      assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office stays red on destination');
+      if(width>1180){
+        await locations.locator('.em-nav__cta').click();
+        await locations.waitForURL('**/locations/');
+        await locations.locator('.em-nav__cta').waitFor();
+        assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
+      }
       assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
