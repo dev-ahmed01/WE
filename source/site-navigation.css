@@ -487,11 +487,21 @@ html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):disable
 html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):is(:focus,:active,[aria-current]){
   background-size:0% 100%!important;color:#fff!important;
 }
+/* Give both header actions comfortable horizontal space while retaining their existing height. */
 @media(min-width:1181px){
+  html#we-site body #we-global-nav .em-nav__actions{gap:12px}
   html#we-site body #we-global-nav .em-nav__actions :is(.em-nav__cta,.em-nav__call){
-    min-height:44px!important;padding:8px 17px!important;
+    min-height:44px!important;padding:8px 24px!important;
+    justify-content:center!important;
   }
-  html#we-site body #we-global-nav .em-nav__actions .em-nav__call{min-width:88px!important}
+  html#we-site body #we-global-nav .em-nav__actions .em-nav__cta{min-width:146px!important;gap:12px!important}
+  html#we-site body #we-global-nav .em-nav__actions .em-nav__call{min-width:112px!important}
+}
+@media(min-width:1181px) and (max-width:1280px){
+  html#we-site body #we-global-nav .em-nav__actions{gap:10px}
+  html#we-site body #we-global-nav .em-nav__actions :is(.em-nav__cta,.em-nav__call){padding-inline:20px!important}
+  html#we-site body #we-global-nav .em-nav__actions .em-nav__cta{min-width:136px!important}
+  html#we-site body #we-global-nav .em-nav__actions .em-nav__call{min-width:104px!important}
 }
 @media(prefers-reduced-motion:reduce){
   html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta,.em-nav__call,.em-nav__mobile-call){transition:none!important}

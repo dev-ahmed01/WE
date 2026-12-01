@@ -576,8 +576,9 @@ async function checkHomeDiscovery(page,mobile){
       await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__cta'));return s.backgroundSize==='100% 100%'&&s.color==='rgb(237, 32, 36)'});
       await login.hover();
       await desktop.waitForFunction(()=>{const s=getComputedStyle(document.querySelector('.em-nav__cta'));return s.backgroundSize==='0% 100%'&&s.color==='rgb(255, 255, 255)'});
-      assert.ok(await login.evaluate(e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width>=87&&parseFloat(s.paddingLeft)>=17&&s.borderTopColor==='rgb(237, 32, 36)'}),'Login has adequate padding and red outline');
+      assert.ok(await login.evaluate(e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width>=111&&parseFloat(s.paddingLeft)>=24&&s.borderTopColor==='rgb(237, 32, 36)'}),'Login has adequate padding and red outline');
       assert.ok(await login.evaluate(e=>Math.abs(e.getBoundingClientRect().height-document.querySelector('.em-nav__cta').getBoundingClientRect().height)<1),'header CTAs equal height');
+      assert.ok(await findOffice.evaluate(e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width>=145&&parseFloat(s.paddingLeft)>=24}),'primary CTA comfortable width and padding');
       await desktop.mouse.move(0,0);
 
       assert.ok(state.oldSectionsRemoved, route + ': obsolete On this page dropdown removed');
@@ -595,6 +596,8 @@ async function checkHomeDiscovery(page,mobile){
         });
         assert.deepEqual(metrics.types,Array(3).fill(['14px','500']),route+': navigation font '+width);
         assert.ok(metrics.fit,route+': navigation labels fit '+width);
+        const ctaSizes=await desktop.locator('.em-nav__actions').evaluate(e=>({primary:e.querySelector('.em-nav__cta').getBoundingClientRect().width,secondary:e.querySelector('.em-nav__call').getBoundingClientRect().width, gap:parseFloat(getComputedStyle(e).gap)}));
+        assert.ok(ctaSizes.primary>=(width<=1280?135:145)&&ctaSizes.secondary>=(width<=1280?103:111)&&ctaSizes.gap>=10,route+': comfortable CTA widths '+width);
       }
       await desktop.setViewportSize({width:1440,height:900});
 
