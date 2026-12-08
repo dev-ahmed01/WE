@@ -274,6 +274,7 @@ async function checkFaqIndicators(page,route){
 
 
 async function checkSharedFooter(page){
+  const priorScroll=await page.evaluate(()=>({x:scrollX,y:scrollY}));
   const footer=page.locator('footer.we-universal-footer');
   assert.equal(await footer.count(),1,'exactly one shared footer');
   const s=await footer.evaluate(e=>{const c=getComputedStyle(e),grid=e.querySelector('.we-footer-grid'),bottom=e.querySelector('.we-footer-bottom');return {top:c.borderTopWidth,space:c.paddingTop,bg:c.backgroundColor,align:c.textAlign,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,bottom:getComputedStyle(bottom).borderTopWidth,width:innerWidth,overflow:e.scrollWidth>e.clientWidth+2}});
@@ -296,6 +297,7 @@ async function checkSharedFooter(page){
   assert.ok(await categories.first().getByRole('link',{name:'Managed office in Birmingham — enquire',exact:true}).isVisible());
   await categories.first().locator('summary').click();
   await directory.locator(':scope > summary').click();
+  await page.evaluate(({x,y})=>{document.activeElement?.blur();scrollTo({left:x,top:y,behavior:'instant'});},priorScroll);
 }
 async function checkFinalConsistency(page,route,mobile){
   await checkSharedFooter(page);
@@ -423,6 +425,7 @@ async function checkSharedForm(page,route,mobile){
 }
 
 async function checkHomeHero(page,mobile){
+  await page.evaluate(()=>{document.activeElement?.blur();scrollTo({top:0,behavior:'instant'});});
   const hero=page.locator('section.hero').first();
   assert.equal(await hero.locator('h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Workspace, built for business.');
   assert.equal(await hero.locator('.hero-tag').count(),8);
@@ -452,7 +455,7 @@ async function checkHomeHero(page,mobile){
   }else{
     await tag.hover();
   }
-  await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true'&&getComputedStyle(el.querySelector('.hero-tag__desc')).opacity==='1',await tag.elementHandle());
+  await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true'&&getComputedStyle(el.querySelector('.hero-tag__desc')).opacity==='1',await tag.elementHandle()).catch(async error=>{throw new Error('Amenity expansion '+(mobile?'touch':'mouse')+' failed: '+JSON.stringify(await tag.evaluate(el=>({expanded:el.getAttribute('aria-expanded'),opacity:getComputedStyle(el.querySelector('.hero-tag__desc')).opacity,rect:el.getBoundingClientRect().toJSON(),scrollY:window.scrollY,focus:document.activeElement===el})))+'; '+error.message);});
   assert.ok(await tag.locator('.hero-tag__desc').isVisible(),'amenity detail unfolds');
   if(mobile){await tag.tap();}else{await page.mouse.move(0,0);}
   await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='false',await tag.elementHandle());
