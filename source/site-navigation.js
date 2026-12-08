@@ -36,7 +36,6 @@
   var menus = [
     {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',products:[
-        {name:'Bangalore — all workspaces',href:'/locations/?location=bangalore'},
         {name:'Jayanagar',href:'/locations/?location=bangalore#location-jayanagar'},
         {name:'JP Nagar',href:'/locations/?location=bangalore#location-jp-nagar'},
         {name:'Bannerghatta Road',href:'/locations/?location=bangalore#location-bannerghatta-road'},
@@ -77,7 +76,7 @@
     }
     function groups(menu,mobile){
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){
-        var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all products':'Explore solutions';
+        var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all solutions':'Explore solutions';
         if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
           return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+'</span>'+rightChevron+'</button>';
@@ -90,11 +89,11 @@
       }).join('');
     }
     function intro(menu){
-      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='locations')?'<a class="btn-line em-mega__all-products" href="/locations/">Explore all locations</a>':(menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'Explore all products':'Explore solutions')+'</a>':'')+'</div>';
+      return '<div class="em-mega__intro"><a class="em-mega__title" href="'+menu.href+'">'+menu.label+'</a><p>'+menu.description+'</p>'+((menu.id==='locations')?'<a class="btn-line em-mega__all-products" href="/locations/">Explore all locations</a>':(menu.id==='solutions'||menu.id==='audiences')?'<a class="btn-line em-mega__all-products" href="/solutions/">'+(menu.id==='solutions'?'Explore all solutions':'Explore solutions')+'</a>':'')+'</div>';
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Featured property</span><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">South Bangalore · WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">South Bangalore · WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){

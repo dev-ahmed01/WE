@@ -88,13 +88,13 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.equal(optionStyles.length,7);
    const officePills=page.locator('#offices .office-glass');
    const overlays=await officePills.evaluateAll(els=>els.map(e=>{
-     const s=getComputedStyle(e);
-     return {gradient:s.backgroundImage,border:s.borderTopColor,blur:s.backdropFilter,color:getComputedStyle(e.querySelector('strong')).color};
+     const s=getComputedStyle(e),nav=getComputedStyle(document.querySelector('.em-nav'));
+     return {gradient:s.backgroundImage,border:s.borderTopColor,blur:s.backdropFilter,color:getComputedStyle(e.querySelector('strong')).color,special:e.closest('.office-tile').classList.contains('office-special'),sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,height:parseFloat(s.minHeight)};
    }));
    for(const o of overlays){
-     assert.ok(o.gradient.includes('linear-gradient')&&o.blur.includes('blur('),'smoked glass');
+     assert.ok(o.gradient.includes('linear-gradient')&&o.blur.includes('blur(')&&o.sameMaterial,'identical navigation glass material');assert.equal(o.height,72);
      assert.notEqual(o.border,'rgba(0, 0, 0, 0)','visible glass rim');
-     assert.equal(o.color,'rgb(255, 255, 255)','white label');
+     assert.equal(o.color,o.special?'rgb(255, 255, 255)':'rgb(22, 22, 22)','contrast appropriate for tile');
    }
    if(!mobile){
      await page.emulateMedia({reducedMotion:'no-preference'});

@@ -26,7 +26,7 @@ html#we-site body #how-it-works .hs-inner{padding-block:var(--we-section-space)!
 /* Universal footer: home-style brand, navigation, contact; same links across
    pages with a route-local enquiry destination. No legacy footer inheritance. */
 html#we-site body footer.we-universal-footer{
-  display:block!important;width:100%;background:#161616!important;color:#fff!important;
+  display:block!important;width:100%;background:#fff!important;color:#161616!important;
   border-top:0!important;padding:78px 0 24px!important;margin:0!important;box-sizing:border-box;text-align:left;
 }
 html#we-site body .we-footer-inner{width:min(1324px,calc(100% - 96px));margin:0 auto}
@@ -34,14 +34,14 @@ html#we-site body .we-footer-grid{
   display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));
   gap:32px;align-items:start
 }
-html#we-site body .we-footer-brand img{display:block;width:min(100%,270px);height:auto;filter:brightness(0) invert(1)!important}
-html#we-site body .we-footer-brand p{margin:16px 0 0;max-width:32ch;font:400 14px/1.65 var(--we-type-body)!important;color:#c7c7c7!important}
-html#we-site body .we-universal-footer h4{margin:0 0 16px;font:600 16px/1.35 var(--we-type-body)!important;letter-spacing:0!important;text-transform:none;color:#fff!important}
+html#we-site body .we-footer-brand img{display:block;width:min(100%,270px);height:auto;filter:none!important}
+html#we-site body .we-footer-brand p{margin:16px 0 0;max-width:32ch;font:400 14px/1.65 var(--we-type-body)!important;color:#595959!important}
+html#we-site body .we-universal-footer h4{margin:0 0 16px;font:600 16px/1.35 var(--we-type-body)!important;letter-spacing:0!important;text-transform:none;color:#161616!important}
 html#we-site body .we-universal-footer ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-html#we-site body .we-universal-footer a{color:#f4f4f4!important;text-decoration:none;font:400 13px/1.5 var(--we-type-body)!important}
-html#we-site body .we-universal-footer a:is(:hover,:focus-visible){color:#ffb900!important;text-decoration:underline!important;text-underline-offset:4px}
-html#we-site body .we-footer-bottom{border-top:1px solid #3a3a3a;margin-top:32px;padding-top:20px}
-html#we-site body .we-footer-bottom small{font:400 13px/1.5 var(--we-type-body)!important;color:#c7c7c7!important}
+html#we-site body .we-universal-footer a{color:#161616!important;text-decoration:none;font:400 13px/1.5 var(--we-type-body)!important}
+html#we-site body .we-universal-footer a:is(:hover,:focus-visible){color:#ED2024!important;text-decoration:underline!important;text-underline-offset:4px}
+html#we-site body .we-footer-bottom{border-top:0;margin-top:32px;padding-top:20px}
+html#we-site body .we-footer-bottom small{font:400 13px/1.5 var(--we-type-body)!important;color:#595959!important}
 /* Same two-tone plus marker on every highlight illustration, without a new
    focus target. Use pseudo-element so existing SVG accessibility is preserved. */
 html#we-site body .we-hl__art .we-hl__plus{display:none!important}
@@ -163,7 +163,7 @@ html#we-site body :is(.we-form-panel,.em-nav){
 
 /* Expandable location/solution directory, shared across public pages. */
 html#we-site body footer.we-universal-footer .we-footer-directory{
-  margin:0 0 42px;border-block:1px solid #444;color:#fff;
+  margin:0 0 42px;border:0;color:#161616;
 }
 html#we-site body footer.we-universal-footer :is(.we-footer-directory,.we-footer-category)>summary{
   list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;
@@ -174,14 +174,29 @@ html#we-site body footer.we-universal-footer :is(.we-footer-directory,.we-footer
   content:'+';display:grid;place-items:center;flex:0 0 23px;height:23px;border:1px solid #999;border-radius:50%;font:400 20px/1 system-ui;
 }
 html#we-site body footer.we-universal-footer details[open]>summary::before{content:'−'}
-html#we-site body footer.we-universal-footer summary:focus-visible{outline:2px solid #ffb900;outline-offset:3px}
-html#we-site body footer.we-universal-footer .we-footer-category{border-top:1px solid #3a3a3a}
+html#we-site body footer.we-universal-footer summary:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+html#we-site body footer.we-universal-footer .we-footer-category{border:0;min-width:0}
 html#we-site body footer.we-universal-footer .we-footer-city-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;padding:4px 35px 22px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;padding:4px 0 22px;
 }
 html#we-site body footer.we-universal-footer .we-footer-city-grid h5{
-  color:#c7c7c7;font:600 13px/1.5 var(--we-type-body,Poppins,sans-serif)!important;margin:0 0 12px
+  color:#595959;font:600 13px/1.5 var(--we-type-body,Poppins,sans-serif)!important;margin:0 0 12px
 }
-html#we-site body footer.we-universal-footer .we-footer-enquiry-note{color:#bcbcbc;font-size:11px}
+html#we-site body footer.we-universal-footer .we-footer-enquiry-note{color:#666;font-size:11px}
 html#we-site body footer.we-universal-footer .we-footer-legal{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}
 @media(max-width:640px){html#we-site body footer.we-universal-footer .we-footer-city-grid{grid-template-columns:minmax(0,1fr);padding-inline:0}html#we-site body footer.we-universal-footer .we-footer-directory{margin-bottom:28px}}
+
+/* Side-by-side categories with clean whitespace instead of separators. */
+html#we-site body footer.we-universal-footer .we-footer-categories{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;align-items:start;
+}
+html#we-site body footer.we-universal-footer .we-footer-directory:not([open])>.we-footer-categories{display:none}
+html#we-site body footer.we-universal-footer .we-footer-category>summary{
+  padding:12px 0;min-height:44px;line-height:1.4!important;
+}
+html#we-site body footer.we-universal-footer .we-footer-category .we-footer-city-grid{
+  grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 0 14px 35px;
+}
+html#we-site body footer.we-universal-footer .we-footer-category:not([open])>.we-footer-city-grid{display:none}
+@media(max-width:1000px){html#we-site body footer.we-universal-footer .we-footer-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}}
+@media(max-width:540px){html#we-site body footer.we-universal-footer .we-footer-categories{grid-template-columns:minmax(0,1fr);gap:4px}}
