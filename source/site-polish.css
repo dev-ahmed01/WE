@@ -428,7 +428,7 @@ html#we-site body #top.hero .actions a[href^="tel:"]:has(.we-phone-icon){display
    Keep the complete tile as the single interactive target. */
 html#we-site body #offices#offices#offices .office-tile .office-glass,
 html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{
-  background:linear-gradient(110deg,rgba(119,113,105,.81),rgba(25,25,30,.78))!important;
+  background:linear-gradient(110deg,rgba(75,70,65,.82),rgba(25,25,30,.82))!important;
   border:1px solid rgba(255,255,255,.62)!important;border-radius:18px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.2)!important;
   backdrop-filter:blur(20px) saturate(125%)!important;-webkit-backdrop-filter:blur(20px) saturate(125%)!important;

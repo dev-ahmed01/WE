@@ -111,7 +111,7 @@ async function checkTypographyCoverage(page,route,mobile){
     const size={'section':36,'card':21,'form title':21,'highlight':16,'subheading':16,'bullet':16,'body':14,'button':13,'anchor':14}[r.role];
     const weight={'section':'700','card':'600','form title':'600','highlight':'600','subheading':'600','bullet':'400','body':'400','button':'600','anchor':'500'}[r.role];
     assert.ok(r.family.includes(head?'Bricolage Grotesque':'Poppins'),label+' font');
-    assert.equal(r.weight,r.option?'500':weight,label+' weight');
+    assert.equal(r.weight,r.option?'600':weight,label+' weight');
     if(mobile&&r.role==='section')assert.ok(r.size>=27 && r.size<=32,label+' responsive size');
     else assert.equal(r.size,r.option?18:size,label+' size');
   }
@@ -632,6 +632,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__thought-kicker').innerText(),'Featured property');
         assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
         assert.equal(await mega.locator('.em-mega__thought-title').innerText(),'Jayanagar');
+        assert.ok(await mega.locator('.em-mega__thought').evaluate(e=>getComputedStyle(e).backgroundImage.includes('jayanagar-workspace-8305969a.jpg')));
         assert.equal(await mega.locator('.em-mega__thought-link').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(22, 22, 22)','both lead magnets use black CTA');
         assert.equal(await mega.locator('.em-mega__all-products').innerText(),label==='locations'?'Explore all locations':label==='solutions'?'Explore all products':'Explore solutions');
         assert.ok(await mega.locator('.em-mega__item svg path').evaluateAll(paths=>paths.every(p=>p.getAttribute('d')==='M4 12h15m-6-6 6 6-6 6')),'page links use a directional arrow');
@@ -812,6 +813,13 @@ async function checkHomeDiscovery(page,mobile){
       if (route === '/managed-office/south-bangalore/') {
         await mobile.screenshot({ path: path.join(SHOTS, 'managed-office-mobile-menu.png'), animations: 'disabled' });
       }
+      const locationMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').first();
+      await locationMenu.locator(':scope > summary').click();
+      const india=locationMenu.locator('.em-mega-mobile-category').first();
+      await india.locator(':scope > summary').click();
+      assert.ok(await india.getByRole('link',{name:'Jayanagar',exact:true}).isVisible());
+      assert.equal(await india.getByRole('link',{name:'Jayanagar',exact:true}).getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
+      await locationMenu.locator(':scope > summary').click();
       const audienceMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(2);
       await audienceMenu.locator(':scope > summary').click();
       const partnership=audienceMenu.locator('.em-mega-mobile-category').nth(1);

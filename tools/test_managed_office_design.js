@@ -100,7 +100,6 @@ fs.mkdirSync(SHOTS, {recursive:true});
      await page.emulateMedia({reducedMotion:'no-preference'});
      const pill=officePills.first();
      await pill.hover();
-     assert.equal(await pill.locator('.office-arrow').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)','white arrow on red hover');
      const sweep=pill.locator('.we-office-shine');
      const motion=await sweep.evaluate(e=>{
        const a=e.getAnimations().find(a=>a.animationName==='we-service-pill-shine'),s=getComputedStyle(e);
@@ -110,6 +109,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
        return {name:s.animationName,duration:s.animationDuration,x1,x2};
      });
      assert.ok(motion&&motion.name==='we-service-pill-shine'&&motion.duration==='0.85s'&&motion.x2>motion.x1,'same left-to-right sweep '+JSON.stringify(motion));
+     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#offices .office-glass:hover .office-arrow')).color==='rgb(255, 255, 255)');
      await page.mouse.move(0,0);
      await page.emulateMedia({reducedMotion:'reduce'});
      await pill.hover();
