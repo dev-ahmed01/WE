@@ -277,6 +277,7 @@ async function checkSharedFooter(page){
   const priorScroll=await page.evaluate(()=>({x:scrollX,y:scrollY}));
   const footer=page.locator('footer.we-universal-footer');
   assert.equal(await footer.count(),1,'exactly one shared footer');
+  assert.doesNotMatch(await footer.textContent(),/enquir/i,'no enquiry wording anywhere in the shared footer, including inactive tabs');
   const s=await footer.evaluate(e=>{const c=getComputedStyle(e),grid=e.querySelector('.we-footer-grid'),bottom=e.querySelector('.we-footer-bottom');return {top:c.borderTopWidth,space:c.paddingTop,bg:c.backgroundColor,align:c.textAlign,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,bottom:getComputedStyle(bottom).borderTopWidth,width:innerWidth,overflow:e.scrollWidth>e.clientWidth+2}});
   assert.equal(s.top,'0px','footer has no top separator');
   assert.equal(s.space,s.width<=640?'47px':s.width<=760?'63px':'78px','consistent responsive footer clearance');
@@ -297,7 +298,7 @@ async function checkSharedFooter(page){
   assert.deepEqual(await categories.allTextContents(),['Office space','Coworking','Meeting & event spaces','Virtual office','On-demand workspace','Enterprise & GCC']);
   const office=directory.getByRole('tabpanel',{name:'Office space',exact:true});
   assert.ok(await office.getByRole('link',{name:'Managed office in Bangalore',exact:true}).isVisible());
-  assert.ok(await office.getByRole('link',{name:'Managed office in Birmingham — enquire',exact:true}).isVisible());
+  assert.ok(await office.getByRole('link',{name:'Managed office in Birmingham',exact:true}).isVisible());
   const cityLayout=await office.locator('.we-footer-city-grid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,width:innerWidth,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(cityLayout.columns,cityLayout.width<=640?1:2);
   assert.ok(!cityLayout.overflow,'city links fit shared panel');
