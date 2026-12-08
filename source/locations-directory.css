@@ -23,3 +23,5 @@ html#we-site body #workspace-locations-directory #locations.lc .lk-c{display:inl
 html#we-site body #workspace-locations-directory .we-location-country h2{margin:0 0 22px}
 html#we-site body #workspace-locations-directory .we-location-city-name{color:inherit;font:inherit}
 html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{width:min(100%,340px)}
+
+html#we-site body #workspace-locations-directory .we-location-grid .lk[hidden]{display:none!important}

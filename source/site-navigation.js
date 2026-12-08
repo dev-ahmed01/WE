@@ -36,12 +36,12 @@
   var menus = [
     {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',products:[
-        {name:'Jayanagar',href:'/locations/?location=bangalore#location-jayanagar'},
-        {name:'JP Nagar',href:'/locations/?location=bangalore#location-jp-nagar'},
-        {name:'Bannerghatta Road',href:'/locations/?location=bangalore#location-bannerghatta-road'},
-        {name:'Arekere',href:'/locations/?location=bangalore#location-arekere'}]},
+        {name:'Jayanagar, Bangalore',href:'/locations/?location=bangalore#location-jayanagar'},
+        {name:'JP Nagar, Bangalore',href:'/locations/?location=bangalore#location-jp-nagar'},
+        {name:'Bannerghatta Road, Bangalore',href:'/locations/?location=bangalore#location-bannerghatta-road'},
+        {name:'Arekere, Bangalore',href:'/locations/?location=bangalore#location-arekere'}]},
       {id:'uk-locations',title:'United Kingdom',products:[
-        {name:'Birmingham',href:'/locations/?location=birmingham#location-birmingham'}]}]},
+        {name:'Birmingham, United Kingdom',href:'/locations/?location=birmingham#location-birmingham'}]}]},
     {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/solutions/',groups:solutionGroups},
     {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/solutions/',groups:[
       {id:'business-solutions',title:'Business solutions',products:[
@@ -93,7 +93,7 @@
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">South Bangalore · WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">Bangalore, WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){

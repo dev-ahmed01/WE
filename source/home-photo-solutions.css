@@ -96,3 +96,28 @@ html#we-site body .hero .cl-logo-cell{position:relative;overflow:hidden;aspect-r
 html#we-site body .hero .cl-logo-cell img{position:absolute;display:block;top:0;left:calc(var(--logo-index) * -100%);width:1200%;max-width:none;height:100%;object-fit:fill;animation:none;transform:none}
 @media(max-width:900px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;width:calc(100% - 40px)}}
 @media(max-width:540px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;width:calc(100% - 36px)}}
+
+/* Phone layout: four balanced rows, with both original amenity groups using
+   the same two-column rhythm. No hidden pills or horizontal scrolling. */
+@media(max-width:640px){
+  html#we-site body .hero>.main>.home-amenities{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    align-items:start;justify-items:stretch;width:min(100%,440px);margin:10px auto 0;
+  }
+  html#we-site body .hero>.main>.home-amenities+.home-amenities{margin-top:10px}
+  html#we-site body .hero>.main .hero-amenity{
+    width:100%;min-width:0;max-width:100%;--w0:100%;--w1:100%;
+    transform:none!important;animation:none!important;
+  }
+  html#we-site body .hero>.main .hero-amenity .hero-tag__card,
+  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__card{
+    box-sizing:border-box;width:100%;max-width:100%;min-height:52px;padding:9px 10px;
+    border-radius:20px;transform:none;left:auto;position:relative;
+  }
+  html#we-site body .hero>.main .hero-amenity .hero-amenity__head{min-height:32px;gap:7px;align-items:center}
+  html#we-site body .hero>.main .hero-amenity .hero-tag__label{
+    white-space:normal;overflow-wrap:normal;font-size:12px;line-height:1.35;
+  }
+  html#we-site body .hero>.main .hero-amenity .hero-tag__desc{font-size:12px;overflow-wrap:anywhere}
+  html#we-site body .hero>.main{padding-bottom:30px}
+}

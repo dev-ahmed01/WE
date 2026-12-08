@@ -562,6 +562,7 @@ def home_amenities(body):
     return body + "<script>\n(function(){\n  function setup(){\n    const tags=[...document.querySelectorAll('button.hero-amenity')];\n    function open(tag){tags.forEach(t=>t.setAttribute('aria-expanded',String(t===tag)));}\n    function close(tag){tag.setAttribute('aria-expanded','false');}\n    const pressed=new WeakMap();\n    tags.forEach(tag=>{\n      tag.addEventListener('pointerdown',e=>{pressed.set(tag,{type:e.pointerType,expanded:tag.getAttribute('aria-expanded')==='true'});});\n      tag.addEventListener('pointercancel',()=>pressed.delete(tag));\n      tag.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)open(tag);});\n      tag.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!tag.matches(':focus-visible'))close(tag);});\n      tag.addEventListener('focus',()=>{if(!pressed.has(tag)&&tag.matches(':focus-visible'))open(tag);});\n      tag.addEventListener('blur',()=>{if(!tag.matches(':hover')||!matchMedia('(hover:hover)').matches)close(tag);});\n      tag.addEventListener('click',e=>{const press=pressed.get(tag);pressed.delete(tag);if((press?.type||e.pointerType)==='mouse'&&matchMedia('(hover:hover)').matches){open(tag);return;}const expanded=press?press.expanded:tag.getAttribute('aria-expanded')==='true';if(expanded)close(tag);else open(tag);});\n      tag.addEventListener('keydown',e=>{if(e.key==='Escape'){close(tag);e.stopPropagation();}});\n    });\n    document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hero-amenity'))tags.forEach(close);});\n  }\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();\n})();\n</script>"
 
 def patch_home(b):
+    b = rep(b, 'Coworking, private offices and meeting rooms &mdash; ready wherever your business takes you.', 'Coworking, private offices and meeting rooms, ready wherever your business takes you.', label="home hero punctuation")
     # Remove the unfinished download controls, retaining the Day Pass offer and CTA.
     b, count = re.subn(r'<div class="ap-bt">\s*<a[^>]*>Download for iOS</a>\s*<a[^>]*>Download for Android</a>\s*</div>', '', b, count=1)
     if count != 1:
@@ -587,8 +588,9 @@ def patch_home(b):
     end = b.index('</section>', start) + len('</section>')
     locations = b[start:end]
     locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
-    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Find the right space for you and your team, across Bengaluru and Birmingham.', label="international location copy")
-    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">India — Jayanagar, Bengaluru</option><option value="location-jp-nagar">India — JP Nagar, Bengaluru</option><option value="location-bannerghatta-road">India — Bannerghatta Road, Bengaluru</option><option value="location-arekere">India — Arekere, Bengaluru</option><option value="location-birmingham">United Kingdom — Birmingham</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
+    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Find the right space for you and your team, across Bangalore and Birmingham.', label="international location copy")
+    locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">Jayanagar, Bangalore</option><option value="location-jp-nagar">JP Nagar, Bangalore</option><option value="location-bannerghatta-road">Bannerghatta Road, Bangalore</option><option value="location-arekere">Arekere, Bangalore</option><option value="location-birmingham">Birmingham, United Kingdom</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
+    locations = locations.replace(', Bengaluru</p>', ', Bangalore</p>')
     locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
     def location_cta(match):
         name = match.group(1)
@@ -863,6 +865,7 @@ document.addEventListener('we:hero-gallery',e=>{
     return b
 
 def patch_category(b):
+    b = rep(b, '<h1>Premium Flexible Private Offices in <span class="red">South Bangalore</span> for Growing Companies</h1>', '<h1>Premium Flexible <span class="red">Private Offices</span> for Growing Companies</h1>', label="managed office hero headline")
     # The existing One-Person Office card used to open the enquiry form, despite a full
     # destination page being available. Preserve the card's visuals and fix its route.
     b = rep(b,
@@ -1121,14 +1124,14 @@ def main():
             raise SystemExit("Location action marker changed: " + location_id)
         location_cards[location_id] = card
     location_parts = [
-        '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bengaluru and Birmingham and find the right workspace for your team.</p></div>',
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Location</span><select id="directoryLocation" aria-label="Filter locations"><option value="">All locations</option><option value="india">India — Bangalore</option><option value="uk">United Kingdom — Birmingham</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
+        '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Location</span><select id="directoryLocation" aria-label="Filter locations"><option value="">All locations</option><option value="india">Bangalore, India</option><option value="location-jayanagar">Jayanagar, Bangalore</option><option value="location-jp-nagar">JP Nagar, Bangalore</option><option value="location-bannerghatta-road">Bannerghatta Road, Bangalore</option><option value="location-arekere">Arekere, Bangalore</option><option value="uk">Birmingham, United Kingdom</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
-        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+country+' <span class="we-location-city-name">— '+city+'</span></h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+city+', <span class="we-location-city-name">'+country+'</span></h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
     location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")

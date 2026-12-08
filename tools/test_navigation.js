@@ -457,6 +457,14 @@ async function checkHomeHero(page,mobile){
   assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air-conditioned offices","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
+  if(mobile){
+    const layout=await hero.locator('.home-amenities').evaluateAll(groups=>groups.map(g=>({columns:getComputedStyle(g).gridTemplateColumns.split(' ').length,rects:[...g.querySelectorAll('button')].map(e=>e.getBoundingClientRect().toJSON())})));
+    assert.equal(layout.length,2);
+    for(const group of layout){
+      assert.equal(group.columns,2,'two distributed amenity columns');
+      for(let i=0;i<group.rects.length;i+=2){const a=group.rects[i],b=group.rects[i+1];assert.ok(Math.abs(a.top-b.top)<2&&b.left>=a.right-1,'paired amenity pills do not stack or overlap');}
+    }
+  }
   assert.equal(await hero.locator('button.hero-amenity[aria-expanded=false]').count(),8);
   // The ambient floating animation intentionally never settles. Use the real
   // reduced-motion preference for deterministic pointer/keyboard interaction tests,
@@ -525,8 +533,8 @@ async function checkHomeDiscovery(page,mobile){
   assert.equal(await rail.locator('.lk').count(),5,'four existing cards and Birmingham');
   assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
   assert.equal(await page.locator('#stories .tm-hd .bar').count(),0,'remove yellow testimonial marker');
-  assert.equal(await section.locator('.lc-hd p').innerText(),'Find the right space for you and your team, across Bengaluru and Birmingham.');
-  assert.deepEqual(await rail.locator('.lk-a').allTextContents(),['Jayanagar 3rd Block, Bengaluru','JP Nagar, Bengaluru','Bannerghatta Road, Bengaluru','Arekere, Bengaluru','Birmingham, United Kingdom']);
+  assert.equal(await section.locator('.lc-hd p').innerText(),'Find the right space for you and your team, across Bangalore and Birmingham.');
+  assert.deepEqual(await rail.locator('.lk-a').allTextContents(),['Jayanagar 3rd Block, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
   assert.equal(await rail.locator('#location-birmingham .lc-photo-placeholder').count(),1,'no invented property photography');
 
   assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
@@ -539,6 +547,7 @@ async function checkHomeDiscovery(page,mobile){
   await page.waitForFunction(()=>!document.getElementById('lcNext').disabled);
   await section.locator('#lcNext').click();
   await page.waitForFunction(()=>document.getElementById('lcTr').scrollLeft>20);
+  assert.deepEqual(await section.locator('#lcLocation option').allTextContents(),['All locations','Jayanagar, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
   await section.locator('#lcLocation').selectOption('location-birmingham');
   await page.waitForFunction(()=>document.getElementById('lcNext').disabled);
   await section.locator('#lcLocation').selectOption('');
@@ -697,10 +706,10 @@ async function checkHomeDiscovery(page,mobile){
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['India','United Kingdom']);
           await mega.locator('[data-solution-group="india-locations"]').hover();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere']);
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Jayanagar, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore']);
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
           await mega.locator('[data-solution-group="uk-locations"]').click();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Birmingham']);
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Birmingham, United Kingdom']);
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').getAttribute('href'),'/locations/?location=birmingham#location-birmingham');
           assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
         }
@@ -834,8 +843,8 @@ async function checkHomeDiscovery(page,mobile){
       await locationMenu.locator(':scope > summary').click();
       const india=locationMenu.locator('.em-mega-mobile-category').first();
       await india.locator(':scope > summary').click();
-      assert.ok(await india.getByRole('link',{name:'Jayanagar',exact:true}).isVisible());
-      assert.equal(await india.getByRole('link',{name:'Jayanagar',exact:true}).getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
+      assert.ok(await india.getByRole('link',{name:'Jayanagar, Bangalore',exact:true}).isVisible());
+      assert.equal(await india.getByRole('link',{name:'Jayanagar, Bangalore',exact:true}).getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
       await locationMenu.locator(':scope > summary').click();
       const audienceMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(2);
       await audienceMenu.locator(':scope > summary').click();
@@ -940,7 +949,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),5);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
-      assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['India — Bangalore','United Kingdom — Birmingham']);
+      assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['Bangalore, India','Birmingham, United Kingdom']);
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
       await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
@@ -950,6 +959,14 @@ async function checkHomeDiscovery(page,mobile){
       await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='india');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),4);
       const filter=locations.locator('#directoryLocation');
+      assert.deepEqual(await filter.locator('option').allTextContents(),['All locations','Bangalore, India','Jayanagar, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
+      await filter.selectOption('location-jayanagar');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
+      assert.ok(await locations.locator('#location-jayanagar').isVisible());
+      assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
+      await locations.reload({waitUntil:'domcontentloaded'});
+      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='location-jayanagar');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       await filter.selectOption('uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
