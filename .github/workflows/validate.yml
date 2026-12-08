@@ -18,7 +18,7 @@ jobs:
   build:
     name: Build and check all four pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out website source
         uses: actions/checkout@v4
@@ -69,9 +69,20 @@ jobs:
           node tools/check_navigation.js "${{ runner.temp }}/we-site-generated"
 
       - name: Install Playwright browser
+        timeout-minutes: 8
         run: |
+          set -euo pipefail
           npm install --no-save --no-package-lock
-          npx playwright install --with-deps chromium
+          # Hosted Ubuntu already includes the core Chromium libraries.
+          # Avoid refreshing apt indexes unless a real browser launch fails.
+          npx playwright install chromium
+          smoke='const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch(); const p=await b.newPage(); await p.setContent("<h1>Browser ready</h1>"); if(await p.locator("h1").innerText()!=="Browser ready")throw Error("Browser smoke failed"); await b.close();})().catch(e=>{console.error(e);process.exit(1)})'
+          if ! node -e "$smoke"; then
+            # Fall back to dependency installation; bound slow mirror retries.
+            printf 'Acquire::Retries "1";\nAcquire::http::Timeout "15";\nAcquire::https::Timeout "15";\n' | sudo tee /etc/apt/apt.conf.d/99-we-ci-timeouts >/dev/null
+            npx playwright install-deps chromium
+            node -e "$smoke"
+          fi
 
       - name: Test navigation in desktop and mobile browsers
         shell: bash
