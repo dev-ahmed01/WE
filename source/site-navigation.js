@@ -35,8 +35,14 @@
   var solutionGroups = /* SOLUTION_CATALOGUE */ [];
   var menus = [
     {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/locations/',groups:[
-      {title:'United Kingdom',links:[['Birmingham','/locations/?location=birmingham']]},
-      {title:'India',links:[['Bangalore','/locations/?location=bangalore']]}]},
+      {id:'india-locations',title:'India',products:[
+        {name:'Bangalore — all workspaces',href:'/locations/?location=bangalore'},
+        {name:'Jayanagar',href:'/locations/?location=bangalore#location-jayanagar'},
+        {name:'JP Nagar',href:'/locations/?location=bangalore#location-jp-nagar'},
+        {name:'Bannerghatta Road',href:'/locations/?location=bangalore#location-bannerghatta-road'},
+        {name:'Arekere',href:'/locations/?location=bangalore#location-arekere'}]},
+      {id:'uk-locations',title:'United Kingdom',products:[
+        {name:'Birmingham',href:'/locations/?location=birmingham#location-birmingham'}]}]},
     {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/solutions/',groups:solutionGroups},
     {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/solutions/',groups:[
       {id:'business-solutions',title:'Business solutions',products:[
@@ -70,10 +76,10 @@
       return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('');
     }
     function groups(menu,mobile){
-      if(menu.id==='solutions'||menu.id==='audiences'){
-        var catalogue=menu.groups, cta=menu.id==='solutions'?'Explore all products':'Explore solutions';
-        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/solutions/">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
-        return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="Workspace categories">'+catalogue.map(function(g,i){
+      if(menu.groups.every(function(g){return Array.isArray(g.products);})){
+        var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all products':'Explore solutions';
+        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
+        return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
           return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+'</span>'+rightChevron+'</button>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
@@ -88,7 +94,7 @@
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and advice"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Not sure where to start?</span><strong class="em-mega__thought-title">Find your fit.</strong><p class="em-mega__thought-copy">A workspace built around you.</p><a class="em-mega__thought-link" href="/#find-fit">Explore your options '+arrow+'</a></div></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><span class="em-mega__thought-kicker">Featured property</span><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">South Bangalore · WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){
@@ -107,7 +113,7 @@
     header.setAttribute('aria-label', 'Workspace by Emlen site navigation');
     header.innerHTML =
       '<a class="em-nav__brand" href="/" aria-label="Workspace by Emlen home">' +
-        '<span class="em-nav__wordmark" aria-hidden="true"><span class="em-nav__wordmark-name">workspace</span><span>by emlen</span><span class="em-nav__tm">TM</span></span>' +
+        '<img src="/assets/img/workspace-by-emlen-d50fe795.png" alt="Workspace by Emlen" width="640" height="85" decoding="async">' +
       '</a>' +
       '<nav class="em-nav__links" aria-label="Explore pages">' +
         triggerLinks() +

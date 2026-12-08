@@ -423,3 +423,26 @@ html#we-site body #home .hero-ticket .ticket-offer-copy>.ticket-small{display:bl
 /* Platform-independent inline telephone icon. */
 html#we-site body .we-phone-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;stroke:currentColor!important;fill:none!important}
 html#we-site body #top.hero .actions a[href^="tel:"]:has(.we-phone-icon){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+
+/* Accom reference: smoked liquid-glass label with a circular white/red action.
+   Keep the complete tile as the single interactive target. */
+html#we-site body #offices#offices#offices .office-tile .office-glass,
+html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{
+  background:linear-gradient(110deg,rgba(119,113,105,.81),rgba(25,25,30,.78))!important;
+  border:1px solid rgba(255,255,255,.62)!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(20px) saturate(125%)!important;-webkit-backdrop-filter:blur(20px) saturate(125%)!important;
+  padding:8px 10px 8px 16px!important;min-height:60px!important;
+}
+html#we-site body #offices#offices#offices .office-tile .office-glass>strong{
+  color:#fff!important;text-shadow:0 1px 3px #16161690!important;font-weight:600!important;min-width:0;
+}
+html#we-site body #offices#offices#offices .office-tile .office-glass>.office-arrow,
+html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>.office-arrow{
+  background:#fff!important;color:#ed2024!important;border-radius:50%!important;
+  transition:background-color .2s,color .2s;
+}
+html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass>.office-arrow{
+  background:#ed2024!important;color:#fff!important;
+}
+@media(prefers-reduced-motion:reduce){html#we-site body #offices#offices#offices .office-tile .office-arrow{transition:none!important}}

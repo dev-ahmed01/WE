@@ -87,25 +87,20 @@ fs.mkdirSync(SHOTS, {recursive:true});
    }));
    assert.equal(optionStyles.length,7);
    const officePills=page.locator('#offices .office-glass');
-   const overlays=await officePills.evaluateAll(els=>{
-     const nav=document.querySelector('.em-nav'),ns=getComputedStyle(nav),nr=getComputedStyle(nav,'::before'),ne=getComputedStyle(nav,'::after');
-     return els.map(e=>{
-       const s=getComputedStyle(e),r=getComputedStyle(e,'::before'),edge=getComputedStyle(e,'::after');
-       const keys=['backgroundImage','backgroundColor','backdropFilter'];
-       const actual=keys.map(k=>[k,s[k],ns[k]]);
-       const reflections=['backgroundImage','top','bottom','left','right','zIndex'].map(k=>[k,r[k],nr[k]]);
-       const rim=['borderTopColor','borderBottomColor','borderTopWidth','borderBottomWidth','opacity','zIndex'].map(k=>[k,edge[k],ne[k]]);
-       return {actual,reflections,rim,clean:s.borderTopColor==='rgba(0, 0, 0, 0)'&&r.display==='none'&&edge.display==='none',shine:e.querySelector('.we-office-shine')?.getAttribute('aria-hidden'),color:getComputedStyle(e.querySelector('strong')).color,special:e.closest('.office-tile').classList.contains('office-special')};
-     });
-   });
+   const overlays=await officePills.evaluateAll(els=>els.map(e=>{
+     const s=getComputedStyle(e);
+     return {gradient:s.backgroundImage,border:s.borderTopColor,blur:s.backdropFilter,color:getComputedStyle(e.querySelector('strong')).color};
+   }));
    for(const o of overlays){
-     assert.ok(o.actual.every(([,a,b])=>a===b)&&o.clean,'frosted glass without reflective outline '+JSON.stringify(o));
-     assert.equal(o.shine,'true');assert.equal(o.color,o.special?'rgb(255, 255, 255)':'rgb(22, 22, 22)');
+     assert.ok(o.gradient.includes('linear-gradient')&&o.blur.includes('blur('),'smoked glass');
+     assert.notEqual(o.border,'rgba(0, 0, 0, 0)','visible glass rim');
+     assert.equal(o.color,'rgb(255, 255, 255)','white label');
    }
    if(!mobile){
      await page.emulateMedia({reducedMotion:'no-preference'});
      const pill=officePills.first();
      await pill.hover();
+     assert.equal(await pill.locator('.office-arrow').evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)','white arrow on red hover');
      const sweep=pill.locator('.we-office-shine');
      const motion=await sweep.evaluate(e=>{
        const a=e.getAnimations().find(a=>a.animationName==='we-service-pill-shine'),s=getComputedStyle(e);
@@ -126,11 +121,11 @@ fs.mkdirSync(SHOTS, {recursive:true});
      return {radius:s.borderRadius,token:s.getPropertyValue('--we-button-radius').trim(),right:r.right-ar.right,center:Math.abs((r.top+r.bottom)/2-(ar.top+ar.bottom)/2),height:ar.height,width:ar.width};
    }));
    for(const g of geometryLabels){
-     assert.equal(g.radius,g.token,'glass label follows primary CTA radius');
-     assert.ok(Math.abs(g.right-7)<=1&&g.center<=1,'aligned nested arrow '+JSON.stringify(g));
+     assert.equal(g.radius,'18px','Accom-style label radius');
+     assert.ok(Math.abs(g.right-11)<=1&&g.center<=1,'aligned nested arrow '+JSON.stringify(g));
      assert.equal(g.height,44);assert.equal(g.width,44);
    }
-   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'500',red:'rgba(0, 0, 0, 0)',radius:'0px',path:'M9 5l7 7-7 7'});
+   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'600',red:'rgb(255, 255, 255)',radius:'50%',path:'M9 5l7 7-7 7'});
    assert.equal(await page.locator('#other-title .other-highlight').innerText(),'different office solution');
    assert.equal(await page.locator('#other-title .other-highlight').evaluate(e=>getComputedStyle(e,'::after').display),'none','decorative underline removed');
    if(!mobile)assert.ok(await page.locator('#other-title').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+7),'single-line other services');

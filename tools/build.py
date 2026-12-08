@@ -562,6 +562,10 @@ def home_amenities(body):
     return body + "<script>\n(function(){\n  function setup(){\n    const tags=[...document.querySelectorAll('button.hero-amenity')];\n    function open(tag){tags.forEach(t=>t.setAttribute('aria-expanded',String(t===tag)));}\n    function close(tag){tag.setAttribute('aria-expanded','false');}\n    tags.forEach(tag=>{\n      tag.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')open(tag);});\n      tag.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!tag.matches(':focus-visible'))close(tag);});\n      tag.addEventListener('focus',()=>{if(tag.matches(':focus-visible'))open(tag);});\n      tag.addEventListener('blur',()=>{if(!tag.matches(':hover')||!matchMedia('(hover:hover)').matches)close(tag);});\n      tag.addEventListener('click',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches){open(tag);return;}if(tag.getAttribute('aria-expanded')==='true')close(tag);else open(tag);});\n      tag.addEventListener('keydown',e=>{if(e.key==='Escape'){close(tag);e.stopPropagation();}});\n    });\n    document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hero-amenity'))tags.forEach(close);});\n  }\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();\n})();\n</script>"
 
 def patch_home(b):
+    # Remove the unfinished download controls, retaining the Day Pass offer and CTA.
+    b, count = re.subn(r'<div class="ap-bt">\s*<a[^>]*>Download for iOS</a>\s*<a[^>]*>Download for Android</a>\s*</div>', '', b, count=1)
+    if count != 1:
+        raise SystemExit("Day Pass app download marker changed")
     # The hero illustration ("the overhead, dismantling" / "steady & simple") now lives
     # directly in source/WE_Home_v28_Audited.html as the .ill-l/.ill-r composition, so it
     # is authored and reviewed in one place rather than injected here at build time.
