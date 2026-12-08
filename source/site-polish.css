@@ -435,7 +435,7 @@ html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible
   padding:8px 10px 8px 16px!important;min-height:72px!important;
 }
 html#we-site body #offices#offices#offices .office-tile .office-glass>strong{
-  color:#161616!important;text-shadow:none!important;font-weight:600!important;min-width:0;
+  color:#fff!important;text-shadow:0 1px 3px rgba(22,22,22,.70)!important;font-weight:600!important;min-width:0;
 }
 html#we-site body #offices#offices#offices .office-tile .office-glass>.office-arrow,
 html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>.office-arrow{
@@ -447,10 +447,16 @@ html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible
 }
 @media(prefers-reduced-motion:reduce){html#we-site body #offices#offices#offices .office-tile .office-arrow{transition:none!important}}
 
-/* Dark enterprise tile still uses the exact same material; ensure readable text. */
-html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{color:#fff!important;text-shadow:0 1px 2px #16161680!important}
+/* Localized contrast scrim beneath white labels, preserving the exact nav
+   glass background and clear reflection around the circular arrow. */
+html#we-site body #offices#offices#offices .office-tile .office-glass::before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  height:auto!important;width:auto!important;z-index:0!important;pointer-events:none;
+  background:linear-gradient(90deg,rgba(22,22,22,.72) 0%,rgba(22,22,22,.65) calc(100% - 55px),rgba(22,22,22,.13) 100%)!important;
+  opacity:1!important;transform:none!important;filter:none!important;border-radius:inherit!important;
+}
+html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{color:#fff!important;text-shadow:0 1px 3px rgba(22,22,22,.70)!important}
 @supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
   html#we-site body #offices#offices#offices .office-tile .office-glass,
   html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.94)!important}
-  html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{color:#161616!important;text-shadow:none!important}
 }

@@ -14,12 +14,46 @@ GROUPS = [
 ]
 
 def solution_directory():
-    groups = []
-    for title, products in GROUPS:
+    tabs, panels = [], []
+    for i, (title, products) in enumerate(GROUPS):
         local = "".join('<li><a href="' + escape(href, quote=True) + '">' + escape(name) + ' in Bangalore</a></li>' for name, href in products)
         uk = "".join('<li><a href="' + escape(BIRMINGHAM, quote=True) + '">' + escape(name) + ' in Birmingham <span class="we-footer-enquiry-note">— enquire</span></a></li>' for name, _ in products)
-        groups.append('<details class="we-footer-category"><summary>' + escape(title) + '</summary><div class="we-footer-city-grid"><div><h5>Bangalore, India</h5><ul>' + local + '</ul></div><div><h5>Birmingham, United Kingdom</h5><ul>' + uk + '</ul></div></div></details>')
-    return '<details class="we-footer-directory"><summary>Explore workspaces by location</summary><div class="we-footer-categories">' + "".join(groups) + '</div></details>'
+        tab_id, panel_id = f"we-footer-tab-{i}", f"we-footer-panel-{i}"
+        tabs.append(f'<button type="button" class="we-footer-category" id="{tab_id}" role="tab" aria-controls="{panel_id}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{escape(title)}</button>')
+        panels.append(f'<section class="we-footer-panel" id="{panel_id}" role="tabpanel" aria-labelledby="{tab_id}" tabindex="0"><h5 class="we-footer-panel-title">{escape(title)}</h5><div class="we-footer-city-grid"><div><h5>Bangalore, India</h5><ul>{local}</ul></div><div><h5>Birmingham, United Kingdom</h5><ul>{uk}</ul></div></div></section>')
+    return ('<details class="we-footer-directory"><summary>Explore workspaces by location</summary><div class="we-footer-categories" role="tablist" aria-label="Workspace solutions">' + "".join(tabs) + '</div><div class="we-footer-panels">' + "".join(panels) + '</div></details>')
+
+DIRECTORY_SCRIPT = """
+(function(){
+  document.querySelectorAll('.we-footer-directory').forEach(function(directory){
+    const tabs=Array.from(directory.querySelectorAll('[role="tab"]'));
+    const panels=Array.from(directory.querySelectorAll('[role="tabpanel"]'));
+    if(!tabs.length||tabs.length!==panels.length)return;
+    function select(index,focus){
+      tabs.forEach(function(tab,i){
+        tab.setAttribute('aria-selected',String(i===index));
+        tab.tabIndex=i===index?0:-1;
+        panels[i].hidden=i!==index;
+      });
+      if(focus)tabs[index].focus();
+    }
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click',function(){select(i,false);});
+      tab.addEventListener('keydown',function(event){
+        let next=i;
+        if(event.key==='ArrowRight')next=(i+1)%tabs.length;
+        else if(event.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+        else if(event.key==='Home')next=0;
+        else if(event.key==='End')next=tabs.length-1;
+        else return;
+        event.preventDefault();select(next,true);
+      });
+    });
+    select(0,false);
+    directory.classList.add('we-footer-ready');
+  });
+})();
+"""
 
 def apply_shared_footer(body,key):
     enquiry = "#enquire" if key == "home" else ("/workspaces/#enquiry" if key == "legal" else "#enquiry")
@@ -38,4 +72,4 @@ def apply_shared_footer(body,key):
     </footer>'''
     body,n=re.subn(r'<footer\b[^>]*>[\s\S]*?</footer>',lambda _:footer,body,count=1)
     if n!=1:raise SystemExit("Expected one existing footer: "+key)
-    return body
+    return body + '<script>' + DIRECTORY_SCRIPT + '</script>\n'

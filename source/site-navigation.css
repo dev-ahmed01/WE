@@ -507,9 +507,9 @@ html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):is(:focus
   html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta,.em-nav__call,.em-nav__mobile-call){transition:none!important}
 }
 
-/* Jayanagar spotlight: light frosted material, not a dark photo overlay. */
+/* Jayanagar spotlight: unobscured photo with a localized light glass header. */
 html#we-site body #we-global-nav .em-mega__magnets .em-mega__thought{
-  background:linear-gradient(115deg,rgba(255,255,255,.90),rgba(255,255,255,.73)),url('/assets/img/jayanagar-workspace-8305969a.jpg') center/cover no-repeat;
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.83) 27%,rgba(255,255,255,.10) 55%,rgba(255,255,255,0) 75%),url('/assets/img/jayanagar-workspace-8305969a.jpg') center/cover no-repeat;
   border:1px solid var(--we-nav-edge,rgba(255,255,255,.62));
   box-shadow:var(--we-nav-shadow,0 8px 22px #16161618);
   backdrop-filter:var(--we-nav-backdrop,blur(26px) saturate(125%));
