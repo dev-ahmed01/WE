@@ -506,3 +506,17 @@ html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta):is(:focus
 @media(prefers-reduced-motion:reduce){
   html#we-site body #we-global-nav :is(.em-nav__cta,.em-nav__mobile-cta,.em-nav__call,.em-nav__mobile-call){transition:none!important}
 }
+
+/* Featured property: real Jayanagar image, contrast scrim and the existing CTA. */
+html#we-site body #we-global-nav .em-mega__magnets .em-mega__thought{
+  background:linear-gradient(180deg,rgba(22,22,22,.83),rgba(22,22,22,.46) 68%,rgba(22,22,22,.78)),url('/assets/img/jayanagar-workspace-8305969a.jpg') center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px #16161618;
+}
+html#we-site body #we-global-nav .em-mega__thought-kicker,
+html#we-site body #we-global-nav .em-mega__thought-title,
+html#we-site body #we-global-nav .em-mega__thought-copy{color:white}
+html#we-site body #we-global-nav .em-mega__thought-title{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.035em}
+html#we-site body #we-global-nav #em-mega-locations .em-mega__category{align-items:center;padding:10px 11px;min-height:39px;border-radius:10px}
+html#we-site body #we-global-nav #em-mega-locations .em-mega__category svg{margin-top:0}
+html#we-site body #we-global-nav #em-mega-locations .em-mega__item{padding:10px 0;min-height:39px;box-sizing:border-box}
+html#we-site body #we-global-nav .em-nav__brand img{width:100%;max-width:220px;height:auto;object-fit:contain}
