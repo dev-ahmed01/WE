@@ -97,46 +97,74 @@ html#we-site body .hero .cl-logo-cell img{position:absolute;display:block;top:0;
 @media(max-width:900px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;width:calc(100% - 40px)}}
 @media(max-width:540px){html#we-site body .hero .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;width:calc(100% - 36px)}}
 
-/* Mobile amenity cloud: individual, content-sized glass pills distributed
-   asymmetrically across the hero. Keep the same source and desktop positions. */
+/* Compact, free-flowing phone cloud. Use intrinsic pill widths, not columns.
+   Long accessible labels and complete descriptions remain available. */
+html#we-site body .hero .hero-tag__short-label{display:none}
+@keyframes wePhoneDriftA{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-6px)}}
+@keyframes wePhoneDriftB{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,5px)}}
+@keyframes wePhoneDriftC{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,5px)}}
 @media(max-width:640px){
   html#we-site body .hero>.main>.home-amenities{
-    display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-auto-rows:auto;
-    gap:8px 0;align-items:start;justify-items:start;width:min(100%,440px);
-    margin:16px auto 0;padding:0;min-height:0;
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;
+    gap:12px 12px;width:min(100%,420px);min-height:0;margin:8px auto 0;
+    padding:8px 6px 4px;box-sizing:border-box;
   }
-  html#we-site body .hero>.main>.home-amenities+.home-amenities{margin-top:8px}
+  html#we-site body .hero>.main>.home-amenities.hero-tags--mid{
+    justify-content:space-evenly;margin-top:18px;padding-bottom:2px;
+  }
+  html#we-site body .hero>.main>.home-amenities+.home-amenities{margin-top:4px}
   html#we-site body .hero>.main .hero-amenity{
-    width:fit-content;min-width:0;max-width:100%;--w1:100%;
-    transform:none!important;animation:none!important;
-    margin:0;justify-self:start;align-self:start;
+    position:relative;inset:auto;display:block;flex:0 0 auto;width:max-content;
+    min-width:0;max-width:100%;margin:0;--w1:100%;--phone-tilt:-2deg;
+    transform:none;animation:wePhoneDriftA var(--t,10s) ease-in-out var(--dl,0s) infinite;
+    opacity:1;
   }
-  html#we-site body .hero>.main .hero-amenity .hero-tag__card,
-  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__card{
+  html#we-site body .hero>.main .hero-amenity.hero-tag--b{animation-name:wePhoneDriftB;--phone-tilt:2deg}
+  html#we-site body .hero>.main .hero-amenity.hero-tag--c{animation-name:wePhoneDriftC;--phone-tilt:-1.5deg}
+  html#we-site body .hero>.main .hero-amenity .hero-tag__card{
     box-sizing:border-box;width:auto;max-width:100%;min-height:44px;padding:9px 11px;
-    border-radius:999px;transform:none;left:auto;position:relative;
+    border-radius:999px;left:auto;position:relative;
+    transform:rotate(var(--phone-tilt));transform-origin:center;
+    background:rgba(255,255,255,.76);
   }
-  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__card{border-radius:18px}
-  html#we-site body .hero>.main .hero-amenity .hero-amenity__head{min-height:24px;gap:7px;align-items:center}
+  html#we-site body .hero>.main .hero-amenity .hero-amenity__head{min-height:24px;gap:6px;align-items:center}
+  html#we-site body .hero>.main .hero-amenity .hero-amenity__head>svg{width:15px;height:15px}
   html#we-site body .hero>.main .hero-amenity .hero-tag__label{
-    white-space:normal;overflow-wrap:normal;font-size:12px;line-height:1.35;
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;
   }
+  html#we-site body .hero>.main .hero-amenity .hero-tag__short-label{
+    display:block;color:var(--we-type-ink);font:500 12px/1.35 var(--we-type-body);
+    white-space:nowrap;
+  }
+  html#we-site body .hero>.main>.home-amenities.hero-tags--mid>.hero-amenity:nth-child(2){margin-top:11px}
+  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(2){margin-top:7px}
+  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(3){margin-top:1px}
+  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(4){margin-top:8px}
+  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(6){margin-top:5px}
+  /* Open in flow, so a longer description never overlaps a neighboring pill. */
+  html#we-site body .hero>.main .hero-amenity[aria-expanded=true]{
+    flex-basis:min(100%,260px);width:min(100%,260px);
+    animation:none;transform:none;margin-top:0;
+  }
+  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__card{
+    width:100%;border-radius:18px;transform:none;background:rgba(255,255,255,.96);
+  }
+  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__label{
+    position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;
+    white-space:normal;font-size:12px;line-height:1.35;
+  }
+  html#we-site body .hero>.main .hero-amenity[aria-expanded=true] .hero-tag__short-label{display:none}
   html#we-site body .hero>.main .hero-amenity .hero-tag__desc{font-size:12px;overflow-wrap:anywhere}
-  /* Each pill has its own horizontal position, maximum width and vertical offset.
-     Tracks reserve room for touch expansion without collisions or clipped text. */
-  html#we-site body .hero>.main>.home-amenities.hero-tags--mid>.hero-amenity:nth-child(1){grid-column:2/13;grid-row:1;margin-top:0}
-  html#we-site body .hero>.main>.home-amenities.hero-tags--mid>.hero-amenity:nth-child(2){grid-column:14/25;grid-row:1;margin-top:18px;justify-self:end}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(1){grid-column:1/12;grid-row:1;margin-top:0}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(2){grid-column:16/24;grid-row:1;margin-top:11px;justify-self:end}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(3){grid-column:3/14;grid-row:2;margin-top:13px}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(4){grid-column:15/25;grid-row:2;margin-top:0;justify-self:end}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(5){grid-column:1/15;grid-row:3;margin-top:0}
-  html#we-site body .hero>.main>.home-amenities:not(.hero-tags--mid)>.hero-amenity:nth-child(6){grid-column:17/25;grid-row:3;margin-top:17px;justify-self:end}
-  html#we-site body .hero>.main{padding-bottom:32px}
+  html#we-site body .hero>.main .hero-amenity:active{animation-play-state:paused}
+  html#we-site body .hero>.main{padding-bottom:30px}
 }
 @media(max-width:350px){
-  html#we-site body .hero>.main .hero-amenity .hero-tag__card{padding:8px 8px}
-  html#we-site body .hero>.main .hero-amenity .hero-amenity__head{gap:5px}
-  html#we-site body .hero>.main .hero-amenity .hero-amenity__head>svg{width:14px;height:14px}
-  html#we-site body .hero>.main .hero-amenity .hero-tag__label{font-size:11px}
+  html#we-site body .hero>.main>.home-amenities{gap:12px 9px;padding-inline:4px}
+  html#we-site body .hero>.main .hero-amenity .hero-tag__card{padding-inline:8px}
+  html#we-site body .hero>.main .hero-amenity .hero-tag__short-label{font-size:11px}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){
+  html#we-site body .hero>.main .hero-amenity{animation:none!important;transform:none!important}
+  html#we-site body .hero>.main .hero-amenity .hero-tag__card{transform:none!important}
 }

@@ -559,6 +559,20 @@ def home_amenities(body):
         body, count = re.subn(pattern, lambda _: markup, body, count=1)
         if count != 1:
             raise SystemExit("Homepage amenity marker changed: " + cls)
+    # Compact phone labels are visual-only; retain the full accessible name.
+    short_labels = [
+        ("Printer &amp; scanner credits", "Printer &amp; scanner"),
+        ("Meeting &amp; conference rooms", "Meeting rooms"),
+        ("High-speed Wi-Fi", "Fast Wi-Fi"),
+        ("Power backup", "Power backup"),
+        ("Air-conditioned offices", "Air conditioning"),
+        ("Reception &amp; waiting area", "Reception"),
+        ("Unlimited tea &amp; coffee", "Tea &amp; coffee"),
+        ("Parking facilities", "Parking"),
+    ]
+    for full, short in short_labels:
+        original = '<span class="hero-tag__label">' + full + '</span>'
+        body = rep(body, original, original + '<span class="hero-tag__short-label" aria-hidden="true">' + short + '</span>', label="compact mobile amenity label")
     return body + "<script>\n(function(){\n  function setup(){\n    const tags=[...document.querySelectorAll('button.hero-amenity')];\n    function open(tag){tags.forEach(t=>t.setAttribute('aria-expanded',String(t===tag)));}\n    function close(tag){tag.setAttribute('aria-expanded','false');}\n    const pressed=new WeakMap();\n    tags.forEach(tag=>{\n      tag.addEventListener('pointerdown',e=>{pressed.set(tag,{type:e.pointerType,expanded:tag.getAttribute('aria-expanded')==='true'});});\n      tag.addEventListener('pointercancel',()=>pressed.delete(tag));\n      tag.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)open(tag);});\n      tag.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!tag.matches(':focus-visible'))close(tag);});\n      tag.addEventListener('focus',()=>{if(!pressed.has(tag)&&tag.matches(':focus-visible'))open(tag);});\n      tag.addEventListener('blur',()=>{if(!tag.matches(':hover')||!matchMedia('(hover:hover)').matches)close(tag);});\n      tag.addEventListener('click',e=>{const press=pressed.get(tag);pressed.delete(tag);if((press?.type||e.pointerType)==='mouse'&&matchMedia('(hover:hover)').matches){open(tag);return;}const expanded=press?press.expanded:tag.getAttribute('aria-expanded')==='true';if(expanded)close(tag);else open(tag);});\n      tag.addEventListener('keydown',e=>{if(e.key==='Escape'){close(tag);e.stopPropagation();}});\n    });\n    document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hero-amenity'))tags.forEach(close);});\n  }\n  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();\n})();\n</script>"
 
 def patch_home(b):

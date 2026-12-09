@@ -459,23 +459,35 @@ async function checkHomeHero(page,mobile){
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
   if(mobile){
     const original=page.viewportSize();
+    await page.emulateMedia({reducedMotion:'reduce'});
     for(const width of [320,390,430]){
       await page.setViewportSize({width,height:original.height});
       await page.evaluate(()=>document.fonts.ready);
-      const layout=await hero.locator('.home-amenities').evaluateAll(groups=>groups.flatMap(g=>[...g.querySelectorAll('.hero-amenity')].map(e=>{
-        const card=e.querySelector('.hero-tag__card'),r=card.getBoundingClientRect();
-        return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,within:card.scrollWidth<=card.clientWidth+2,clip:card.querySelector('.hero-tag__label').scrollWidth>card.querySelector('.hero-tag__label').clientWidth+2};
-      })));
+      const layout=await hero.locator('.hero-amenity').evaluateAll(items=>items.map(e=>{
+        const card=e.querySelector('.hero-tag__card'),r=card.getBoundingClientRect(),label=e.querySelector('.hero-tag__short-label');
+        return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,within:card.scrollWidth<=card.clientWidth+2,clip:label.scrollWidth>label.clientWidth+2,labelHeight:label.clientHeight,lineHeight:parseFloat(getComputedStyle(label).lineHeight)};
+      }));
       assert.equal(layout.length,8);
-      assert.ok(layout.every(r=>r.left>=-1&&r.right<=width+1&&r.height>=43&&r.within&&!r.clip),'all phone pills fit and have accessible tap targets '+width+' '+JSON.stringify(layout));
-      assert.ok(new Set(layout.map(r=>Math.round(r.width/5))).size>=4,'varied content-sized widths');
-      assert.ok(new Set(layout.map(r=>Math.round(r.left/5))).size>=4,'scattered horizontal positions');
-      for(let i=0;i<layout.length;i+=2)assert.ok(Math.abs(layout[i].top-layout[i+1].top)>=8,'deliberately staggered, not aligned rows');
+      assert.ok(layout.every(r=>r.left>=-1&&r.right<=width+1&&r.height>=43&&r.within&&!r.clip&&r.labelHeight<=r.lineHeight+2),'phone pills fit with single-line labels '+width+' '+JSON.stringify(layout));
+      assert.ok(new Set(layout.map(r=>Math.round(r.width/5))).size>=4,'varied intrinsic widths');
+      assert.ok(new Set(layout.map(r=>Math.round(r.left/5))).size>=4,'distributed horizontal positions');
       for(let i=0;i<layout.length;i++)for(let j=i+1;j<layout.length;j++){
         const a=layout[i],b=layout[j];assert.ok(a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1,'no pill overlap at '+width);
       }
     }
     await page.setViewportSize(original);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const motion=await hero.locator('.hero-amenity').evaluateAll(items=>items.map(e=>{
+      const a=e.getAnimations().find(a=>a.animationName?.startsWith('wePhoneDrift'));
+      if(!a)return null;
+      const d=a.effect.getTiming().duration,prior=a.currentTime;a.pause();
+      a.currentTime=0;const start=getComputedStyle(e).transform;
+      a.currentTime=d/2;const middle=getComputedStyle(e).transform;
+      a.currentTime=prior;a.play();
+      return {name:a.animationName,changed:start!==middle};
+    }));
+    assert.ok(motion.every(m=>m&&m.changed),'every phone amenity has real floating movement');
+    assert.ok(new Set(motion.map(m=>m.name)).size>=2,'independent floating directions');
   }
   assert.equal(await hero.locator('button.hero-amenity[aria-expanded=false]').count(),8);
   // The ambient floating animation intentionally never settles. Use the real
