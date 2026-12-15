@@ -940,6 +940,36 @@ PATCHES = dict(home=patch_home, workspaces=patch_workspaces, category=patch_cate
 PATCHES["one-person"] = patch_one_person
 
 # ----------------------------------------------------------------------------------------------- main
+def make_property_brochure():
+    """Generate an overview PDF from the existing Jayanagar property information."""
+    from PIL import ImageFont, ImageOps
+    image = Image.new("RGB", (1240, 1754), "white")
+    draw = ImageDraw.Draw(image)
+    def font(size):
+        try:
+            return ImageFont.truetype("DejaVuSans.ttf", size)
+        except OSError:
+            return ImageFont.load_default(size=size)
+    draw.rectangle((0, 0, 1240, 24), fill=BRAND_RED)
+    draw.text((90, 100), "WORKSPACE BY EMLEN", font=font(34), fill=BRAND_RED)
+    draw.text((90, 188), "Jayanagar workspace", font=font(68), fill="#161616")
+    draw.text((90, 285), "WE 1001  |  Jayanagar 3rd Block, Bangalore", font=font(32), fill="#161616")
+    photos = sorted((OUT / "assets/img").glob("jayanagar-workspace-*"))
+    if photos:
+        with Image.open(photos[0]) as photo:
+            image.paste(ImageOps.fit(photo.convert("RGB"), (1060, 500)), (90, 365))
+    draw.text((90, 915), "Workspace solutions", font=font(46), fill="#161616")
+    for y, line in enumerate(("Private offices", "Coworking and day access", "Meeting rooms")):
+        draw.text((100, 1000+y*66), "-  "+line, font=font(34), fill="#161616")
+    draw.text((90, 1250), "Talk to our team about your requirements.", font=font(34), fill="#161616")
+    draw.text((90, 1320), "Confirm current availability and workspace options.", font=font(30), fill="#161616")
+    draw.rectangle((0, 1440, 1240, 1754), fill="#161616")
+    draw.text((90, 1510), "+91 98149 53954", font=font(38), fill="white")
+    draw.text((90, 1582), "workspacebyemlen.co.uk/enquiry/", font=font(32), fill="white")
+    destination = OUT / "assets/files/we-1001-jayanagar.pdf"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    image.save(destination, "PDF", resolution=150.0)
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1035,6 +1065,9 @@ def main():
                 raise SystemExit("missing footer logo for white footer")
         body = apply_shared_cards(body, page["key"])
         body = apply_shared_forms(body, page["key"])
+        if page["key"] == "workspaces":
+            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about"><div class="container"><h2>About our Jayanagar workspace</h2><p>Located in Jayanagar 3rd Block, Bangalore, Workspace by Emlen offers private offices, coworking and meeting spaces for businesses. Discuss your team size, preferred setup and move-in requirements with our team.</p></div></section><section class="section" id="highlights">', label="property overview after gallery")
+            body = rep(body, '<section class="section" id="testimonials">', '<section class="section we-property-about" id="property-brochure"><div class="container"><div class="we-property-download"><h2>Take a closer look at our Jayanagar workspace</h2><p>Download the property overview to share with your team.</p><a class="we-property-download-link" href="/assets/files/we-1001-jayanagar.pdf" download>Download brochure (PDF)</a></div></div></section><section class="section" id="testimonials">', label="brochure after locations")
         body = apply_shared_footer(body, page["key"])
         if page["key"] == "category":
             body = patch_managed_review(body)
@@ -1095,7 +1128,7 @@ def main():
     <p>By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
     <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
-    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');if(new URLSearchParams(location.search).get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');if(query.get('property'))f.elements.requirements.value='Interested in '+query.get('property').slice(0,100);f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     write_legal("/enquiry/","Talk with us",enquiry_markup)
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
@@ -1153,10 +1186,12 @@ def main():
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
+        if location_id == "location-jayanagar":
+            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="managed coworking meeting"', 1)
         location_cards[location_id] = card
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city"><option value="">All cities</option><option value="india">Bangalore</option><option value="uk">Birmingham</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city"><option value="">All cities</option><option value="india">Bangalore</option><option value="uk">Birmingham</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category"><option value="">All solutions</option><option value="managed">Managed and private offices</option><option value="coworking">Coworking</option><option value="meeting">Meeting rooms</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
@@ -1199,6 +1234,7 @@ def main():
     if htaccess.exists():
         write(".htaccess", htaccess.read_bytes())
     make_icons(); make_og()
+    make_property_brochure()
     write("site.webmanifest", json.dumps({
         "name": "Workspace by Emlen", "short_name": "Emlen", "start_url": "/", "display": "browser",
         "background_color": "#ffffff", "theme_color": BRAND_RED,
