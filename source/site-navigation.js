@@ -37,12 +37,9 @@
   var menus = [
     {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',products:[
-        {name:'Jayanagar, Bangalore',href:'/locations/?location=bangalore#location-jayanagar'},
-        {name:'JP Nagar, Bangalore',href:'/locations/?location=bangalore#location-jp-nagar'},
-        {name:'Bannerghatta Road, Bangalore',href:'/locations/?location=bangalore#location-bannerghatta-road'},
-        {name:'Arekere, Bangalore',href:'/locations/?location=bangalore#location-arekere'}]},
+        {name:'Bangalore',href:'/locations/?location=bangalore'}]},
       {id:'uk-locations',title:'United Kingdom',products:[
-        {name:'Birmingham, United Kingdom',href:'/locations/?location=birmingham#location-birmingham'}]}]},
+        {name:'Birmingham',href:'/locations/?location=birmingham'}]}]},
     {id:'solutions',label:'Workspace solutions',description:'Workspace solutions built around your business needs.',href:'/solutions/',groups:solutionGroups},
 
   ];
