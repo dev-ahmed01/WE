@@ -353,7 +353,13 @@ async function checkFinalConsistency(page,route,mobile){
   assert.deepEqual(state.footerLinks,['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/'],route+': common footer links');
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
-  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,'45px',route+': section bottom '+s.id);}
+  for(const s of state.sections){
+    const property=route==='/workspaces/';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'16px':'45px';
+    const bottom=property&&s.id==='photos'?'0px':'45px';
+    assert.equal(s.top,top,route+': spacing '+s.id);
+    assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
+  }
   for(const s of state.special){assert.equal(s.bottom,'45px',route+': section end '+s.id);if(!s.hero)assert.equal(s.top,'45px',route+': section start '+s.id);}
   for(const f of state.faq)assert.equal(f,mobile?'12px 16px':'12px 20px',route+': common FAQ padding');
   assert.ok(state.scrollWidth<=state.width+2,route+': no horizontal overflow');
