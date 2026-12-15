@@ -21,3 +21,6 @@ html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{col
 @media(max-width:760px){html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:30px}html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:14px;gap:20px}.we-catalogue .catalogue-cards{gap:10px;grid-auto-rows:minmax(106px,1fr)}html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:13px;gap:20px}.we-catalogue .catalogue-tile>svg{width:25px;height:25px}}
 @media(max-width:350px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.we-catalogue :is(.catalogue-tile,.catalogue-group-link svg){transition:none;transform:none!important}}
+
+/* Keep category deep links clear of the fixed global navigation. */
+html#we-site body .catalogue-category{scroll-margin-top:112px}
