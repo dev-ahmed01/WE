@@ -333,6 +333,7 @@ async function checkFinalConsistency(page,route,mobile){
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
   assert.equal(await page.locator('.we-footer-socials a').count(),2,route+': footer social icons');
+  assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.borderTopWidth==='1px'&&s.borderRadius==='50%'&&r.width===40&&r.height===40;})),route+': visible circular social buttons');
   assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
   assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
   const state=await page.evaluate(()=>{
