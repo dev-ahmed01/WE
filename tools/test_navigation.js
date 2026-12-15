@@ -857,7 +857,7 @@ async function checkHomeDiscovery(page,mobile){
       const india=locationMenu.locator('.em-mega-mobile-category').first();
       await india.locator(':scope > summary').click();
       assert.ok(await india.getByRole('link',{name:'Bangalore',exact:true}).isVisible());
-      assert.equal(await india.getByRole('link',{name:'Jayanagar, Bangalore',exact:true}).getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
+      assert.equal(await india.getByRole('link',{name:'Bangalore',exact:true}).getAttribute('href'),'/locations/?location=bangalore');
       await locationMenu.locator(':scope > summary').click();
       assert.equal(await mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').count(),2);
       const mobileMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(1);
