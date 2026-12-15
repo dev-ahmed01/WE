@@ -101,7 +101,7 @@ async function checkTypographyCoverage(page,route,mobile){
     ];
     return roles.flatMap(([role,sel])=>[...document.querySelectorAll(sel)].map(e=>{
       const s=getComputedStyle(e);
-      return {role,text:e.textContent.trim().slice(0,70),size:parseFloat(s.fontSize),weight:s.fontWeight,family:s.fontFamily,option:e.matches('#offices .office-glass strong'),solutionTile:e.matches('.home-solution-tile h3')};
+      return {role,text:e.textContent.trim().slice(0,70),size:parseFloat(s.fontSize),weight:s.fontWeight,family:s.fontFamily,option:false,solutionTile:e.matches('.home-solution-tile h3')};
     }));
   });
   assert.ok(rows.filter(x=>x.role==='section').length>=4,route+': section coverage');

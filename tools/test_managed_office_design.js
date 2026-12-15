@@ -83,51 +83,20 @@ fs.mkdirSync(SHOTS, {recursive:true});
      assert.equal(await buttons.nth(1).evaluate(e=>getComputedStyle(e).color),'rgb(237, 32, 36)');
      await page.mouse.move(0,0);
    }
-   const optionStyles=await page.locator('#offices .office-glass').evaluateAll(items=>items.map(e=>{
-     const h=getComputedStyle(e.querySelector('strong')),a=e.querySelector('.office-arrow'),s=getComputedStyle(a);
-     return {size:h.fontSize,weight:h.fontWeight,red:s.backgroundColor,radius:s.borderRadius,path:a.querySelector('path')?.getAttribute('d')};
-   }));
-   assert.equal(optionStyles.length,7);
    const officePills=page.locator('#offices .office-glass');
+   assert.equal(await officePills.count(),7,'seven managed office options retained');
    const overlays=await officePills.evaluateAll(els=>els.map(e=>{
-     const s=getComputedStyle(e),nav=getComputedStyle(document.querySelector('.em-nav'));
-     return {gradient:s.backgroundImage,border:s.borderTopColor,blur:s.backdropFilter,color:getComputedStyle(e.querySelector('strong')).color,special:e.closest('.office-tile').classList.contains('office-special'),sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,height:parseFloat(s.minHeight),scrim:getComputedStyle(e,'::before').backgroundImage};
+     const s=getComputedStyle(e),h=e.querySelector('strong'),d=e.querySelector('.office-description'),c=e.querySelector('.office-card-cta'),nav=getComputedStyle(document.querySelector('.em-nav'));
+     const a=h.getBoundingClientRect(),b=d.getBoundingClientRect(),r=c.getBoundingClientRect(),p=e.getBoundingClientRect();
+     return {sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,heading:getComputedStyle(h).color,size:getComputedStyle(h).fontSize,cta:getComputedStyle(c).backgroundColor,radius:getComputedStyle(c).borderRadius,ordered:a.bottom<=b.top+1&&b.bottom<=r.top+1&&r.bottom<=p.bottom+1,arrow:!!c.querySelector('svg')};
    }));
-   for(const o of overlays){
-     assert.ok(o.gradient.includes('linear-gradient')&&o.blur.includes('blur(')&&o.sameMaterial,'identical navigation glass material');assert.equal(o.height,72);
-     assert.notEqual(o.border,'rgba(0, 0, 0, 0)','visible glass rim');assert.ok(o.scrim.includes('linear-gradient'),'localized label contrast scrim');
-     assert.equal(o.color,'rgb(255, 255, 255)','white labels on every office tile');
-   }
+   for(const o of overlays){assert.ok(o.sameMaterial&&o.ordered&&o.arrow,'light glass card with aligned copy and CTA '+JSON.stringify(o));assert.equal(o.heading,'rgb(22, 22, 22)');assert.equal(o.size,'21px');assert.equal(o.cta,'rgb(22, 22, 22)');assert.equal(o.radius,'13px');}
    if(!mobile){
-     await page.emulateMedia({reducedMotion:'no-preference'});
-     const pill=officePills.first();
-     await pill.hover();
-     const sweep=pill.locator('.we-office-shine');
-     const motion=await sweep.evaluate(e=>{
-       const a=e.getAnimations().find(a=>a.animationName==='we-service-pill-shine'),s=getComputedStyle(e);
-       if(!a)return null;
-       a.pause();a.currentTime=170;const x1=parseFloat(getComputedStyle(e).left);
-       a.currentTime=560;const x2=parseFloat(getComputedStyle(e).left);
-       return {name:s.animationName,duration:s.animationDuration,x1,x2};
-     });
-     assert.ok(motion&&motion.name==='we-service-pill-shine'&&motion.duration==='0.85s'&&motion.x2>motion.x1,'same left-to-right sweep '+JSON.stringify(motion));
-     await page.waitForFunction(()=>{const arrow=document.querySelector('#offices .office-tile:hover .office-arrow');return arrow&&getComputedStyle(arrow).color==='rgb(255, 255, 255)'&&getComputedStyle(arrow).backgroundColor==='rgb(237, 32, 36)';});
      await page.mouse.move(0,0);
-     await page.emulateMedia({reducedMotion:'reduce'});
-     await pill.hover();
-     assert.equal(await sweep.evaluate(e=>getComputedStyle(e).animationName),'none','respect reduced motion');
+     await officePills.first().hover();
+     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#offices .office-tile:hover .office-card-cta')).backgroundColor==='rgb(237, 32, 36)');
      await page.mouse.move(0,0);
    }
-   const geometryLabels=await officePills.evaluateAll(els=>els.map(e=>{
-     const s=getComputedStyle(e),a=e.querySelector('.office-arrow'),r=e.getBoundingClientRect(),ar=a.getBoundingClientRect();
-     return {radius:s.borderRadius,token:s.getPropertyValue('--we-button-radius').trim(),right:r.right-ar.right,center:Math.abs((r.top+r.bottom)/2-(ar.top+ar.bottom)/2),height:ar.height,width:ar.width};
-   }));
-   for(const g of geometryLabels){
-     assert.equal(g.radius,'18px','Accom-style label radius');
-     assert.ok(Math.abs(g.right-11)<=1&&g.center<=1,'aligned nested arrow '+JSON.stringify(g));
-     assert.equal(g.height,44);assert.equal(g.width,44);
-   }
-   for(const x of optionStyles)assert.deepEqual(x,{size:'18px',weight:'600',red:'rgb(255, 255, 255)',radius:'50%',path:'M9 5l7 7-7 7'});
    assert.equal(await page.locator('#other-title .other-highlight').innerText(),'different office solution');
    assert.equal(await page.locator('#other-title .other-highlight').evaluate(e=>getComputedStyle(e,'::after').display),'none','decorative underline removed');
    if(!mobile)assert.ok(await page.locator('#other-title').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+7),'single-line other services');

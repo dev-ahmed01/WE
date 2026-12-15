@@ -478,3 +478,30 @@ html#we-site body #enquire .eq-w{align-items:start;overflow:visible}
 html#we-site body #enquire{overflow:visible!important}
 @media(min-width:1101px){html#we-site body #enquire #eqFm.we-sticky-enquiry{top:min(var(--we-sticky-top,104px),calc(100dvh - var(--we-enquiry-panel-height,0px) - 20px))!important}}
 @media(max-width:640px){html#we-site body .we-enquiry-values{grid-template-columns:1fr;gap:10px}html#we-site body .we-enquiry-value{padding:16px;border-radius:18px}html#we-site body .we-enquiry-value h3{margin-bottom:8px}html#we-site body .we-founder-note{padding:18px;border-radius:22px}html#we-site body .we-founder-person img{width:60px;height:60px;flex-basis:60px}}
+
+/* Managed-office cards: match One Person Office's light glass description and black CTA. */
+html#we-site body #offices#offices#offices .office-tile{height:clamp(355px,31vw,430px);align-items:flex-end}
+html#we-site body #offices#offices#offices .office-tile .office-glass,
+html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{
+ display:grid!important;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start!important;justify-content:start!important;
+ width:calc(100% - 28px)!important;margin:14px!important;padding:20px!important;gap:14px!important;min-height:230px!important;
+ border-radius:20px!important;background:var(--we-nav-material)!important;border:1px solid var(--we-nav-edge)!important;
+ box-shadow:var(--we-nav-shadow)!important;backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
+}
+html#we-site body #offices#offices#offices .office-tile .office-glass::before{
+ background:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.05))!important;inset:1px!important;border-radius:inherit!important;height:auto!important
+}
+html#we-site body #offices#offices#offices .office-tile .office-glass>strong{
+ color:#161616!important;text-shadow:none!important;font:600 21px/1.2 var(--we-type-heading)!important;letter-spacing:-.025em;position:relative;z-index:1;
+}
+html#we-site body #offices#offices#offices .office-description{position:relative;z-index:1;font:400 14px/1.65 var(--we-type-body);color:#161616;min-height:4.95em}
+html#we-site body #offices#offices#offices .office-card-cta{position:relative;z-index:1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#161616;color:#fff;padding:12px 20px;min-height:48px;border-radius:13px;font:600 13px/1.4 var(--we-type-body);box-sizing:border-box;transition:background .2s}
+html#we-site body #offices#offices#offices .office-card-cta .office-arrow{display:inline-grid;place-items:center;width:18px!important;height:18px!important;flex:0 0 18px!important;border:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important}
+html#we-site body #offices#offices#offices .office-card-cta svg{width:18px;height:18px}
+html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-card-cta{background:#ED2024}
+html#we-site body #offices#offices#offices .office-special{padding:18px 0 0;justify-content:space-between}
+html#we-site body #offices#offices#offices .office-special .special-heading{display:none}
+html#we-site body #offices#offices#offices .office-special .special-lines{margin:4px 20px 0}
+@media(max-width:1100px){html#we-site body #offices#offices#offices .office-tile{height:380px}html#we-site body #offices#offices#offices .office-tile .office-glass{padding:16px!important;min-height:222px!important}}
+@media(max-width:640px){html#we-site body #offices#offices#offices .office-tile{height:360px}html#we-site body #offices#offices#offices .office-tile .office-glass{padding:16px!important;gap:10px!important;min-height:205px!important}html#we-site body #offices#offices#offices .office-description{min-height:0}}
+@media(prefers-reduced-motion:reduce){html#we-site body #offices .office-card-cta{transition:none}}
