@@ -750,7 +750,7 @@ def patch_workspaces(b):
 <dialog id="weOfferDialog" aria-labelledby="weOfferTitle" aria-describedby="weOfferIntro">
   <button class="we-offer-close" type="button" aria-label="Close offer form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h3 id="weOfferTitle">Request your <span>starting price.</span></h3>
-  <p id="weOfferIntro">Share your details and our team will help you explore available discounts.</p>
+  <p id="weOfferIntro">Share your details and our team will help you explore starting prices and available workspace options.</p>
   <div class="we-offer-selection" id="weOfferSelection"></div>
   <form class="we-form" id="weOfferForm">
     <div class="we-field"><label for="weOfferFirst">First name</label><input id="weOfferFirst" name="firstName" autocomplete="given-name" placeholder=" " required maxlength="80"></div>
@@ -890,7 +890,7 @@ document.addEventListener('we:hero-gallery',e=>{
     ['For growing teams','Flexible setup','Room to grow'],
     ['For larger teams','Dedicated floor','Tailored options']
   ];
-  const priceButton=document.createElement('a');priceButton.className='we-category-price';priceButton.href='#enquiry';priceButton.innerHTML='<span>Starting from</span><strong>Request pricing</strong>'+arrow;panel.before(priceButton);
+  const priceButton=document.createElement('a');priceButton.className='we-category-price';priceButton.href='#enquiry';priceButton.innerHTML='<span>Starting from</span><strong>Request pricing</strong>'+arrow;const priceRow=document.createElement('div');priceRow.className='we-price-action-row';priceRow.append(priceButton);panel.before(priceRow);
   let active=0;
   function render(index){
     active=index;const category=tabs[index].dataset.category;
