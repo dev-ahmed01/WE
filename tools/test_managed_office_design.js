@@ -266,11 +266,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
      await page.mouse.move(0,0);
    }
    await page.locator('#other-solutions').screenshot({path:path.join(SHOTS,'managed-office-'+viewport.width+'-other-solutions.png'),animations:'disabled'});
-   await Promise.all([page.waitForURL(u=>u.pathname==='/enquiry/',{waitUntil:'domcontentloaded'}),pills.first().click()]);
-   assert.equal(new URL(page.url()).searchParams.get('interest'),'Coworking dedicated desk','service selection carried to dedicated enquiry');
-   assert.match(await page.locator('#weDedicatedEnquiry [name=requirements]').inputValue(),/Coworking dedicated desk/);
-   assert.equal(await page.locator('#weDedicatedEnquiry [name=workspaceType]').inputValue(),'Coworking');
-   await page.goBack({waitUntil:'domcontentloaded'});
+   // Verify cross-page service navigation after completing the in-page animation checks.
    const consultation=page.locator('#office-checklist.consult-section');
    const seam=await consultation.evaluate(el=>{
       const section=getComputedStyle(el),card=getComputedStyle(el.querySelector('.consult-card'));
@@ -323,6 +319,11 @@ fs.mkdirSync(SHOTS, {recursive:true});
       await benefits.scrollIntoViewIfNeeded();
       await page.screenshot({path:path.join(SHOTS,'managed-office-desktop-benefits.png'),animations:'disabled'});
    }
+   await Promise.all([page.waitForURL(u=>u.pathname==='/enquiry/',{waitUntil:'domcontentloaded'}),pills.first().click()]);
+   assert.equal(new URL(page.url()).searchParams.get('interest'),'Coworking dedicated desk','service selection carried to dedicated enquiry');
+   assert.match(await page.locator('#weDedicatedEnquiry [name=requirements]').inputValue(),/Coworking dedicated desk/);
+   assert.equal(await page.locator('#weDedicatedEnquiry [name=workspaceType]').inputValue(),'Coworking');
+   assert.equal(await page.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
    assert.deepEqual(jsErrors,[],'no client-side exceptions');
    await page.close();
    console.log('MANAGED OFFICE DESIGN OK: '+viewport.width);
