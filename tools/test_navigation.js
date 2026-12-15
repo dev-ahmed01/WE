@@ -584,6 +584,7 @@ async function checkHomeFit(page,mobile){
   await link.focus();
   assert.ok(await link.evaluate(e=>getComputedStyle(e).outlineStyle!=='none'),'keyboard-visible download action');
   await link.evaluate(e=>e.blur());
+  await brochure.screenshot({path:path.join(SHOTS,'workspace-guide-'+(mobile?'mobile':'desktop')+'.png'),animations:'disabled'});
 }
  
 async function checkHomeDiscovery(page,mobile){
