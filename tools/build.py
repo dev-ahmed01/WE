@@ -1197,8 +1197,8 @@ def main():
             title = property_names[location_id]
             city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
             name = html.escape(title)
-            address = re.search(r'<p class="lk-a">([\\s\\S]*?)</p>', card)
-            media = re.search(r'<img\\b[^>]*>', card)
+            address = re.search(r'<p class="lk-a">([\s\S]*?)</p>', card)
+            media = re.search(r'<img\b[^>]*>', card)
             image_markup = media.group(0) if media else ""
             prop_query = "/enquiry/?city="+city+"&amp;property="+html.escape(title.replace(" ", "%20"), quote=True)
             content = '<div class="legal-intro"><a class="legal-back" href="/locations/">All properties</a><h1>'+name+' workspace</h1><p>'+(address.group(1) if address else html.escape(city))+'</p></div><section class="we-enquiry-page we-property-detail"><div>'+image_markup+'<h2>Explore this workspace</h2><p>Discuss your business requirements with our team to confirm workspace options, availability and a suitable visit.</p></div><aside><h2>Talk with us</h2><p>Tell us your requirements for '+name+'.</p><a class="we-property-download-link" href="'+prop_query+'">Enquire about this property</a></aside></section>'
