@@ -1095,7 +1095,7 @@ def main():
     <p>By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
     <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
-    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');if(new URLSearchParams(location.search).get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     write_legal("/enquiry/","Talk with us",enquiry_markup)
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
@@ -1181,7 +1181,7 @@ def main():
         policy_file = SRC / ("legal-"+slug+".html")
         if slug != "equal-opportunity-statement":
             policy = policy_file.read_text(encoding="utf-8")
-            sections = re.split(r'(<h2(?:\\s[^>]*)?>[\\s\\S]*?</h2>)', policy, flags=re.I)
+            sections = re.split(r'(<h2(?:\s[^>]*)?>[\s\S]*?</h2>)', policy, flags=re.I)
             content += sections[0]
             for i in range(1, len(sections), 2):
                 heading, section_body = sections[i], sections[i+1]
