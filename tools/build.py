@@ -1467,7 +1467,10 @@ def main():
             policy = policy_file.read_text(encoding="utf-8")
             sections = re.split(r'(<h2(?:\s[^>]*)?>[\s\S]*?</h2>)', policy, flags=re.I)
             if sections[0].strip():
-                content += policy_card("Meeting and conference room rules" if slug == "meeting-policy" else "About this policy", sections[0])
+                if slug == "meeting-policy":
+                    content += policy_card("Meeting and conference room rules", sections[0])
+                else:
+                    content += '<div class="we-policy-preamble">'+sections[0]+'</div>'
             for i in range(1, len(sections), 2):
                 heading, section_body = sections[i], sections[i+1]
                 content += policy_card(re.sub(r'</?h2[^>]*>', '', heading, flags=re.I), section_body)

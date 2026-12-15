@@ -223,6 +223,9 @@ html#we-site body .we-footer-grid>*{min-width:0;overflow-wrap:normal}
 
 /* Existing customer dashboard access, aligned right of footer copyright. */
 html#we-site body .we-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-html#we-site body .we-universal-footer a.we-footer-login{--we-control-role:secondary;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-left:auto;min-height:44px;padding:10px 20px;box-sizing:border-box;background:#fff;border:1px solid #ED2024;border-radius:13px;color:#ED2024!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none!important}
+html#we-site body .we-universal-footer a.we-footer-login{--we-control-role:main;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-left:auto;min-height:44px;padding:10px 24px;box-sizing:border-box;background:#ED2024!important;border:0!important;border-radius:13px;color:#fff!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none!important;opacity:1!important;visibility:visible!important;transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease}
 html#we-site body .we-universal-footer a.we-footer-login svg{width:18px;height:18px;flex:none}
-html#we-site body .we-universal-footer a.we-footer-login:is(:hover,:focus-visible){background:#ED2024;color:#fff!important;text-decoration:none!important}
+html#we-site body .we-universal-footer a.we-footer-login:is(:hover,:focus-visible){background:#c5161a!important;color:#fff!important;text-decoration:none!important;box-shadow:0 4px 12px #ED202433!important}
+html#we-site body .we-universal-footer a.we-footer-login:focus-visible{outline:2px solid #ED2024!important;outline-offset:3px}
+html#we-site body .we-universal-footer a.we-footer-login:active{background:#a81216!important;transform:translateY(1px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){html#we-site body .we-universal-footer a.we-footer-login{transition:none!important}}

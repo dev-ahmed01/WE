@@ -113,7 +113,10 @@ html#we-site body .we-legal-arrow{align-self:center;display:grid;place-items:cen
 html#we-site body .legal-directory a.we-legal-tile:is(:hover,:focus-visible){border-color:#ED2024;background:#fff5f4;text-decoration:none}
 html#we-site body .legal-directory a.we-legal-tile:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
 html#we-site body .we-policy-intro p{max-width:76ch;color:#595959}
-html#we-site body .we-policy-article{width:min(100%,1040px);margin:28px 0 0;display:grid;gap:12px}
+html#we-site body .we-policy-article{width:100%;max-width:none;box-sizing:border-box;margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+html#we-site body .we-policy-preamble{margin:0 0 16px;min-width:0;line-height:1.8;text-align:left}
+html#we-site body .we-policy-preamble p{max-width:none;width:100%;margin:0 0 16px}
+html#we-site body .we-policy-preamble>:last-child{margin-bottom:0}
 html#we-site body .we-policy-article .we-policy-section{min-width:0;margin:0;border:1px solid #e8e3df;border-radius:18px;overflow:hidden;background:#fff}
 html#we-site body .we-policy-article .we-policy-section summary{min-height:70px;box-sizing:border-box;padding:18px 24px;font:600 17px/1.4 var(--we-type-heading)!important;color:#161616;gap:18px}
 html#we-site body .we-policy-article .we-policy-section summary::after{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #ED2024;border-radius:50%;color:#ED2024;font:500 23px/1 var(--we-type-body)}
