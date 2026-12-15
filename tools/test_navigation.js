@@ -850,7 +850,7 @@ async function checkHomeDiscovery(page,mobile){
         await desktop.screenshot({ path: path.join(SHOTS, 'managed-office-desktop.png'), animations: 'disabled' });
       }
 
-      // Existing enquiry link remains a local section jump, not a cross-page redirect.
+      // Find Office stays a location discovery link; enquiry CTAs use the dedicated page.
       const enquire = desktop.locator('.em-nav__cta');
       assert.equal(await enquire.getAttribute('href'),'/locations/');
 
@@ -1030,6 +1030,23 @@ async function checkHomeDiscovery(page,mobile){
     console.log('BROWSER NAVIGATION OK: All Locations directory and filters');
 
     // The category's One-Person Office card must open the page, not the enquiry form.
+    for(const width of [1440,390]){
+      const enquiry=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+      await enquiry.goto(BASE+'/enquiry/?solution=day-pass&city=Bangalore',{waitUntil:'domcontentloaded'});
+      const form=enquiry.locator('#weDedicatedEnquiry'),trust=enquiry.locator('.we-dedicated-trust');
+      assert.equal(await form.count(),1);
+      assert.equal(await form.locator('[name=workspaceType]').inputValue(),'Day pass');
+      assert.equal(await form.locator('[name=location]').inputValue(),'Bangalore');
+      assert.equal(await enquiry.locator('#enquiry-clientele .cl-logo-cell').count(),12);
+      assert.equal(await enquiry.locator('#locations .lk').count(),5);
+      assert.equal(await enquiry.locator('#faqs details').count(),5);
+      await enquiry.locator('#faqs summary').first().click();
+      assert.ok(await enquiry.locator('#faqs details').first().evaluate(e=>e.open));
+      const layout=await enquiry.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),f=r('#weDedicatedEnquiry'),t=r('.we-dedicated-trust'),c=r('#enquiry-clientele'),a=r('#enquiry-about'),l=r('#locations'),q=r('#faqs');return {left:f.right<=t.left+1,above:f.bottom<=t.top+1,order:c.top>=Math.max(f.bottom,t.bottom)-1&&a.top>=c.bottom-1&&l.top>=a.bottom-1&&q.top>=l.bottom-1,fit:document.documentElement.scrollWidth<=innerWidth+1}});
+      assert.ok(layout.order&&layout.fit&&(width>900?layout.left:layout.above),'enquiry page layout '+JSON.stringify(layout));
+      await enquiry.screenshot({path:path.join(SHOTS,'enquiry-'+width+'.png'),fullPage:true,animations:'disabled'});
+      await enquiry.close();
+    }
     const category = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await category.goto(BASE + '/managed-office/south-bangalore/', { waitUntil: 'domcontentloaded' });
     const card = category.locator('#one-person-office');
