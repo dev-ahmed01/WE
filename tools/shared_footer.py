@@ -59,7 +59,6 @@ def apply_shared_footer(body,key):
     logo = "/assets/img/workspace-by-emlen-d50fe795.png"
     footer = f'''<footer class="we-universal-footer">
       <div class="we-footer-inner">
-        {solution_directory()}
         <div class="we-footer-grid">
           <div class="we-footer-brand"><a href="/" aria-label="Workspace by Emlen home"><img src="{logo}" alt="Workspace by Emlen" width="640" height="85" loading="lazy"></a><p>Flexible workspaces across Bangalore and Birmingham.</p></div>
           <nav aria-label="Footer navigation"><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/workspaces/">Workspaces</a></li><li><a href="/managed-office/south-bangalore/">Managed Offices</a></li><li><a href="/managed-office/one-person-office/">One Person Office</a></li></ul></nav>
@@ -67,6 +66,7 @@ def apply_shared_footer(body,key):
           <div><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li><li><a href="/legal/">Legal</a></li></ul></div>
         </div>
         <div class="we-footer-bottom"><div class="we-footer-legal"><a href="/legal/privacy-policy/">Privacy Policy</a><a href="/legal/terms-of-use/">Terms and Conditions</a><a href="/legal/payment-policy/">Payment &amp; Refund</a><a href="/legal/house-rules/">House Rules</a></div><small>© Workspace by Emlen. All rights reserved.</small></div>
+        {solution_directory()}
       </div>
     </footer>'''
     body,n=re.subn(r'<footer\b[^>]*>[\s\S]*?</footer>',lambda _:footer,body,count=1)

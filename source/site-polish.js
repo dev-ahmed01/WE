@@ -74,7 +74,8 @@
       layout.classList.add('we-enquiry-layout');
       layout.closest('section')?.classList.add('we-enquiry-section');
       const workspaces=!!hero,onePerson=!!document.querySelector('#officeEnquiry');
-      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101&&(workspaces||onePerson||panel.getBoundingClientRect().height+bottom+40<innerHeight));
+      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101);
+      sticky.style.setProperty('--we-enquiry-panel-height',panel.getBoundingClientRect().height+'px');
       // Preserve a small sticky travel distance even when the optional enquiry
       // fields are taller than the left-side business cards.
       if(workspaces&&innerWidth>=1101)layout.style.setProperty('--we-enquiry-height',(panel.getBoundingClientRect().height+48)+'px');

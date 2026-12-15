@@ -52,3 +52,6 @@ console.log('NAVIGATION OK: category office card links to its detail page');
 const enquiry=fs.readFileSync(path.join(root,'enquiry/index.html'),'utf8');
 if(!enquiry.includes('id="weDedicatedEnquiry"'))throw new Error('Dedicated enquiry form missing');
 if(nav.includes("id:'audiences'"))throw new Error('Retired audience menu found');
+
+for(const marker of ['we-founder-note','Amaan Mirza','500+','109+','No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality'])if(!enquiry.includes(marker))throw new Error('Dedicated enquiry missing '+marker);
+console.log('NAVIGATION OK: dedicated enquiry includes founder and trust content');

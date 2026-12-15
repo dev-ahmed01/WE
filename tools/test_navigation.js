@@ -288,6 +288,7 @@ async function checkSharedFooter(page){
   assert.ok(!s.overflow,'footer fits viewport');
   assert.deepEqual(await footer.locator('h4').allTextContents(),['Explore','Locations','Contact']);
   const directory=footer.locator('.we-footer-directory');
+  assert.ok(await directory.evaluate(e=>e===e.parentElement.lastElementChild),'location explorer is last footer block');
   assert.equal(await directory.count(),1);
   assert.equal(await directory.locator(':scope > summary').innerText(),'Explore workspaces by location');
   await directory.locator(':scope > summary').click();
@@ -315,6 +316,15 @@ async function checkSharedFooter(page){
 }
 async function checkFinalConsistency(page,route,mobile){
   await checkSharedFooter(page);
+  const founder=page.locator('.we-founder-note');
+  assert.equal(await founder.count(),1,route+': founder introduction');
+  assert.ok(await founder.getByText('Amaan Mirza',{exact:true}).isVisible());
+  assert.ok(await founder.locator('img').evaluate(async e=>{await e.decode();return e.naturalWidth===96}));
+  assert.ok((await founder.textContent()).includes('109+ companies'));
+  const trust=page.locator(route==='/'?'#enquire .eq-l':route==='/workspaces/'?'#enquiry .enquiry-copy':'#why-us :is(.why-copy,.why-left)');
+  const copy=await trust.textContent();
+  for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
+  assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
   const state=await page.evaluate(()=>{
     const footer=document.querySelector('footer.we-universal-footer');
     const marker=[...document.querySelectorAll('.we-hl__art')].map(e=>({width:getComputedStyle(e,'::after').width,bg:getComputedStyle(e,'::after').backgroundImage,stroke:e.querySelector('svg[stroke-width],svg [stroke-width]')?getComputedStyle(e.querySelector('svg[stroke-width],svg [stroke-width]')).strokeWidth:null}));
