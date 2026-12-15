@@ -333,6 +333,7 @@ async function checkFinalConsistency(page,route,mobile){
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
   assert.equal(await page.locator('.we-footer-socials a').count(),2,route+': footer social icons');
+  assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.borderTopWidth==='1px'&&s.borderRadius==='50%'&&r.width===40&&r.height===40;})),route+': visible circular social buttons');
   assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
   assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
   const state=await page.evaluate(()=>{
@@ -352,7 +353,13 @@ async function checkFinalConsistency(page,route,mobile){
   assert.deepEqual(state.footerLinks,['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/'],route+': common footer links');
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
-  for(const s of state.sections){assert.equal(s.top,route==='/workspaces/'&&s.id==='photos'?'15px':'45px',route+': spacing '+s.id);assert.equal(s.bottom,'45px',route+': section bottom '+s.id);}
+  for(const s of state.sections){
+    const property=route==='/workspaces/';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'16px':'45px';
+    const bottom=property&&s.id==='photos'?'0px':'45px';
+    assert.equal(s.top,top,route+': spacing '+s.id);
+    assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
+  }
   for(const s of state.special){assert.equal(s.bottom,'45px',route+': section end '+s.id);if(!s.hero)assert.equal(s.top,'45px',route+': section start '+s.id);}
   for(const f of state.faq)assert.equal(f,mobile?'12px 16px':'12px 20px',route+': common FAQ padding');
   assert.ok(state.scrollWidth<=state.width+2,route+': no horizontal overflow');

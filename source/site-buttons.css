@@ -277,7 +277,7 @@ html#we-site body :is(#weLcPrev,.we-lb__arrow--prev):hover svg{transform:transla
 html#we-site body .em-nav__toggle span{background:currentColor!important}
 html#we-site body :is(.em-nav__link,
   .em-nav__mobile-link,
-  footer a:not(:has(img)):not(.we-footer-login),
+  footer a:not(:has(img)):not(.we-footer-login):where(:not(.we-footer-socials a)),
   .we-lc__find,
   .we-lc__mapbot a) {
   --we-control-role:anchor;
@@ -287,7 +287,7 @@ html#we-site body :is(.em-nav__link,
 }
 html#we-site body :is(.em-nav__link,
   .em-nav__mobile-link,
-  footer a:not(:has(img)):not(.we-footer-login),
+  footer a:not(:has(img)):not(.we-footer-login):where(:not(.we-footer-socials a)),
   .we-lc__find,
   .we-lc__mapbot a):is(:hover,:focus-visible) {
   color:var(--we-button-red)!important;transform:none!important;

@@ -29,7 +29,7 @@ html#we-site body :is(section.feat,section.lc,section.tm,section#photos,section#
 }
 /* Lead Magnet: the containing section stays white, approved offer/ticket glow
    and animation stay local. The two consultation compositions remain unchanged. */
-html#we-site body :is(section#find-fit,section#office-checklist,section#consultation,section.ap#app,section.other-wrap){
+html#we-site body :is(section#find-fit,section#property-brochure,section#office-checklist,section#consultation,section.ap#app,section.other-wrap){
   --we-section-family:lead-magnet;
   background:var(--we-section-white)!important;
 }
