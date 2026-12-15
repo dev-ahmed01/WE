@@ -751,8 +751,8 @@ def patch_workspaces(b):
 </section>
 <dialog id="weOfferDialog" aria-labelledby="weOfferTitle" aria-describedby="weOfferIntro">
   <button class="we-offer-close" type="button" aria-label="Close offer form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3 id="weOfferTitle">Request your <span>starting price.</span></h3>
-  <p id="weOfferIntro">Share your details and our team will help you explore starting prices and available workspace options.</p>
+  <h3 id="weOfferTitle">Unlock your <span>offer.</span></h3>
+  <p id="weOfferIntro">Tell us what you need and our team will help you explore the best available offer for your workspace.</p>
   <div class="we-offer-selection" id="weOfferSelection"></div>
   <form class="we-form" id="weOfferForm">
     <div class="we-field"><label for="weOfferFirst">First name</label><input id="weOfferFirst" name="firstName" autocomplete="given-name" placeholder=" " required maxlength="80"></div>
@@ -760,7 +760,7 @@ def patch_workspaces(b):
     <div class="we-field"><label for="weOfferMobile">Mobile number</label><input id="weOfferMobile" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="24"></div>
     <div class="we-field"><label for="weOfferEmail">Email (optional)</label><input id="weOfferEmail" name="email" type="email" autocomplete="email" placeholder=" " maxlength="180"></div>
     <div class="we-field we-offer-wide"><label for="weOfferNote">Note (optional)</label><textarea id="weOfferNote" name="requirements" placeholder=" " maxlength="1000"></textarea></div>
-    <button type="submit" class="we-offer-wide">Request pricing</button>
+    <button type="submit" class="we-offer-wide">Unlock offer</button>
     <p class="form-status we-offer-wide" id="weOfferStatus" role="status" aria-live="polite" hidden></p>
   </form>
 </dialog>
@@ -892,16 +892,21 @@ document.addEventListener('we:hero-gallery',e=>{
     ['For growing teams','Flexible setup','Room to grow'],
     ['For larger teams','Dedicated floor','Tailored options']
   ];
-  const priceButton=document.createElement('a');priceButton.className='we-category-price';priceButton.href='#enquiry';priceButton.innerHTML='<span>Starting from</span><strong>Request pricing</strong>'+arrow;const priceRow=document.createElement('div');priceRow.className='we-price-action-row';priceRow.append(priceButton);panel.before(priceRow);
+  // Illustrative placeholders only: replace with approved property rates before advertising.
+  const examplePrices={
+    'Private Office':['₹8,000 / month','₹18,000 / month','₹45,000 / month','₹1,00,000 / month'],
+    'Coworking':['₹6,000 / month','₹3,000 / month','₹500 / day'],
+    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
+    'Additional':['₹1,000 / month','₹1,500 / day','₹5,000 / booking','₹75,000 / month']
+  };
   let active=0;
   function render(index){
     active=index;const category=tabs[index].dataset.category;
-    priceButton.setAttribute('aria-label','Request starting prices for '+category);
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
       const features=category==='Private Office'?privateHighlights[i]:item.chips;
-      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-hook we-solution-pricing">Starting from <span>Price on request</span></p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Request starting price '+arrow+'</button></div></div></article>';
+      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-pricing">Starting from <span>'+esc(examplePrices[category][i])+'</span> <small>(illustrative)</small></p><p class="we-solution-hook">Talk with us for a better offer.</p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
     }).join('');
   }
   tabs.forEach((tab,i)=>{
@@ -914,7 +919,6 @@ document.addEventListener('we:hero-gallery',e=>{
       e.preventDefault();render(target);tabs[target].focus();
     });
   });
-  priceButton.addEventListener('click',()=>{const type=document.querySelector('#type'),message=document.querySelector('#message'),category=tabs[active].dataset.category;if(type){const option=[...type.options].find(o=>o.value===category||o.text===category);if(option)type.value=option.value;}if(message)message.value='I would like starting prices for '+category+' at Jayanagar.';});
   const dialog=document.querySelector('#weOfferDialog'),form=document.querySelector('#weOfferForm');
   const first=document.querySelector('#weOfferFirst'),last=document.querySelector('#weOfferLast'),mobile=document.querySelector('#weOfferMobile'),email=document.querySelector('#weOfferEmail'),note=document.querySelector('#weOfferNote'),status=document.querySelector('#weOfferStatus'),submit=form.querySelector('button[type=submit]');
   let selected=null,trigger=null,sending=false;
@@ -939,7 +943,7 @@ document.addEventListener('we:hero-gallery',e=>{
     const digits=mobile.value.replace(/\D/g,'');
     if(!/^\+?[\d\s()-]+$/.test(mobile.value.trim())||digits.length<8||digits.length>15){mobile.setCustomValidity('Enter a valid mobile number.');mobile.reportValidity();return;}
     const payload={source:'workspaces-unlock-offer',name:first.value.trim()+' '+last.value.trim(),firstName:first.value.trim(),lastName:last.value.trim(),phone:mobile.value.trim(),email:email.value.trim(),requirements:note.value.trim(),workspaceType:selected.category,office:selected.name,location:'Jayanagar'};
-    const intro='Hello Workspace by Emlen, I would like to know the starting price for '+selected.name+'.';
+    const intro='Hello Workspace by Emlen, I would like to explore the best available offer for '+selected.name+'.';
     const message=window.EmlenLead.format(payload,intro);
     sending=true;submit.disabled=true;status.hidden=false;status.textContent='Sending…';
     window.EmlenLead.deliver(message,payload,status).then(result=>{
