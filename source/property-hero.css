@@ -334,3 +334,8 @@ html#we-site body #weAmPop .we-pop__category{min-height:0!important;margin-botto
 html#we-site body #weAmPop .we-pop__foot{margin-top:24px!important}
 @media(min-width:1500px){html#we-site body #weAmPop #weAmAll{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:760px){html#we-site body #weAmPop .we-pop__card{width:100vw!important;border-radius:0!important;padding:0 18px 24px!important}html#we-site body #weAmPop .we-pop__head{margin-inline:-18px!important;padding-inline:18px!important}html#we-site body #weAmPop #weAmAll{grid-template-columns:1fr!important;gap:24px!important}}
+
+/* Gallery and overview read as a single section, not two separated blocks. */
+html#we-site body:has(#top.hp-b) main>section#photos.section{padding-bottom:0!important}
+html#we-site body:has(#top.hp-b) main>section#property-about.section{padding-top:16px!important}
+html#we-site body #property-about>.container{padding-block:0!important;margin-block:0!important}
