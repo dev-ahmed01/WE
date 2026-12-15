@@ -1030,6 +1030,15 @@ async function checkHomeDiscovery(page,mobile){
     console.log('BROWSER NAVIGATION OK: All Locations directory and filters');
 
     // The category's One-Person Office card must open the page, not the enquiry form.
+    for(const route of ['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/']){
+      const check=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+      await check.goto(BASE+route,{waitUntil:'domcontentloaded'});
+      const cta=check.locator('a[href^="/enquiry/"]:not(.em-nav__call):not(.em-nav__mobile-call):not(.em-mega__talk):visible').first();
+      await cta.waitFor({state:'visible'});
+      await Promise.all([check.waitForURL('**/enquiry/**'),cta.click()]);
+      assert.ok(await check.locator('#weDedicatedEnquiry').isVisible(),route+' enquiry CTA opens dedicated form');
+      await check.close();
+    }
     for(const width of [1440,390]){
       const enquiry=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
       await enquiry.goto(BASE+'/enquiry/?solution=day-pass&city=Bangalore',{waitUntil:'domcontentloaded'});
