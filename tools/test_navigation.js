@@ -566,9 +566,11 @@ async function checkHomeFit(page,mobile){
   const pdf=await page.request.get(new URL(href,page.url()).href);
   assert.ok(pdf.ok(),'brochure download serves successfully');
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-','real PDF document');
-  assert.ok(await brochure.locator('img').evaluate(async e=>{await e.decode();return e.naturalWidth===620}),'actual brochure preview');
-  const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-art').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1}});
-  assert.ok(geometry.fit&&(mobile?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
+  assert.equal(await brochure.locator('img,.we-brochure-art,.we-brochure-back').count(),0,'no decorative brochure illustration');
+  assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · No sign-up required');
+  const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-action').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1,height:w.height,stacked:innerWidth<=900}});
+  assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
+  assert.ok(geometry.height<=(geometry.stacked?330:230),'compact brochure banner '+JSON.stringify(geometry));
 }
  
 async function checkHomeDiscovery(page,mobile){
