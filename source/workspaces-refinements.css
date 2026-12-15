@@ -109,7 +109,6 @@ html#we-site body .we-property-download{padding:clamp(24px,4vw,48px);border:1px 
 html#we-site body .we-property-download-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border-radius:13px;background:#ED2024;color:#fff!important;padding:12px 20px;text-decoration:none;margin-top:20px;font:600 13px/1.5 var(--we-type-body);box-sizing:border-box}
 
 /* Compact solution catalogue: price and hook align on the left, action on the right. */
-html#we-site body #solutions .we-solution-rate-note{font:400 12px/1.5 var(--we-type-body)!important;color:#595959;margin:0 0 12px}
 html#we-site body #solutions .we-solution-row{gap:24px;padding:16px}
 html#we-site body #solutions .we-solution-image{min-height:184px}
 html#we-site body #solutions .we-solution-content{padding:2px 4px 2px 0;justify-content:center}
