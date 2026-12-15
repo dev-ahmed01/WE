@@ -48,7 +48,7 @@
     var path = window.location.pathname.replace(/\/index\.html$/, '/');
     if (path !== '/' && !path.endsWith('/')) path += '/';
     // All standalone legal policies inherit the legal directory's shared header.
-    var config = byPage[path] || (path.indexOf('/legal/') === 0 ? byPage['/legal/'] : null);
+    var config = byPage[path] || ((path.indexOf('/legal/') === 0 || path.indexOf('/properties/') === 0) ? byPage['/legal/'] : null);
     if (!config) return;
 
     var original = document.querySelector(config.original);
