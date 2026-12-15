@@ -746,8 +746,7 @@ def patch_workspaces(b):
     <button type="button" class="we-solution-tab" id="we-sol-tab-2" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Meeting Rooms">Meeting Rooms</button>
     <button type="button" class="we-solution-tab" id="we-sol-tab-3" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Additional">Additional</button>
   </div>
-  <p class="we-solution-rate-note" id="weSolutionRateNote">Sample rates only. Daily equivalents do not imply daily contracts. Confirm pricing with our team.</p>
-  <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" aria-describedby="weSolutionRateNote" tabindex="0"></div>
+  <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" tabindex="0"></div>
 </div>
 </section>
 <dialog id="weOfferDialog" aria-labelledby="weOfferTitle" aria-describedby="weOfferIntro">
@@ -908,7 +907,9 @@ document.addEventListener('we:hero-gallery',e=>{
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
       const features=category==='Private Office'?privateHighlights[i]:item.chips;
-      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><div class="we-solution-rate-copy"><p class="we-solution-pricing">Starting from <span>'+esc(examplePrices[category][i])+'</span></p><p class="we-solution-hook">Talk with us for a better offer.</p></div><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
+      const dailyEquivalent=category==='Private Office'||(category==='Coworking'&&i<2)||(category==='Additional'&&(i===0||i===3));
+      const rateLabel=dailyEquivalent?'Sample daily equivalent':'Sample rate';
+      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><div class="we-solution-rate-copy"><p class="we-solution-pricing">'+rateLabel+' <span>'+esc(examplePrices[category][i])+'</span></p><p class="we-solution-hook">Talk with us for a better offer.</p></div><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
     }).join('');
   }
   tabs.forEach((tab,i)=>{
