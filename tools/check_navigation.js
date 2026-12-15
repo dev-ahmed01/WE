@@ -25,7 +25,7 @@ for (const route of routes) {
   if (!/src="\/assets\/js\/site-navigation\.[a-f0-9]{10}\.js"/.test(html)) throw new Error(route + ': versioned navigation JS missing');
   const enquiryPage=cfg.enquire.startsWith('/')?fs.readFileSync(path.join(root,cfg.enquire.split('#')[0].slice(1),'index.html'),'utf8'):html;
   if (!enquiryPage.includes('id="' + cfg.enquire.split('#')[1] + '"')) throw new Error(route + ': enquiry anchor missing');
-  if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('config.enquire')) {
+  if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('href="/enquiry/">Talk with us') || !nav.includes('href="/enquiry/?solution=day-pass">Book Day Pass')) {
     throw new Error(route + ': Call now or Enquire now destination missing');
   }
   if (nav.includes('On this page') || nav.includes('em-nav__sections')) {
@@ -49,3 +49,6 @@ if (!onePersonCard ||
   throw new Error('One-Person Office card must open its detail page');
 }
 console.log('NAVIGATION OK: category office card links to its detail page');
+const enquiry=fs.readFileSync(path.join(root,'enquiry/index.html'),'utf8');
+if(!enquiry.includes('id="weDedicatedEnquiry"'))throw new Error('Dedicated enquiry form missing');
+if(nav.includes("id:'audiences'"))throw new Error('Retired audience menu found');
