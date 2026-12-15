@@ -168,7 +168,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         await catalogue.locator('[role=tab]').filter({hasText:category}).click();
         assert.equal(await catalogue.locator('.we-solution-row').count(),count);
         assert.equal(await catalogue.locator('[aria-selected=true]').innerText(),category);
-        assert.deepEqual(await catalogue.locator('.we-solution-hook').allInnerTexts(),Array(count).fill('Starting from Price on request'));
+        assert.deepEqual((await catalogue.locator('.we-solution-hook').allInnerTexts()).map(t=>t.replace(/\s+/g,' ').trim()),Array(count).fill('Starting from Price on request'));
         assert.equal(await catalogue.locator('.we-solution-pricing').count(),count,'each card shows starting-price information');
         assert.equal(await catalogue.locator('.we-category-price').getAttribute('aria-label'),'Request starting prices for '+category);
         assert.equal(await catalogue.locator('.we-solution-rate').count(),0,'no invented numerical rates');
