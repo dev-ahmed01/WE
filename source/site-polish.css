@@ -455,7 +455,8 @@ html#we-site body #offices#offices#offices .office-tile .office-glass::before{
   background:linear-gradient(90deg,rgba(22,22,22,.72) 0%,rgba(22,22,22,.65) calc(100% - 55px),rgba(22,22,22,.13) 100%)!important;
   opacity:1!important;transform:none!important;filter:none!important;border-radius:inherit!important;
 }
-html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{color:#fff!important;text-shadow:0 1px 3px rgba(22,22,22,.70)!important}
+/* Enterprise card now uses the same light panel and dark title as the other six cards. */
+html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{color:#161616!important;text-shadow:none!important}
 @supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
   html#we-site body #offices#offices#offices .office-tile .office-glass,
   html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.94)!important}
