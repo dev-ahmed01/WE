@@ -1016,14 +1016,16 @@ PATCHES["one-person"] = patch_one_person
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
-    <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
-    <h2 id="weBrochureTitle">Save more on your <em>workspace.</em></h2>
-    <p>Discover how a flexible, fully furnished office can help you make the most of your workspace budget.</p>
-    <ul class="we-brochure-benefits"><li>Reduce upfront fit-out costs</li><li>Save time on office setup</li><li>Simplify ongoing office expenses</li></ul></div>
-    <div class="we-brochure-action"><span class="we-brochure-action-kicker">YOUR FREE WORKSPACE GUIDE</span>
-    <p>Compare workspace options, locations and key costs before you choose.</p>
+    <div class="we-brochure-copy"><span class="we-brochure-kicker">FREE OFFICE COST GUIDE</span>
+    <h2 id="weBrochureTitle">Your office costs more than <em>just rent.</em></h2>
+    <p>Planning your next office? Know what to budget for, what to compare and where you could save before you commit.</p></div>
+    <div class="we-brochure-action"><span class="we-brochure-action-kicker">Make an informed move.</span>
     <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-    <small>Free PDF &middot; No sign-up required</small></div>
+    <small>Free PDF &middot; 2 pages &middot; No sign-up</small></div>
+    <ul class="we-brochure-benefits" aria-label="What is inside the guide">
+    <li><span class="we-guide-number" aria-hidden="true">01</span><div><strong>Upfront costs</strong><span>Deposits, fit-out and furniture.</span></div></li>
+    <li><span class="we-guide-number" aria-hidden="true">02</span><div><strong>Monthly expenses</strong><span>Rent, utilities and service fees.</span></div></li>
+    <li><span class="we-guide-number" aria-hidden="true">03</span><div><strong>Room to grow</strong><span>Flexibility, notice periods and team size.</span></div></li></ul>
     </div></section>"""
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
