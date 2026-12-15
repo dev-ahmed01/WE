@@ -746,7 +746,8 @@ def patch_workspaces(b):
     <button type="button" class="we-solution-tab" id="we-sol-tab-2" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Meeting Rooms">Meeting Rooms</button>
     <button type="button" class="we-solution-tab" id="we-sol-tab-3" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Additional">Additional</button>
   </div>
-  <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" tabindex="0"></div>
+  <p class="we-solution-rate-note" id="weSolutionRateNote">Sample rates only. Daily equivalents do not imply daily contracts. Confirm pricing with our team.</p>
+  <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" aria-describedby="weSolutionRateNote" tabindex="0"></div>
 </div>
 </section>
 <dialog id="weOfferDialog" aria-labelledby="weOfferTitle" aria-describedby="weOfferIntro">
@@ -892,12 +893,13 @@ document.addEventListener('we:hero-gallery',e=>{
     ['For growing teams','Flexible setup','Room to grow'],
     ['For larger teams','Dedicated floor','Tailored options']
   ];
-  // Illustrative placeholders only: replace with approved property rates before advertising.
+  // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
+  // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['₹8,000 / month','₹18,000 / month','₹45,000 / month','₹1,00,000 / month'],
-    'Coworking':['₹6,000 / month','₹3,000 / month','₹500 / day'],
+    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
+    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
     'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
-    'Additional':['₹1,000 / month','₹1,500 / day','₹5,000 / booking','₹75,000 / month']
+    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
   };
   let active=0;
   function render(index){
@@ -906,7 +908,7 @@ document.addEventListener('we:hero-gallery',e=>{
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
       const features=category==='Private Office'?privateHighlights[i]:item.chips;
-      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-pricing">Starting from <span>'+esc(examplePrices[category][i])+'</span> <small>(illustrative)</small></p><p class="we-solution-hook">Talk with us for a better offer.</p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
+      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><div class="we-solution-rate-copy"><p class="we-solution-pricing">Starting from <span>'+esc(examplePrices[category][i])+'</span></p><p class="we-solution-hook">Talk with us for a better offer.</p></div><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
     }).join('');
   }
   tabs.forEach((tab,i)=>{
