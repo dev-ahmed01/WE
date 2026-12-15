@@ -1,0 +1,19 @@
+/* Dedicated enquiry: composition only, existing WE cards, logo grid, forms and FAQ. */
+html#we-site body #we-enquiry-main{padding-bottom:80px}
+html#we-site body #we-enquiry-main .we-founder-enquiry-page{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:28px}
+html#we-site body #we-enquiry-main .we-founder-enquiry-page>.we-enquiry-page-form{position:static}
+html#we-site body #we-enquiry-main .we-dedicated-trust>h2{margin:0 0 20px}
+html#we-site body #we-enquiry-main .we-dedicated-trust .we-founder-note{margin:0}
+html#we-site body #we-enquiry-main .we-enquiry-block{margin:80px 0 0;padding:0}
+html#we-site body #we-enquiry-main .we-enquiry-block h2{margin:0 0 12px}
+html#we-site body #we-enquiry-main .we-enquiry-block p{margin:0 0 20px}
+html#we-site body #enquiry-clientele .cl-cap{text-align:center;color:#595959}
+html#we-site body #we-enquiry-main .we-enquiry-section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px}
+html#we-site body #we-enquiry-main .we-enquiry-section-heading .legal-back{margin:0;flex:none}
+html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html#we-site body #we-enquiry-main #locations.lc .lk{width:100%;border-radius:20px}
+html#we-site body #we-enquiry-main .we-enquiry-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px}
+html#we-site body #we-enquiry-main .we-enquiry-faq .we-policy-section{margin:0}
+html#we-site body #we-enquiry-main .we-enquiry-faq .we-policy-body p{margin:0}
+@media(max-width:900px){html#we-site body #we-enquiry-main .we-founder-enquiry-page,html#we-site body #we-enquiry-main .we-enquiry-faq{grid-template-columns:minmax(0,1fr);gap:24px}html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html#we-site body #we-enquiry-main .we-enquiry-block{margin-top:56px}html#we-site body #we-enquiry-main .we-enquiry-section-heading{align-items:flex-start;flex-direction:column}html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:minmax(0,1fr)}}

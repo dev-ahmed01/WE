@@ -214,6 +214,23 @@
     }, { passive: true });
   }
 
+  document.addEventListener('click',function(event){
+    var link=event.target.closest('a[href]');
+    if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    var href=link.getAttribute('href'),url=new URL(link.href,location.href);
+    if(!(/^#(?:enquire|enquiry)$/.test(href)|| (url.origin===location.origin&&url.pathname==='/enquiry/')))return;
+    if(location.pathname==='/enquiry/'&&url.pathname==='/enquiry/'&&!url.search)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    var dest=new URL('/enquiry/',location.origin);
+    if(url.pathname==='/enquiry/')dest.search=url.search;
+    if(link.id==='dpCta')dest.searchParams.set('solution','day-pass');
+    var interest=link.dataset.office||link.dataset.service;
+    if(interest)dest.searchParams.set('interest',interest);
+    if(location.pathname==='/workspaces/'){dest.searchParams.set('city','Bangalore');dest.searchParams.set('property','Jayanagar');}
+    if(location.pathname.startsWith('/managed-office/')){dest.searchParams.set('city','Bangalore');if(!dest.searchParams.has('solution'))dest.searchParams.set('solution','managed-office');}
+    location.assign(dest.href);
+  },true);
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
