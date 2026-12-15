@@ -168,16 +168,20 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         await catalogue.locator('[role=tab]').filter({hasText:category}).click();
         assert.equal(await catalogue.locator('.we-solution-row').count(),count);
         assert.equal(await catalogue.locator('[aria-selected=true]').innerText(),category);
-        assert.deepEqual(await catalogue.locator('.we-solution-hook').allInnerTexts(),Array(count).fill('Talk to us to unlock your discount.'));
-        assert.equal(await catalogue.locator('.we-solution-pricing,.we-solution-rate,.we-solution-price-note').count(),0,'no public prices in any solution category');
+        assert.deepEqual(await catalogue.locator('.we-solution-hook').allInnerTexts(),Array(count).fill('Starting from Price on request'));
+        assert.equal(await catalogue.locator('.we-solution-pricing').count(),count,'each card shows starting-price information');
+        assert.equal(await catalogue.locator('.we-category-price').getAttribute('aria-label'),'Request starting prices for '+category);
+        assert.equal(await catalogue.locator('.we-solution-rate').count(),0,'no invented numerical rates');
       }
       assert.equal(await catalogue.locator('.we-solution-row img').count(),4);
+      assert.ok(await page.locator('#property-about p').count()===2,'property description follows gallery');
+      assert.ok(await catalogue.locator('.we-category-price').evaluate(e=>e.getBoundingClientRect().top>=e.closest('#solutions').querySelector('[role=tablist]').getBoundingClientRect().bottom-1),'category starting-price action below tabs');
       assert.equal(await catalogue.locator('.we-solution-desc a').count(),0,'solution descriptions have no Learn more link');
       assert.equal(await catalogue.locator('.we-solution-cta').count(),4);
       assert.equal(await catalogue.locator('.we-solutions-intro').count(),1);
       assert.equal(await catalogue.locator('.we-solution-highlights span').count(),12);
       assert.equal(await catalogue.locator('.we-solution-hook').count(),4,'one hook per card');
-      assert.deepEqual(await catalogue.locator('.we-solution-cta').allInnerTexts(),Array(4).fill('Unlock offer'));
+      assert.deepEqual(await catalogue.locator('.we-solution-cta').allInnerTexts(),Array(4).fill('Request starting price'));
       assert.deepEqual(await catalogue.locator('.we-solution-highlights svg path').evaluateAll(els=>els.map(e=>e.getAttribute('d'))),Array(12).fill('m5 12 4 4L19 6'));
       assert.equal(await catalogue.locator('.section-title').evaluate(e=>getComputedStyle(e).marginBottom),'30px');
       const solutionLayout=await catalogue.locator('.we-solution-row').first().evaluate(e=>{
