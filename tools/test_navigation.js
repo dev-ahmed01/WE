@@ -444,7 +444,7 @@ async function checkHomeHero(page,mobile){
   assert.equal(await hero.locator('h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Workspace, built for business.');
   assert.equal(await hero.locator('.hero-tag').count(),8);
   assert.equal(await hero.locator('.home-panorama').count(),0,'architectural panorama removed');
-  assert.equal(await hero.locator('.cl-cap').textContent(),'Trusted by teams across our locations');
+  assert.equal(await hero.locator('.cl-cap').textContent(),'Trusted by companies');
   assert.equal(await hero.locator('.cl-logo-cell').count(),12,'twelve static logos');
   assert.equal(await hero.locator('.cl-track,.cl-logo-strip').count(),0,'no scrolling strip');
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cl-logo-cell img')).every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===60));
@@ -454,7 +454,7 @@ async function checkHomeHero(page,mobile){
 
   assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
   assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
-  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air-conditioned offices","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
+  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air conditioner and heater","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
   if(mobile){
@@ -529,7 +529,7 @@ async function checkHomePhotoSolutions(page,mobile){
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
   assert.equal(await section.locator('.home-solution-tile:visible').count(),24,'all categories remain visible without filters or carousels');
-  assert.ok(await section.locator('.home-solution-group').evaluateAll(groups=>groups.every(g=>getComputedStyle(g).backgroundImage.includes('linear-gradient'))),'gradient belongs to category cards');
+  assert.ok(await section.locator('.home-solution-group').evaluateAll(groups=>groups.every(g=>getComputedStyle(g).backgroundColor==='rgb(237, 32, 36)')),'solid red category cards');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(t).backgroundImage==='none')),'individual tiles remain white');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
 }
@@ -622,14 +622,14 @@ async function checkHomeDiscovery(page,mobile){
           navFont: getComputedStyle(nav.querySelector('.em-nav__link')).fontFamily
         };
       });
-      assert.deepEqual(state.routes, ['Locations','Workspace solutions','Who we serve'], route + ': three mega menu triggers');
+      assert.deepEqual(state.routes, ['Locations','Workspace solutions'], route + ': two mega menu triggers');
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
-      assert.equal(state.callHref, null, route + ': no unverified login URL');
-      assert.equal(state.callText, 'Login', route + ': Login visible');
+      assert.equal(state.callHref, '/enquiry/?solution=day-pass', route + ': day pass enquiry URL');
+      assert.equal(state.callText, 'Book Day Pass', route + ': Day Pass visible');
       assert.equal(state.enquireHref, '/locations/', route + ': Find Office opens locations');
       assert.equal(await desktop.locator('.em-nav__cta').innerText(),'Find Office');
-      assert.ok(await desktop.locator('.em-nav__call').isDisabled());
+      assert.ok(await desktop.locator('.em-nav__call').isEnabled());
       assert.deepEqual(await desktop.locator('.em-nav__call').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopColor,s.color,s.borderTopWidth]}),['rgb(237, 32, 36)','rgb(237, 32, 36)','1px'],'Login retains red outline');
       await desktop.locator('.em-nav__cta').focus();
       assert.equal(await desktop.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office remains red on focus');
@@ -658,14 +658,14 @@ async function checkHomeDiscovery(page,mobile){
           const links=[...nav.querySelectorAll('.em-nav__link')],brand=nav.querySelector('.em-nav__brand').getBoundingClientRect(),actions=nav.querySelector('.em-nav__actions').getBoundingClientRect();
           return {types:links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}),fit:links[0].getBoundingClientRect().left>=brand.right-1&&links.at(-1).getBoundingClientRect().right<=actions.left+1};
         });
-        assert.deepEqual(metrics.types,Array(3).fill(['14px','500']),route+': navigation font '+width);
+        assert.deepEqual(metrics.types,Array(2).fill(['14px','700']),route+': navigation font '+width);
         assert.ok(metrics.fit,route+': navigation labels fit '+width);
         const ctaSizes=await desktop.locator('.em-nav__actions').evaluate(e=>({primary:e.querySelector('.em-nav__cta').getBoundingClientRect().width,secondary:e.querySelector('.em-nav__call').getBoundingClientRect().width, gap:parseFloat(getComputedStyle(e).gap)}));
         assert.ok(ctaSizes.primary>=(width<=1280?135:145)&&ctaSizes.secondary>=(width<=1280?103:111)&&ctaSizes.gap>=10,route+': comfortable CTA widths '+width);
       }
       await desktop.setViewportSize({width:1440,height:900});
 
-      for(const label of ['locations','solutions','audiences']){
+      for(const label of ['locations','solutions']){
         const trigger=desktop.locator('.em-nav__trigger[data-mega="'+label+'"]');
         await trigger.hover();
         const mega=desktop.locator('#em-mega-'+label);
@@ -680,7 +680,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__magnet').count(),1);
         assert.equal(await mega.locator('.em-mega__thought').count(),1,'second lead magnet');
         assert.equal(await mega.locator('.em-mega__thought-kicker').count(),0,'no featured property label');
-        assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
+        assert.equal(await mega.locator('.em-mega__thought-link').getAttribute('href'),'/workspaces/');
         assert.equal(await mega.locator('.em-mega__thought-title').innerText(),'Jayanagar');
         assert.ok(await mega.locator('.em-mega__thought').evaluate(e=>{const s=getComputedStyle(e);return s.backgroundImage.includes('jayanagar-workspace-8305969a.jpg')&&s.backgroundImage.includes('rgba(255, 255, 255, 0.1)')&&s.backgroundImage.includes('55%')&&s.backdropFilter.includes('blur(')}),'light glass spotlight');
         assert.equal(await mega.locator('.em-mega__thought-link').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(22, 22, 22)','both lead magnets use black CTA');
@@ -703,7 +703,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.mega-foot,.em-mega__foot,.location-art').count(),0);
         const panelStyle=await mega.locator('.em-mega__magnet').evaluate(el=>getComputedStyle(el).backgroundImage);
         assert.ok(panelStyle.includes('gradient')&&!panelStyle.includes('237, 32, 36')&&!panelStyle.includes('247, 176, 172'));
-        assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),route==='/'?'#enquire':'#enquiry');
+        assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),'/enquiry/');
         if(label==='solutions'){
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
           assert.equal(await mega.locator('.em-mega__category').count(),6);
@@ -716,31 +716,20 @@ async function checkHomeDiscovery(page,mobile){
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
           assert.ok(await mega.evaluate(e=>e.scrollHeight<=e.clientHeight+2),'compact menu does not require vertical scrolling');
         }
-        if(label==='audiences'){
-          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),['Business solutions','Real estate partnerships']);
-          assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category descriptions');
-          assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
-          await mega.locator('[data-solution-group="business-solutions"]').hover();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Enterprise','Small to mid-size businesses','Individuals']);
-          await mega.locator('[data-solution-group="real-estate-partnerships"]').click();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Landlords','Brokers']);
-          assert.equal(await desktop.locator('#em-mega-solutions .em-mega__category[aria-expanded=true]').count(),1,'independent solution selection');
-          await mega.locator('[data-solution-group="business-solutions"]').click();
-        }
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['India','United Kingdom']);
           await mega.locator('[data-solution-group="india-locations"]').hover();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Jayanagar, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore']);
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Bangalore']);
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
           await mega.locator('[data-solution-group="uk-locations"]').click();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Birmingham, United Kingdom']);
-          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').getAttribute('href'),'/locations/?location=birmingham#location-birmingham');
+          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Birmingham']);
+          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').getAttribute('href'),'/locations/?location=birmingham');
           assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
         }
         await desktop.keyboard.press('Escape');
         assert.equal(await mega.isVisible(),false,route+': Escape closes panel');
       }
-      assert.equal(await desktop.locator('.em-nav__call').getAttribute('title'),'Member login coming soon');
+      assert.equal(await desktop.locator('.em-nav__call').getAttribute('href'),'/enquiry/?solution=day-pass');
       await desktop.mouse.move(2,130);
       assert.equal(await desktop.locator('footer a[href="/legal/"]').count(),1);
       if(route==='/'){
@@ -755,9 +744,9 @@ async function checkHomeDiscovery(page,mobile){
           }
           await legal.locator('.legal-directory a[href="/legal/privacy-policy/"]').click();
           await legal.waitForURL('**/legal/privacy-policy/');
-          assert.equal(await legal.locator('.legal-article h2').count(),18,'full privacy policy');
-          assert.match(await legal.locator('.legal-article').innerText(),/20\/09\/2024/);
-          assert.equal(await legal.locator('.legal-article details').count(),0,'no accordion in policy content');
+          assert.equal(await legal.locator('.legal-article .we-policy-section').count(),18,'full privacy policy');
+          assert.match(await legal.locator('.legal-article').textContent(),/20\/09\/2024/);
+          assert.equal(await legal.locator('.legal-article details').count(),18,'policy headings are expandable');
           await legal.locator('.legal-back').click();
           await legal.waitForURL('**/legal/');
           for(const slug of expected.slice(1)){
@@ -767,10 +756,10 @@ async function checkHomeDiscovery(page,mobile){
               assert.equal(await legal.locator('.legal-article .legal-source-link').count(),1);
             }else{
               assert.equal(await legal.locator('.legal-article .legal-source-link').count(),0);
-              assert.ok((await legal.locator('.legal-article').innerText()).length>1000,slug+' has full supplied content');
+              assert.ok((await legal.locator('.legal-article').textContent()).length>1000,slug+' has full supplied content');
               const expectedCounts={"terms-of-use":[7,0],"payment-policy":[8,18],"house-rules":[2,49],"meeting-policy":[0,16],"internet-access-tos":[5,16]};
               const [heads,items]=expectedCounts[slug];
-              assert.equal(await legal.locator('.legal-article h2').count(),heads,slug+' heading count');
+              assert.equal(await legal.locator('.legal-article .we-policy-section').count(),heads,slug+' heading count');
               assert.equal(await legal.locator('.legal-article li').count(),items,slug+' bullet count');
             }
             await legal.locator('.legal-back').click();
@@ -852,8 +841,8 @@ async function checkHomeDiscovery(page,mobile){
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
-      assert.equal(await mobile.locator('.em-nav__mobile-call').innerText(), 'Login');
-      assert.ok(await mobile.locator('.em-nav__mobile-call').isDisabled());
+      assert.equal(await mobile.locator('.em-nav__mobile-call').innerText(), 'Book Day Pass');
+      assert.ok(await mobile.locator('.em-nav__mobile-call').isEnabled());
       assert.deepEqual(await mobile.locator('.em-nav__mobile-call').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopColor,s.color]}),['rgb(237, 32, 36)','rgb(237, 32, 36)']);
       assert.equal(await mobile.locator('.em-nav__mobile-cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)');
       assert.equal(await mobile.locator('.em-nav__mobile-cta').getAttribute('href'),
@@ -867,22 +856,16 @@ async function checkHomeDiscovery(page,mobile){
       await locationMenu.locator(':scope > summary').click();
       const india=locationMenu.locator('.em-mega-mobile-category').first();
       await india.locator(':scope > summary').click();
-      assert.ok(await india.getByRole('link',{name:'Jayanagar, Bangalore',exact:true}).isVisible());
+      assert.ok(await india.getByRole('link',{name:'Bangalore',exact:true}).isVisible());
       assert.equal(await india.getByRole('link',{name:'Jayanagar, Bangalore',exact:true}).getAttribute('href'),'/locations/?location=bangalore#location-jayanagar');
       await locationMenu.locator(':scope > summary').click();
-      const audienceMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(2);
-      await audienceMenu.locator(':scope > summary').click();
-      const partnership=audienceMenu.locator('.em-mega-mobile-category').nth(1);
-      await partnership.locator(':scope > summary').click();
-      assert.deepEqual(await partnership.locator('.em-mega__item strong').allTextContents(),['Landlords','Brokers']);
-      assert.equal(await audienceMenu.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
-      await audienceMenu.locator(':scope > summary').click();
+      assert.equal(await mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').count(),2);
       const mobileMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(1);
       await mobileMenu.locator(':scope > summary').click();
       await mobileMenu.locator('.em-mega-mobile-category').first().locator('summary').click();
       assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
       const mobileFonts=await mobile.locator('.em-nav__mobile-link:not(.em-mega__all-products)').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
-      assert.ok(mobileFonts.length>=10&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
+      assert.ok(mobileFonts.length>=2&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
       const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
       await mobileMenu.getByRole('link',{name:destination.includes('one-person-office')?'One-Person Office':'Managed Offices',exact:true}).click();
       await mobile.waitForURL('**'+destination,{timeout:15000});
@@ -983,14 +966,16 @@ async function checkHomeDiscovery(page,mobile){
       await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='india');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),4);
       const filter=locations.locator('#directoryLocation');
-      assert.deepEqual(await filter.locator('option').allTextContents(),['All locations','Bangalore, India','Jayanagar, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
-      await filter.selectOption('location-jayanagar');
+      assert.deepEqual(await filter.locator('option').allTextContents(),['All cities','Bangalore','Birmingham']);
+      const country=locations.locator('#directoryCountry');
+      assert.deepEqual(await country.locator('option').allTextContents(),['All countries','India','United Kingdom']);
+      await country.selectOption('uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
-      assert.ok(await locations.locator('#location-jayanagar').isVisible());
       assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
       await locations.reload({waitUntil:'domcontentloaded'});
-      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='location-jayanagar');
+      await locations.waitForFunction(()=>document.getElementById('directoryCountry').value==='uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
+      await country.selectOption('');
       await filter.selectOption('uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.equal(await locations.locator('#directoryCount').textContent(),'1 workspace');
