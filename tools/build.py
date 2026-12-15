@@ -1040,12 +1040,12 @@ def category_solution_cards(body):
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
-    <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
+    <div class="we-brochure-copy"><span class="we-brochure-kicker">THE WORKSPACE GUIDE</span>
     <h2 id="weBrochureTitle">Find your next <em>workspace.</em></h2>
-    <p>Discover our workspace solutions, locations and flexible options for your business in one useful guide.</p>
+    <p>Explore our office solutions, locations and flexible plans in one guide.</p></div>
+    <div class="we-brochure-action">
     <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-    <small>Free PDF guide</small></div>
-    <div class="we-brochure-art"><div class="we-brochure-back" aria-hidden="true"></div><img src="/assets/img/workspace-brochure-preview.webp" alt="Workspace by Emlen brochure cover" width="620" height="877" loading="lazy"></div>
+    <small>Free PDF &middot; No sign-up required</small></div>
     </div></section>"""
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
@@ -1054,7 +1054,7 @@ def home_brochure(body):
     return body
 
 def make_workspace_brochure():
-    """Create the public brochure and its matching preview from approved site information."""
+    """Create the public brochure from approved site information."""
     from PIL import ImageFont
     image = Image.new("RGB", (1240, 1754), "#ffffff")
     draw = ImageDraw.Draw(image)
@@ -1096,11 +1096,8 @@ def make_workspace_brochure():
     draw.text((88, 1622), "workspacebyemlen.co.uk/enquiry/", font=font(29), fill="#ffffff")
     draw.text((88, 1684), "Solutions and availability vary by location.", font=font(22), fill="#e7e7e7")
     pdf = OUT / "assets/files/workspace-by-emlen-brochure.pdf"
-    preview = OUT / "assets/img/workspace-brochure-preview.webp"
     pdf.parent.mkdir(parents=True, exist_ok=True)
-    preview.parent.mkdir(parents=True, exist_ok=True)
     image.save(pdf, "PDF", resolution=150.0, title="Workspace by Emlen - Workspace guide")
-    image.resize((620, 877), Image.Resampling.LANCZOS).save(preview, "WEBP", quality=90)
 
 def make_property_brochure():
     """Generate an overview PDF from the existing Jayanagar property information."""
