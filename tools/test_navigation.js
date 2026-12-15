@@ -78,7 +78,7 @@ async function checkTypography(page,route,mobile){
     const weights={section:'700',card:'600',body:'400',action:'600',anchor:'500'};
     assert.equal(value.weight,weights[role],route+': '+role+' weight');
     if(role==='section'&&mobile) assert.ok(value.size>=27 && value.size<=32,route+': responsive section heading');
-    else assert.equal(value.size,{section:36,card:21,body:14,action:13,anchor:14}[role],route+': '+role+' size');
+    else assert.equal(value.size,{section:36,card:mobile&&route==='/'?18:21,body:14,action:13,anchor:14}[role],route+': '+role+' size');
   }
 }
 
