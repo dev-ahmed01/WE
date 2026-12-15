@@ -405,13 +405,14 @@ async function checkSharedForm(page,route,mobile){
       });
     });
     assert.equal(materials.length,10,'hero, four options, four locations, form');
-    assert.ok(materials.every(m=>m.cls==='location-label'?(m.clean&&m.surface):(m.match&&m.reflection&&m.rim)),'One Person Office exact glass '+JSON.stringify(materials));
-    assert.ok(materials.filter(m=>m.cls==='location-label').every(m=>m.radius==='13px'),'location rounded rectangles');
+    assert.ok(materials.every(m=>m.match&&m.reflection&&m.rim),'One Person Office exact glass '+JSON.stringify(materials));
+    assert.ok(materials.filter(m=>m.cls==='location-label').every(m=>m.radius===materials.find(x=>x.cls.includes('sol-glass')).radius),'location glass radius matches solution');
     const locPills=page.locator('#locations .location-label');
     assert.equal(await locPills.locator('.we-office-shine').count(),4);
+    assert.ok(await locPills.evaluateAll(els=>els.every(e=>{const p=e.closest('.location-card').getBoundingClientRect(),r=e.getBoundingClientRect(),h=e.querySelector('h3'),a=e.querySelector('.round-arrow').getBoundingClientRect();return Math.abs(p.bottom-r.bottom-(innerWidth<=600?9:13))<=2&&h.getBoundingClientRect().right<=a.left+1&&h.scrollHeight<=h.clientHeight+1&&r.height<=100&&a.height===36;})),'compact bottom-aligned location labels');
     assert.equal(await page.locator('#options .sol-glass>.we-office-shine').count(),4);
-    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).borderRadius),'0px');
-    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).borderRadius),'10px');
+    assert.equal(await locPills.first().locator('.round-arrow').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(22, 22, 22)');
     if(!mobile){
       await page.emulateMedia({reducedMotion:'no-preference'});
       await locPills.first().hover();
@@ -570,7 +571,8 @@ async function checkHomeFit(page,mobile){
   assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · No sign-up required');
   const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-action').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1,height:w.height,stacked:innerWidth<=900}});
   assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
-  assert.ok(geometry.height<=(geometry.stacked?330:230),'compact brochure banner '+JSON.stringify(geometry));
+  assert.deepEqual(await brochure.locator('.we-brochure-benefits li').allTextContents(),['Reduce upfront fit-out costs','Save time on office setup','Simplify ongoing office expenses']);
+  assert.ok(geometry.height<=(geometry.stacked?580:340),'compact benefit-led brochure banner '+JSON.stringify(geometry));
 }
  
 async function checkHomeDiscovery(page,mobile){
