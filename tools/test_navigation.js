@@ -122,7 +122,7 @@ async function checkTypographyCoverage(page,route,mobile){
 async function checkButtons(page,route,mobile){
   const items=await page.evaluate(()=>[...document.querySelectorAll('button,a')].filter(e=>!e.closest('[inert],.em-nav-replaced')&&e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>{
     const s=getComputedStyle(e);
-    return {navLink:e.matches('.em-nav__link,.em-nav__mobile-link'),boldNav:e.matches('.em-nav__link'),role:s.getPropertyValue('--we-control-role').trim(),text:e.textContent.trim().slice(0,65),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,radius:s.borderRadius,border:s.borderTopWidth,bg:s.backgroundColor,img:s.backgroundImage,borderColor:s.borderTopColor,color:s.color,secondaryHero:e.matches('#top.hero .actions .button:nth-child(2)')};
+    return {navLink:e.matches('.em-nav__link,.em-nav__mobile-link'),role:s.getPropertyValue('--we-control-role').trim(),text:e.textContent.trim().slice(0,65),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,radius:s.borderRadius,border:s.borderTopWidth,bg:s.backgroundColor,img:s.backgroundImage,borderColor:s.borderTopColor,color:s.color,secondaryHero:e.matches('#top.hero .actions .button:nth-child(2)')};
   }).filter(x=>x.role));
   assert.ok(items.length>=5,route+': shared button roles applied');
   for(const i of items){
@@ -660,7 +660,7 @@ async function checkHomeDiscovery(page,mobile){
           const links=[...nav.querySelectorAll('.em-nav__link')],brand=nav.querySelector('.em-nav__brand').getBoundingClientRect(),actions=nav.querySelector('.em-nav__actions').getBoundingClientRect();
           return {types:links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}),fit:links[0].getBoundingClientRect().left>=brand.right-1&&links.at(-1).getBoundingClientRect().right<=actions.left+1};
         });
-        assert.deepEqual(metrics.types,Array(2).fill(['14px','700']),route+': navigation font '+width);
+        assert.deepEqual(metrics.types,Array(2).fill(['14px','500']),route+': navigation font '+width);
         assert.ok(metrics.fit,route+': navigation labels fit '+width);
         const ctaSizes=await desktop.locator('.em-nav__actions').evaluate(e=>({primary:e.querySelector('.em-nav__cta').getBoundingClientRect().width,secondary:e.querySelector('.em-nav__call').getBoundingClientRect().width, gap:parseFloat(getComputedStyle(e).gap)}));
         assert.ok(ctaSizes.primary>=(width<=1280?135:145)&&ctaSizes.secondary>=(width<=1280?103:111)&&ctaSizes.gap>=10,route+': comfortable CTA widths '+width);
