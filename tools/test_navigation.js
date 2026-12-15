@@ -327,6 +327,9 @@ async function checkFinalConsistency(page,route,mobile){
   const trust=page.locator(route==='/'?'#enquire .eq-l':route==='/workspaces/'?'#enquiry .enquiry-copy':'#why-us :is(.why-copy,.why-left)');
   const copy=await trust.textContent();
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
+  assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
+  assert.equal(await page.locator('.we-footer-socials a').count(),2,route+': footer social icons');
+  assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
   assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
   const state=await page.evaluate(()=>{
     const footer=document.querySelector('footer.we-universal-footer');
@@ -1033,9 +1036,12 @@ async function checkHomeDiscovery(page,mobile){
     for(const route of ['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/']){
       const check=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
       await check.goto(BASE+route,{waitUntil:'domcontentloaded'});
-      const cta=check.locator('a[href^="/enquiry/"]:not(.em-nav__call):not(.em-nav__mobile-call):not(.em-mega__talk):visible').first();
+      const selectors={'/':'#dpCta','/workspaces/':'#faqs a[href^="/enquiry/"]','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#faqs a[href^="/enquiry/"]'};
+      const cta=check.locator(selectors[route]).first();
       await cta.waitFor({state:'visible'});
-      await Promise.all([check.waitForURL('**/enquiry/**'),cta.click()]);
+      assert.ok((await cta.getAttribute('href')).startsWith('/enquiry/'),route+' central enquiry href');
+      await Promise.all([check.waitForURL(u=>u.pathname==='/enquiry/',{waitUntil:'domcontentloaded'}),cta.click()]);
+      console.log('ENQUIRY CTA OK: '+route);
       assert.ok(await check.locator('#weDedicatedEnquiry').isVisible(),route+' enquiry CTA opens dedicated form');
       await check.close();
     }

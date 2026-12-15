@@ -510,6 +510,8 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
               '<li><a href="/managed-office/one-person-office/">One Person Office</a></li>')
 
 
+VALUE_PLUS = '<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><line class="we-q-horizontal" x1="3" y1="24" x2="45" y2="24"/><line class="we-q-vertical" x1="24" y1="3" x2="24" y2="45"/></svg>'
+
 def founder_values():
     values = [
         ("No Deception in Dealing", "Straightforward conversations and honest dealings."),
@@ -545,11 +547,11 @@ def founder_enquiry(body, key):
             ("A team that supports you", "From setup to everyday workspace needs, our team is here to help."),
         ]
         for (old_title, old_copy), (title, copy) in zip(originals, values):
-            section = rep(section, old_title, title, label="enquiry value title "+key)
+            section = rep(section, "<h3>"+old_title+"</h3>", VALUE_PLUS+"<h3>"+title+"</h3>", label="enquiry value title "+key)
             section = rep(section, old_copy, copy, label="enquiry value copy "+key)
     else:
         cards = '<div class="we-enquiry-values">'+''.join(
-            '<article class="we-enquiry-value"><h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
+            '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
             for title, copy in values)+'</div>'
         marker = '<div class="metrics">' if key=="category" else '<div class="stat-grid">'
         section = rep(section, marker, cards+marker, label="enquiry values "+key)
@@ -971,7 +973,7 @@ def patch_category(b):
             "sendWhatsApp(msg,status,{source:'category-checklist',name:f.elements.name.value,phone:f.elements.phone.value,teamSize:f.elements.team.value});", label="cat checklist")
     # placeholder / "preview" copy that must not ship
     b = rep(b, "Description pending final approved copy.", "Tell us what your team needs and we will help you shape the office around it.", label="cat pending copy")
-    b = rep(b, "Submitting opens WhatsApp with your enquiry ready to send; no data is stored on this preview page.", "We use your details only to get back to you about this enquiry.", label="cat form note")
+    b = rep(b, '<p class="form-note" id="enquiry-status" role="status">Submitting opens WhatsApp with your enquiry ready to send; no data is stored on this preview page.</p>', '<p class="form-note" id="enquiry-status" role="status" hidden></p>', label="empty enquiry status until submission")
     b = rep(b, "The PDF downloads to your device. This preview does not store your details; WhatsApp opens only if you opt in.", "The PDF downloads to your device. We only contact you if you opt in above.", label="cat checklist note")
     b = rep(b, "status.textContent='Your office checklist is downloading. This static page does not store contact details.';",
             "status.textContent='Your office checklist is downloading.';", label="cat dl text")
@@ -1303,7 +1305,7 @@ def main():
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
     <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);if(query.get('solution')==='managed-office')f.elements.workspaceType.value='Managed office';f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     dedicated_cards = '<div class="we-enquiry-values">'+''.join(
-        '<article class="we-enquiry-value"><h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
+        '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
         for title, copy in founder_values())+'</div>'
     dedicated_metrics = '<div class="we-dedicated-metrics"><div><strong>500+</strong><span>Seats</span></div><div><strong>2+</strong><span>Years of Experience</span></div><div><strong>109+</strong><span>Companies Assisted</span></div></div>'
     enquiry_markup = rep(enquiry_markup, '<section class="we-enquiry-page">', '<section id="enquiry-form" class="we-enquiry-page we-founder-enquiry-page" aria-label="Workspace enquiry">', label="dedicated enquiry layout")

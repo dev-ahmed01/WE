@@ -216,7 +216,7 @@
 
   document.addEventListener('click',function(event){
     var link=event.target.closest('a[href]');
-    if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(!link||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     var href=link.getAttribute('href'),url=new URL(link.href,location.href);
     if(!(/^#(?:enquire|enquiry)$/.test(href)|| (url.origin===location.origin&&url.pathname==='/enquiry/')))return;
     if(location.pathname==='/enquiry/'&&url.pathname==='/enquiry/'&&!url.search)return;

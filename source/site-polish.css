@@ -465,8 +465,8 @@ html#we-site body #offices#offices#offices .office-tile.office-special .office-g
 /* Founder-led enquiry composition, preserving the existing form and metrics. */
 html#we-site body .we-enquiry-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 18px}
 html#we-site body .we-enquiry-value{min-width:0;padding:20px 16px;border:1px solid #eae7e4;border-radius:24px;background:#fff;box-shadow:0 5px 18px rgba(22,22,22,.045)}
-html#we-site body .we-enquiry-value h3{border-left:3px solid #ED2024;padding-left:12px;margin:0 0 14px;line-height:1.25;overflow-wrap:normal}
-html#we-site body .we-enquiry-value:nth-child(2) h3{border-color:#FFB900}
+html#we-site body .we-enquiry-value h3{border:0;padding-left:0;margin:0 0 14px;line-height:1.25;overflow-wrap:normal}
+
 html#we-site body .we-enquiry-value p{margin:0;line-height:1.55}
 html#we-site body .we-founder-note{box-sizing:border-box;display:block;min-width:0;margin:24px 0 0;padding:24px;border:1px solid #eae7e4;border-radius:24px;background:#fff;box-shadow:0 5px 20px rgba(22,22,22,.055)}
 html#we-site body .we-founder-person{display:flex;align-items:center;gap:15px;margin-bottom:18px}
@@ -570,3 +570,15 @@ html#we-site body #locations#locations#locations .location-card.choose-location 
 }
 @media(prefers-reduced-motion:reduce){html#we-site body #locations .round-arrow{transition:none!important}}
 @supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){html#we-site body #locations#locations#locations .location-card.choose-location .location-label{background:rgba(255,252,248,.91)!important}}
+
+/* Shared footer social icons and existing highlight cross motif in trust cards. */
+html#we-site body .we-footer-socials{display:flex;align-items:center;gap:10px;margin-top:18px}
+html#we-site body .we-footer-socials a{display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border:1px solid #e8e5e2;border-radius:50%;color:#161616!important;background:#fff;text-decoration:none;transition:color .2s,border-color .2s}
+html#we-site body .we-footer-socials a:is(:hover,:focus-visible){color:#ED2024!important;border-color:#ED2024}
+html#we-site body .we-footer-socials svg{width:19px;height:19px;display:block}
+html#we-site body .we-value-plus{display:block;width:32px;height:32px;margin:0 0 14px;flex:none;overflow:visible}
+html#we-site body .we-value-plus line{stroke-width:5;stroke-linecap:square;fill:none}
+html#we-site body .we-value-plus .we-q-horizontal{stroke:#161616}
+html#we-site body .we-value-plus .we-q-vertical{stroke:#ED2024}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3{border-left:0!important;padding-left:0!important}
+html#we-site body #enquiry-status[hidden]{display:none!important}
