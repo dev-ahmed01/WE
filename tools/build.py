@@ -1177,6 +1177,8 @@ def main():
     # fingerprinted photos and approved property codes. Never invent a new property.
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
+    property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
+    property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
     for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
         pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
         matches = re.findall(pattern, home_markup)
@@ -1188,7 +1190,20 @@ def main():
             raise SystemExit("Location action marker changed: " + location_id)
         if location_id == "location-jayanagar":
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="managed coworking meeting"', 1)
-        location_cards[location_id] = card
+        location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
+        # Change the corresponding homepage card without touching its navigation or gallery.
+        home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
+        if location_id != "location-jayanagar":
+            title = property_names[location_id]
+            city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
+            name = html.escape(title)
+            address = re.search(r'<p class="lk-a">([\\s\\S]*?)</p>', card)
+            media = re.search(r'<img\\b[^>]*>', card)
+            image_markup = media.group(0) if media else ""
+            prop_query = "/enquiry/?city="+city+"&amp;property="+html.escape(title.replace(" ", "%20"), quote=True)
+            content = '<div class="legal-intro"><a class="legal-back" href="/locations/">All properties</a><h1>'+name+' workspace</h1><p>'+(address.group(1) if address else html.escape(city))+'</p></div><section class="we-enquiry-page we-property-detail"><div>'+image_markup+'<h2>Explore this workspace</h2><p>Discuss your business requirements with our team to confirm workspace options, availability and a suitable visit.</p></div><aside><h2>Talk with us</h2><p>Tell us your requirements for '+name+'.</p><a class="we-property-download-link" href="'+prop_query+'">Enquire about this property</a></aside></section>'
+            write_legal(property_routes[location_id], title+" workspace", content)
+    write("index.html", home_markup)
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
         '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city"><option value="">All cities</option><option value="india">Bangalore</option><option value="uk">Birmingham</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category"><option value="">All solutions</option><option value="managed">Managed and private offices</option><option value="coworking">Coworking</option><option value="meeting">Meeting rooms</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
