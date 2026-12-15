@@ -168,3 +168,10 @@ html#we-site body .hero .hero-tag__short-label{display:none}
   html#we-site body .hero>.main .hero-amenity{animation:none!important;transform:none!important}
   html#we-site body .hero>.main .hero-amenity .hero-tag__card{transform:none!important}
 }
+
+/* December meeting: solid red service category cards, with white inner tiles. */
+html#we-site body #why .home-solution-group{background:#ED2024;border-color:#ED2024}
+html#we-site body #why .home-solution-group > :is(h3,h4,p),
+html#we-site body #why .home-solution-group > :is(header,div):not(.home-solution-tiles) > :is(h3,h4){color:#fff}
+
+html#we-site body #why .home-solution-group>h3{color:#fff!important}

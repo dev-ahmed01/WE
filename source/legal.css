@@ -61,3 +61,29 @@ html#we-site body .legal-back:focus-visible{outline:2px solid #ED2024;outline-of
 
 /* Avoid anonymous inline line-box spacing between the back button and heading. */
 .legal-intro:has(> .legal-back){display:flex;flex-direction:column;align-items:flex-start}
+
+/* December meeting: aligned policy directory and accessible native accordions. */
+.legal-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));justify-items:stretch}
+html#we-site body .legal-directory a{width:100%;min-height:68px}
+.legal-article{max-width:none;width:min(100%,960px)}
+.we-policy-section{margin:12px 0;border:1px solid #e6e4e2;border-radius:14px;background:#fff}
+.we-policy-section summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:600}
+.we-policy-section summary::-webkit-details-marker{display:none}
+.we-policy-section summary::after{content:'+';font-size:22px;color:#ED2024;flex:none}
+.we-policy-section[open] summary::after{content:'−'}
+.we-policy-body{padding:0 22px 18px}
+.we-enquiry-page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;margin-top:32px;align-items:start}
+.we-enquiry-page-form,.we-enquiry-page aside{min-width:0;padding:clamp(20px,4vw,36px);border:1px solid #e6e4e2;border-radius:24px;background:#fff;box-shadow:0 8px 28px #16161608}
+.we-enquiry-page-form{display:grid;gap:16px}
+.we-enquiry-page-form h2,.we-enquiry-page aside h2{margin:0 0 10px}
+.we-enquiry-page-form label{display:grid;gap:6px;font-weight:500}
+.we-enquiry-page-form :is(input,select,textarea){width:100%;box-sizing:border-box;border:1px solid #d9d6d4;border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:#161616}
+.we-enquiry-page-form :is(input,select,textarea):focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+.we-enquiry-page-form button{border:0;border-radius:12px;background:#ED2024;color:#fff;font:600 14px/1.5 var(--we-type-body);padding:14px;cursor:pointer}
+.we-enquiry-page-form button:disabled{opacity:.65;cursor:wait}
+.we-enquiry-page a{color:#ED2024}
+@media(max-width:760px){.we-enquiry-page{grid-template-columns:minmax(0,1fr)}.we-policy-section summary{padding:16px}.we-policy-body{padding:0 16px 16px}}
+
+.we-property-detail img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:22px;margin-bottom:24px}
+.we-property-detail h2{margin:20px 0 12px}.we-property-detail p{line-height:1.7}
+.we-property-download-link{display:inline-flex;align-items:center;justify-content:center;border-radius:13px;min-height:44px;background:#ED2024;color:#fff!important;font:600 13px/1.5 var(--we-type-body);text-decoration:none;padding:12px 20px;box-sizing:border-box}

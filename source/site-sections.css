@@ -66,3 +66,7 @@ html#we-site body :is(.cz-panel,.we-gal__shell,.we-lc__mapcard){
 html#we-site body .we-form-panel{--we-section-panel:subsection;}
 /* Keep the original hero glass panel/ticket and all animated geometry intact. */
 @media(max-width:640px){:root{--we-section-panel-radius:25px}}
+
+/* Property overview and brochure follow the shared white section system. */
+html#we-site body section.we-property-about{--we-section-family:subsection;background:#fff!important;padding-block:45px!important}
+html#we-site body #property-brochure .we-property-download-link{font:600 13px/1.5 var(--we-type-body)!important}

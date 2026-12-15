@@ -551,8 +551,8 @@ def home_photo_solutions(body):
 
 def home_amenities(body):
     groups = [
-        ('hero-tags hero-tags--mid', "<div class=\"hero-tags hero-tags--mid home-amenities\" role=\"group\" aria-label=\"Additional workspace amenities\"><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--m hero-tag--a\" style=\"--y:.34;--t:12s;--dl:-7s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1\"/></svg><span class=\"hero-tag__label\">Printer &amp; scanner credits</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Access everyday document facilities with eligible plans.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--m hero-tag--b\" style=\"--y:.82;--t:13s;--dl:-8s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M10 3h4m-4 18h4M3 10v4m18-4v4\"/></svg><span class=\"hero-tag__label\">Meeting &amp; conference rooms</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Professional spaces for meetings, presentations and team discussions.</span></span></span></span></button></div>"),
-        ('hero-tags', "<div class=\"hero-tags home-amenities\" role=\"group\" aria-label=\"Workspace amenities\"><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--a\" style=\"--x:2vw;--k:0;--t:9s;--dl:-0s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0\"/><circle cx=\"12\" cy=\"20\" r=\"1\"/></svg><span class=\"hero-tag__label\">High-speed Wi-Fi</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Stay connected for video calls, collaboration and everyday work.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--b\" style=\"--x:5vw;--k:0.5;--t:10s;--dl:-1s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m13 2-9 12h7l-1 8 10-12h-7Z\"/></svg><span class=\"hero-tag__label\">Power backup</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Keep your business running during power interruptions.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--c\" style=\"--x:3vw;--k:1;--t:11s;--dl:-2s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3\"/></svg><span class=\"hero-tag__label\">Air-conditioned offices</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Work comfortably in fully air-conditioned spaces.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--a\" style=\"--x:3vw;--k:0.06;--t:9s;--dl:-3s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M5 15v-1a7 7 0 0 1 14 0v1M3 16h18v5H3Z\"/></svg><span class=\"hero-tag__label\">Reception &amp; waiting area</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">A professional welcome for clients and visitors.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--b\" style=\"--x:5vw;--k:0.52;--t:10s;--dl:-4s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3\"/></svg><span class=\"hero-tag__label\">Unlimited tea &amp; coffee</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Complimentary refreshments with eligible workspace plans.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--c\" style=\"--x:2.5vw;--k:0.96;--t:11s;--dl:-5s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/></svg><span class=\"hero-tag__label\">Parking facilities</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Convenient parking, subject to location availability.</span></span></span></span></button></div>"),
+        ('hero-tags hero-tags--mid', "<div class=\"hero-tags hero-tags--mid home-amenities\" role=\"group\" aria-label=\"Additional workspace amenities\"><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--m hero-tag--a\" style=\"--y:.34;--t:12s;--dl:-7s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1\"/></svg><span class=\"hero-tag__label\">Printer &amp; scanner credits</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Access everyday document facilities with eligible plans.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--m hero-tag--b\" style=\"--y:.82;--t:13s;--dl:-8s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M10 3h4m-4 18h4M3 10v4m18-4v4\"/></svg><span class=\"hero-tag__label\">Meeting &amp; conference rooms</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Dedicated spaces for meetings, presentations and team discussions.</span></span></span></span></button></div>"),
+        ('hero-tags', "<div class=\"hero-tags home-amenities\" role=\"group\" aria-label=\"Workspace amenities\"><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--a\" style=\"--x:2vw;--k:0;--t:9s;--dl:-0s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0\"/><circle cx=\"12\" cy=\"20\" r=\"1\"/></svg><span class=\"hero-tag__label\">High-speed Wi-Fi</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Stay connected for video calls, collaboration and everyday work.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--b\" style=\"--x:5vw;--k:0.5;--t:10s;--dl:-1s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m13 2-9 12h7l-1 8 10-12h-7Z\"/></svg><span class=\"hero-tag__label\">Power backup</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Keep your business running during power interruptions.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--l hero-tag--c\" style=\"--x:3vw;--k:1;--t:11s;--dl:-2s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3\"/></svg><span class=\"hero-tag__label\">Air conditioner and heater</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Stay comfortable with air conditioning and heating.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--a\" style=\"--x:3vw;--k:0.06;--t:9s;--dl:-3s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M5 15v-1a7 7 0 0 1 14 0v1M3 16h18v5H3Z\"/></svg><span class=\"hero-tag__label\">Reception &amp; waiting area</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">A dedicated reception and waiting area for clients and visitors.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--b\" style=\"--x:5vw;--k:0.52;--t:10s;--dl:-4s;--rot:-2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3\"/></svg><span class=\"hero-tag__label\">Unlimited tea &amp; coffee</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Complimentary refreshments with eligible workspace plans.</span></span></span></span></button><button type=\"button\" aria-expanded=\"false\" class=\"hero-tag hero-amenity hero-tag--r hero-tag--c\" style=\"--x:2.5vw;--k:0.96;--t:11s;--dl:-5s;--rot:2deg\"><span class=\"hero-tag__card\"><span class=\"hero-amenity__head\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/></svg><span class=\"hero-tag__label\">Parking facilities</span></span><span class=\"hero-tag__more\"><span class=\"hero-tag__inner\"><span class=\"hero-tag__desc\">Convenient parking, subject to location availability.</span></span></span></span></button></div>"),
     ]
     for cls, markup in groups:
         pattern = r'<div class="' + re.escape(cls) + r'"[^>]*>[\s\S]*?</div>'
@@ -565,7 +565,7 @@ def home_amenities(body):
         ("Meeting &amp; conference rooms", "Meeting rooms"),
         ("High-speed Wi-Fi", "Fast Wi-Fi"),
         ("Power backup", "Power backup"),
-        ("Air-conditioned offices", "Air conditioning"),
+        ("Air conditioner and heater", "AC and heater"),
         ("Reception &amp; waiting area", "Reception"),
         ("Unlimited tea &amp; coffee", "Tea &amp; coffee"),
         ("Parking facilities", "Parking"),
@@ -577,6 +577,9 @@ def home_amenities(body):
 
 def patch_home(b):
     b = rep(b, 'Coworking, private offices and meeting rooms &mdash; ready wherever your business takes you.', 'Coworking, private offices and meeting rooms, ready wherever your business takes you.', label="home hero punctuation")
+    b = rep(b, '<span class="eb">The Emlen App</span>', '<span class="eb">The Hub App</span>', label="Hub app name")
+    b = rep(b, 'Your workspace, in your pocket. Book, manage and stay connected with the Emlen community from one simple app.', 'Manage your workspace services in one place with the Hub app.', label="Hub app description")
+    b = rep(b, '<li>Book a space in a few taps</li><li>Manage your plan and visits</li><li>Stay in touch with the Emlen team</li>', '<li>Book day passes</li><li>Book meeting and conference rooms</li><li>Raise support tickets</li><li>Access your invoices</li>', label="Hub app modules")
     # Remove the unfinished download controls, retaining the Day Pass offer and CTA.
     b, count = re.subn(r'<div class="ap-bt">\s*<a[^>]*>Download for iOS</a>\s*<a[^>]*>Download for Android</a>\s*</div>', '', b, count=1)
     if count != 1:
@@ -593,7 +596,7 @@ def patch_home(b):
     names = ["Asego","DocPulse","Semantic WebTech","Skaas","GPSTEK","Upman Placements","Ambition Foreign Education","Airborne Visa","Ultra Biochem India","Usha","Yellow Diamond","Ornate Solar"]
     def static_clientele(m):
         tiles = ''.join('<li class="cl-logo-cell" style="--logo-index:'+str(i)+'"><img src="'+m.group(2)+'" alt="'+html.escape(name,quote=True)+'" width="1440" height="60" decoding="async"></li>' for i,name in enumerate(names))
-        return '<div class="cl" aria-label="Clientele"><div class="cl-cap">'+m.group(1)+'</div><ul class="cl-logo-grid">'+tiles+'</ul></div>'
+        return '<div class="cl" aria-label="Clientele"><div class="cl-cap">Trusted by companies</div><ul class="cl-logo-grid">'+tiles+'</ul></div>'
     b, n = clientele.subn(static_clientele, b, count=1)
     if n != 1:
         raise SystemExit("Clientele strip marker changed")
@@ -602,7 +605,7 @@ def patch_home(b):
     end = b.index('</section>', start) + len('</section>')
     locations = b[start:end]
     locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
-    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Find the right space for you and your team, across Bangalore and Birmingham.', label="international location copy")
+    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Explore workspace locations for your business across Bangalore and Birmingham.', label="international location copy")
     locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">Jayanagar, Bangalore</option><option value="location-jp-nagar">JP Nagar, Bangalore</option><option value="location-bannerghatta-road">Bannerghatta Road, Bangalore</option><option value="location-arekere">Arekere, Bangalore</option><option value="location-birmingham">Birmingham, United Kingdom</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
     locations = locations.replace(', Bengaluru</p>', ', Bangalore</p>')
     locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
@@ -937,6 +940,36 @@ PATCHES = dict(home=patch_home, workspaces=patch_workspaces, category=patch_cate
 PATCHES["one-person"] = patch_one_person
 
 # ----------------------------------------------------------------------------------------------- main
+def make_property_brochure():
+    """Generate an overview PDF from the existing Jayanagar property information."""
+    from PIL import ImageFont, ImageOps
+    image = Image.new("RGB", (1240, 1754), "white")
+    draw = ImageDraw.Draw(image)
+    def font(size):
+        try:
+            return ImageFont.truetype("DejaVuSans.ttf", size)
+        except OSError:
+            return ImageFont.load_default(size=size)
+    draw.rectangle((0, 0, 1240, 24), fill=BRAND_RED)
+    draw.text((90, 100), "WORKSPACE BY EMLEN", font=font(34), fill=BRAND_RED)
+    draw.text((90, 188), "Jayanagar workspace", font=font(68), fill="#161616")
+    draw.text((90, 285), "WE 1001  |  Jayanagar 3rd Block, Bangalore", font=font(32), fill="#161616")
+    photos = sorted((OUT / "assets/img").glob("jayanagar-workspace-*"))
+    if photos:
+        with Image.open(photos[0]) as photo:
+            image.paste(ImageOps.fit(photo.convert("RGB"), (1060, 500)), (90, 365))
+    draw.text((90, 915), "Workspace solutions", font=font(46), fill="#161616")
+    for y, line in enumerate(("Private offices", "Coworking and day access", "Meeting rooms")):
+        draw.text((100, 1000+y*66), "-  "+line, font=font(34), fill="#161616")
+    draw.text((90, 1250), "Talk to our team about your requirements.", font=font(34), fill="#161616")
+    draw.text((90, 1320), "Confirm current availability and workspace options.", font=font(30), fill="#161616")
+    draw.rectangle((0, 1440, 1240, 1754), fill="#161616")
+    draw.text((90, 1510), "+91 98149 53954", font=font(38), fill="white")
+    draw.text((90, 1582), "workspacebyemlen.co.uk/enquiry/", font=font(32), fill="white")
+    destination = OUT / "assets/files/we-1001-jayanagar.pdf"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    image.save(destination, "PDF", resolution=150.0)
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1032,6 +1065,9 @@ def main():
                 raise SystemExit("missing footer logo for white footer")
         body = apply_shared_cards(body, page["key"])
         body = apply_shared_forms(body, page["key"])
+        if page["key"] == "workspaces":
+            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about"><div class="container"><h2>About our Jayanagar workspace</h2><p>Located in Jayanagar 3rd Block, Bangalore, Workspace by Emlen offers private offices, coworking and meeting spaces for businesses. Discuss your team size, preferred setup and move-in requirements with our team.</p></div></section><section class="section" id="highlights">', label="property overview after gallery")
+            body = rep(body, '<section class="section" id="testimonials">', '<section class="section we-property-about" id="property-brochure"><div class="container"><div class="we-property-download"><h2>Take a closer look at our Jayanagar workspace</h2><p>Download the property overview to share with your team.</p><a class="we-property-download-link" href="/assets/files/we-1001-jayanagar.pdf" download>Download brochure (PDF)</a></div></div></section><section class="section" id="testimonials">', label="brochure after locations")
         body = apply_shared_footer(body, page["key"])
         if page["key"] == "category":
             body = patch_managed_review(body)
@@ -1066,7 +1102,7 @@ def main():
         write(page["out"], out)
         print(f"  {page['out']:<52} {len(out)/1024:7.1f} KB  (css {len(css)/1024:.0f} KB)")
 
-    # A directory of independent static policy pages. No accordion or external embed.
+    # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
         ("site-typography.css","site-buttons.css","site-cards.css","site-consistency.css","site-polish.css","legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
@@ -1080,6 +1116,20 @@ def main():
         body = extract_scripts(body,"legal")
         head = make_head(page,{"description":title+" | Workspace by Emlen"},legal_path,font_url,title+" | Workspace by Emlen")
         write(url.strip("/")+"/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+    # Dedicated enquiry destination; use the existing lead delivery contract (CRM or WhatsApp).
+    enquiry_markup = """<div class="legal-intro"><h1>Talk with <span class="red">us.</span></h1><p>Tell us what your business needs and our team will help you find the right workspace.</p></div>
+    <section class="we-enquiry-page"><form id="weDedicatedEnquiry" class="we-enquiry-page-form"><h2>Tell us your requirements</h2>
+    <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="32"></label>
+    <label>Preferred city<select name="location" required><option value="">Select a city</option><option>Bangalore</option><option>Birmingham</option></select></label>
+    <label>Workspace solution<select name="workspaceType" required><option value="">Select a solution</option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></label>
+    <label>Requirements<textarea name="requirements" rows="4" maxlength="2000"></textarea></label>
+    <p>By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
+    <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
+    <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
+    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');if(query.get('property'))f.elements.requirements.value='Interested in '+query.get('property').slice(0,100);f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    write_legal("/enquiry/","Talk with us",enquiry_markup)
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
     catalogue_path = asset("css", "solutions", normalize_brand_red(catalogue_css))
@@ -1127,6 +1177,8 @@ def main():
     # fingerprinted photos and approved property codes. Never invent a new property.
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
+    property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
+    property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
     for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
         pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
         matches = re.findall(pattern, home_markup)
@@ -1136,10 +1188,25 @@ def main():
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
-        location_cards[location_id] = card
+        if location_id == "location-jayanagar":
+            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="managed coworking meeting"', 1)
+        location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
+        # Change the corresponding homepage card without touching its navigation or gallery.
+        home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
+        if location_id != "location-jayanagar":
+            title = property_names[location_id]
+            city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
+            name = html.escape(title)
+            address = re.search(r'<p class="lk-a">([\s\S]*?)</p>', card)
+            media = re.search(r'<img\b[^>]*>', card)
+            image_markup = media.group(0) if media else ""
+            prop_query = "/enquiry/?city="+city+"&amp;property="+html.escape(title.replace(" ", "%20"), quote=True)
+            content = '<div class="legal-intro"><a class="legal-back" href="/locations/">All properties</a><h1>'+name+' workspace</h1><p>'+(address.group(1) if address else html.escape(city))+'</p></div><section class="we-enquiry-page we-property-detail"><div>'+image_markup+'<h2>Explore this workspace</h2><p>Discuss your business requirements with our team to confirm workspace options, availability and a suitable visit.</p></div><aside><h2>Talk with us</h2><p>Tell us your requirements for '+name+'.</p><a class="we-property-download-link" href="'+prop_query+'">Enquire about this property</a></aside></section>'
+            write_legal(property_routes[location_id], title+" workspace", content)
+    write("index.html", home_markup)
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Location</span><select id="directoryLocation" aria-label="Filter locations"><option value="">All locations</option><option value="india">Bangalore, India</option><option value="location-jayanagar">Jayanagar, Bangalore</option><option value="location-jp-nagar">JP Nagar, Bangalore</option><option value="location-bannerghatta-road">Bannerghatta Road, Bangalore</option><option value="location-arekere">Arekere, Bangalore</option><option value="uk">Birmingham, United Kingdom</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city"><option value="">All cities</option><option value="india">Bangalore</option><option value="uk">Birmingham</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category"><option value="">All solutions</option><option value="managed">Managed and private offices</option><option value="coworking">Coworking</option><option value="meeting">Meeting rooms</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
@@ -1163,7 +1230,12 @@ def main():
         content = '<div class="legal-intro"><a class="legal-back" href="/legal/"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All policies</span></a><h1>'+html.escape(page_title)+'</h1></div><article class="legal-article">'
         policy_file = SRC / ("legal-"+slug+".html")
         if slug != "equal-opportunity-statement":
-            content += policy_file.read_text(encoding="utf-8")
+            policy = policy_file.read_text(encoding="utf-8")
+            sections = re.split(r'(<h2(?:\s[^>]*)?>[\s\S]*?</h2>)', policy, flags=re.I)
+            content += sections[0]
+            for i in range(1, len(sections), 2):
+                heading, section_body = sections[i], sections[i+1]
+                content += '<details class="we-policy-section"><summary>'+re.sub(r'</?h2[^>]*>', '', heading, flags=re.I)+'</summary><div class="we-policy-body">'+section_body+'</div></details>'
         else:
             content += '<p>The full published policy is available on the original Workspace by Emlen website.</p><p><a class="legal-source-link" href="'+html.escape(source,quote=True)+'">Read the published policy '+chevron+'</a></p>'
         write_legal("/legal/"+slug+"/",page_title,content+"</article>")
@@ -1177,6 +1249,7 @@ def main():
     if htaccess.exists():
         write(".htaccess", htaccess.read_bytes())
     make_icons(); make_og()
+    make_property_brochure()
     write("site.webmanifest", json.dumps({
         "name": "Workspace by Emlen", "short_name": "Emlen", "start_url": "/", "display": "browser",
         "background_color": "#ffffff", "theme_color": BRAND_RED,
