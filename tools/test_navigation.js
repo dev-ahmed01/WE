@@ -334,7 +334,7 @@ async function checkFinalConsistency(page,route,mobile){
     const sections=[...document.querySelectorAll('body > section,body > main > section')].filter(e=>!e.matches('.hero,.hero-section,.we-hero,#how-it-works,.benefits-section')).map(e=>({id:e.id||e.className,top:getComputedStyle(e).paddingTop,bottom:getComputedStyle(e).paddingBottom}));
     const special=[...document.querySelectorAll('section.hero,section.hero-section,section.we-hero,#how-it-works .hs-inner,#benefits.benefits-section:not(.bn-live) .bn-inner')].map(e=>({id:e.id||e.className,bottom:getComputedStyle(e).paddingBottom,top:getComputedStyle(e).paddingTop,hero:e.matches('.hero,.hero-section,.we-hero')}));
     const faq=[...document.querySelectorAll('.faq-item summary,.faq-item button.faq-q,.faq-item button.faq-toggle')].map(e=>getComputedStyle(e).padding);
-    return {footer:!!footer,footerLinks:[...footer.querySelectorAll('nav a')].map(e=>e.getAttribute('href')),marker,sections,special,faq,scrollWidth:document.documentElement.scrollWidth,width:innerWidth};
+    return {footer:!!footer,footerLinks:[...footer.querySelectorAll('nav:not(.we-footer-legal-column) a')].map(e=>e.getAttribute('href')),marker,sections,special,faq,scrollWidth:document.documentElement.scrollWidth,width:innerWidth};
   });
   assert.ok(state.footer,route+': common footer');
   if(route==='/'){
