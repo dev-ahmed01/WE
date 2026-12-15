@@ -521,3 +521,8 @@ html#we-site body #we-global-nav #em-mega-locations .em-mega__category{align-ite
 html#we-site body #we-global-nav #em-mega-locations .em-mega__category svg{margin-top:0}
 html#we-site body #we-global-nav #em-mega-locations .em-mega__item{padding:10px 0;min-height:39px;box-sizing:border-box}
 html#we-site body #we-global-nav .em-nav__brand img{width:100%;max-width:220px;height:auto;object-fit:contain}
+
+/* December meeting: stronger navigation typography, retain outlined secondary CTA. */
+html#we-site body #we-global-nav .em-nav__link,
+html#we-site body #we-global-nav .em-mega-mobile > summary{font-weight:700!important}
+html#we-site body #we-global-nav .em-nav__call{white-space:nowrap;text-decoration:none}
