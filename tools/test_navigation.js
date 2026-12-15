@@ -454,7 +454,12 @@ async function checkHomeHero(page,mobile){
 
   assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
   assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
-  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air conditioning & heating","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
+  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air conditioning & heating","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
+  const descriptions=await hero.locator('.hero-amenity .hero-tag__desc').allTextContents();
+  assert.equal(descriptions[0],'Printing and scanning facilities for your office needs.');
+  assert.equal(descriptions[4],'Comfortable offices with air conditioning and heating.');
+  assert.equal(descriptions[7],'Most of our workspace locations provide parking.');
+  assert.ok(descriptions.every(d=>d.length<=75),'concise amenity descriptions');
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
   if(mobile){
@@ -524,6 +529,10 @@ async function checkHomePhotoSolutions(page,mobile){
   assert.equal(await section.locator('.home-solution-tile img').count(),0);
   assert.equal(await section.locator('.home-solution-icon').count(),24);
   assert.equal(await section.locator('.home-solution-arrow').count(),24);
+  const categoryLinks=section.locator('.home-solution-category-link');
+  assert.equal(await categoryLinks.count(),6);
+  assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events','/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise']);
+  assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
   assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
   for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),4);
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
