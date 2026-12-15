@@ -21,7 +21,8 @@
     '/locations/': { original: 'header.legal-original', enquire: '/#enquire' },
     '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
     '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
-    '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' }
+    '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
+    '/enquiry/': { original: 'header.legal-original', enquire: '/enquiry/' }
   };
 
   // Public contact number is already used by the site's existing Call now links.
@@ -34,7 +35,7 @@
   var rightChevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
   var solutionGroups = /* SOLUTION_CATALOGUE */ [];
   var menus = [
-    {id:'locations',label:'Locations',description:'Find a workspace closer to where you want to be.',href:'/locations/',groups:[
+    {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',products:[
         {name:'Jayanagar, Bangalore',href:'/locations/?location=bangalore#location-jayanagar'},
         {name:'JP Nagar, Bangalore',href:'/locations/?location=bangalore#location-jp-nagar'},
@@ -42,15 +43,7 @@
         {name:'Arekere, Bangalore',href:'/locations/?location=bangalore#location-arekere'}]},
       {id:'uk-locations',title:'United Kingdom',products:[
         {name:'Birmingham, United Kingdom',href:'/locations/?location=birmingham#location-birmingham'}]}]},
-    {id:'solutions',label:'Workspace solutions',description:'The right space for every way you work.',href:'/solutions/',groups:solutionGroups},
-    {id:'audiences',label:'Who we serve',description:'Workspaces built around you, and the people you work with.',href:'/solutions/',groups:[
-      {id:'business-solutions',title:'Business solutions',products:[
-        {name:'Enterprise',href:'/managed-office/south-bangalore/#enterprise-gcc-solutions'},
-        {name:'Small to mid-size businesses',href:'/managed-office/south-bangalore/#offices'},
-        {name:'Individuals',href:'/managed-office/one-person-office/'}]},
-      {id:'real-estate-partnerships',title:'Real estate partnerships',products:[
-        {name:'Landlords',href:'/workspaces/#enquiry'},
-        {name:'Brokers',href:'/workspaces/#enquiry'}]}]}
+    {id:'solutions',label:'Workspace solutions',description:'Workspace solutions built around your business needs.',href:'/solutions/',groups:solutionGroups},
 
   ];
 
@@ -93,7 +86,7 @@
     }
     function magnet(){
       var c=['Save up to','30%<span>OFF</span>','on your next workspace.'];
-      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="'+config.enquire+'">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">Bangalore, WE 1001</p><a class="em-mega__thought-link" href="/locations/?location=bangalore#location-jayanagar">Explore property '+arrow+'</a></div></div>';
+      return '<div class="em-mega__magnets" role="group" aria-label="Workspace offers and featured property"><div class="em-mega__magnet"><div class="em-mega__offer-top">'+c[0]+'</div><div class="em-mega__discount">'+c[1]+'</div><p class="em-mega__copy">'+c[2]+'</p><a class="em-mega__talk" href="/enquiry/">Talk with us '+arrow+'</a></div><div class="em-mega__thought"><strong class="em-mega__thought-title">Jayanagar</strong><p class="em-mega__thought-copy">Bangalore, WE 1001</p><a class="em-mega__thought-link" href="/workspaces/">Explore property '+arrow+'</a></div></div>';
     }
     function desktopPanels(){
       return menus.map(function(menu){
@@ -119,7 +112,7 @@
       '</nav>' +
       '<div class="em-nav__actions">' +
         '<a class="em-nav__cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
-        '<button type="button" class="em-nav__call" disabled title="Member login coming soon">Login</button>' +
+        '<a class="em-nav__call" href="/enquiry/?solution=day-pass">Book Day Pass</a>' +
         '<button type="button" class="em-nav__toggle" aria-controls="em-nav-mobile-panel"' +
           ' aria-expanded="false" aria-label="Open navigation">' +
           '<span></span><span></span><span></span>' +
@@ -133,7 +126,7 @@
         '</nav>' +
         '<div class="em-nav__mobile-actions">' +
           '<a class="em-nav__mobile-cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
-          '<button type="button" class="em-nav__mobile-call" disabled title="Member login coming soon">Login</button>' +
+          '<a class="em-nav__mobile-call" href="/enquiry/?solution=day-pass">Book Day Pass</a>' +
         '</div>' +
       '</div>';
 
