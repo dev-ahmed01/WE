@@ -557,7 +557,7 @@ async function checkHomeDiscovery(page,mobile){
   assert.equal(await rail.locator('.lk').count(),5,'four existing cards and Birmingham');
   assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
   assert.equal(await page.locator('#stories .tm-hd .bar').count(),0,'remove yellow testimonial marker');
-  assert.equal(await section.locator('.lc-hd p').innerText(),'Find the right space for you and your team, across Bangalore and Birmingham.');
+  assert.equal(await section.locator('.lc-hd p').innerText(),'Explore workspace locations for your business across Bangalore and Birmingham.');
   assert.deepEqual(await rail.locator('.lk-a').allTextContents(),['Jayanagar 3rd Block, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
   assert.equal(await rail.locator('#location-birmingham .lc-photo-placeholder').count(),1,'no invented property photography');
 
