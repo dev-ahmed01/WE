@@ -510,20 +510,28 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
               '<li><a href="/managed-office/one-person-office/">One Person Office</a></li>')
 
 
-def founder_enquiry(body, key):
-    """Keep original page-specific forms and unify the trust content beside them."""
-    photo = base64.b64decode("UklGRlIEAABXRUJQVlA4IEYEAABwGwCdASpgAGAAPrVQn0wnJKKiK5J8KOAWiWUAyGO26lfPjQ+CFtcvjo+0IIZ9I06vhok0NmBdxvp0WEDgDtymMWfsqvsy84u7CXbMl4foxvYEq9aIA0FrLp7sXH+fsFqouPMlKb3phNEB2nJRumNn/+Ub8SvcidL5At+pY2GhrcKIO2eHVA37Lp8G4e1dZ4o2xsdpDvvjsyiw69eLKBsxBHKYWNHWa8m79hmERUuTHbcsclKHdi9/mCrlEsNpyEDcicNdzEmgeX+P50nLUBFdNhQ0Xagx14URCgqsxpmFph3IAAAA/v5gAtNMgHygIYURU85l1JzTCXSCVIUAPzCPa8dTWGDc+P/zx4ZUIZMNbEuY7Dc9nEC7b5+OVmdrwvZB+U92Mp0oKxShT+2008u384MmqfjUbSf+JBVKarcAK6HcURlBFp0MrLQZKlYARjyFdIT6oeGL/QQXzFTKhutgMEnZW6KWSHM/nXVJ0TT4ufrt/UwJ5JZdsDEl+80dZQ0yNFw+j7onnHrdJ0zWCJWApYHV7JjlsXoiAGCgvvS2aIRBWgWu93X0l/JKB1Na2ZQaMrcKXH3VGF0sq0KIcNQ4NjTju7bYwR2yoUMGVj0C18C20pRJ59LEe/CaPIEPJLUX/wtz0NEjP2DSnf2kjbip8SzdlWjI0uujs4f2USq9wD/EuA0itp84J8/1Ku9f9bW/6pDLDcws6krYPBW1BenL6PHORxP/kIAWANQRDrMiWnaHEmdWzh6daIQFgBb2K4SLy9l/b8+8ThrH0XRUQEYS1jPAhiu2s9FP95k4tPf7ZXEqTDsBTlkdNQpMrNNTqLpEbMTSi5iELI9YrkS9P+6T7XpDtMuXd2aRhx/KImW5hpU2QByY8hwZzTmvuXEtLFnQ+QBb1EvUmxedeWK4zrkqC7UTvSJd1nUa47LgPOz0SZAcfrMu0Hf+oGWE/0HHKPUema0B94rV8a4HMHKWrbrarPNYfAvrm0V5qiXzSSWARLohvCQuH8NKqML+0IDrB8r1X3BTdaJfmOivmuu7ync1CrnCofAGiu6U5CWi+cgv8QEH0z2pPuhGwJ7K/YXGP0Yt5cYOGYJaq6Kr9ucLIchoRn4Fq6/hDl1or6ryII3Vvdu50etYCJ4K4IMSRt3HNUgmo1e8jl97L+nQ+E/e2uw7CUqVtFVwHAFwY7vMZ0mCPCejDRU+8u+xp9ph09gXiypWn/ShOBu5CebSBJY7HWyyIdh39EYdS4s2qYySYRSyhuzodwnyfdj3JgD7F/uYvKOZSwjdDSdpevdNxAmYvCXDWQyPq786SMahQwN6CVo45RPOZ/9wzn6evT1ejtI1ugz/Gwh0+FwGFz+/AiLny3A6B7H3F8A5UcCx9nsUBVf+nuuf5iCUCmbzGcD6zO8ihXEOTOe/YTD90C02ywLRUxTVJGJzW2V2H0XdAdgNWgq7Q0hHMoAAAA==")
-    portrait = "/assets/img/amaan-mirza-" + sha(photo) + ".webp"
-    write(portrait.lstrip("/"), photo)
+def founder_values():
     values = [
         ("No Deception in Dealing", "Straightforward conversations and honest dealings."),
         ("No Unnecessary Constraints", "Flexible workspace options built around your business."),
         ("No Compromise on Quality", "A workplace designed for a dependable everyday experience."),
     ]
+    return values
+
+def founder_note():
+    photo = base64.b64decode("UklGRlIEAABXRUJQVlA4IEYEAABwGwCdASpgAGAAPrVQn0wnJKKiK5J8KOAWiWUAyGO26lfPjQ+CFtcvjo+0IIZ9I06vhok0NmBdxvp0WEDgDtymMWfsqvsy84u7CXbMl4foxvYEq9aIA0FrLp7sXH+fsFqouPMlKb3phNEB2nJRumNn/+Ub8SvcidL5At+pY2GhrcKIO2eHVA37Lp8G4e1dZ4o2xsdpDvvjsyiw69eLKBsxBHKYWNHWa8m79hmERUuTHbcsclKHdi9/mCrlEsNpyEDcicNdzEmgeX+P50nLUBFdNhQ0Xagx14URCgqsxpmFph3IAAAA/v5gAtNMgHygIYURU85l1JzTCXSCVIUAPzCPa8dTWGDc+P/zx4ZUIZMNbEuY7Dc9nEC7b5+OVmdrwvZB+U92Mp0oKxShT+2008u384MmqfjUbSf+JBVKarcAK6HcURlBFp0MrLQZKlYARjyFdIT6oeGL/QQXzFTKhutgMEnZW6KWSHM/nXVJ0TT4ufrt/UwJ5JZdsDEl+80dZQ0yNFw+j7onnHrdJ0zWCJWApYHV7JjlsXoiAGCgvvS2aIRBWgWu93X0l/JKB1Na2ZQaMrcKXH3VGF0sq0KIcNQ4NjTju7bYwR2yoUMGVj0C18C20pRJ59LEe/CaPIEPJLUX/wtz0NEjP2DSnf2kjbip8SzdlWjI0uujs4f2USq9wD/EuA0itp84J8/1Ku9f9bW/6pDLDcws6krYPBW1BenL6PHORxP/kIAWANQRDrMiWnaHEmdWzh6daIQFgBb2K4SLy9l/b8+8ThrH0XRUQEYS1jPAhiu2s9FP95k4tPf7ZXEqTDsBTlkdNQpMrNNTqLpEbMTSi5iELI9YrkS9P+6T7XpDtMuXd2aRhx/KImW5hpU2QByY8hwZzTmvuXEtLFnQ+QBb1EvUmxedeWK4zrkqC7UTvSJd1nUa47LgPOz0SZAcfrMu0Hf+oGWE/0HHKPUema0B94rV8a4HMHKWrbrarPNYfAvrm0V5qiXzSSWARLohvCQuH8NKqML+0IDrB8r1X3BTdaJfmOivmuu7ync1CrnCofAGiu6U5CWi+cgv8QEH0z2pPuhGwJ7K/YXGP0Yt5cYOGYJaq6Kr9ucLIchoRn4Fq6/hDl1or6ryII3Vvdu50etYCJ4K4IMSRt3HNUgmo1e8jl97L+nQ+E/e2uw7CUqVtFVwHAFwY7vMZ0mCPCejDRU+8u+xp9ph09gXiypWn/ShOBu5CebSBJY7HWyyIdh39EYdS4s2qYySYRSyhuzodwnyfdj3JgD7F/uYvKOZSwjdDSdpevdNxAmYvCXDWQyPq786SMahQwN6CVo45RPOZ/9wzn6evT1ejtI1ugz/Gwh0+FwGFz+/AiLny3A6B7H3F8A5UcCx9nsUBVf+nuuf5iCUCmbzGcD6zO8ihXEOTOe/YTD90C02ywLRUxTVJGJzW2V2H0XdAdgNWgq7Q0hHMoAAAA==")
+    portrait = "/assets/img/amaan-mirza-" + sha(photo) + ".webp"
+    write(portrait.lstrip("/"), photo)
     note = ('<aside class="we-founder-note" aria-label="A note from the founder">'
             '<div class="we-founder-person"><img src="'+portrait+'" alt="Amaan Mirza" width="96" height="96" loading="lazy">'
             '<div><strong>Amaan Mirza</strong><span>Founder, Workspace by Emlen</span></div></div>'
             '<p>Our team has helped 109+ companies set up their offices. We believe finding the right workspace should be straightforward, flexible and built around your business, without compromising on quality.</p></aside>')
+    return note
+
+def founder_enquiry(body, key):
+    """Keep original page-specific forms and unify trust content beside them."""
+    values = founder_values()
+    note = founder_note()
     section_id = {"home":"enquire","workspaces":"enquiry","category":"why-us","one-person":"why-us"}[key]
     pattern = r'<section\b(?=[^>]*\bid="'+section_id+r'")[^>]*>[\s\S]*?</section>'
     match = re.search(pattern, body)
@@ -1190,6 +1198,12 @@ def main():
     <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
     <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');if(query.get('property'))f.elements.requirements.value='Interested in '+query.get('property').slice(0,100);f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    dedicated_cards = '<div class="we-enquiry-values">'+''.join(
+        '<article class="we-enquiry-value"><h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
+        for title, copy in founder_values())+'</div>'
+    dedicated_metrics = '<div class="we-dedicated-metrics"><div><strong>500+</strong><span>Seats</span></div><div><strong>2+</strong><span>Years of Experience</span></div><div><strong>109+</strong><span>Companies Assisted</span></div></div>'
+    enquiry_markup = rep(enquiry_markup, '<section class="we-enquiry-page"><form', '<section class="we-enquiry-page we-founder-enquiry-page"><div class="we-dedicated-trust">'+dedicated_cards+dedicated_metrics+founder_note()+'<p class="we-dedicated-call">Prefer to speak to us? <a href="tel:+919814953954">+91 98149 53954</a></p></div><form', label="dedicated founder enquiry")
+    enquiry_markup = rep(enquiry_markup, '<aside><h2>Let\'s find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside>', '', label="replace generic enquiry sidebar")
     write_legal("/enquiry/","Talk with us",enquiry_markup)
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
