@@ -89,12 +89,24 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.equal(await page.locator('#offices .office-description,#offices .office-card-cta').count(),0,'no additional content or CTA');
    assert.equal((await page.locator('#offices .special-heading').innerText()).replace(/\s+/g,' ').trim(),'Enterprise & GCC Solutions');
    await page.mouse.move(0,0);
-   const overlays=await officePills.evaluateAll(els=>els.map(e=>{
-     const s=getComputedStyle(e),h=e.querySelector('strong'),c=e.querySelector('.office-arrow'),nav=getComputedStyle(document.querySelector('.em-nav'));
-     const a=h.getBoundingClientRect(),r=c.getBoundingClientRect(),p=e.getBoundingClientRect();
-     return {sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,heading:getComputedStyle(h).color,size:getComputedStyle(h).fontSize,arrow:getComputedStyle(c).color,fit:a.right<=r.left+1&&a.bottom<=p.bottom+1&&r.bottom<=p.bottom+1,hasSvg:!!c.querySelector('svg')};
-   }));
-   for(const o of overlays){assert.ok(o.sameMaterial&&o.fit&&o.hasSvg,'compact light glass label '+JSON.stringify(o));assert.equal(o.heading,'rgb(22, 22, 22)');assert.equal(o.size,'21px');assert.equal(o.arrow,'rgb(237, 32, 36)');}
+   // Compare both rendered pages at the same viewport, not just shared token names.
+   const solutionReference=await browser.newPage({viewport,reducedMotion:'reduce'});
+   try {
+     await solutionReference.goto(BASE+'/managed-office/one-person-office/',{waitUntil:'domcontentloaded'});
+     const snapshot=el=>{
+       const style=getComputedStyle(el),before=getComputedStyle(el,'::before'),after=getComputedStyle(el,'::after'),title=el.querySelector('strong,h3'),ts=getComputedStyle(title);
+       return {panel:['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter','borderRadius','paddingTop','paddingRight','paddingBottom','paddingLeft','gap'].map(k=>style[k]),reflection:[before.display,before.backgroundImage,before.zIndex,before.top,before.opacity],rim:[after.display,after.borderTopColor,after.borderBottomColor,after.borderTopWidth,after.borderBottomWidth,after.opacity,after.zIndex],type:['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color'].map(k=>ts[k])};
+     };
+     const reference=await solutionReference.locator('#options .sol-glass').first().evaluate(snapshot);
+     for(const label of await officePills.all()){
+       const actual=await label.evaluate(snapshot);
+       for(const k of ['panel','reflection','rim','type'])assert.deepEqual(actual[k],reference[k],'match actual solution card '+k);
+       assert.ok(await label.evaluate(e=>{const h=e.querySelector('strong'),a=e.querySelector('.office-arrow'),r=e.getBoundingClientRect(),t=h.getBoundingClientRect(),b=a.getBoundingClientRect();return t.right<=b.left+1&&t.bottom<=r.bottom+1&&b.bottom<=r.bottom+1&&h.scrollHeight<=h.clientHeight+1&&getComputedStyle(h).webkitLineClamp==='none'&&!!a.querySelector('svg')}),'complete untruncated heading and arrow');
+       const button=await label.locator('.office-arrow').evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.height]});
+       const refButton=await solutionReference.locator('#options .sol-link').first().evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.height]});
+       assert.deepEqual(button,refButton,'arrow uses solution CTA material and dimensions');
+     }
+   } finally {await solutionReference.close();}
    if(!mobile){
      await officePills.first().hover();
      await page.waitForFunction(()=>getComputedStyle(document.querySelector('#offices .office-tile:hover .office-arrow')).backgroundColor==='rgb(237, 32, 36)');

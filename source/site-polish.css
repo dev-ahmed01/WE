@@ -480,24 +480,44 @@ html#we-site body #enquire{overflow:visible!important}
 @media(min-width:1101px){html#we-site body #enquire #eqFm.we-sticky-enquiry{top:min(var(--we-sticky-top,104px),calc(100dvh - var(--we-enquiry-panel-height,0px) - 20px))!important}}
 @media(max-width:640px){html#we-site body .we-enquiry-values{grid-template-columns:1fr;gap:10px}html#we-site body .we-enquiry-value{padding:16px;border-radius:18px}html#we-site body .we-enquiry-value h3{margin-bottom:8px}html#we-site body .we-founder-note{padding:18px;border-radius:22px}html#we-site body .we-founder-person img{width:60px;height:60px;flex-basis:60px}}
 
-/* Heading-only category labels, using the lighter solution-card glass. */
+/* Match the actual One Person Office option-card surface. Keep the category's
+   heading-only layout, photographs, existing grid and single anchor target. */
 html#we-site body #offices#offices#offices .office-tile .office-glass,
 html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
- min-height:76px!important;padding:12px 14px 12px 18px!important;border-radius:20px!important;
- background:var(--we-nav-material)!important;border:1px solid var(--we-nav-edge)!important;
- box-shadow:var(--we-nav-shadow)!important;backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+ box-sizing:border-box!important;width:calc(100% - 28px)!important;margin:14px!important;
+ height:auto!important;max-height:none!important;min-height:0!important;padding:20px 20px 18px!important;
+ border-radius:var(--we-card-radius-inner)!important;background:var(--we-nav-material)!important;
+ border:1px solid var(--we-nav-edge)!important;box-shadow:var(--we-nav-shadow)!important;
+ backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
+ isolation:isolate;overflow:hidden;
 }
 html#we-site body #offices#offices#offices .office-tile .office-glass::before{
- background:linear-gradient(150deg,rgba(255,255,255,.64),rgba(255,255,255,.28))!important;inset:0!important;border-radius:inherit!important;
+ content:""!important;display:block!important;position:absolute;inset:2px!important;width:auto!important;height:auto!important;
+ z-index:-1!important;pointer-events:none;border-radius:inherit;border:0!important;padding:0;opacity:1!important;transform:none!important;filter:none!important;
+ background:radial-gradient(ellipse 21% 62% at 5% 3%,rgba(255,255,255,.45),transparent 100%),radial-gradient(ellipse 22% 78% at 96% 94%,rgba(255,255,255,.26),transparent 100%),linear-gradient(165deg,rgba(255,255,255,.12),transparent 45%)!important;
+}
+html#we-site body #offices#offices#offices .office-tile .office-glass::after{
+ content:""!important;display:block!important;position:absolute;inset:1px!important;width:auto!important;height:auto!important;
+ z-index:-1!important;pointer-events:none;border-radius:inherit;border:0!important;border-top:1px solid rgba(255,255,255,.73)!important;border-bottom:1px solid rgba(125,106,95,.09)!important;
+ padding:0!important;opacity:.95!important;background:none!important;transform:none!important;filter:none!important;
+ mask:none!important;-webkit-mask:none!important;animation:none!important;box-shadow:none!important;
 }
 html#we-site body #offices#offices#offices .office-tile .office-glass>strong,
 html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>strong{
- color:#161616!important;text-shadow:none!important;font:600 21px/1.25 var(--we-type-heading)!important;min-width:0;
+ position:relative;z-index:1;display:block!important;flex:1 1 auto;min-width:0;max-width:none!important;margin:0!important;
+ color:#161616!important;text-shadow:none!important;font:600 21px/1.25 var(--we-type-heading)!important;letter-spacing:-.02em!important;
+ white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;overflow-wrap:normal!important;text-wrap:balance;
 }
 html#we-site body #offices#offices#offices .office-tile .office-glass>.office-arrow,
 html#we-site body #offices#offices#offices .office-tile.office-special .office-glass>.office-arrow{
- position:relative;z-index:1;background:#fff!important;color:#ED2024!important;border-radius:50%!important;
+ position:relative;z-index:1;display:grid!important;place-items:center!important;
+ width:50px!important;height:50px!important;min-width:50px!important;flex:0 0 50px!important;
+ background:#161616!important;color:#fff!important;border:0!important;border-radius:var(--we-button-radius)!important;
+ box-shadow:none!important;transition:background-color .22s ease,color .22s ease;
 }
 html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass>.office-arrow{background:#ED2024!important;color:#fff!important}
-@media(max-width:640px){html#we-site body #offices#offices#offices .office-tile .office-glass{padding:10px 12px!important;min-height:68px!important;gap:8px!important}}
+@media(max-width:1230px){html#we-site body #offices#offices#offices .office-tile .office-glass{width:calc(100% - 24px)!important;margin:12px!important;padding:16px 16px 14px!important;gap:12px!important}}
+@media(max-width:1100px){html#we-site body #offices#offices#offices .office-tile .office-glass{width:calc(100% - 28px)!important;margin:14px!important;padding:18px 18px 16px!important;gap:14px!important}}
+@media(max-width:600px){html#we-site body #offices#offices#offices .office-tile .office-glass{width:calc(100% - 20px)!important;margin:10px!important;padding:16px 16px 14px!important}}
+@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){html#we-site body #offices#offices#offices .office-tile .office-glass,html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.91)!important}}
