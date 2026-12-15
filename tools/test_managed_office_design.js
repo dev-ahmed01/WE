@@ -87,7 +87,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.equal(await officePills.count(),7,'seven original managed office options');
    assert.deepEqual(await officePills.locator('strong').allTextContents(),['One-Person Office','Small-Team Office','Large-Team Office','Full-Floor Office','Office Access Plans','Day Office','Explore enterprise solutions']);
    assert.equal(await page.locator('#offices .office-description,#offices .office-card-cta').count(),0,'no additional content or CTA');
-   assert.equal(await page.locator('#offices .special-heading').innerText(),'Enterprise & GCC Solutions');
+   assert.equal((await page.locator('#offices .special-heading').innerText()).replace(/\s+/g,' ').trim(),'Enterprise & GCC Solutions');
    await page.mouse.move(0,0);
    const overlays=await officePills.evaluateAll(els=>els.map(e=>{
      const s=getComputedStyle(e),h=e.querySelector('strong'),c=e.querySelector('.office-arrow'),nav=getComputedStyle(document.querySelector('.em-nav'));
