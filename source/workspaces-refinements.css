@@ -108,11 +108,28 @@ html#we-site body .we-property-about p{max-width:75ch;line-height:1.7;margin:0}
 html#we-site body .we-property-download{padding:clamp(24px,4vw,48px);border:1px solid var(--we-glass-edge,#e6e4e2);border-radius:24px;background:var(--we-glass-surface,#fff);box-shadow:var(--we-glass-shadow);backdrop-filter:blur(16px)}
 html#we-site body .we-property-download-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border-radius:13px;background:#ED2024;color:#fff!important;padding:12px 20px;text-decoration:none;margin-top:20px;font:600 13px/1.5 var(--we-type-body);box-sizing:border-box}
 
-/* One illustrative price and one offer action per solution. */
-html#we-site body #solutions .we-solution-pricing{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;font:500 16px/1.45 var(--we-type-body)}
-html#we-site body #solutions .we-solution-pricing span{font-weight:600;color:#ED2024}
-html#we-site body #solutions .we-solution-pricing small{font:400 12px/1.5 var(--we-type-body);color:#595959}
-html#we-site body #solutions .we-solution-bottom .we-solution-hook{margin:8px 0 12px;font:400 14px/1.55 var(--we-type-body);color:#595959}
+/* Compact solution catalogue: price and hook align on the left, action on the right. */
+html#we-site body #solutions .we-solution-rate-note{font:400 12px/1.5 var(--we-type-body)!important;color:#595959;margin:0 0 12px}
+html#we-site body #solutions .we-solution-row{gap:24px;padding:16px}
+html#we-site body #solutions .we-solution-image{min-height:184px}
+html#we-site body #solutions .we-solution-content{padding:2px 4px 2px 0;justify-content:center}
+html#we-site body #solutions .we-solution-heading h3{margin:0 0 6px!important}
+html#we-site body #solutions .we-solution-desc{margin:0!important}
+html#we-site body #solutions .we-solution-highlights{gap:8px 18px;margin:12px 0}
+html#we-site body #solutions .we-solution-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 20px;padding-top:12px}
+html#we-site body #solutions .we-solution-rate-copy{min-width:0}
+html#we-site body #solutions .we-solution-pricing{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0!important;font:500 15px/1.45 var(--we-type-body)!important}
+html#we-site body #solutions .we-solution-pricing span{font-weight:600;color:#ED2024;white-space:nowrap}
+html#we-site body #solutions .we-solution-bottom .we-solution-hook{margin:5px 0 0!important;font:400 13px/1.5 var(--we-type-body)!important;color:#595959}
+html#we-site body #solutions .we-solution-cta{justify-self:end;align-self:center;min-height:44px!important;padding:10px 18px!important;margin:0!important}
+@media(max-width:900px){html#we-site body #solutions .we-solution-row{gap:16px;padding:14px}}
+@media(max-width:640px){
+html#we-site body #solutions .we-solution-row{padding:12px;gap:12px}
+html#we-site body #solutions .we-solution-image{min-height:0}
+html#we-site body #solutions .we-solution-content{padding:0 4px 4px}
+html#we-site body #solutions .we-solution-bottom{grid-template-columns:minmax(0,1fr);gap:10px}
+html#we-site body #solutions .we-solution-cta{justify-self:stretch;width:100%!important}
+}
 html#we-site body .we-property-about p+p{margin-top:14px}
 html#we-site body #property-about .container>p{width:100%;max-width:none;text-align:left;overflow-wrap:break-word}
 
