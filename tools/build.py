@@ -749,7 +749,7 @@ def patch_workspaces(b):
 </section>
 <dialog id="weOfferDialog" aria-labelledby="weOfferTitle" aria-describedby="weOfferIntro">
   <button class="we-offer-close" type="button" aria-label="Close offer form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3 id="weOfferTitle">Unlock your <span>offer.</span></h3>
+  <h3 id="weOfferTitle">Request your <span>starting price.</span></h3>
   <p id="weOfferIntro">Share your details and our team will help you explore available discounts.</p>
   <div class="we-offer-selection" id="weOfferSelection"></div>
   <form class="we-form" id="weOfferForm">
@@ -758,7 +758,7 @@ def patch_workspaces(b):
     <div class="we-field"><label for="weOfferMobile">Mobile number</label><input id="weOfferMobile" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="24"></div>
     <div class="we-field"><label for="weOfferEmail">Email (optional)</label><input id="weOfferEmail" name="email" type="email" autocomplete="email" placeholder=" " maxlength="180"></div>
     <div class="we-field we-offer-wide"><label for="weOfferNote">Note (optional)</label><textarea id="weOfferNote" name="requirements" placeholder=" " maxlength="1000"></textarea></div>
-    <button type="submit" class="we-offer-wide">Unlock offer</button>
+    <button type="submit" class="we-offer-wide">Request pricing</button>
     <p class="form-status we-offer-wide" id="weOfferStatus" role="status" aria-live="polite" hidden></p>
   </form>
 </dialog>
@@ -890,14 +890,16 @@ document.addEventListener('we:hero-gallery',e=>{
     ['For growing teams','Flexible setup','Room to grow'],
     ['For larger teams','Dedicated floor','Tailored options']
   ];
+  const priceButton=document.createElement('a');priceButton.className='we-category-price';priceButton.href='#enquiry';priceButton.innerHTML='<span>Starting from</span><strong>Request pricing</strong>'+arrow;panel.before(priceButton);
   let active=0;
   function render(index){
     active=index;const category=tabs[index].dataset.category;
+    priceButton.setAttribute('aria-label','Request starting prices for '+category);
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
       const features=category==='Private Office'?privateHighlights[i]:item.chips;
-      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-hook">Talk to us to <span>unlock your discount.</span></p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
+      return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><p class="we-solution-hook we-solution-pricing">Starting from <span>Price on request</span></p><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Request starting price '+arrow+'</button></div></div></article>';
     }).join('');
   }
   tabs.forEach((tab,i)=>{
@@ -910,6 +912,7 @@ document.addEventListener('we:hero-gallery',e=>{
       e.preventDefault();render(target);tabs[target].focus();
     });
   });
+  priceButton.addEventListener('click',()=>{const type=document.querySelector('#type'),message=document.querySelector('#message'),category=tabs[active].dataset.category;if(type){const option=[...type.options].find(o=>o.value===category||o.text===category);if(option)type.value=option.value;}if(message)message.value='I would like starting prices for '+category+' at Jayanagar.';});
   const dialog=document.querySelector('#weOfferDialog'),form=document.querySelector('#weOfferForm');
   const first=document.querySelector('#weOfferFirst'),last=document.querySelector('#weOfferLast'),mobile=document.querySelector('#weOfferMobile'),email=document.querySelector('#weOfferEmail'),note=document.querySelector('#weOfferNote'),status=document.querySelector('#weOfferStatus'),submit=form.querySelector('button[type=submit]');
   let selected=null,trigger=null,sending=false;
@@ -934,12 +937,12 @@ document.addEventListener('we:hero-gallery',e=>{
     const digits=mobile.value.replace(/\D/g,'');
     if(!/^\+?[\d\s()-]+$/.test(mobile.value.trim())||digits.length<8||digits.length>15){mobile.setCustomValidity('Enter a valid mobile number.');mobile.reportValidity();return;}
     const payload={source:'workspaces-unlock-offer',name:first.value.trim()+' '+last.value.trim(),firstName:first.value.trim(),lastName:last.value.trim(),phone:mobile.value.trim(),email:email.value.trim(),requirements:note.value.trim(),workspaceType:selected.category,office:selected.name,location:'Jayanagar'};
-    const intro='Hello Workspace by Emlen, I would like to unlock an offer for '+selected.name+'.';
+    const intro='Hello Workspace by Emlen, I would like to know the starting price for '+selected.name+'.';
     const message=window.EmlenLead.format(payload,intro);
     sending=true;submit.disabled=true;status.hidden=false;status.textContent='Sending…';
     window.EmlenLead.deliver(message,payload,status).then(result=>{
       sending=false;submit.disabled=true;
-      if(result.mode==='api')status.textContent='Thanks! Our team will contact you about available offers.';
+      if(result.mode==='api')status.textContent='Thanks! Our team will contact you with pricing and available options.';
     }).catch(()=>{sending=false;submit.disabled=false;});
   });
   render(0);
@@ -1009,6 +1012,31 @@ PATCHES["one-person"] = patch_one_person
 
 # ----------------------------------------------------------------------------------------------- main
 
+
+def category_solution_cards(body):
+    """Retain the original office links, photos and enquiry selection, using the solution page card layout."""
+    descriptions = {
+        "One-Person Office": "A furnished private office designed for focused independent work.",
+        "Small-Team Office": "A ready-to-use office for small teams to work and collaborate.",
+        "Large-Team Office": "A flexible dedicated workspace for growing teams.",
+        "Full-Floor Office": "A dedicated floor for larger teams and business operations.",
+        "Office Access Plans": "Flexible office access to suit changing work schedules.",
+        "Day Office": "A private office for focused work by the day.",
+        "Explore enterprise solutions": "Tailored workspace solutions for enterprise teams and GCCs.",
+    }
+    def panel(m):
+        name = html.unescape(m.group(2))
+        if name not in descriptions:
+            raise SystemExit("Unknown managed office card: "+name)
+        title = "Enterprise & GCC Solutions" if name == "Explore enterprise solutions" else name
+        action = "Explore office" if name == "One-Person Office" else "Enquire now"
+        return (m.group(1)+'<strong>'+html.escape(title)+'</strong><span class="office-description">'+html.escape(descriptions[name])+'</span>'
+                '<span class="office-card-cta">'+action+m.group(3)+'</span>')
+    body, n = re.subn(r'(<span class="office-glass">(?:<span class="we-office-shine" aria-hidden="true"></span>)?)<strong>([^<]+)</strong>(<span\b[^>]*class="office-arrow"[^>]*>[\s\S]*?</span>)',panel,body)
+    if n != 7:
+        raise SystemExit("Expected seven managed office solution overlays, found "+str(n))
+    return body
+
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
@@ -1031,7 +1059,10 @@ def make_workspace_brochure():
     image = Image.new("RGB", (1240, 1754), "#ffffff")
     draw = ImageDraw.Draw(image)
     def font(size, bold=False):
-        return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
+        try:
+            return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
+        except OSError:
+            return ImageFont.load_default(size=size)
     red, ink, muted = BRAND_RED, "#161616", "#575757"
     draw.rectangle((0, 0, 1240, 24), fill=red)
     draw.text((84, 88), "workspace", font=font(42, True), fill=red)
@@ -1197,13 +1228,15 @@ def main():
         body = apply_shared_cards(body, page["key"])
         body = apply_shared_forms(body, page["key"])
         if page["key"] == "workspaces":
-            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about"><div class="container"><h2>About our Jayanagar workspace</h2><p>Located in Jayanagar 3rd Block, Bangalore, Workspace by Emlen offers private offices, coworking and meeting spaces for businesses. Discuss your team size, preferred setup and move-in requirements with our team.</p></div></section><section class="section" id="highlights">', label="property overview after gallery")
+            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about"><div class="container"><h2>About our <span class="accent">Jayanagar workspace.</span></h2><p>Located in Jayanagar 3rd Block, Bangalore, our WE 1001 workspace brings together furnished private offices, coworking spaces and meeting rooms in a professional setting. Whether you work independently or manage a growing team, explore flexible workspace options with everyday office essentials.</p><p>Our team can help you choose the right setup for your business, from your team size and preferred office layout to move-in requirements and available plans.</p></div></section><section class="section" id="highlights">', label="property overview after gallery")
             body = rep(body, '<section class="section" id="testimonials">', '<section class="section we-property-about" id="property-brochure"><div class="container"><div class="we-property-download"><h2>Take a closer look at our Jayanagar workspace</h2><p>Download the property overview to share with your team.</p><a class="we-property-download-link" href="/assets/files/we-1001-jayanagar.pdf" download>Download brochure (PDF)</a></div></div></section><section class="section" id="testimonials">', label="brochure after locations")
         body = apply_shared_footer(body, page["key"])
         if page["key"] == "category":
             body = patch_managed_review(body)
         body = apply_site_polish(body, page["key"])
         body = founder_enquiry(body, page["key"])
+        if page["key"] == "category":
+            body = category_solution_cards(body)
         if page["key"] == "home":
             body = home_amenities(body)
             body = home_photo_solutions(body)
