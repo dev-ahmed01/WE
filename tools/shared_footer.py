@@ -66,7 +66,7 @@ def apply_shared_footer(body,key):
           <div><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li></ul></div>
           <nav class="we-footer-legal-column" aria-label="Legal policies"><h4>Legal</h4><ul><li><a href="/legal/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/terms-of-use/">Terms and Conditions</a></li><li><a href="/legal/payment-policy/">Payment &amp; Refund</a></li><li><a href="/legal/house-rules/">House Rules</a></li><li><a href="/legal/">All policies</a></li></ul></nav>
         </div>
-        <div class="we-footer-bottom"><small>© Workspace by Emlen. All rights reserved.</small></div>
+        <div class="we-footer-bottom"><small>© Workspace by Emlen. All rights reserved.</small><a class="we-footer-login" href="https://dashboard.workspacebyemlen.co.in/" target="_blank" rel="noopener noreferrer">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg></a></div>
         {solution_directory()}
       </div>
     </footer>'''

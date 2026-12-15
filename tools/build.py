@@ -1303,7 +1303,7 @@ def main():
     <p>By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
     <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
-    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);if(query.get('solution')==='managed-office')f.elements.workspaceType.value='Managed office';f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     dedicated_cards = '<div class="we-enquiry-values">'+''.join(
         '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
         for title, copy in founder_values())+'</div>'
@@ -1429,20 +1429,44 @@ def main():
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
-    directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1></div><nav class="legal-directory" aria-label="Legal policies">'
-    directory += "".join(f'<a href="/legal/{slug}/">{html.escape(label)}{chevron}</a>' for slug,label,source in legal_policies) + '</nav>'
+    policy_descriptions = {
+        "privacy-policy": "Understand how we collect, use and protect your personal information.",
+        "terms-of-use": "Read the terms that govern the use of our websites and services.",
+        "payment-policy": "Find information about payments, invoices, taxes and refunds.",
+        "house-rules": "Understand the rules for using our offices and shared workspace facilities.",
+        "equal-opportunity-statement": "Read our published equal opportunity statement.",
+        "meeting-policy": "Review the booking and use of meeting and conference rooms.",
+        "internet-access-tos": "Understand the terms for connecting to our workspace data network.",
+    }
+    policy_icons = {
+        "privacy-policy": '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+        "terms-of-use": '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/>',
+        "payment-policy": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+        "house-rules": '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/>',
+        "equal-opportunity-statement": '<path d="M12 3v17M5 21h14M4 7h16M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z"/>',
+        "meeting-policy": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21l4-5 4 5M7 9h10m-10 3h6"/>',
+        "internet-access-tos": '<path d="M3 8a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/>',
+    }
+    directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1><p>Find the information you need about using our workspaces, services and facilities.</p></div><nav class="legal-directory" aria-label="Legal policies">'
+    for slug,label,source in legal_policies:
+        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+policy_icons[slug]+'</svg>'
+        directory += '<a class="we-legal-tile" href="/legal/'+slug+'/"><span class="we-legal-tile-icon">'+icon+'</span><div class="we-legal-tile-copy"><strong>'+html.escape(label)+'</strong><span>'+html.escape(policy_descriptions[slug])+'</span></div><span class="we-legal-arrow">'+chevron+'</span></a>'
+    directory += '</nav>'
     write_legal("/legal/","Terms & Policies",directory)
     for slug,label,source in legal_policies:
         page_title = "Data Connection & Internet Access - Terms of Service" if slug == "internet-access-tos" else label
-        content = '<div class="legal-intro"><a class="legal-back" href="/legal/"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All policies</span></a><h1>'+html.escape(page_title)+'</h1></div><article class="legal-article">'
+        content = '<div class="legal-intro we-policy-intro"><a class="legal-back" href="/legal/"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All policies</span></a><h1>'+html.escape(page_title)+'</h1><p>'+html.escape(policy_descriptions[slug])+'</p></div><article class="legal-article we-policy-article">'
         policy_file = SRC / ("legal-"+slug+".html")
+        def policy_card(heading, section_body):
+            return '<details class="we-policy-section"><summary>'+heading+'</summary><div class="we-policy-body">'+section_body+'</div></details>'
         if slug != "equal-opportunity-statement":
             policy = policy_file.read_text(encoding="utf-8")
             sections = re.split(r'(<h2(?:\s[^>]*)?>[\s\S]*?</h2>)', policy, flags=re.I)
-            content += sections[0]
+            if sections[0].strip():
+                content += policy_card("Meeting and conference room rules" if slug == "meeting-policy" else "About this policy", sections[0])
             for i in range(1, len(sections), 2):
                 heading, section_body = sections[i], sections[i+1]
-                content += '<details class="we-policy-section"><summary>'+re.sub(r'</?h2[^>]*>', '', heading, flags=re.I)+'</summary><div class="we-policy-body">'+section_body+'</div></details>'
+                content += policy_card(re.sub(r'</?h2[^>]*>', '', heading, flags=re.I), section_body)
         else:
             content += '<p>The full published policy is available on the original Workspace by Emlen website.</p><p><a class="legal-source-link" href="'+html.escape(source,quote=True)+'">Read the published policy '+chevron+'</a></p>'
         write_legal("/legal/"+slug+"/",page_title,content+"</article>")

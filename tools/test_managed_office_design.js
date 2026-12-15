@@ -266,9 +266,11 @@ fs.mkdirSync(SHOTS, {recursive:true});
      await page.mouse.move(0,0);
    }
    await page.locator('#other-solutions').screenshot({path:path.join(SHOTS,'managed-office-'+viewport.width+'-other-solutions.png'),animations:'disabled'});
-   await pills.first().click();
-   assert.equal(await page.locator('#interest-detail').inputValue(),'Coworking dedicated desk','service preselection still works');
-   assert.equal(await page.locator('#interest').inputValue(),'Other services','other service fallback retained');
+   await Promise.all([page.waitForURL(u=>u.pathname==='/enquiry/',{waitUntil:'domcontentloaded'}),pills.first().click()]);
+   assert.equal(new URL(page.url()).searchParams.get('interest'),'Coworking dedicated desk','service selection carried to dedicated enquiry');
+   assert.match(await page.locator('#weDedicatedEnquiry [name=requirements]').inputValue(),/Coworking dedicated desk/);
+   assert.equal(await page.locator('#weDedicatedEnquiry [name=workspaceType]').inputValue(),'Coworking');
+   await page.goBack({waitUntil:'domcontentloaded'});
    const consultation=page.locator('#office-checklist.consult-section');
    const seam=await consultation.evaluate(el=>{
       const section=getComputedStyle(el),card=getComputedStyle(el.querySelector('.consult-card'));

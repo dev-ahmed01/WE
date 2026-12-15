@@ -220,3 +220,9 @@ html#we-site body footer.we-universal-footer .we-footer-directory{margin:30px 0 
 /* Five-column footer: policies sit directly after contact, not in a separate row. */
 html#we-site body .we-footer-grid>*{min-width:0;overflow-wrap:normal}
 @media(min-width:901px) and (max-width:1200px){html#we-site body .we-footer-grid{gap:18px}html#we-site body .we-footer-grid>div li,html#we-site body .we-footer-legal-column li{overflow-wrap:anywhere}}
+
+/* Existing customer dashboard access, aligned right of footer copyright. */
+html#we-site body .we-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+html#we-site body .we-universal-footer a.we-footer-login{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-left:auto;min-height:44px;padding:10px 20px;box-sizing:border-box;background:#fff;border:1px solid #ED2024;border-radius:13px;color:#ED2024!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none!important}
+html#we-site body .we-universal-footer a.we-footer-login svg{width:18px;height:18px;flex:none}
+html#we-site body .we-universal-footer a.we-footer-login:is(:hover,:focus-visible){background:#ED2024;color:#fff!important;text-decoration:none!important}

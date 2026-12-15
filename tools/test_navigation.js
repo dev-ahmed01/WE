@@ -277,6 +277,7 @@ async function checkSharedFooter(page){
   const priorScroll=await page.evaluate(()=>({x:scrollX,y:scrollY}));
   const footer=page.locator('footer.we-universal-footer');
   assert.equal(await footer.count(),1,'exactly one shared footer');
+  assert.equal(await footer.locator('.we-footer-login').getAttribute('href'),'https://dashboard.workspacebyemlen.co.in/');
   assert.doesNotMatch(await footer.textContent(),/enquir/i,'no enquiry wording anywhere in the shared footer, including inactive tabs');
   const s=await footer.evaluate(e=>{const c=getComputedStyle(e),grid=e.querySelector('.we-footer-grid'),bottom=e.querySelector('.we-footer-bottom');return {top:c.borderTopWidth,space:c.paddingTop,bg:c.backgroundColor,align:c.textAlign,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,bottom:getComputedStyle(bottom).borderTopWidth,width:innerWidth,overflow:e.scrollWidth>e.clientWidth+2}});
   assert.equal(s.top,'0px','footer has no top separator');
@@ -775,15 +776,19 @@ async function checkHomeDiscovery(page,mobile){
           await legal.goto(new URL('/legal/',desktop.url()).href,{waitUntil:'domcontentloaded'});
           const expected=["privacy-policy","terms-of-use","payment-policy","house-rules","equal-opportunity-statement","meeting-policy","internet-access-tos"];
           assert.equal(await legal.locator('.legal-directory a').count(),expected.length);
+          assert.equal(await legal.locator('.we-legal-tile-icon').count(),7);
+          assert.ok(await legal.locator('.we-legal-tile-copy>span').count()===7);
           assert.equal(await legal.locator('.legal-directory details').count(),0,'no accordion in legal directory');
           for(const slug of expected){
             assert.equal(await legal.locator('.legal-directory a[href="/legal/'+slug+'/"]').count(),1);
           }
           await legal.locator('.legal-directory a[href="/legal/privacy-policy/"]').click();
           await legal.waitForURL('**/legal/privacy-policy/');
-          assert.equal(await legal.locator('.legal-article .we-policy-section').count(),18,'full privacy policy');
+          assert.equal(await legal.locator('.legal-article .we-policy-section').count(),19,'full privacy policy plus introductory card');
           assert.match(await legal.locator('.legal-article').textContent(),/20\/09\/2024/);
-          assert.equal(await legal.locator('.legal-article details').count(),18,'policy headings are expandable');
+          assert.equal(await legal.locator('.legal-article details').count(),19,'policy headings and introduction are expandable');
+          await legal.locator('.legal-article details summary').first().click();
+          assert.ok(await legal.locator('.legal-article details').first().evaluate(e=>e.open));
           await legal.locator('.legal-back').click();
           await legal.waitForURL('**/legal/');
           for(const slug of expected.slice(1)){
@@ -794,7 +799,7 @@ async function checkHomeDiscovery(page,mobile){
             }else{
               assert.equal(await legal.locator('.legal-article .legal-source-link').count(),0);
               assert.ok((await legal.locator('.legal-article').textContent()).length>1000,slug+' has full supplied content');
-              const expectedCounts={"terms-of-use":[7,0],"payment-policy":[8,18],"house-rules":[2,49],"meeting-policy":[0,16],"internet-access-tos":[5,16]};
+              const expectedCounts={"terms-of-use":[7,0],"payment-policy":[9,18],"house-rules":[3,49],"meeting-policy":[1,16],"internet-access-tos":[6,16]};
               const [heads,items]=expectedCounts[slug];
               assert.equal(await legal.locator('.legal-article .we-policy-section').count(),heads,slug+' heading count');
               assert.equal(await legal.locator('.legal-article li').count(),items,slug+' bullet count');

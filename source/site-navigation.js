@@ -226,6 +226,7 @@
     if(link.id==='dpCta')dest.searchParams.set('solution','day-pass');
     var interest=link.dataset.office||link.dataset.service;
     if(interest)dest.searchParams.set('interest',interest);
+    if(link.dataset.service){var service=link.dataset.service.toLowerCase();if(service.includes('coworking'))dest.searchParams.set('solution','coworking');else if(/meeting|conference|interview|training/.test(service))dest.searchParams.set('solution','meeting');else if(/virtual|registration|answering/.test(service))dest.searchParams.set('solution','virtual-office');else dest.searchParams.set('solution','other');}
     if(location.pathname==='/workspaces/'){dest.searchParams.set('city','Bangalore');dest.searchParams.set('property','Jayanagar');}
     if(location.pathname.startsWith('/managed-office/')){dest.searchParams.set('city','Bangalore');if(!dest.searchParams.has('solution'))dest.searchParams.set('solution','managed-office');}
     location.assign(dest.href);
