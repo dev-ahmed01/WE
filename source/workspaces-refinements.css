@@ -101,3 +101,9 @@
 @media (prefers-reduced-motion:reduce) {
   #weAmPop .we-pop__column,#weAmPop .we-pop__tile {opacity:1 !important;transform:none !important;transition:none !important;}
 }
+
+html#we-site body .we-property-about .container{max-width:1324px}
+html#we-site body .we-property-about h2{margin:0 0 16px}
+html#we-site body .we-property-about p{max-width:75ch;line-height:1.7;margin:0}
+html#we-site body .we-property-download{padding:clamp(24px,4vw,48px);border:1px solid var(--we-glass-edge,#e6e4e2);border-radius:24px;background:var(--we-glass-surface,#fff);box-shadow:var(--we-glass-shadow);backdrop-filter:blur(16px)}
+html#we-site body .we-property-download-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border-radius:13px;background:#ED2024;color:#fff!important;padding:12px 20px;text-decoration:none;margin-top:20px;font:600 13px/1.5 var(--we-type-body);box-sizing:border-box}
