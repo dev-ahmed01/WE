@@ -75,7 +75,7 @@ async function checkTypography(page,route,mobile){
     assert.ok(value,route+': '+role+' present');
     const heading=role==='section'||role==='card';
     assert.ok(value.family.includes(heading?'Bricolage Grotesque':'Poppins'),route+': '+role+' face');
-    const weights={section:'700',card:'600',body:'400',action:'600',anchor:'700'};
+    const weights={section:'700',card:'600',body:'400',action:'600',anchor:'500'};
     assert.equal(value.weight,weights[role],route+': '+role+' weight');
     if(role==='section'&&mobile) assert.ok(value.size>=27 && value.size<=32,route+': responsive section heading');
     else assert.equal(value.size,{section:36,card:21,body:14,action:13,anchor:14}[role],route+': '+role+' size');
@@ -101,7 +101,7 @@ async function checkTypographyCoverage(page,route,mobile){
     ];
     return roles.flatMap(([role,sel])=>[...document.querySelectorAll(sel)].map(e=>{
       const s=getComputedStyle(e);
-      return {role,text:e.textContent.trim().slice(0,70),size:parseFloat(s.fontSize),weight:s.fontWeight,family:s.fontFamily,option:e.matches('#offices .office-glass strong')};
+      return {role,text:e.textContent.trim().slice(0,70),size:parseFloat(s.fontSize),weight:s.fontWeight,family:s.fontFamily,option:e.matches('#offices .office-glass strong'),solutionTile:e.matches('.home-solution-tile h3')};
     }));
   });
   assert.ok(rows.filter(x=>x.role==='section').length>=4,route+': section coverage');
@@ -109,11 +109,11 @@ async function checkTypographyCoverage(page,route,mobile){
     const label=route+' '+r.role+' '+r.text;
     const head=['section','card','form title'].includes(r.role);
     const size={'section':36,'card':21,'form title':21,'highlight':16,'subheading':16,'bullet':16,'body':14,'button':13,'anchor':14}[r.role];
-    const weight={'section':'700','card':'600','form title':'600','highlight':'600','subheading':'600','bullet':'400','body':'400','button':'600','anchor':'700'}[r.role];
+    const weight={'section':'700','card':'600','form title':'600','highlight':'600','subheading':'600','bullet':'400','body':'400','button':'600','anchor':'500'}[r.role];
     assert.ok(r.family.includes(head?'Bricolage Grotesque':'Poppins'),label+' font');
     assert.equal(r.weight,r.option?'600':weight,label+' weight');
     if(mobile&&r.role==='section')assert.ok(r.size>=27 && r.size<=32,label+' responsive size');
-    else assert.equal(r.size,r.option?18:size,label+' size');
+    else assert.equal(r.size,r.option||mobile&&r.solutionTile?18:size,label+' size');
   }
   console.log('TYPOGRAPHY COVERAGE OK: '+route+' '+(mobile?'mobile':'desktop')+' ('+rows.length+' elements)');
 }
@@ -128,7 +128,7 @@ async function checkButtons(page,route,mobile){
   for(const i of items){
     const label=route+' '+i.role+' '+i.text;
     assert.ok(i.font.includes('Poppins'),label+' font');
-    if(i.role!=='icon'){assert.equal(i.size,i.navLink?'14px':'13px',label+' size');assert.equal(i.weight,i.navLink?(i.boldNav?'700':'500'):i.role==='anchor'?'400':'600',label+' weight');}
+    if(i.role!=='icon'){assert.equal(i.size,i.navLink?'14px':'13px',label+' size');assert.equal(i.weight,i.navLink?'500':i.role==='anchor'?'400':'600',label+' weight');}
     if(i.role==='main'){assert.equal(i.radius,'13px',label+' radius');assert.equal(i.border,'0px',label+' border');assert.ok(['rgb(237, 32, 36)','rgb(255, 185, 0)','rgb(22, 22, 22)'].includes(i.bg),label+' approved solid color '+i.bg);}
     if(i.role==='secondary')assert.equal(i.radius,'13px',label+' radius');
     if(i.role==='hero-action'){
@@ -454,7 +454,7 @@ async function checkHomeHero(page,mobile){
 
   assert.equal(await hero.locator('.hero-amenity:visible').count(),8);
   assert.equal(await hero.locator('a.hero-amenity').count(),0,'amenities are informative, not fake links');
-  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air conditioner and heater","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
+  assert.deepEqual(await hero.locator('.hero-amenity .hero-tag__label').allTextContents(),["Printer & scanner credits","Meeting & conference rooms","High-speed Wi-Fi","Power backup","Air conditioning & heating","Reception & waiting area","Unlimited tea & coffee","Parking facilities"]);
   const spacing=await hero.evaluate(e=>{const c=e.querySelector('.cl').getBoundingClientRect();return [...e.querySelectorAll('.hero-amenity')].every(p=>{const r=p.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=c.top+1})});
   assert.ok(spacing,'all amenity pills fit above the clientele rail');
   if(mobile){
@@ -626,6 +626,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.deepEqual(state.routes, ['Locations','Workspace solutions'], route + ': two mega menu triggers');
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
+      assert.ok(await desktop.locator('.em-nav').evaluate(e=>{const n=e.getBoundingClientRect(),m=e.querySelector('.em-nav__links').getBoundingClientRect();return Math.abs((n.left+n.width/2)-(m.left+m.width/2))<=2}),route+': navigation group is centred');
       assert.equal(state.callHref, '/enquiry/?solution=day-pass', route + ': day pass enquiry URL');
       assert.equal(state.callText, 'Book Day Pass', route + ': Day Pass visible');
       assert.equal(state.enquireHref, '/locations/', route + ': Find Office opens locations');

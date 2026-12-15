@@ -522,9 +522,9 @@ html#we-site body #we-global-nav #em-mega-locations .em-mega__category svg{margi
 html#we-site body #we-global-nav #em-mega-locations .em-mega__item{padding:10px 0;min-height:39px;box-sizing:border-box}
 html#we-site body #we-global-nav .em-nav__brand img{width:100%;max-width:220px;height:auto;object-fit:contain}
 
-/* December meeting: stronger navigation typography, retain outlined secondary CTA. */
+/* Restore the original medium-weight navigation typography. */
 html#we-site body #we-global-nav .em-nav__link,
-html#we-site body #we-global-nav .em-mega-mobile > summary{font-weight:700!important}
+html#we-site body #we-global-nav .em-mega-mobile > summary{font-weight:500!important}
 html#we-site body #we-global-nav .em-nav__call{white-space:nowrap;text-decoration:none}
 
 /* Keep the existing red outlined secondary action when it becomes a real link. */
@@ -534,3 +534,10 @@ html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):is(:lin
   box-shadow:var(--we-button-shadow)!important;cursor:pointer!important;text-decoration:none!important;
 }
 @media(hover:hover) and (pointer:fine){html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):hover{background:linear-gradient(135deg,#fff,#fff5f4)!important;box-shadow:0 7px 18px rgba(237,32,36,.15)!important;color:var(--we-button-red,#ED2024)!important;border-color:var(--we-button-red,#ED2024)!important;transform:none}}
+
+/* Centre the menu on the header itself, independent of unequal side groups. */
+@media(min-width:1181px){
+ html#we-site body #we-global-nav .em-nav__links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:38%;margin:0;gap:8px;flex:none}
+ html#we-site body #we-global-nav .em-nav__actions{margin-left:auto}
+}
+@media(min-width:1181px) and (max-width:1280px){html#we-site body #we-global-nav .em-nav__links{gap:2px;max-width:34%}}
