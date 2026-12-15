@@ -1016,16 +1016,18 @@ PATCHES["one-person"] = patch_one_person
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
-    <div class="we-brochure-copy"><span class="we-brochure-kicker">FREE OFFICE COST GUIDE</span>
-    <h2 id="weBrochureTitle">Your office costs more than <em>just rent.</em></h2>
-    <p>Planning your next office? Know what to budget for, what to compare and where you could save before you commit.</p></div>
-    <div class="we-brochure-action"><span class="we-brochure-action-kicker">Make an informed move.</span>
-    <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-    <small>Free PDF &middot; 2 pages &middot; No sign-up</small></div>
-    <ul class="we-brochure-benefits" aria-label="What is inside the guide">
-    <li><span class="we-guide-number" aria-hidden="true">01</span><div><strong>Upfront costs</strong><span>Deposits, fit-out and furniture.</span></div></li>
-    <li><span class="we-guide-number" aria-hidden="true">02</span><div><strong>Monthly expenses</strong><span>Rent, utilities and service fees.</span></div></li>
-    <li><span class="we-guide-number" aria-hidden="true">03</span><div><strong>Room to grow</strong><span>Flexibility, notice periods and team size.</span></div></li></ul>
+    <div class="we-brochure-copy"><span class="we-brochure-kicker">THE WORKSPACE GUIDE</span>
+    <h2 id="weBrochureTitle">Make your office budget <em>go further.</em></h2>
+    <p>Moving office or setting up a new one? Find out where a flexible workspace could save you time and money.</p>
+    <ul class="we-brochure-benefits" aria-label="Costs and options to compare">
+    <li>Fit-out and furniture</li><li>Setup and move-in time</li><li>Utilities and running costs</li><li>Flexible terms and room to grow</li></ul>
+    <div class="we-brochure-action">
+    <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+    <small>Free PDF &middot; 2 pages &middot; No sign-up</small></div></div>
+    <figure class="we-brochure-preview"><div class="we-guide-spread" aria-hidden="true">
+    <img src="/assets/files/workspace-guide-cover-v1.png" width="496" height="702" alt="" loading="lazy" decoding="async">
+    <img src="/assets/files/workspace-guide-checklist-v1.png" width="496" height="702" alt="" loading="lazy" decoding="async"></div>
+    <figcaption>A look inside your free guide</figcaption></figure>
     </div></section>"""
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
@@ -1101,6 +1103,9 @@ def make_workspace_brochure():
     g.text((88, 1622), "Talk to us: +91 98149 53954", font=font(30, True), fill="#ffffff")
     g.text((88, 1673), "workspacebyemlen.co.uk/enquiry/", font=font(27), fill="#ffffff")
     image.save(pdf, "PDF", resolution=150.0, save_all=True, append_images=[guide], title="Workspace by Emlen - Workspace guide")
+    # Use the exact same artwork for the homepage preview; no invented cover or separate content.
+    image.resize((496, 702), Image.Resampling.LANCZOS).save(pdf.parent / "workspace-guide-cover-v1.png", optimize=True)
+    guide.resize((496, 702), Image.Resampling.LANCZOS).save(pdf.parent / "workspace-guide-checklist-v1.png", optimize=True)
 
 def make_property_brochure():
     """Generate an overview PDF from the existing Jayanagar property information."""

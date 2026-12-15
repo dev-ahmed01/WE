@@ -567,26 +567,32 @@ async function checkHomeFit(page,mobile){
   const pdf=await page.request.get(new URL(href,page.url()).href);
   assert.ok(pdf.ok(),'brochure download serves successfully');
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-','real PDF document');
-  assert.equal(await brochure.locator('img,.we-brochure-art,.we-brochure-back').count(),0,'no decorative brochure illustration');
   assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · 2 pages · No sign-up');
-  assert.equal(await brochure.locator('h2').innerText(),'Your office costs more than just rent.');
-  assert.deepEqual(await brochure.locator('.we-brochure-benefits li strong').allTextContents(),['Upfront costs','Monthly expenses','Room to grow']);
+  assert.equal(await brochure.locator('h2').innerText(),'Make your office budget go further.');
+  assert.deepEqual(await brochure.locator('.we-brochure-benefits li').allTextContents(),['Fit-out and furniture','Setup and move-in time','Utilities and running costs','Flexible terms and room to grow']);
+  const previews=brochure.locator('.we-guide-spread img');
+  assert.equal(await previews.count(),2,'actual brochure and checklist previews');
+  await brochure.scrollIntoViewIfNeeded();
+  for(const img of await previews.all()){
+    await img.evaluate(e=>e.decode());
+    assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth===496&&e.naturalHeight===702),'brochure preview loads');
+  }
   const geometry=await brochure.evaluate(e=>{
-    const wrap=e.querySelector('.we-brochure-wrap'),copy=e.querySelector('.we-brochure-copy'),action=e.querySelector('.we-brochure-action'),topics=e.querySelector('.we-brochure-benefits');
-    const w=wrap.getBoundingClientRect(),a=copy.getBoundingClientRect(),b=action.getBoundingClientRect(),c=topics.getBoundingClientRect();
-    return {side:a.right<=b.left+1&&Math.max(a.bottom,b.bottom)<=c.top+1,stack:a.bottom<=c.top+1&&c.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1&&wrap.scrollWidth<=wrap.clientWidth+1,height:w.height,stacked:innerWidth<=900,surface:getComputedStyle(wrap).backgroundColor,heading:getComputedStyle(copy.querySelector('h2')).color,topics:[...topics.querySelectorAll('strong')].map(n=>getComputedStyle(n).color)};
+    const wrap=e.querySelector('.we-brochure-wrap'),copy=e.querySelector('.we-brochure-copy'),art=e.querySelector('.we-brochure-preview'),action=e.querySelector('.we-brochure-action'),topics=e.querySelector('.we-brochure-benefits');
+    const w=wrap.getBoundingClientRect(),a=copy.getBoundingClientRect(),b=art.getBoundingClientRect(),c=action.getBoundingClientRect(),d=topics.getBoundingClientRect();
+    return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,ordered:d.bottom<=c.top+1,fit:w.left>=-1&&w.right<=innerWidth+1&&wrap.scrollWidth<=wrap.clientWidth+1,height:w.height,stacked:innerWidth<=900,surface:getComputedStyle(wrap).backgroundColor,heading:getComputedStyle(copy.querySelector('h2')).color,art:getComputedStyle(art).backgroundColor};
   });
-  assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive editorial brochure layout '+JSON.stringify(geometry));
-  assert.ok(geometry.height<=(geometry.stacked?650:365),'compact editorial brochure band '+JSON.stringify(geometry));
-  assert.equal(geometry.surface,'rgb(22, 22, 22)');
-  assert.equal(geometry.heading,'rgb(255, 255, 255)');
-  assert.ok(geometry.topics.every(c=>c==='rgb(255, 255, 255)'),'high contrast topic titles');
+  assert.ok(geometry.fit&&geometry.ordered&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure split '+JSON.stringify(geometry));
+  assert.ok(geometry.height<=(geometry.stacked?720:435),'compact brochure layout '+JSON.stringify(geometry));
+  assert.equal(geometry.surface,'rgb(255, 249, 236)');
+  assert.equal(geometry.heading,'rgb(22, 22, 22)');
+  assert.equal(geometry.art,'rgb(255, 185, 0)');
   await link.focus();
   assert.ok(await link.evaluate(e=>getComputedStyle(e).outlineStyle!=='none'),'keyboard-visible download action');
   await link.evaluate(e=>e.blur());
   await brochure.screenshot({path:path.join(SHOTS,'workspace-guide-'+(mobile?'mobile':'desktop')+'.png'),animations:'disabled'});
 }
- 
+
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
