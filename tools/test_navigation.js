@@ -282,10 +282,12 @@ async function checkSharedFooter(page){
   assert.equal(await footer.locator('.we-footer-brand .we-footer-login').count(),1,'login in left brand column');
   assert.equal(await footer.locator('.we-footer-bottom .we-footer-login').count(),0);
   const icons=footer.locator('.we-footer-socials a');
-  assert.equal(await icons.count(),4,'two social and two AI icons');
-  assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),2);
-  assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>{const i=e.querySelector('.we-footer-socials').getBoundingClientRect(),l=e.querySelector('.we-footer-login').getBoundingClientRect();return l.top>=i.bottom+8&&Math.abs(l.left-i.left)<=2;}),'login aligned below icons');
-  for(const ai of await footer.locator('.we-footer-ai').all()){const href=new URL(await ai.getAttribute('href'));assert.ok(['chatgpt.com','www.perplexity.ai'].includes(href.hostname));assert.match(href.searchParams.get('q'),/Workspace by Emlen/);assert.equal(await ai.getAttribute('target'),'_blank');}
+  assert.equal(await icons.count(),6,'two social and four AI icons');
+  assert.equal(await footer.locator('.we-footer-ai-row a').count(),4);
+  assert.equal(await footer.locator('.we-footer-follow-row a').count(),2);
+  assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),4);
+  assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>{const a=e.querySelector('.we-footer-ai-row').getBoundingClientRect(),i=e.querySelector('.we-footer-follow-row').getBoundingClientRect(),l=e.querySelector('.we-footer-login').getBoundingClientRect();return i.top>a.bottom&&l.top>=i.bottom+8&&Math.abs(l.left-i.left)<=2&&Math.abs(a.left-i.left)<=2;}),'login aligned below icons');
+  for(const ai of await footer.locator('.we-footer-ai').all()){const href=new URL(await ai.getAttribute('href'));assert.ok(['chatgpt.com','www.perplexity.ai','claude.ai','gemini.google.com'].includes(href.hostname));if(['chatgpt.com','www.perplexity.ai'].includes(href.hostname))assert.match(href.searchParams.get('q'),/Workspace by Emlen/);assert.equal(await ai.getAttribute('target'),'_blank');}
   await page.mouse.move(0,0);
   assert.deepEqual(await login.evaluate(e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,color:s.color,opacity:s.opacity,role:s.getPropertyValue('--we-control-role').trim(),border:s.borderTopWidth};}),{bg:'rgb(237, 32, 36)',color:'rgb(255, 255, 255)',opacity:'1',role:'main',border:'0px'},'solid red visible login');
   assert.doesNotMatch(await footer.textContent(),/enquir/i,'no enquiry wording anywhere in the shared footer, including inactive tabs');
@@ -302,7 +304,7 @@ async function checkSharedFooter(page){
   assert.deepEqual(await legalColumn.locator('a').allTextContents(),['Privacy Policy','Terms and Conditions','Payment & Refund','House Rules','All policies']);
   if(s.width>900)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.previousElementSibling.getBoundingClientRect().right-1),'legal column right of Contact');
   const directory=footer.locator('.we-footer-directory');
-  assert.ok(await directory.evaluate(e=>e===e.parentElement.lastElementChild),'location explorer is last footer block');
+  assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
   assert.equal(await directory.count(),1);
   assert.equal(await directory.locator(':scope > summary').innerText(),'Explore workspaces by location');
   await directory.locator(':scope > summary').click();
@@ -339,8 +341,8 @@ async function checkFinalConsistency(page,route,mobile){
   const copy=await trust.textContent();
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
-  assert.equal(await page.locator('.we-footer-socials a').count(),4,route+': footer social and AI icons');
-  assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.borderTopWidth==='1px'&&s.borderRadius==='50%'&&r.width===40&&r.height===40;})),route+': visible circular social buttons');
+  assert.equal(await page.locator('.we-footer-socials a').count(),6,route+': footer social and AI icons');
+  assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),ai=e.classList.contains('we-footer-ai');return s.borderTopWidth==='1px'&&s.borderRadius===(ai?'12px':'50%')&&r.width===42&&r.height===42&&s.backgroundColor===(ai?'rgb(244, 245, 246)':'rgb(255, 255, 255)')&&!!e.querySelector('svg path');})),route+': branded AI tiles and circular social buttons');
   assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
   assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
   const state=await page.evaluate(()=>{
