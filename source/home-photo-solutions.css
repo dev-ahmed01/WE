@@ -175,3 +175,18 @@ html#we-site body #why .home-solution-group > :is(h3,h4,p),
 html#we-site body #why .home-solution-group > :is(header,div):not(.home-solution-tiles) > :is(h3,h4){color:#fff}
 
 html#we-site body #why .home-solution-group>h3{color:#fff!important}
+
+/* Refined inner tiles: warm icon wells, a quiet directional arrow, and a
+   stronger type hierarchy. Keep the approved red category matrix. */
+html#we-site body #why .home-solution-group{padding:22px;gap:18px;border-radius:28px;box-shadow:0 8px 24px rgba(237,32,36,.09)}
+html#we-site body #why .home-solution-group>h3{padding:0 2px;letter-spacing:-.025em}
+html#we-site body #why .home-solution-tiles{gap:10px;grid-auto-rows:minmax(112px,1fr)}
+html#we-site body #why .home-solution-tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:38px auto;align-content:space-between;gap:14px;padding:14px 16px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 3px 10px rgba(88,15,17,.10);transition:box-shadow .22s,border-color .22s;min-width:0}
+html#we-site body #why .home-solution-tile>.home-solution-icon{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:11px;background:#fff0ef;color:var(--we-type-red)}
+html#we-site body #why .home-solution-tile h3{display:block;padding:0;margin:0;max-width:100%;line-height:1.25;letter-spacing:-.025em;overflow-wrap:normal;text-wrap:balance}
+html#we-site body #why .home-solution-arrow{position:absolute;right:14px;top:16px;width:30px;height:30px;border:0;border-radius:50%;background:#f6f5f3;color:#161616;box-shadow:none;transition:background .2s,color .2s}
+html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){border-color:#FFB900;background:#fff;box-shadow:0 6px 18px rgba(88,15,17,.15)}
+html#we-site body #why .home-solution-tile:is(:hover,:focus-visible) .home-solution-arrow{background:#ED2024;color:#fff}
+html#we-site body #why .home-solution-tile:focus-visible{outline:2px solid #FFB900;outline-offset:2px}
+@media(max-width:480px){html#we-site body #why .home-solution-group{padding:13px;gap:14px;border-radius:22px}html#we-site body #why .home-solution-tiles{gap:8px;grid-auto-rows:minmax(122px,1fr)}html#we-site body #why .home-solution-tile{padding:11px;gap:9px;border-radius:14px;grid-template-rows:34px auto}html#we-site body #why .home-solution-tile>.home-solution-icon{width:34px;height:34px;padding:7px}html#we-site body #why .home-solution-arrow{right:10px;top:12px;width:24px;height:24px}html#we-site body #why .home-solution-tile h3{font-size:18px!important;line-height:1.25}}
+@media(prefers-reduced-motion:reduce){html#we-site body #why .home-solution-tile,html#we-site body #why .home-solution-arrow{transition:none!important}}
