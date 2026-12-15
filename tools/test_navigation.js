@@ -563,7 +563,8 @@ async function checkHomeDiscovery(page,mobile){
 
   assert.deepEqual(await rail.locator('.lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
   assert.deepEqual(await rail.locator('.lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
-  assert.equal(await rail.locator('a.lk-c[href="/workspaces/"]').count(),5,'temporary shared workspace destination');
+  assert.equal(await rail.locator('a.lk-c[href="/workspaces/"]').count(),1,'Jayanagar retains original property page');
+  assert.equal(await rail.locator('a.lk-c[href^="/properties/"]').count(),4,'four other properties have distinct destinations');
   const layout=await section.evaluate(e=>{const h=e.querySelector('.lc-hd').getBoundingClientRect(),r=e.querySelector('.lc-rail').getBoundingClientRect(),card=e.querySelector('.lk'),pic=card.querySelector('img').getBoundingClientRect(),copy=card.querySelector('.lk-g').getBoundingClientRect();return {left:h.right<=r.left+1,above:h.bottom<=r.top+1,stack:pic.bottom<=copy.top+1,glass:getComputedStyle(card.querySelector('.lk-g')).backdropFilter}});
   assert.ok(mobile?layout.above:layout.left,'responsive split layout');
   assert.ok(layout.stack&&layout.glass==='none','image above clean text content');
@@ -576,7 +577,7 @@ async function checkHomeDiscovery(page,mobile){
   await page.waitForFunction(()=>document.getElementById('lcNext').disabled);
   await section.locator('#lcLocation').selectOption('');
   await page.waitForFunction(()=>document.getElementById('lcPrev').disabled);
-  assert.ok(await rail.locator('a.lk-c').evaluateAll(links=>links.every(a=>a.getAttribute('href')==='/workspaces/')));
+  assert.ok(await rail.locator('a.lk-c').evaluateAll(links=>new Set(links.map(a=>a.getAttribute('href'))).size===5));
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
 }
 
