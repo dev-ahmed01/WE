@@ -87,3 +87,16 @@ html#we-site body .legal-directory a{width:100%;min-height:68px}
 .we-property-detail img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:22px;margin-bottom:24px}
 .we-property-detail h2{margin:20px 0 12px}.we-property-detail p{line-height:1.7}
 .we-property-download-link{display:inline-flex;align-items:center;justify-content:center;border-radius:13px;min-height:44px;background:#ED2024;color:#fff!important;font:600 13px/1.5 var(--we-type-body);text-decoration:none;padding:12px 20px;box-sizing:border-box}
+
+/* Dedicated enquiry uses the same trust composition as the four main pages. */
+html#we-site body .we-founder-enquiry-page{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;overflow:visible}
+html#we-site body .we-dedicated-trust{min-width:0}
+html#we-site body .we-dedicated-trust>.we-enquiry-values{margin-top:0}
+html#we-site body .we-dedicated-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html#we-site body .we-dedicated-metrics>div{min-width:0;padding:20px 14px;border:1px solid #eae7e4;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(22,22,22,.045)}
+html#we-site body .we-dedicated-metrics strong{display:block;color:#ED2024;font:800 34px/1.05 var(--we-type-heading);letter-spacing:-.04em;margin-bottom:8px}
+html#we-site body .we-dedicated-metrics span{display:block;font:600 14px/1.4 var(--we-type-body)}
+html#we-site body .we-dedicated-call{margin:20px 0 0}
+@media(min-width:1101px){html#we-site body .we-founder-enquiry-page>.we-enquiry-page-form{position:sticky;top:110px}}
+@media(max-width:900px){html#we-site body .we-founder-enquiry-page{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){html#we-site body .we-dedicated-metrics>div{padding:12px 8px}html#we-site body .we-dedicated-metrics strong{font-size:27px}html#we-site body .we-dedicated-metrics span{font-size:12px}}
