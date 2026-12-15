@@ -279,6 +279,13 @@ async function checkSharedFooter(page){
   assert.equal(await footer.count(),1,'exactly one shared footer');
   const login=footer.locator('.we-footer-login');
   assert.equal(await login.getAttribute('href'),'https://dashboard.workspacebyemlen.co.in/');
+  assert.equal(await footer.locator('.we-footer-brand .we-footer-login').count(),1,'login in left brand column');
+  assert.equal(await footer.locator('.we-footer-bottom .we-footer-login').count(),0);
+  const icons=footer.locator('.we-footer-socials a');
+  assert.equal(await icons.count(),4,'two social and two AI icons');
+  assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),2);
+  assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>{const i=e.querySelector('.we-footer-socials').getBoundingClientRect(),l=e.querySelector('.we-footer-login').getBoundingClientRect();return l.top>=i.bottom+8&&Math.abs(l.left-i.left)<=2;}),'login aligned below icons');
+  for(const ai of await footer.locator('.we-footer-ai').all()){const href=new URL(await ai.getAttribute('href'));assert.ok(['chatgpt.com','www.perplexity.ai'].includes(href.hostname));assert.match(href.searchParams.get('q'),/Workspace by Emlen/);assert.equal(await ai.getAttribute('target'),'_blank');}
   await page.mouse.move(0,0);
   assert.deepEqual(await login.evaluate(e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,color:s.color,opacity:s.opacity,role:s.getPropertyValue('--we-control-role').trim(),border:s.borderTopWidth};}),{bg:'rgb(237, 32, 36)',color:'rgb(255, 255, 255)',opacity:'1',role:'main',border:'0px'},'solid red visible login');
   assert.doesNotMatch(await footer.textContent(),/enquir/i,'no enquiry wording anywhere in the shared footer, including inactive tabs');
@@ -332,7 +339,7 @@ async function checkFinalConsistency(page,route,mobile){
   const copy=await trust.textContent();
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
-  assert.equal(await page.locator('.we-footer-socials a').count(),2,route+': footer social icons');
+  assert.equal(await page.locator('.we-footer-socials a').count(),4,route+': footer social and AI icons');
   assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.borderTopWidth==='1px'&&s.borderRadius==='50%'&&r.width===40&&r.height===40;})),route+': visible circular social buttons');
   assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
   assert.ok(!(await trust.innerText()).includes('Rated on Google'),route+': seats replace rating');
