@@ -84,17 +84,20 @@ fs.mkdirSync(SHOTS, {recursive:true});
      await page.mouse.move(0,0);
    }
    const officePills=page.locator('#offices .office-glass');
-   assert.equal(await officePills.count(),7,'seven managed office options retained');
+   assert.equal(await officePills.count(),7,'seven original managed office options');
+   assert.deepEqual(await officePills.locator('strong').allTextContents(),['One-Person Office','Small-Team Office','Large-Team Office','Full-Floor Office','Office Access Plans','Day Office','Explore enterprise solutions']);
+   assert.equal(await page.locator('#offices .office-description,#offices .office-card-cta').count(),0,'no additional content or CTA');
+   assert.equal((await page.locator('#offices .special-heading').innerText()).replace(/\s+/g,' ').trim(),'Enterprise & GCC Solutions');
+   await page.mouse.move(0,0);
    const overlays=await officePills.evaluateAll(els=>els.map(e=>{
-     const s=getComputedStyle(e),h=e.querySelector('strong'),d=e.querySelector('.office-description'),c=e.querySelector('.office-card-cta'),nav=getComputedStyle(document.querySelector('.em-nav'));
-     const a=h.getBoundingClientRect(),b=d.getBoundingClientRect(),r=c.getBoundingClientRect(),p=e.getBoundingClientRect();
-     return {sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,heading:getComputedStyle(h).color,size:getComputedStyle(h).fontSize,cta:getComputedStyle(c).backgroundColor,radius:getComputedStyle(c).borderRadius,ordered:a.bottom<=b.top+1&&b.bottom<=r.top+1&&r.bottom<=p.bottom+1,arrow:!!c.querySelector('svg')};
+     const s=getComputedStyle(e),h=e.querySelector('strong'),c=e.querySelector('.office-arrow'),nav=getComputedStyle(document.querySelector('.em-nav'));
+     const a=h.getBoundingClientRect(),r=c.getBoundingClientRect(),p=e.getBoundingClientRect();
+     return {sameMaterial:s.backgroundImage===nav.backgroundImage&&s.backdropFilter===nav.backdropFilter,heading:getComputedStyle(h).color,size:getComputedStyle(h).fontSize,arrow:getComputedStyle(c).color,fit:a.right<=r.left+1&&a.bottom<=p.bottom+1&&r.bottom<=p.bottom+1,hasSvg:!!c.querySelector('svg')};
    }));
-   for(const o of overlays){assert.ok(o.sameMaterial&&o.ordered&&o.arrow,'light glass card with aligned copy and CTA '+JSON.stringify(o));assert.equal(o.heading,'rgb(22, 22, 22)');assert.equal(o.size,'21px');assert.equal(o.cta,'rgb(22, 22, 22)');assert.equal(o.radius,'13px');}
+   for(const o of overlays){assert.ok(o.sameMaterial&&o.fit&&o.hasSvg,'compact light glass label '+JSON.stringify(o));assert.equal(o.heading,'rgb(22, 22, 22)');assert.equal(o.size,'21px');assert.equal(o.arrow,'rgb(237, 32, 36)');}
    if(!mobile){
-     await page.mouse.move(0,0);
      await officePills.first().hover();
-     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#offices .office-tile:hover .office-card-cta')).backgroundColor==='rgb(237, 32, 36)');
+     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#offices .office-tile:hover .office-arrow')).backgroundColor==='rgb(237, 32, 36)');
      await page.mouse.move(0,0);
    }
    assert.equal(await page.locator('#other-title .other-highlight').innerText(),'different office solution');

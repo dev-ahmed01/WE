@@ -1013,39 +1013,15 @@ PATCHES["one-person"] = patch_one_person
 # ----------------------------------------------------------------------------------------------- main
 
 
-def category_solution_cards(body):
-    """Retain the original office links, photos and enquiry selection, using the solution page card layout."""
-    descriptions = {
-        "One-Person Office": "A furnished private office designed for focused independent work.",
-        "Small-Team Office": "A ready-to-use office for small teams to work and collaborate.",
-        "Large-Team Office": "A flexible dedicated workspace for growing teams.",
-        "Full-Floor Office": "A dedicated floor for larger teams and business operations.",
-        "Office Access Plans": "Flexible office access to suit changing work schedules.",
-        "Day Office": "A private office for focused work by the day.",
-        "Explore enterprise solutions": "Tailored workspace solutions for enterprise teams and GCCs.",
-    }
-    def panel(m):
-        name = html.unescape(m.group(2))
-        if name not in descriptions:
-            raise SystemExit("Unknown managed office card: "+name)
-        title = "Enterprise & GCC Solutions" if name == "Explore enterprise solutions" else name
-        action = "Explore office" if name == "One-Person Office" else "Enquire now"
-        return (m.group(1)+'<strong>'+html.escape(title)+'</strong><span class="office-description">'+html.escape(descriptions[name])+'</span>'
-                '<span class="office-card-cta">'+action+m.group(3)+'</span>')
-    body, n = re.subn(r'(<span class="office-glass">(?:<span class="we-office-shine" aria-hidden="true"></span>)?)<strong>([^<]+)</strong>(<span\b[^>]*class="office-arrow"[^>]*>[\s\S]*?</span>)',panel,body)
-    if n != 7:
-        raise SystemExit("Expected seven managed office solution overlays, found "+str(n))
-    return body
-
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
     <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
     <h2 id="weBrochureTitle">Find your next <em>workspace.</em></h2>
-    <p>Discover our workspace solutions, locations and flexible options for your business in one useful guide.</p>
+    <p>Discover our workspace solutions, locations and flexible options for your business in one useful guide.</p></div>
+    <div class="we-brochure-action">
     <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-    <small>Free PDF guide</small></div>
-    <div class="we-brochure-art"><div class="we-brochure-back" aria-hidden="true"></div><img src="/assets/img/workspace-brochure-preview.webp" alt="Workspace by Emlen brochure cover" width="620" height="877" loading="lazy"></div>
+    <small>Free PDF &middot; No sign-up required</small></div>
     </div></section>"""
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
@@ -1054,7 +1030,7 @@ def home_brochure(body):
     return body
 
 def make_workspace_brochure():
-    """Create the public brochure and its matching preview from approved site information."""
+    """Create the public brochure from approved site information."""
     from PIL import ImageFont
     image = Image.new("RGB", (1240, 1754), "#ffffff")
     draw = ImageDraw.Draw(image)
@@ -1096,11 +1072,8 @@ def make_workspace_brochure():
     draw.text((88, 1622), "workspacebyemlen.co.uk/enquiry/", font=font(29), fill="#ffffff")
     draw.text((88, 1684), "Solutions and availability vary by location.", font=font(22), fill="#e7e7e7")
     pdf = OUT / "assets/files/workspace-by-emlen-brochure.pdf"
-    preview = OUT / "assets/img/workspace-brochure-preview.webp"
     pdf.parent.mkdir(parents=True, exist_ok=True)
-    preview.parent.mkdir(parents=True, exist_ok=True)
     image.save(pdf, "PDF", resolution=150.0, title="Workspace by Emlen - Workspace guide")
-    image.resize((620, 877), Image.Resampling.LANCZOS).save(preview, "WEBP", quality=90)
 
 def make_property_brochure():
     """Generate an overview PDF from the existing Jayanagar property information."""
@@ -1235,8 +1208,6 @@ def main():
             body = patch_managed_review(body)
         body = apply_site_polish(body, page["key"])
         body = founder_enquiry(body, page["key"])
-        if page["key"] == "category":
-            body = category_solution_cards(body)
         if page["key"] == "home":
             body = home_amenities(body)
             body = home_photo_solutions(body)
