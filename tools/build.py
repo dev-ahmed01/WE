@@ -1017,9 +1017,11 @@ def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
     <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
-    <h2 id="weBrochureTitle">Find your next <em>workspace.</em></h2>
-    <p>Discover our workspace solutions, locations and flexible options for your business in one useful guide.</p></div>
-    <div class="we-brochure-action">
+    <h2 id="weBrochureTitle">Save more on your <em>workspace.</em></h2>
+    <p>Discover how a flexible, fully furnished office can help you make the most of your workspace budget.</p>
+    <ul class="we-brochure-benefits"><li>Reduce upfront fit-out costs</li><li>Save time on office setup</li><li>Simplify ongoing office expenses</li></ul></div>
+    <div class="we-brochure-action"><span class="we-brochure-action-kicker">YOUR FREE WORKSPACE GUIDE</span>
+    <p>Compare workspace options, locations and key costs before you choose.</p>
     <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
     <small>Free PDF &middot; No sign-up required</small></div>
     </div></section>"""
@@ -1073,7 +1075,30 @@ def make_workspace_brochure():
     draw.text((88, 1684), "Solutions and availability vary by location.", font=font(22), fill="#e7e7e7")
     pdf = OUT / "assets/files/workspace-by-emlen-brochure.pdf"
     pdf.parent.mkdir(parents=True, exist_ok=True)
-    image.save(pdf, "PDF", resolution=150.0, title="Workspace by Emlen - Workspace guide")
+    guide = Image.new("RGB", (1240, 1754), "#ffffff")
+    g = ImageDraw.Draw(guide)
+    g.rectangle((0, 0, 1240, 24), fill=red)
+    g.text((88, 85), "WORKSPACE BY EMLEN", font=font(34, True), fill=red)
+    g.text((88, 170), "Plan your office budget.", font=font(64, True), fill=ink)
+    g.text((88, 265), "A practical checklist for comparing workspace options", font=font(30), fill=muted)
+    checklist = [
+        ("01  Upfront investment", ["Compare deposits, fit-out, furniture and equipment.", "A furnished office may reduce initial setup costs."]),
+        ("02  Setup and time", ["Compare installation, internet setup and move-in timelines.", "Ready-to-use offices may save setup time."]),
+        ("03  Ongoing expenses", ["Check which utilities, cleaning and maintenance are included.", "Compare recurring charges and additional service fees."]),
+        ("04  Flexibility", ["Check notice periods, capacity and expansion options.", "Choose the plan that fits your team and budget."]),
+    ]
+    for i, (title, lines) in enumerate(checklist):
+        y = 365 + i * 255
+        g.rounded_rectangle((88, y, 1152, y+220), radius=20, fill="#f8f6f4")
+        g.text((115, y+25), title, font=font(36, True), fill=ink)
+        for j, line in enumerate(lines):
+            g.text((115, y+90+j*43), line, font=font(27), fill=muted)
+    g.text((88, 1430), "Compare total costs for your intended period, not just rent.", font=font(28, True), fill=ink)
+    g.text((88, 1480), "Inclusions and actual savings vary by location and plan.", font=font(26), fill=muted)
+    g.rectangle((0, 1580, 1240, 1754), fill=ink)
+    g.text((88, 1622), "Talk to us: +91 98149 53954", font=font(30, True), fill="#ffffff")
+    g.text((88, 1673), "workspacebyemlen.co.uk/enquiry/", font=font(27), fill="#ffffff")
+    image.save(pdf, "PDF", resolution=150.0, save_all=True, append_images=[guide], title="Workspace by Emlen - Workspace guide")
 
 def make_property_brochure():
     """Generate an overview PDF from the existing Jayanagar property information."""
