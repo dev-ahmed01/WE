@@ -83,3 +83,7 @@ html#we-site body .legal-directory a{width:100%;min-height:68px}
 .we-enquiry-page-form button:disabled{opacity:.65;cursor:wait}
 .we-enquiry-page a{color:#ED2024}
 @media(max-width:760px){.we-enquiry-page{grid-template-columns:minmax(0,1fr)}.we-policy-section summary{padding:16px}.we-policy-body{padding:0 16px 16px}}
+
+.we-property-detail img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:22px;margin-bottom:24px}
+.we-property-detail h2{margin:20px 0 12px}.we-property-detail p{line-height:1.7}
+.we-property-download-link{display:inline-flex;align-items:center;justify-content:center;border-radius:13px;min-height:44px;background:#ED2024;color:#fff!important;font:600 13px/1.5 var(--we-type-body);text-decoration:none;padding:12px 20px;box-sizing:border-box}
