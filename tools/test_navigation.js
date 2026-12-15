@@ -568,19 +568,14 @@ async function checkHomeFit(page,mobile){
   assert.ok(pdf.ok(),'brochure download serves successfully');
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-','real PDF document');
   assert.equal(await brochure.locator('img,.we-brochure-art,.we-brochure-back').count(),0,'no decorative brochure illustration');
-  assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · 2 pages · No sign-up');
-  assert.equal(await brochure.locator('h2').innerText(),'Your office costs more than just rent.');
-  assert.deepEqual(await brochure.locator('.we-brochure-benefits li strong').allTextContents(),['Upfront costs','Monthly expenses','Room to grow']);
-  const geometry=await brochure.evaluate(e=>{
-    const wrap=e.querySelector('.we-brochure-wrap'),copy=e.querySelector('.we-brochure-copy'),action=e.querySelector('.we-brochure-action'),topics=e.querySelector('.we-brochure-benefits');
-    const w=wrap.getBoundingClientRect(),a=copy.getBoundingClientRect(),b=action.getBoundingClientRect(),c=topics.getBoundingClientRect();
-    return {side:a.right<=b.left+1&&Math.max(a.bottom,b.bottom)<=c.top+1,stack:a.bottom<=c.top+1&&c.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1&&wrap.scrollWidth<=wrap.clientWidth+1,height:w.height,stacked:innerWidth<=900,surface:getComputedStyle(wrap).backgroundColor,heading:getComputedStyle(copy.querySelector('h2')).color,topics:[...topics.querySelectorAll('strong')].map(n=>getComputedStyle(n).color)};
-  });
-  assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive editorial brochure layout '+JSON.stringify(geometry));
-  assert.ok(geometry.height<=(geometry.stacked?650:365),'compact editorial brochure band '+JSON.stringify(geometry));
-  assert.equal(geometry.surface,'rgb(22, 22, 22)');
-  assert.equal(geometry.heading,'rgb(255, 255, 255)');
-  assert.ok(geometry.topics.every(c=>c==='rgb(255, 255, 255)'),'high contrast topic titles');
+  assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · No sign-up required');
+  const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-action').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1,height:w.height,stacked:innerWidth<=900}});
+  assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
+  assert.deepEqual(await brochure.locator('.we-brochure-benefits li').allTextContents(),['Reduce upfront fit-out costs','Save time on office setup','Simplify ongoing office expenses']);
+  assert.ok(geometry.height<=(geometry.stacked?580:340),'compact benefit-led brochure banner '+JSON.stringify(geometry));
+  assert.equal(await brochure.locator('h2').innerText(),'Save more on your workspace.');
+  assert.equal(await brochure.locator('.we-brochure-wrap').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
+  assert.equal(await brochure.locator('.we-brochure-action').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 248, 230)');
   await link.focus();
   assert.ok(await link.evaluate(e=>getComputedStyle(e).outlineStyle!=='none'),'keyboard-visible download action');
   await link.evaluate(e=>e.blur());
