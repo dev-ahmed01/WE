@@ -573,7 +573,7 @@ html#we-site body #locations#locations#locations .location-card.choose-location 
 
 /* Shared footer social icons and existing highlight cross motif in trust cards. */
 html#we-site body .we-footer-socials{display:flex;align-items:center;gap:10px;margin-top:18px}
-html#we-site body footer.we-universal-footer .we-footer-socials a{--we-control-role:icon;display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;box-sizing:border-box;border:1px solid #ED2024!important;border-radius:50%;color:#ED2024!important;background:#fff!important;text-decoration:none!important;transition:color .2s,background-color .2s,border-color .2s}
+html#we-site body footer.we-universal-footer .we-footer-socials a{--we-control-role:icon;display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;box-sizing:border-box;border:1px solid #ED2024!important;border-radius:50%!important;color:#ED2024!important;background:#fff!important;text-decoration:none!important;transition:color .2s,background-color .2s,border-color .2s}
 html#we-site body footer.we-universal-footer .we-footer-socials a:is(:hover,:focus-visible,:active){color:#fff!important;background:#ED2024!important;border-color:#ED2024!important;text-decoration:none!important}
 html#we-site body footer.we-universal-footer .we-footer-socials a:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
 html#we-site body .we-footer-socials svg{width:20px;height:20px;display:block;flex:none}
