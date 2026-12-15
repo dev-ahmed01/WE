@@ -75,7 +75,7 @@ async function checkTypography(page,route,mobile){
     assert.ok(value,route+': '+role+' present');
     const heading=role==='section'||role==='card';
     assert.ok(value.family.includes(heading?'Bricolage Grotesque':'Poppins'),route+': '+role+' face');
-    const weights={section:'700',card:'600',body:'400',action:'600',anchor:'500'};
+    const weights={section:'700',card:'600',body:'400',action:'600',anchor:'700'};
     assert.equal(value.weight,weights[role],route+': '+role+' weight');
     if(role==='section'&&mobile) assert.ok(value.size>=27 && value.size<=32,route+': responsive section heading');
     else assert.equal(value.size,{section:36,card:21,body:14,action:13,anchor:14}[role],route+': '+role+' size');
@@ -109,7 +109,7 @@ async function checkTypographyCoverage(page,route,mobile){
     const label=route+' '+r.role+' '+r.text;
     const head=['section','card','form title'].includes(r.role);
     const size={'section':36,'card':21,'form title':21,'highlight':16,'subheading':16,'bullet':16,'body':14,'button':13,'anchor':14}[r.role];
-    const weight={'section':'700','card':'600','form title':'600','highlight':'600','subheading':'600','bullet':'400','body':'400','button':'600','anchor':'500'}[r.role];
+    const weight={'section':'700','card':'600','form title':'600','highlight':'600','subheading':'600','bullet':'400','body':'400','button':'600','anchor':'700'}[r.role];
     assert.ok(r.family.includes(head?'Bricolage Grotesque':'Poppins'),label+' font');
     assert.equal(r.weight,r.option?'600':weight,label+' weight');
     if(mobile&&r.role==='section')assert.ok(r.size>=27 && r.size<=32,label+' responsive size');
@@ -122,13 +122,13 @@ async function checkTypographyCoverage(page,route,mobile){
 async function checkButtons(page,route,mobile){
   const items=await page.evaluate(()=>[...document.querySelectorAll('button,a')].filter(e=>!e.closest('[inert],.em-nav-replaced')&&e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>{
     const s=getComputedStyle(e);
-    return {navLink:e.matches('.em-nav__link,.em-nav__mobile-link'),role:s.getPropertyValue('--we-control-role').trim(),text:e.textContent.trim().slice(0,65),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,radius:s.borderRadius,border:s.borderTopWidth,bg:s.backgroundColor,img:s.backgroundImage,borderColor:s.borderTopColor,color:s.color,secondaryHero:e.matches('#top.hero .actions .button:nth-child(2)')};
+    return {navLink:e.matches('.em-nav__link,.em-nav__mobile-link'),boldNav:e.matches('.em-nav__link'),role:s.getPropertyValue('--we-control-role').trim(),text:e.textContent.trim().slice(0,65),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,radius:s.borderRadius,border:s.borderTopWidth,bg:s.backgroundColor,img:s.backgroundImage,borderColor:s.borderTopColor,color:s.color,secondaryHero:e.matches('#top.hero .actions .button:nth-child(2)')};
   }).filter(x=>x.role));
   assert.ok(items.length>=5,route+': shared button roles applied');
   for(const i of items){
     const label=route+' '+i.role+' '+i.text;
     assert.ok(i.font.includes('Poppins'),label+' font');
-    if(i.role!=='icon'){assert.equal(i.size,i.navLink?'14px':'13px',label+' size');assert.equal(i.weight,i.navLink?'500':i.role==='anchor'?'400':'600',label+' weight');}
+    if(i.role!=='icon'){assert.equal(i.size,i.navLink?'14px':'13px',label+' size');assert.equal(i.weight,i.navLink?(i.boldNav?'700':'500'):i.role==='anchor'?'400':'600',label+' weight');}
     if(i.role==='main'){assert.equal(i.radius,'13px',label+' radius');assert.equal(i.border,'0px',label+' border');assert.ok(['rgb(237, 32, 36)','rgb(255, 185, 0)','rgb(22, 22, 22)'].includes(i.bg),label+' approved solid color '+i.bg);}
     if(i.role==='secondary')assert.equal(i.radius,'13px',label+' radius');
     if(i.role==='hero-action'){
@@ -983,6 +983,10 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),4);
       await filter.selectOption('');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),5);
+      await locations.locator('#directorySolution').selectOption('coworking');
+      assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
+      assert.ok(await locations.locator('#location-jayanagar').isVisible());
+      await locations.locator('#directorySolution').selectOption('');
       assert.equal(await locations.locator('#directoryCount').textContent(),'5 workspaces');
       assert.ok(await locations.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'locations directory fits viewport');
       await locations.screenshot({path:path.join(SHOTS,'locations-'+width+'.png'),fullPage:true});
