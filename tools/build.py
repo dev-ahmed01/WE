@@ -586,9 +586,8 @@ def home_amenities(body):
 
 def patch_home(b):
     b = rep(b, 'Coworking, private offices and meeting rooms &mdash; ready wherever your business takes you.', 'Coworking, private offices and meeting rooms, ready wherever your business takes you.', label="home hero punctuation")
-    b = rep(b, '<span class="eb">The Emlen App</span>', '<span class="eb">The Hub App</span>', label="Hub app name")
-    b = rep(b, 'Your workspace, in your pocket. Book, manage and stay connected with the Emlen community from one simple app.', 'Manage your workspace services in one place with the Hub app.', label="Hub app description")
-    b = rep(b, '<li>Book a space in a few taps</li><li>Manage your plan and visits</li><li>Stay in touch with the Emlen team</li>', '<li>Book day passes</li><li>Book meeting and conference rooms</li><li>Raise support tickets</li><li>Access your invoices</li>', label="Hub app modules")
+    b = rep(b, 'Your workspace, in your pocket. Book, manage and stay connected with the Emlen community from one simple app.', 'Manage your workspace services in one place with the Emlen App.', label="Emlen app description")
+    b = rep(b, '<li>Book a space in a few taps</li><li>Manage your plan and visits</li><li>Stay in touch with the Emlen team</li>', '<li>Book day passes</li><li>Book meeting and conference rooms</li><li>Raise support tickets</li><li>Access your invoices</li>', label="Emlen app modules")
     # Remove the unfinished download controls, retaining the Day Pass offer and CTA.
     b, count = re.subn(r'<div class="ap-bt">\s*<a[^>]*>Download for iOS</a>\s*<a[^>]*>Download for Android</a>\s*</div>', '', b, count=1)
     if count != 1:
