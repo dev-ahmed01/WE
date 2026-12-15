@@ -175,6 +175,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       }
       assert.equal(await catalogue.locator('.we-solution-row img').count(),4);
       assert.ok(await page.locator('#property-about p').count()===2,'property description follows gallery');
+      assert.equal(await page.locator('#property-about h2').count(),0,'no visible property overview heading');
+      assert.ok(await page.locator('#property-about .container').evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),w=r.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);return [...e.querySelectorAll('p')].every(p=>Math.abs(p.getBoundingClientRect().width-w)<=2&&getComputedStyle(p).textAlign==='left');}),'description uses the full content width');
       assert.ok(await catalogue.locator('.we-category-price').evaluate(e=>e.getBoundingClientRect().top>=e.closest('#solutions').querySelector('[role=tablist]').getBoundingClientRect().bottom-1),'category starting-price action below tabs');
       assert.equal(await catalogue.locator('.we-solution-desc a').count(),0,'solution descriptions have no Learn more link');
       assert.equal(await catalogue.locator('.we-solution-cta').count(),4);

@@ -116,7 +116,7 @@ html#we-site body #solutions .we-category-price:focus-visible{outline:2px solid 
 html#we-site body #solutions .we-solution-pricing{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 html#we-site body #solutions .we-solution-pricing span{font-weight:600;color:#ED2024}
 html#we-site body .we-property-about p+p{margin-top:14px}
-html#we-site body #property-about h2 .accent{color:#ED2024}
+html#we-site body #property-about .container>p{width:100%;max-width:none;text-align:left;overflow-wrap:break-word}
 
 /* Separate the starting-price action from the inline category pills. */
 html#we-site body #solutions .we-price-action-row{display:block!important;width:100%;min-width:0;clear:both;grid-column:1/-1;margin-top:12px}
