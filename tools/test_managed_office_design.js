@@ -95,7 +95,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
      await solutionReference.goto(BASE+'/managed-office/one-person-office/',{waitUntil:'domcontentloaded'});
      const snapshot=el=>{
        const style=getComputedStyle(el),before=getComputedStyle(el,'::before'),after=getComputedStyle(el,'::after'),title=el.querySelector('strong,h3'),ts=getComputedStyle(title);
-       return {panel:['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter','borderRadius','paddingTop','paddingRight','paddingBottom','paddingLeft','gap'].map(k=>style[k]),reflection:[before.display,before.backgroundImage,before.zIndex,before.top,before.opacity],rim:[after.display,after.borderTopColor,after.borderBottomColor,after.borderTopWidth,after.borderBottomWidth,after.opacity,after.zIndex],type:['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color'].map(k=>ts[k])};
+       return {panel:['backgroundImage','backgroundColor','borderTopColor','borderTopWidth','boxShadow','backdropFilter','borderRadius'].map(k=>style[k]),reflection:[before.display,before.backgroundImage,before.zIndex,before.top,before.opacity],rim:[after.display,after.borderTopColor,after.borderBottomColor,after.borderTopWidth,after.borderBottomWidth,after.opacity,after.zIndex],type:['fontFamily','fontWeight','letterSpacing','color'].map(k=>ts[k])};
      };
      const reference=await solutionReference.locator('#options .sol-glass').first().evaluate(snapshot);
      for(const label of await officePills.all()){
@@ -104,7 +104,9 @@ fs.mkdirSync(SHOTS, {recursive:true});
        assert.ok(await label.evaluate(e=>{const h=e.querySelector('strong'),a=e.querySelector('.office-arrow'),r=e.getBoundingClientRect(),t=h.getBoundingClientRect(),b=a.getBoundingClientRect();return t.right<=b.left+1&&t.bottom<=r.bottom+1&&b.bottom<=r.bottom+1&&h.scrollHeight<=h.clientHeight+1&&getComputedStyle(h).webkitLineClamp==='none'&&!!a.querySelector('svg')}),'complete untruncated heading and arrow');
        const button=await label.locator('.office-arrow').evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.height]});
        const refButton=await solutionReference.locator('#options .sol-link').first().evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderRadius,s.height]});
-       assert.deepEqual(button,refButton,'arrow uses solution CTA material and dimensions');
+       assert.deepEqual(button.slice(0,2),refButton.slice(0,2),'arrow uses solution CTA colours');
+       assert.deepEqual(button.slice(2),['10px','36px'],'compact rounded arrow');
+       assert.ok(await label.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.closest('.office-tile').getBoundingClientRect(),h=e.querySelector('strong');return Math.abs(p.bottom-r.bottom-(innerWidth<=600?11:13))<=2&&Math.abs(r.left-p.left-(innerWidth<=600?11:13))<=2&&Math.abs(p.right-r.right-(innerWidth<=600?11:13))<=2&&r.height<=94&&getComputedStyle(h).fontSize==='18px'}),'compact label aligned to card bottom with equal insets');
      }
    } finally {await solutionReference.close();}
    if(!mobile){
