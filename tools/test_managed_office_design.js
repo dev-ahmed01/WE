@@ -125,6 +125,7 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.ok(await page.locator('#speak-dialog').isVisible(),'consultation dialog opens');
    await page.locator('#speak-name').fill('Browser test');
    await page.locator('#speak-phone').fill('9999999999');
+   await page.locator('#speak-email').fill('test@example.com');
    await page.locator('#speak-team').selectOption('1–10 people');
    await page.evaluate(()=>{window.EmlenLead.deliver=async(m,p,s)=>{window.testLead=p;s.textContent='Test captured';return {mode:'api'}}});
    await page.locator('#speak-form button[type=submit]').click();

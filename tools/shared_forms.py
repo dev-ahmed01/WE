@@ -51,3 +51,20 @@ def apply_shared_forms(body, key):
     if 'we-form we-form-main' not in body:
         raise SystemExit("Missing main enquiry form: "+key)
     return body
+
+
+def standardise_contact_fields(body):
+    """Required email and WhatsApp label for every existing enquiry form.
+    Keep legacy field IDs, API payload names and submission handlers."""
+    def patch(match):
+        form = match[0]
+        form = re.sub(r'(<label\b[^>]*>)(?:Phone(?: number)?|Mobile number)(?:\s*<span[^>]*>[\s\S]*?</span>|\s*\*)?(\s*</label>)', r'\1WhatsApp number\2', form, flags=re.I)
+        form = re.sub(r'(<label\b[^>]*>)(?:Work email|Email)(?:\s*<[^>]+>\s*\(optional\)\s*</[^>]+>|\s*\(optional\))?(\s*</label>)', r'\1Email\2', form, flags=re.I)
+        form = re.sub(r'(<span>)(?:Work email \(optional\)|Phone)(</span>)', lambda m:m[1]+("Email" if "email" in m[0].lower() else "WhatsApp number")+m[2], form)
+        def email_required(m):
+            tag=m[0]
+            if not re.search(r'\brequired(?:\s|=|/?>)',tag):
+                tag=tag[:-2]+' required />' if tag.endswith('/>') else tag[:-1]+' required>'
+            return tag
+        return re.sub(r'<input\b(?=[^>]*\btype="email")[^>]*>', email_required, form)
+    return re.sub(r'<form\b[^>]*>[\s\S]*?</form>',patch,body)
