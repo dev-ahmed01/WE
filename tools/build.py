@@ -1008,6 +1008,69 @@ PATCHES = dict(home=patch_home, workspaces=patch_workspaces, category=patch_cate
 PATCHES["one-person"] = patch_one_person
 
 # ----------------------------------------------------------------------------------------------- main
+
+def home_brochure(body):
+    """Replace the old workspace quiz and its modal/script with a real brochure download."""
+    content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
+    <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
+    <h2 id="weBrochureTitle">Find your next <em>workspace.</em></h2>
+    <p>Discover our workspace solutions, locations and flexible options for your business in one useful guide.</p>
+    <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+    <small>Free PDF guide</small></div>
+    <div class="we-brochure-art"><div class="we-brochure-back" aria-hidden="true"></div><img src="/assets/img/workspace-brochure-preview.webp" alt="Workspace by Emlen brochure cover" width="620" height="877" loading="lazy"></div>
+    </div></section>"""
+    pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
+    body, n = re.subn(pattern, lambda _:content, body, count=1)
+    if n != 1:
+        raise SystemExit("Homepage calculator markup or script changed")
+    return body
+
+def make_workspace_brochure():
+    """Create the public brochure and its matching preview from approved site information."""
+    from PIL import ImageFont
+    image = Image.new("RGB", (1240, 1754), "#ffffff")
+    draw = ImageDraw.Draw(image)
+    def font(size, bold=False):
+        return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
+    red, ink, muted = BRAND_RED, "#161616", "#575757"
+    draw.rectangle((0, 0, 1240, 24), fill=red)
+    draw.text((84, 88), "workspace", font=font(42, True), fill=red)
+    draw.text((349, 88), "by emlen", font=font(42, True), fill=ink)
+    draw.text((84, 190), "Workspace,", font=font(86, True), fill=ink)
+    draw.text((84, 290), "built for business.", font=font(86, True), fill=red)
+    draw.text((88, 410), "Your guide to flexible workspaces", font=font(34), fill=muted)
+    draw.line((88, 490, 1152, 490), fill="#e8e3df", width=3)
+    draw.text((88, 540), "Explore our solutions", font=font(44, True), fill=ink)
+    items = [
+        ("Managed offices", "Private and team offices"),
+        ("Coworking", "Dedicated desks and access plans"),
+        ("Meeting & event spaces", "Meeting rooms and event space"),
+        ("Virtual office", "Business address solutions"),
+        ("On-demand workspace", "Day offices and day coworking"),
+        ("Enterprise & GCC", "Workspace options for larger teams"),
+    ]
+    for i, (title, desc) in enumerate(items):
+        x, y = 88 + (i % 2) * 542, 625 + (i // 2) * 164
+        draw.rounded_rectangle((x, y, x+522, y+142), radius=20, fill="#f8f6f4")
+        draw.rectangle((x+22, y+27, x+29, y+65), fill=red)
+        draw.text((x+45, y+24), title, font=font(27, True), fill=ink)
+        draw.text((x+24, y+84), desc, font=font(22), fill=muted)
+    draw.text((88, 1140), "Explore our locations", font=font(44, True), fill=ink)
+    draw.text((88, 1220), "Bangalore, India", font=font(32, True), fill=ink)
+    draw.text((88, 1270), "Jayanagar • JP Nagar • Bannerghatta Road • Arekere", font=font(29), fill=muted)
+    draw.text((88, 1345), "Birmingham, United Kingdom", font=font(32, True), fill=ink)
+    draw.rectangle((0, 1445, 1240, 1754), fill=ink)
+    draw.text((88, 1505), "Find the right workspace for your business.", font=font(35, True), fill="#ffffff")
+    draw.text((88, 1570), "+91 98149 53954", font=font(32), fill="#ffffff")
+    draw.text((88, 1622), "workspacebyemlen.co.uk/enquiry/", font=font(29), fill="#ffffff")
+    draw.text((88, 1684), "Solutions and availability vary by location.", font=font(22), fill="#e7e7e7")
+    pdf = OUT / "assets/files/workspace-by-emlen-brochure.pdf"
+    preview = OUT / "assets/img/workspace-brochure-preview.webp"
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    preview.parent.mkdir(parents=True, exist_ok=True)
+    image.save(pdf, "PDF", resolution=150.0, title="Workspace by Emlen - Workspace guide")
+    image.resize((620, 877), Image.Resampling.LANCZOS).save(preview, "WEBP", quality=90)
+
 def make_property_brochure():
     """Generate an overview PDF from the existing Jayanagar property information."""
     from PIL import ImageFont, ImageOps
@@ -1144,11 +1207,7 @@ def main():
         if page["key"] == "home":
             body = home_amenities(body)
             body = home_photo_solutions(body)
-            # Remove decorative process pills; retain question and result DOM/handlers.
-            body, changed = re.subn(r'<ol class="pts">[\s\S]*?</ol>', '', body, count=1)
-            if changed != 1:
-                raise SystemExit("Find your fit process marker changed")
-            body = rep(body, '<span class="eb">Find your fit</span>', '', label="remove redundant fit eyebrow")
+            body = home_brochure(body)
         # Inline vector handset instead of a platform-dependent telephone glyph.
         phone_icon = '<svg class="we-phone-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.1a2 2 0 0 1-.6 2.1L8 10.2a16 16 0 0 0 5.8 5.8l1.3-1.2a2 2 0 0 1 2.1-.6l3.1.7a2 2 0 0 1 1.7 2Z"/></svg>'
         body, phone_count = re.subn(r'(?:☎(?:\ufe0f)?|&#9742;|&#x260e;)(?:\s|&nbsp;|&#160;)*Call now', lambda _: phone_icon+' <span>Call now</span>', body, flags=re.I)
@@ -1325,6 +1384,7 @@ def main():
         write(".htaccess", htaccess.read_bytes())
     make_icons(); make_og()
     make_property_brochure()
+    make_workspace_brochure()
     write("site.webmanifest", json.dumps({
         "name": "Workspace by Emlen", "short_name": "Emlen", "start_url": "/", "display": "browser",
         "background_color": "#ffffff", "theme_color": BRAND_RED,

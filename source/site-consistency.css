@@ -31,7 +31,7 @@ html#we-site body footer.we-universal-footer{
 }
 html#we-site body .we-footer-inner{width:min(1324px,calc(100% - 96px));margin:0 auto}
 html#we-site body .we-footer-grid{
-  display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));
+  display:grid;grid-template-columns:minmax(0,1.45fr) repeat(4,minmax(0,1fr));
   gap:32px;align-items:start
 }
 html#we-site body .we-footer-brand img{display:block;width:min(100%,270px);height:auto;filter:none!important}
@@ -216,3 +216,7 @@ html#we-site body footer.we-universal-footer .we-footer-legal{display:flex;flex-
 /* Location explorer is the final shared footer element. */
 html#we-site body footer.we-universal-footer .we-footer-directory{margin:30px 0 0}
 @media(max-width:640px){html#we-site body footer.we-universal-footer .we-footer-directory{margin:24px 0 0}}
+
+/* Five-column footer: policies sit directly after contact, not in a separate row. */
+html#we-site body .we-footer-grid>*{min-width:0;overflow-wrap:normal}
+@media(min-width:901px) and (max-width:1200px){html#we-site body .we-footer-grid{gap:18px}html#we-site body .we-footer-grid>div li,html#we-site body .we-footer-legal-column li{overflow-wrap:anywhere}}

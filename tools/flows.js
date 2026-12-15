@@ -23,25 +23,17 @@ const opened = p => p.evaluate(() => window.__opened);
     await page.goto(base + '/', { waitUntil: 'load' }); await page.waitForTimeout(800);
     const nav = await page.$$eval('header.nav a', as => as.map(a => a.getAttribute('href')));
     ok(tag + ' home nav links', nav.includes('/workspaces/') && nav.includes('/'), nav.join(' '));
-    // matchmaker: answer the three questions
-    for (const sel of ['.qb[data-q="size"] button', '.qb[data-q="need"] button', '.qb[data-q="when"] button']) {
-      await page.locator(sel).first().scrollIntoViewIfNeeded(); await page.locator(sel).first().click();
-    }
-    await page.waitForTimeout(400);
-    const openBtn = page.locator('#open'); ok(tag + ' home matchmaker shows offer button', await openBtn.count() === 1);
-    await openBtn.click(); await page.waitForTimeout(300);
-    ok(tag + ' home modal opens', await page.locator('#md.on').count() === 1);
-    await page.fill('#fn', 'Test User'); await page.fill('#fp', '9876543210'); await page.click('#msub'); await page.waitForTimeout(500);
-    const o1 = await opened(page);
-    ok(tag + ' home modal -> WhatsApp handoff', o1.length === 1 && o1[0].startsWith('https://wa.me/919814953954?text='), decodeURIComponent((o1[0]||'').split('text=')[1]||'').replace(/\n/g,' | ').slice(0,170));
-    ok(tag + ' home modal success state', await page.locator('#mdone:not([hidden])').count() === 1);
-    await page.click('#dclose');
+    // The home lead magnet is a direct PDF download.
+    const brochure=page.locator('#find-fit a[download]');
+    const href=await brochure.getAttribute('href');
+    const pdf=await page.request.get(new URL(href,page.url()).href);
+    ok(tag+' home brochure download',pdf.ok() && (await pdf.body()).subarray(0,5).toString()==='%PDF-');
     // enquiry form
     await page.locator('#eqForm').scrollIntoViewIfNeeded();
     await page.fill('#eqN', 'A'); await page.fill('#eqP', '123'); await page.click('#eqForm button[type=submit]');
-    ok(tag + ' home enquiry validates', (await opened(page)).length === 1 && await page.locator('#eqN.bad').count() === 1);
+    ok(tag + ' home enquiry validates', (await opened(page)).length === 0 && await page.locator('#eqN.bad').count() === 1);
     await page.fill('#eqN', 'Test User'); await page.fill('#eqP', '+91 98765 43210'); await page.click('#eqForm button[type=submit]'); await page.waitForTimeout(400);
-    ok(tag + ' home enquiry -> WhatsApp + done', (await opened(page)).length === 2 && await page.locator('#eqFm.done').count() === 1);
+    ok(tag + ' home enquiry -> WhatsApp + done', (await opened(page)).length === 1 && await page.locator('#eqFm.done').count() === 1);
     const appDead = await page.$$eval('.ap-bt a', as => as.map(a => a.hasAttribute('href')));
     ok(tag + ' home app buttons not dead links', appDead.every(x => !x));
     ok(tag + ' home no errors', page.errs.length === 0, page.errs.join(' ; '));
