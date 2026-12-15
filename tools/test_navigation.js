@@ -954,7 +954,8 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
-      assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),5);
+      assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
+      assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
       assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['Bangalore, India','Birmingham, United Kingdom']);
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
