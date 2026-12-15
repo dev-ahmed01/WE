@@ -40,6 +40,18 @@ CATALOGUE_GROUPS = [
 ]
 HOME_SOLUTION_GROUPS = [["managed-office","Managed Office Solutions",[["One person offices","One-Person Office"],["Small team offices","Small Team Office"],["Large team offices","Large Team Office"],["Access plans",None,"Coworking Access Plans"]]],["coworking","Coworking Solutions",[["Dedicated desk","Dedicated Desk"],["Meeting rooms","Meeting Rooms"],["Day coworking","Day Pass"],["Access plans","Coworking Access Plans"]]],["meeting-events","Meeting & Event Spaces",[["Meeting rooms","Meeting Rooms"],["Conference rooms",None,"Meeting Rooms"],["Interview rooms",None,"Meeting Rooms"],["Event spaces","Event Space"]]],["virtual-office","Virtual Office Solutions",[["Business address","Virtual Office"],["Company registration","Virtual Office"],["Call answering",None,"Virtual Office"],["VO pro plans",None,"Virtual Office"]]],["on-demand","On Demand Workspace Access",[["Day offices","Day Office"],["Day coworking","Day Pass"],["Hourly meetings",None,"Meeting Rooms"],["Part-time office",None,"Day Office"]]],["enterprise","Enterprises & GCC Solutions",[["Full floor offices","Full Floor Office"],["Entire building",None,"Enterprise & GCC"],["Specialist office",None,"Managed Offices"],["Emergency office",None,"Private Offices"]]]]
 
+def directory_services():
+    labels = {entry[0] for _, _, entries in HOME_SOLUTION_GROUPS for entry in entries}
+    labels.update(product["name"] for group in SOLUTION_GROUPS for product in group["products"])
+    # Preserve all distinct homepage choices; collapse equivalent case and punctuation.
+    return sorted({re.sub(r"[^a-z0-9]", "", name.lower()): name for name in sorted(labels)}.values(), key=str.casefold)
+
+def directory_service_key(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+def directory_solution_options():
+    return '<option value="">All solutions</option>'+''.join('<option value="'+directory_service_key(name)+'">'+html.escape(name)+'</option>' for name in directory_services())
+
 def navigation_solution_groups():
     """Keep the original six homepage categories; retain existing product pages in navigation."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
@@ -298,7 +310,7 @@ SITE_JS = r"""/* Shared behaviour for every page: lead delivery + small progress
 (function () {
   'use strict';
   var C = window.EMLEN_CONFIG || {};
-  var LABELS = { name: 'Name', phone: 'Phone', email: 'Email', teamSize: 'Team size', workspaceType: 'Workspace type',
+  var LABELS = { name: 'Name', phone: 'WhatsApp number', email: 'Email', teamSize: 'Team size', workspaceType: 'Workspace type',
     requirements: 'Requirements', recommendation: 'Recommended', alternative: 'Alternative', location: 'Location',
     office: 'Office', timeline: 'Move-in', priority: 'Priority', moveIn: 'Move-in', interest: 'Interested in', detail: 'Selected option' };
 
@@ -351,6 +363,14 @@ SITE_JS = r"""/* Shared behaviour for every page: lead delivery + small progress
     return Promise.resolve({ mode: 'whatsapp' });
   }
 
+  // Legacy forms use novalidate for their own field feedback. Enforce required email
+  // before those submit handlers run, without changing their API field names.
+  document.addEventListener('submit', function(e) {
+    var f=e.target, email=f.querySelector('input[type="email"][required]');
+    if(email && !email.checkValidity()){
+      e.preventDefault();e.stopImmediatePropagation();email.reportValidity();
+    }
+  },true);
   window.EmlenLead = {
     deliver: deliver,
     submit: function (payload, opts) { return deliver(format(payload, opts && opts.intro), payload, null); },
@@ -990,7 +1010,7 @@ def patch_category(b):
     return b
 
 from one_person_approved import apply_approved_sections
-from shared_forms import apply_shared_forms
+from shared_forms import apply_shared_forms, standardise_contact_fields
 from shared_cards import apply_shared_cards
 from shared_footer import apply_shared_footer
 from managed_review import patch_managed_review
@@ -1272,6 +1292,7 @@ def main():
                 href += "?solution=managed-office"
             return re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
+        body = standardise_contact_fields(body)
         body = normalize_brand_red(body)
         body = extract_scripts(body, page["key"])
         if page["key"] == "home":
@@ -1304,23 +1325,25 @@ def main():
         write(url.strip("/")+"/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Dedicated enquiry destination; use the existing lead delivery contract (CRM or WhatsApp).
     enquiry_markup = """<div class="legal-intro"><h1>Talk with <span class="red">us.</span></h1><p>Tell us what your business needs and our team will help you find the right workspace.</p></div>
-    <section class="we-enquiry-page"><form id="weDedicatedEnquiry" class="we-enquiry-page-form"><h2>Tell us your requirements</h2>
-    <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
-    <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="32"></label>
-    <label>Preferred city<select name="location" required><option value="">Select a city</option><option>Bangalore</option><option>Birmingham</option></select></label>
-    <label>Workspace solution<select name="workspaceType" required><option value="">Select a solution</option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></label>
-    <label>Requirements<textarea name="requirements" rows="4" maxlength="2000"></textarea></label>
-    <p>By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
-    <button type="submit">Send enquiry</button><p id="weDedicatedEnquiryStatus" role="status" hidden></p></form>
+    <section class="we-enquiry-page"><form id="weDedicatedEnquiry" class="we-enquiry-page-form we-form-panel we-form we-form-main"><p class="we-form-kicker">Let's talk</p><h2>Enquire about an office</h2><p class="we-form-intro">Tell us what you need and our team will get in touch shortly.</p><div class="field-grid">
+    <div class="we-field"><label for="dedicatedFirst">First name</label><input id="dedicatedFirst" name="name" autocomplete="given-name" placeholder=" " required maxlength="120"></div>
+    <div class="we-field"><label for="dedicatedLast">Last name (optional)</label><input id="dedicatedLast" name="lastName" autocomplete="family-name" placeholder=" " maxlength="120"></div>
+    <div class="we-field"><label for="dedicatedWhatsApp">WhatsApp number</label><input id="dedicatedWhatsApp" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="32"></div>
+    <div class="we-field"><label for="dedicatedEmail">Email</label><input id="dedicatedEmail" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="160"></div>
+    <div class="we-field"><label for="dedicatedTeam">Team size</label><select id="dedicatedTeam" name="teamSize" required><option value=""></option><option>1 person</option><option>2–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51+ people</option></select></div>
+    <div class="we-field"><label for="dedicatedCity">Preferred city</label><select id="dedicatedCity" name="location" required><option value=""></option><option>Bangalore</option><option>Birmingham</option></select></div>
+    <div class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></div>
+    <div class="we-field field full"><label for="dedicatedRequirements">Requirements (optional)</label><textarea id="dedicatedRequirements" name="requirements" placeholder=" " rows="4" maxlength="2000"></textarea></div>
+    </div><p class="we-dedicated-privacy">By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
+    <button type="submit" class="callback-btn">Request a callback <svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p id="weDedicatedEnquiryStatus" class="form-status" role="status" hidden></p></form>
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
-    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
+    <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     dedicated_cards = '<div class="we-enquiry-values">'+''.join(
         '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
         for title, copy in founder_values())+'</div>'
     dedicated_metrics = '<div class="we-dedicated-metrics"><div><strong>500+</strong><span>Seats</span></div><div><strong>2+</strong><span>Years of Experience</span></div><div><strong>109+</strong><span>Companies Assisted</span></div></div>'
     enquiry_markup = rep(enquiry_markup, '<section class="we-enquiry-page">', '<section id="enquiry-form" class="we-enquiry-page we-founder-enquiry-page" aria-label="Workspace enquiry">', label="dedicated enquiry layout")
-    enquiry_markup = rep(enquiry_markup, '<aside><h2>Let\'s find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside>', '<div class="we-dedicated-trust"><h2>A workspace partner for your business growth.</h2>'+founder_note()+'<p class="we-dedicated-call">Prefer to speak to us? <a href="tel:+919814953954">+91 98149 53954</a></p></div>', label="founder beside form")
+    enquiry_markup = rep(enquiry_markup, '<aside><h2>Let\'s find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside>', '<div class="we-dedicated-trust"><h2>A workspace partner for your business growth.</h2>'+founder_note()+'<p class="we-dedicated-call"><a class="we-dedicated-whatsapp" href="https://wa.me/919814953954" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13.3 7.9L3 21l1.5-4.7A9 9 0 1 1 21 11.6Z"/><path d="M8 7c-2 3 3 8 6 8l2-2-3-1-1 1-2-2 1-1-1-3Z"/></svg> Chat with us on WhatsApp</a></p></div>', label="founder beside form")
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "solutions-catalogue.css").read_text(encoding="utf-8")
     catalogue_path = asset("css", "solutions", normalize_brand_red(catalogue_css))
@@ -1380,7 +1403,9 @@ def main():
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
         if location_id == "location-jayanagar":
-            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="managed coworking meeting"', 1)
+            # Existing Jayanagar property catalogue explicitly lists these services.
+            confirmed = {"one-person-office","one-person-offices","small-team-office","small-team-offices","large-team-office","large-team-offices","full-floor-office","full-floor-offices","dedicated-desk","coworking-access-plans","access-plans","day-pass","day-coworking","meeting-rooms","training-rooms","virtual-office","day-office","day-offices","event-space","event-spaces","enterprise-gcc","private-offices","managed-offices"}
+            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(sorted(confirmed))+'"', 1)
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
@@ -1418,13 +1443,13 @@ def main():
     enquiry_css = legal_css + "\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "locations-directory.css").read_text(encoding="utf-8").replace("#workspace-locations-directory", "#we-enquiry-main")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
     enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    enquiry_css += "\n" + (SRC / "enquiry-page.css").read_text(encoding="utf-8")
+    enquiry_css += "\n" + (SRC / "site-forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "enquiry-page.css").read_text(encoding="utf-8")
     enquiry_path = asset("css", "enquiry", normalize_brand_red(enquiry_css))
     enquiry_head = make_head(dict(key="enquiry",url="/enquiry/"), {"description":"Enquire about Workspace by Emlen offices, coworking and meeting rooms in Bangalore and Birmingham."}, enquiry_path, font_url, "Talk with us | Workspace by Emlen")
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city"><option value="">All cities</option><option value="india">Bangalore</option><option value="uk">Birmingham</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category"><option value="">All solutions</option><option value="managed">Managed and private offices</option><option value="coworking">Coworking</option><option value="meeting">Meeting rooms</option></select></label><p class="we-location-count" id="directoryCount" role="status">5 workspaces</p></div>'
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></label></div><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
