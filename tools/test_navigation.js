@@ -283,10 +283,13 @@ async function checkSharedFooter(page){
   assert.equal(s.space,s.width<=640?'47px':s.width<=760?'63px':'78px','consistent responsive footer clearance');
   assert.equal(s.bg,'rgb(255, 255, 255)');
   assert.equal(s.align,'left');
-  assert.equal(s.columns,s.width<=900?2:4);
+  assert.equal(s.columns,s.width<=900?2:5);
   assert.equal(s.bottom,'0px','no footer divider');
   assert.ok(!s.overflow,'footer fits viewport');
-  assert.deepEqual(await footer.locator('h4').allTextContents(),['Explore','Locations','Contact']);
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Explore','Locations','Contact','Legal']);
+  const legalColumn=footer.locator('.we-footer-legal-column');
+  assert.deepEqual(await legalColumn.locator('a').allTextContents(),['Privacy Policy','Terms and Conditions','Payment & Refund','House Rules','All policies']);
+  if(s.width>900)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.previousElementSibling.getBoundingClientRect().right-1),'legal column right of Contact');
   const directory=footer.locator('.we-footer-directory');
   assert.ok(await directory.evaluate(e=>e===e.parentElement.lastElementChild),'location explorer is last footer block');
   assert.equal(await directory.count(),1);
@@ -553,23 +556,21 @@ async function checkHomePhotoSolutions(page,mobile){
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
 }
 async function checkHomeFit(page,mobile){
-  const fit=page.locator('#find-fit');
-  assert.equal(await fit.locator('.pts,.lm-l .eb').count(),0);
-  assert.equal(await fit.locator('.qb button').count(),11);
-  const layout=await fit.evaluate(e=>{const h=e.querySelector('.lm-l').getBoundingClientRect(),p=e.querySelector('.mm').getBoundingClientRect(),q=e.querySelector('.mq').getBoundingClientRect(),r=e.querySelector('.rz').getBoundingClientRect();return {above:h.bottom<=p.top,side:q.right<=r.left+1,stack:q.bottom<=r.top+1,questionClean:[...e.querySelectorAll('.qb')].every(x=>getComputedStyle(x).boxShadow==='none'),radius:[...e.querySelectorAll('.qb button')].every(x=>getComputedStyle(x).borderRadius==='10px'),overflow:e.scrollWidth>e.clientWidth+2}});
-  assert.ok(layout.above&&(mobile?layout.stack:layout.side)&&layout.questionClean&&layout.radius&&!layout.overflow,'structured fit panel '+JSON.stringify(layout));
-  const result=fit.locator('#rm');
-  const before=await result.innerText();
-  const size=fit.locator('[data-q="size"] button').first();
-  await size.click();assert.equal(await size.getAttribute('aria-pressed'),'true');assert.notEqual(await result.innerText(),before);
-  const need=fit.locator('[data-q="need"] button').first(),when=fit.locator('[data-q="when"] button').first();
-  await need.click();await when.click();
-  assert.equal(await need.getAttribute('aria-pressed'),'true');assert.equal(await when.getAttribute('aria-pressed'),'true');
-  assert.equal(await fit.locator('#open').count(),1,'match enquiry CTA retained');
-  await size.click();await need.click();await when.click();
-  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  const brochure=page.locator('#find-fit.we-brochure-section');
+  assert.equal(await brochure.count(),1,'homepage brochure replaces calculator');
+  assert.equal(await page.locator('#find-fit .qb,#mform').count(),0,'calculator and its modal removed');
+  const link=brochure.locator('a[download]');
+  assert.equal(await link.innerText(),'Download brochure');
+  const href=await link.getAttribute('href');
+  assert.equal(href,'/assets/files/workspace-by-emlen-brochure.pdf');
+  const pdf=await page.request.get(new URL(href,page.url()).href);
+  assert.ok(pdf.ok(),'brochure download serves successfully');
+  assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-','real PDF document');
+  assert.ok(await brochure.locator('img').evaluate(async e=>{await e.decode();return e.naturalWidth===620}),'actual brochure preview');
+  const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-art').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1}});
+  assert.ok(geometry.fit&&(mobile?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
 }
-
+ 
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
