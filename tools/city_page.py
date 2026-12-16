@@ -62,7 +62,7 @@ def city_photo_hero(city, location_cards):
         label = key.removeprefix("location-").replace("-", " ").title().replace("Jp ", "JP ")
         photos.append('<figure class="we-city-hero-side-photo"><img src="'+esc(image)+'" alt="'+esc(label)+' workspace interior" decoding="async"></figure>')
     artwork = '<div class="we-city-hero-side-photos">'+''.join(photos)+'</div>'
-    return landing_hero(city, artwork=artwork).replace('class="we-landing-hero"', 'class="we-landing-hero we-city-photo-hero"', 1)
+    return landing_hero(city, artwork=artwork).replace('class="we-landing-hero"', 'class="we-landing-hero we-city-photo-hero"', 1).replace('<p class="we-landing-eyebrow">Workspace by Emlen</p>', '', 1)
 
 def landing_highlights(city):
     # Run the same quadrant component transformation and animation as Managed Offices.
