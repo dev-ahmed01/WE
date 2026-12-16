@@ -70,9 +70,13 @@
     function groups(menu,mobile){
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){
         var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all solutions':'Explore solutions';
-        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){return '<details class="em-mega-mobile em-mega-mobile-category"><summary>'+g.title.replace(/&/g,'&amp;')+chevron+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
+        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){var isCountry=menu.id==='locations'&&g.href;
+          var title=g.title.replace(/&/g,'&amp;');
+          return '<details class="em-mega-mobile em-mega-mobile-category'+(isCountry?' em-mega-mobile-country':'')+'"><summary>'+(isCountry?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
-          return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong>'+'</span>'+rightChevron+'</button>';
+          var isCountry=menu.id==='locations'&&g.href;
+          var tag=isCountry?'a':'button', attrs=isCountry?' href="'+g.href+'"':' type="button"';
+          return '<'+tag+attrs+' class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</'+tag+'>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
       return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">Explore all locations</a>':'')+menu.groups.map(function(group){
