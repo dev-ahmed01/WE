@@ -1536,6 +1536,8 @@ def main():
     }
     directory = '<div class="legal-intro"><h1>Terms &amp; <span class="red">Policies</span></h1><p>Find the information you need about using our workspaces, services and facilities.</p></div><nav class="legal-directory" aria-label="Legal policies">'
     for slug,label,source in legal_policies:
+        if slug == "equal-opportunity-statement":
+            continue  # Keep the policy route, but omit its directory card.
         icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+policy_icons[slug]+'</svg>'
         directory += '<a class="we-legal-tile" href="/legal/'+slug+'/"><span class="we-legal-tile-icon">'+icon+'</span><div class="we-legal-tile-copy"><strong>'+html.escape(label)+'</strong><span>'+html.escape(policy_descriptions[slug])+'</span></div><span class="we-legal-arrow">'+chevron+'</span></a>'
     directory += '</nav>'
