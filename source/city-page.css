@@ -163,10 +163,38 @@ html#we-site body #we-city-main #stories .tq-p span{font-size:12px!important}
 #we-city-main .we-landing-hero::before{inset:-150px 0 0;width:auto;max-width:none;transform:none}
 
 
-/* Bangalore: original centred masthead, with property photography in place
-   of the two line illustrations. Country mastheads retain their artwork. */
-#we-city-main .we-city-photo-hero .we-city-hero-side-photos{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:20px 0 28px;min-width:0}
-#we-city-main .we-city-photo-hero .we-city-hero-side-photo{width:min(32%,380px);height:clamp(140px,15vw,195px);overflow:hidden;border-radius:22px;margin:0;flex:none;background:#f1eeeb}
-#we-city-main .we-city-photo-hero .we-city-hero-side-photo img{display:block;width:100%;height:100%;object-fit:cover}
-@media(min-width:1100px){#we-city-main .we-city-photo-hero .we-city-hero-side-photos{margin-top:-26px}#we-city-main .we-city-photo-hero .we-city-hero-side-photo{width:min(29%,380px)}}
-@media(max-width:760px){#we-city-main .we-city-photo-hero .we-city-hero-side-photos{margin:20px 0;gap:10px}#we-city-main .we-city-photo-hero .we-city-hero-side-photo{width:calc((100% - 10px)/2);height:clamp(112px,29vw,180px);border-radius:16px}}
+/* Bangalore-only masthead: bring the copy and both real property photos
+   into one aligned composition, followed by the existing highlight cards. */
+html#we-site body #we-city-main #city-hero.we-city-photo-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;column-gap:14px;row-gap:24px;
+  padding:clamp(20px,3vw,42px) 0 0;min-width:0
+}
+#we-city-main .we-city-photo-hero::before{inset:-150px 0 0;background:radial-gradient(ellipse at 8% 20%,#fff9ef 0%,transparent 58%),radial-gradient(ellipse at 96% 8%,#fdf0f0 0%,transparent 65%),linear-gradient(#fff,#fff)}
+#we-city-main .we-city-photo-hero .we-landing-hero-copy{grid-column:1/-1;grid-row:1;align-self:center;max-width:680px;width:100%;box-sizing:border-box;padding:0 12px;text-align:center;margin:0 auto}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-eyebrow{margin:0 0 13px;font-size:12px;line-height:1.4;letter-spacing:.08em;font-weight:600}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-hero-copy h1{font-size:clamp(34px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;margin:0 auto;text-wrap:balance}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-intro{max-width:54ch;margin:16px auto 0;font-size:14px;line-height:1.65;color:#595959;text-wrap:pretty}
+#we-city-main .we-city-photo-hero .we-city-actions{justify-content:center;gap:10px;margin-top:21px}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photos{display:contents}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo{grid-row:2;min-width:0;width:100%;height:clamp(132px,23vw,245px);overflow:hidden;border-radius:24px;margin:0;background:#f1eeeb;box-shadow:0 7px 24px rgba(22,22,22,.075)}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo:first-child{grid-column:1}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo:last-child{grid-column:2}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-column:1/-1;grid-row:3;min-width:0;margin:4px 0 0}
+@media(min-width:1100px){
+  html#we-site body #we-city-main #city-hero.we-city-photo-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.95fr) minmax(0,1fr);column-gap:clamp(16px,2vw,30px);row-gap:28px;padding-top:clamp(25px,3vw,42px)}
+  #we-city-main .we-city-photo-hero .we-landing-hero-copy{grid-column:2;grid-row:1;padding:8px 0}
+  html#we-site body #we-city-main .we-city-photo-hero .we-landing-hero-copy h1{max-width:13ch}
+  #we-city-main .we-city-photo-hero .we-city-hero-side-photo{grid-row:1;height:clamp(230px,23vw,320px);border-radius:26px}
+  #we-city-main .we-city-photo-hero .we-city-hero-side-photo:last-child{grid-column:3}
+  html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-row:2}
+}
+@media(max-width:760px){
+  html#we-site body #we-city-main #city-hero.we-city-photo-hero{padding-top:16px;column-gap:10px;row-gap:18px}
+  #we-city-main .we-city-photo-hero .we-landing-hero-copy{padding:0}
+  html#we-site body #we-city-main .we-city-photo-hero .we-landing-eyebrow{margin-bottom:10px}
+  html#we-site body #we-city-main .we-city-photo-hero .we-landing-intro{margin-top:12px}
+  #we-city-main .we-city-photo-hero .we-city-actions{margin-top:18px}
+  #we-city-main .we-city-photo-hero .we-city-hero-side-photo{height:clamp(112px,30vw,180px);border-radius:16px}
+}
