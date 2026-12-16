@@ -638,11 +638,11 @@ async function checkHomeFit(page,mobile){
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
-  assert.deepEqual(await section.locator('.we-country-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['/locations/india/','/locations/united-kingdom/']);
+  assert.equal(await section.locator('.we-country-links').count(),0,'no country shortcut tags on homepage');
   assert.equal(await rail.locator('.lk').count(),5,'four existing cards and Birmingham');
   assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
   assert.equal(await page.locator('#stories .tm-hd .bar').count(),0,'remove yellow testimonial marker');
-  assert.equal(await section.locator('.lc-hd p').innerText(),'Explore workspace locations for your business across Bangalore and Birmingham.');
+  assert.equal(await section.locator('.lc-hd p').innerText(),'Explore our flexible workspace locations and find the right space for your business.');
   assert.deepEqual(await rail.locator('.lk-a').allTextContents(),['Jayanagar 3rd Block, Bangalore','JP Nagar, Bangalore','Bannerghatta Road, Bangalore','Arekere, Bangalore','Birmingham, United Kingdom']);
   assert.equal(await rail.locator('#location-birmingham .lc-photo-placeholder').count(),1,'no invented property photography');
 
