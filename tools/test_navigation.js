@@ -341,6 +341,7 @@ async function checkFinalConsistency(page,route,mobile){
   const copy=await trust.textContent();
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
+  assert.ok(await trust.locator('.we-value-plus').evaluateAll(icons=>icons.every(icon=>{const card=icon.parentElement,h=card.querySelector('h3'),p=card.querySelector('p');return h.getBoundingClientRect().left>=icon.getBoundingClientRect().right-1&&Math.abs(h.getBoundingClientRect().left-p.getBoundingClientRect().left)<=1;})),route+': value title and copy aligned in a full-width row');
   assert.ok(await trust.locator('.we-value-plus').evaluateAll(icons=>icons.every(icon=>{const h=icon.parentElement.querySelector('h3'),a=icon.getBoundingClientRect(),b=h.getBoundingClientRect();return a.right<=b.left+1&&a.top>=b.top-4&&a.top<=b.bottom;})),route+': branded plus aligned beside heading');
   assert.equal(await page.locator('.we-footer-socials a').count(),6,route+': footer social and AI icons');
   assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),ai=e.classList.contains('we-footer-ai');return s.borderTopWidth==='1px'&&s.borderRadius===(ai?'12px':'50%')&&r.width===42&&r.height===42&&s.backgroundColor===(ai?'rgb(244, 245, 246)':'rgb(255, 255, 255)')&&!!e.querySelector('svg path');})),route+': branded AI tiles and circular social buttons');
@@ -1116,7 +1117,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await form.locator('input[type=tel]').evaluate(e=>e.labels[0].textContent),'WhatsApp number');
       assert.equal(await trust.locator('a[href^="tel:"]').count(),0);
       assert.equal(await trust.locator('a[href="https://wa.me/919814953954"]').count(),1);
-      assert.equal(await trust.locator('.we-quick-chat h3').innerText(),'Prefer a quick chat?');
+      assert.equal(await trust.locator('.we-quick-chat').innerText(),'Prefer a quick chat?');
+      assert.equal(await trust.locator('.we-quick-chat svg').count(),1);
+      assert.equal(await trust.locator('.we-founder-note').evaluate(e=>getComputedStyle(e,'::before').content),'none','no yellow founder accent');
       assert.equal(await trust.evaluate(e=>getComputedStyle(e).position),width>900?'sticky':'static');
       assert.ok(await form.locator('input[required],select[required]').evaluateAll(els=>els.every(e=>getComputedStyle(e.labels[0],'::after').content.includes('*'))),'dedicated required labels');
       assert.equal(await form.locator('#dedicatedLast').evaluate(e=>getComputedStyle(e.labels[0],'::after').content),'none');
