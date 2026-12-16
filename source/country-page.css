@@ -18,3 +18,14 @@ html#we-site body #we-city-main.we-country-main #benefits .bn-inner.frame{width:
 #we-city-main.we-country-main .we-city-hero-photo .lc-photo-placeholder{z-index:0}
 #we-city-main.we-country-main .lc-photo-placeholder strong{font:600 32px/1.2 var(--we-type-heading)}
 #we-city-main.we-country-main .lc-photo-placeholder span,#we-city-main.we-country-main .lc-photo-placeholder small{font:400 13px/1.5 var(--we-type-body);color:#595959}
+
+/* Country clientele: two rows of original logos in a continuous right-to-left loop. */
+html#we-site body #we-city-main .we-moving-clientele{min-width:0;overflow:hidden}
+html#we-site body #we-city-main .we-moving-clientele .we-logo-viewport{overflow:hidden;margin-top:16px;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+html#we-site body #we-city-main .we-moving-clientele .we-logo-track{display:flex;width:max-content;gap:0;animation:weCountryLogos 36s linear infinite;will-change:transform}
+html#we-site body #we-city-main .we-moving-clientele .cl-logo-grid{display:grid;grid-template-columns:repeat(6,clamp(110px,14vw,180px));gap:10px 20px;flex:none;width:auto;max-width:none;margin:0!important;padding:0 10px}
+html#we-site body #we-city-main .we-moving-clientele .cl-logo-cell{width:100%;max-width:150px}
+html#we-site body #we-city-main .we-moving-clientele:is(:hover,.we-motion-paused) .we-logo-track{animation-play-state:paused}
+@keyframes weCountryLogos{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){html#we-site body #we-city-main .we-moving-clientele .we-logo-track{animation:none!important;width:100%;display:block}html#we-site body #we-city-main .we-moving-clientele .cl-logo-grid{width:100%;grid-template-columns:repeat(6,minmax(0,1fr));padding:0}html#we-site body #we-city-main .we-moving-clientele .cl-logo-grid[aria-hidden=true]{display:none}}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){html#we-site body #we-city-main .we-moving-clientele .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
