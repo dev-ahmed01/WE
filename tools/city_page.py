@@ -64,7 +64,7 @@ def landing_clientele(home_markup):
 def landing_services(city, products, links=None):
     name = city["name"]
     links = links or {}
-    parts = ['<section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="office-grid">')
+    parts = ['<section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="office-grid">']
     for label, key in city["services"]:
         product = products[key]
         parts.append('<a class="office-tile" href="'+esc(links.get(key,product["href"]))+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(label)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
