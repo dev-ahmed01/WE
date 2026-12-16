@@ -696,9 +696,8 @@ def patch_home(b):
     end = b.index('</section>', start) + len('</section>')
     locations = b[start:end]
     locations = rep(locations, '<span class="eb">Our locations</span>', '', label="location eyebrow")
-    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Explore workspace locations for your business across Bangalore and Birmingham.', label="international location copy")
+    locations = rep(locations, 'Four workspaces across South Bengaluru. Pick the one closest to your team.', 'Explore our flexible workspace locations and find the right space for your business.', label="international location copy")
     locations = rep(locations, '</p></div><div class="lc-tr"', '</p><label class="lc-picker"><span>Location</span><select id="lcLocation" aria-label="Choose a workspace location"><option value="">All locations</option><option value="location-jayanagar">Jayanagar, Bangalore</option><option value="location-jp-nagar">JP Nagar, Bangalore</option><option value="location-bannerghatta-road">Bannerghatta Road, Bangalore</option><option value="location-arekere">Arekere, Bangalore</option><option value="location-birmingham">Birmingham, United Kingdom</option></select></label></div><div class="lc-rail"><div class="lc-tr"', label="location discovery layout")
-    locations = rep(locations, '</select></label></div><div class="lc-rail">', '</select></label><nav class="we-country-links" aria-label="Explore country pages"><a href="/locations/india/">India <span aria-hidden="true">↗</span></a><a href="/locations/united-kingdom/">United Kingdom <span aria-hidden="true">↗</span></a></nav></div><div class="lc-rail">', label="homepage country links")
     locations = locations.replace(', Bengaluru</p>', ', Bangalore</p>')
     locations = rep(locations, '<span class="lk-e">Explore this workspace</span>', '', count=4, label="remove location card eyebrow")
     def location_cta(match):
@@ -1468,7 +1467,7 @@ def main():
         raise SystemExit("Homepage clientele missing")
     enquiry_markup += '<section id="enquiry-clientele" class="we-enquiry-block" aria-label="Clientele">'+clientele_match.group(0)+'</section>'
     enquiry_markup += '<section id="enquiry-about" class="we-enquiry-block" aria-labelledby="enquiry-about-title"><h2 id="enquiry-about-title">About Workspace <span class="red">by Emlen.</span></h2><p>Workspace solutions built around your business needs. Explore furnished private offices, coworking, meeting rooms, virtual offices and flexible workspace options.</p>'+dedicated_cards+dedicated_metrics+'</section>'
-    enquiry_markup += '<section id="locations" class="lc we-enquiry-block" aria-labelledby="enquiry-location-title"><div class="we-enquiry-section-heading"><div><h2 id="enquiry-location-title">Find a workspace near you.</h2><p>Explore workspace locations for your business across Bangalore and Birmingham.</p></div><a class="legal-back" href="/locations/">Explore all locations '+chevron+'</a></div><div class="we-location-grid">'+''.join(location_cards.values())+'</div></section>'
+    enquiry_markup += '<section id="locations" class="lc we-enquiry-block" aria-labelledby="enquiry-location-title"><div class="we-enquiry-section-heading"><div><h2 id="enquiry-location-title">Find a workspace near you.</h2><p>Explore our flexible workspace locations and find the right space for your business.</p></div><a class="legal-back" href="/locations/">Explore all locations '+chevron+'</a></div><div class="we-location-grid">'+''.join(location_cards.values())+'</div></section>'
     import ast
     raw_property = (SRC / "WE_property_v6.html").read_text(encoding="utf-8")
     faq_source = re.search(r'const faqs=([\s\S]*?);\s*const faqList=', raw_property)
