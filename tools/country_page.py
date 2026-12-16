@@ -77,15 +77,25 @@ def landing_benefits(category_markup, name):
 def compose_country(country, products, location_cards, home_markup, enquiry_markup, values, metrics, founder, category_markup):
     country=country_config(country)
     name,city=country["name"],country["city"]
-    image=require(r'<img\b[^>]*\bsrc="([^"]+)"',location_cards[country["property"]],"country photo").group(1)
+    property_card=location_cards[country["property"]]
+    photo=re.search(r'<img\b[^>]*\bsrc="([^"]+)"',property_card)
+    image=photo.group(1) if photo else ""
+    if image:
+        city_media='<img src="'+esc(image)+'" alt="'+esc(city)+' workspace" loading="lazy">'
+    else:
+        # Birmingham does not yet have an approved property photograph.
+        city_media=require(r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',property_card,"country photo placeholder").group(0)
+    hero=landing_hero(country,image,city)
+    if not image:
+        hero=re.sub(r'<img\b[^>]*\bsrc=""[^>]*>',lambda _:city_media,hero,count=1)
     # Link UK enquiries locally rather than sending them to India-specific product pages.
     links={}
     if country["slug"]=="united-kingdom":
         for label,key in country["services"]:
             links[key]="/enquiry/?"+urlencode({"city":city,"interest":label})
-    city_card='<section id="city-locations" class="we-city-section we-country-presence"><div class="we-city-section-head"><h2>Our city <span class="red">presence.</span></h2><p>'+esc(country["presence"])+'</p></div><div class="office-grid"><a class="office-tile" href="'+esc(country["city_href"])+'"><img src="'+esc(image)+'" alt="'+esc(city)+' workspace" loading="lazy"><span class="office-glass"><strong>'+esc(city)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a></div></section>'
+    city_card='<section id="city-locations" class="we-city-section we-country-presence"><div class="we-city-section-head"><h2>Our city <span class="red">presence.</span></h2><p>'+esc(country["presence"])+'</p></div><div class="office-grid"><a class="office-tile" href="'+esc(country["city_href"])+'">'+city_media+'<span class="office-glass"><strong>'+esc(city)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a></div></section>'
     return "".join([
-        landing_hero(country,image,city),
+        hero,
         landing_highlights(country),
         landing_services(country,products,links),
         city_card,
