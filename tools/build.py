@@ -1350,8 +1350,8 @@ def main():
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
         if page["key"] == "one-person":
             # Move the existing consultation, retaining its CTA and offer ticket.
-            consultation = re.search(r'<section\\b(?=[^>]*\\bid="consultation")[^>]*>[\\s\\S]*?</section>', body)
-            calculator = re.search(r'<section\\b(?=[^>]*\\bid="customise")[^>]*>[\\s\\S]*?</section>', body)
+            consultation = re.search(r'<section\b(?=[^>]*\bid="consultation")[^>]*>[\s\S]*?</section>', body)
+            calculator = re.search(r'<section\b(?=[^>]*\bid="customise")[^>]*>[\s\S]*?</section>', body)
             if not consultation or not calculator:
                 raise SystemExit("One-person consultation or calculator missing")
             banner = consultation.group(0)
