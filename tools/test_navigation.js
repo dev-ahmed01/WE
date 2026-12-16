@@ -1225,10 +1225,12 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
       assert.equal(await city.locator('#city-hero.we-landing-hero.we-city-photo-hero').count(),1);
       assert.equal(await city.locator('#city-hero .hero-art').count(),0);
+      assert.equal(await city.locator('#city-hero .we-landing-eyebrow').count(),0,'redundant brand eyebrow removed');
       assert.equal(await city.locator('.we-city-hero-side-photo img').count(),2);
       assert.ok(await city.locator('.we-city-hero-side-photo img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
       const heroGeometry=await city.locator('#city-hero').evaluate(e=>{const [l,r]=Array.from(e.querySelectorAll('.we-city-hero-side-photo')).map(n=>n.getBoundingClientRect()),copy=e.querySelector('.we-landing-hero-copy'),cta=e.querySelector('.we-city-actions').getBoundingClientRect();return {side:l.right<=r.left+1,level:Math.abs(l.top-r.top)<=1,center:getComputedStyle(copy).textAlign==='center',safe:l.top>=cta.bottom-1||(l.right<=cta.left+1&&r.left>=cta.right-1)};});
-      assert.ok(heroGeometry.side&&heroGeometry.level&&heroGeometry.center,'centred hero and paired property photos '+JSON.stringify(heroGeometry));
+      assert.ok(heroGeometry.side&&heroGeometry.level&&heroGeometry.center&&heroGeometry.safe,'centred hero and paired property photos '+JSON.stringify(heroGeometry));
+      if(width>=1440)assert.ok(await city.locator('.we-city-hero-side-photo').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width>=360&&r.height>=250&&r.width/r.height>=1.35;})),'larger landscape hero photographs');
       assert.equal(await city.locator('#city-services .office-special').count(),1);
       assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
