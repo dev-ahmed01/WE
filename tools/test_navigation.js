@@ -627,6 +627,7 @@ async function checkHomeFit(page,mobile){
 async function checkHomeDiscovery(page,mobile){
   const section=page.locator('#locations.lc');
   const rail=section.locator('#lcTr');
+  assert.deepEqual(await section.locator('.we-country-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['/locations/india/','/locations/united-kingdom/']);
   assert.equal(await rail.locator('.lk').count(),5,'four existing cards and Birmingham');
   assert.equal(await section.locator('.lk-e').count(),0,'no CTA eyebrow');
   assert.equal(await page.locator('#stories .tm-hd .bar').count(),0,'remove yellow testimonial marker');
@@ -1040,6 +1041,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
       assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['Bangalore, India','Birmingham, United Kingdom']);
+      assert.deepEqual(await locations.locator('.we-country-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['/locations/india/','/locations/united-kingdom/']);
+      await locations.locator('.we-country-links a[href="/locations/india/"]').click();
+      await locations.waitForURL('**/locations/india/');
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
       await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
