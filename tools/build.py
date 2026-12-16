@@ -40,17 +40,18 @@ CATALOGUE_GROUPS = [
 ]
 HOME_SOLUTION_GROUPS = [["managed-office","Managed Office Solutions",[["One person offices","One-Person Office"],["Small team offices","Small Team Office"],["Large team offices","Large Team Office"],["Access plans",None,"Coworking Access Plans"]]],["coworking","Coworking Solutions",[["Dedicated desk","Dedicated Desk"],["Meeting rooms","Meeting Rooms"],["Day coworking","Day Pass"],["Access plans","Coworking Access Plans"]]],["meeting-events","Meeting & Event Spaces",[["Meeting rooms","Meeting Rooms"],["Conference rooms",None,"Meeting Rooms"],["Interview rooms",None,"Meeting Rooms"],["Event spaces","Event Space"]]],["virtual-office","Virtual Office Solutions",[["Business address","Virtual Office"],["Company registration","Virtual Office"],["Call answering",None,"Virtual Office"],["VO pro plans",None,"Virtual Office"]]],["on-demand","On Demand Workspace Access",[["Day offices","Day Office"],["Day coworking","Day Pass"],["Hourly meetings",None,"Meeting Rooms"],["Part-time office",None,"Day Office"]]],["enterprise","Enterprises & GCC Solutions",[["Full floor offices","Full Floor Office"],["Entire building",None,"Enterprise & GCC"],["Specialist office",None,"Managed Offices"],["Emergency office",None,"Private Offices"]]]]
 
-def directory_services():
-    labels = {entry[0] for _, _, entries in HOME_SOLUTION_GROUPS for entry in entries}
-    labels.update(product["name"] for group in SOLUTION_GROUPS for product in group["products"])
-    # Preserve all distinct homepage choices; collapse equivalent case and punctuation.
-    return sorted({re.sub(r"[^a-z0-9]", "", name.lower()): name for name in sorted(labels)}.values(), key=str.casefold)
-
-def directory_service_key(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+DIRECTORY_CATEGORIES = [
+    ("coworking-solutions", "Coworking Solutions"),
+    ("day-pass", "Day Pass"),
+    ("enterprise-solutions", "Enterprise Solutions"),
+    ("managed-office", "Managed Office"),
+    ("meeting-room", "Meeting Room"),
+    ("private-office", "Private Office"),
+    ("virtual-office", "Virtual Office"),
+]
 
 def directory_solution_options():
-    return '<option value="">All solutions</option>'+''.join('<option value="'+directory_service_key(name)+'">'+html.escape(name)+'</option>' for name in directory_services())
+    return '<option value="">All solutions</option>'+''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in DIRECTORY_CATEGORIES)
 
 def navigation_solution_groups():
     """Keep the original six homepage categories; retain existing product pages in navigation."""
@@ -1378,7 +1379,7 @@ def main():
         parts.append('</div><h2 id="title-'+group_id+'"><a class="catalogue-group-link" href="'+html.escape(group_href,quote=True)+'"><span>'+html.escape(group_title)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2></section>')
     if sorted(used) != sorted(products):
         raise SystemExit("Catalogue groups must cover each existing product exactly once")
-    parts.append('</div>')
+    parts.append('</div><script>(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var o=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("catalogue-enter");o.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll(".catalogue-category").forEach(function(el){o.observe(el);});})();</script>')
     catalogue_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(parts), label="solutions catalogue content")
     catalogue_body = rep(catalogue_body, 'class="legal-main"', 'id="workspace-solutions-catalogue" class="legal-main we-catalogue"', label="catalogue layout")
     catalogue_body = apply_shared_footer(catalogue_body, "legal")
@@ -1402,7 +1403,7 @@ def main():
             raise SystemExit("Location action marker changed: " + location_id)
         if location_id == "location-jayanagar":
             # Existing Jayanagar property catalogue explicitly lists these services.
-            confirmed = {"one-person-office","one-person-offices","small-team-office","small-team-offices","large-team-office","large-team-offices","full-floor-office","full-floor-offices","dedicated-desk","coworking-access-plans","access-plans","day-pass","day-coworking","meeting-rooms","training-rooms","virtual-office","day-office","day-offices","event-space","event-spaces","enterprise-gcc","private-offices","managed-offices"}
+            confirmed = {key for key, _ in DIRECTORY_CATEGORIES}
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(sorted(confirmed))+'"', 1)
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
@@ -1447,7 +1448,7 @@ def main():
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>',
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters"><label class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></label><label class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></label><label class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></label></div><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters" role="group" aria-label="Filter workspace locations"><div class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></div><div class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></div><div class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></div></div><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
