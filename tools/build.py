@@ -51,7 +51,8 @@ DIRECTORY_CATEGORIES = [
 ]
 
 def directory_solution_options():
-    return '<option value="">All solutions</option>'+''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in DIRECTORY_CATEGORIES)
+    # The directory exposes only Coworking; retain the full property service inventory.
+    return '<option value="">All solutions</option><option value="coworking-solutions">Coworking</option>'
 
 def navigation_solution_groups():
     """Keep the original six homepage categories; retain existing product pages in navigation."""
@@ -1505,7 +1506,7 @@ def main():
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
-        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+city+', <span class="we-location-city-name">'+country+'</span>'+'</h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
     location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
