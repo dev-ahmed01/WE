@@ -1219,6 +1219,8 @@ def main():
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
         css = re.sub(r'#(?:ad1419|d81b1f|d51a1e|d91c20|dc1a20|d71920|bd151a|af1c22)\b', BRAND_RED, css, flags=re.I)
+        if page["key"] == "category":
+            category_benefits_css = css
         css_path = asset("css", page["key"], css)
         body = PATCHES[page["key"]](body)
         if page["key"] == "one-person":
@@ -1293,6 +1295,10 @@ def main():
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
         body = standardise_contact_fields(body)
         body = normalize_brand_red(body)
+        if page["key"] == "category":
+            category_benefit_scripts = [m.group(0) for m in SCRIPT_RE.finditer(body) if re.match(r"\s*/\*!\s*\n\s*\*\s*(GSAP|ScrollTrigger)\s+", m.group(2)) or "const sec=document.getElementById('benefits')" in m.group(2)]
+            if len(category_benefit_scripts) != 3:
+                raise SystemExit("Expected the three existing managed-office benefit scripts")
         body = extract_scripts(body, page["key"])
         if page["key"] == "home":
             logo = re.search(r'<img src="(/assets/img/workspace-by-emlen-[^"]+)"', body).group(1)
@@ -1484,6 +1490,27 @@ def main():
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
+    # Country -> city -> property hierarchy. Both countries use the same landing
+    # section functions and the original compiled managed-office benefits.
+    from country_page import COUNTRIES, compose_country, benefit_styles
+    category_markup = (OUT / "managed-office/south-bangalore/index.html").read_text(encoding="utf-8")
+    country_css = city_css + "\n" + benefit_styles(category_benefits_css) + "\n" + (SRC / "country-page.css").read_text(encoding="utf-8")
+    country_css_path = asset("css", "country-landing", normalize_brand_red(country_css))
+    for country in COUNTRIES:
+        key = "country-" + country["slug"]
+        url = "/locations/" + country["slug"] + "/"
+        markup = compose_country(country, products, location_cards, home_markup, enquiry_markup,
+                                 dedicated_cards, dedicated_metrics, founder_note(), category_markup)
+        body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup + "\n".join(category_benefit_scripts), label=key+" content")
+        body = rep(body, 'class="legal-main"', 'id="we-city-main" class="legal-main we-country-main"', label=key+" layout")
+        body = standardise_contact_fields(apply_shared_footer(body,"legal"))
+        body = extract_scripts(body,key)
+        country_name = country["name"].removeprefix("the ")
+        title = "Office Space & Coworking in " + country_name + " | Workspace by Emlen"
+        head = make_head(dict(key=key,url=url), {"description":country["description"]}, country_css_path, font_url, title)
+        if country["slug"] == "united-kingdom":
+            head = head.replace('content="en_IN"', 'content="en_GB"')
+        write(url.strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     policy_descriptions = {
         "privacy-policy": "Understand how we collect, use and protect your personal information.",
         "terms-of-use": "Read the terms that govern the use of our websites and services.",
