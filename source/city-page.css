@@ -222,3 +222,14 @@ html#we-site body #we-city-main .we-city-photo-hero .we-landing-intro{max-width:
  html#we-site body #we-city-main #city-hero.we-city-photo-hero{padding-top:8px;row-gap:20px}
  #we-city-main .we-city-photo-hero .we-city-hero-side-photo{aspect-ratio:1.45;border-radius:16px}
 }
+
+/* Bangalore: headline and actions above a generous panoramic photo pair. Highlights form their own row. */
+html#we-site body #we-city-main #city-hero.we-city-photo-hero{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:28px;padding-top:0}
+#we-city-main .we-city-photo-hero .we-landing-hero-copy{grid-column:1/-1;grid-row:1;max-width:860px;padding:0}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-hero-copy h1{max-width:none;font-size:clamp(34px,4vw,48px)!important}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-intro{max-width:78ch;margin-top:14px}
+#we-city-main .we-city-photo-hero .we-city-actions{flex-direction:row;justify-content:center;margin-top:18px}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo{grid-row:2;aspect-ratio:1.85;max-height:none;border-radius:24px}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo:last-child{grid-column:2}
+html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-row:3;margin-top:18px}
+@media(max-width:760px){html#we-site body #we-city-main #city-hero.we-city-photo-hero{column-gap:10px;row-gap:18px}#we-city-main .we-city-photo-hero .we-city-hero-side-photo{aspect-ratio:1.45;border-radius:16px}html#we-site body #we-city-main .we-city-photo-hero #city-highlights{margin-top:8px}}
