@@ -1,0 +1,37 @@
+/* Homepage only: text and download action on the left, aligned checklist on the right. */
+html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
+html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
+html#we-site body #find-fit.we-brochure-section .we-brochure-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{margin:0 0 6px;max-width:23ch}
+html#we-site body #find-fit.we-brochure-section .we-brochure-download{border:0;cursor:pointer;justify-content:space-between;width:min(100%,290px);min-height:50px;background:#ED2024;color:#fff!important}
+html#we-site body #find-fit.we-brochure-section .we-brochure-meta{font:400 12px/1.4 var(--we-type-body);color:#595959;text-align:center;width:min(100%,290px)}
+html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:8px 0 8px clamp(24px,3vw,40px);border-left:1px solid #e8e3df;border-top:0;justify-content:center}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{margin:0;gap:18px}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li{align-items:center;gap:13px}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li::before{margin:0 4px 3px 0}
+@media(max-width:900px){
+ html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+ html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{max-width:none}
+ html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:18px 0 0;border-left:0;border-top:1px solid #e8e3df}
+ html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{gap:12px}
+}
+@media(max-width:640px){
+ html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{padding:20px}
+ html#we-site body #find-fit.we-brochure-section .we-brochure-download,html#we-site body #find-fit.we-brochure-section .we-brochure-meta{width:100%}
+}
+/* Native modal: top layer, keyboard focus containment and animated backdrop. */
+html#we-site body #weBrochureDialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:0;border-radius:26px;overflow:auto;background:#fff;color:#161616;box-shadow:0 20px 80px rgba(22,22,22,.24);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
+html#we-site body #weBrochureDialog.is-visible{opacity:1;transform:none}
+html#we-site body #weBrochureDialog::backdrop{background:rgba(22,22,22,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
+html#we-site body #weBrochureDialog.is-visible::backdrop{background:rgba(22,22,22,.42);backdrop-filter:blur(5px)}
+html#we-site body #weBrochureDialog .we-form-panel{padding:28px!important;border:0!important;border-radius:26px!important;box-shadow:none!important;background:#fff!important}
+html#we-site body #weBrochureDialog .we-form-kicker{padding-right:38px}
+html#we-site body #weBrochureDialog .we-form-intro{margin-bottom:18px!important}
+html#we-site body #weBrochureDialog .we-brochure-privacy{font:400 12px/1.5 var(--we-type-body);margin:14px 0 8px}
+html#we-site body #weBrochureDialog .we-brochure-privacy a{color:#ED2024;text-decoration:underline}
+html#we-site body #weBrochureDialog .we-brochure-close{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #e8e3df;border-radius:50%;background:#f7f6f5;color:#161616;cursor:pointer;padding:0}
+#weBrochureDialog .we-brochure-close svg{width:20px;height:20px}
+#weBrochureDialog .we-brochure-close:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+#weBrochureDialog #weBrochurePdf:not([hidden]){display:block;margin:0 28px 24px;color:#ED2024;text-decoration:underline;font:500 14px/1.5 var(--we-type-body)}
+@media(max-width:640px){html#we-site body #weBrochureDialog .we-form-panel{padding:22px 18px!important}html#we-site body #weBrochureDialog{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){html#we-site body #weBrochureDialog,html#we-site body #weBrochureDialog::backdrop{transition:none!important}}
