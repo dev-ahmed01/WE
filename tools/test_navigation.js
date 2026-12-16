@@ -176,7 +176,7 @@ async function checkCardFamilies(page,route,mobile){
   for(const c of data){
     const label=route+' '+c.family+' '+c.cls;
     assert.equal(c.role,c.family,label+' shared family');
-    const radii={'highlight-illustration':mobile?'30px':'40px','highlight-point':mobile?'16px':'18px',
+    const radii={'highlight-illustration':mobile?'22px':'24px','highlight-point':mobile?'16px':'18px',
       'accordion':mobile?'16px':'18px','option-a':mobile?'18px':'20px'};
     assert.equal(c.radius,radii[c.family]||(mobile?'22px':'24px'),label+' shared radius');
     if(['highlight-illustration','benefit-a','highlight-point','process','accordion','testimonial'].includes(c.family)){
@@ -187,6 +187,7 @@ async function checkCardFamilies(page,route,mobile){
       assert.equal(c.art,1,label+' quadrant symbol only');assert.ok(c.titlePanel,label+' heading in dotted panel');
     }
   }
+  assert.ok(await page.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),route+': matching inner and outer highlight radii');
   if(route==='/')return; // The homepage now has icon-based solution groups; other pages retain quadrant cards.
   const cards=page.locator('[data-card-variant="quadrant"] .we-hl__card');
   const panels=await cards.evaluateAll(els=>els.map(el=>{
@@ -376,6 +377,7 @@ async function checkFinalConsistency(page,route,mobile){
     assert.equal(await page.locator('#enquire .eq-l > .bar').count(),0,'no yellow enquiry heading marker');
     assert.equal(await page.locator('.ap-bt').count(),0,'unfinished app download controls removed');
     assert.equal(await page.locator('#dpCta').count(),1,'Day Pass CTA retained');
+    assert.equal(await page.locator('#dpCta').getAttribute('href'),'https://hub.workspacebyemlen.com/book','Day Pass uses Hub booking');
   }
   assert.equal(state.footerLinks.length,15,route+': complete workspace solution directory');
   assert.ok(state.footerLinks.includes('/managed-office/one-person-office/')&&state.footerLinks.includes('/managed-office/south-bangalore/'));
@@ -1165,6 +1167,10 @@ async function checkHomeDiscovery(page,mobile){
       const selectors={'/':'#dpCta','/workspaces/':'#faqs a[href^="/enquiry/"]','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#faqs a[href^="/enquiry/"]'};
       const cta=check.locator(selectors[route]).first();
       await cta.waitFor({state:'visible'});
+      if(route==='/'){
+        assert.equal(await cta.getAttribute('href'),'https://hub.workspacebyemlen.com/book','home Day Pass booking destination');
+        await check.close();continue;
+      }
       assert.ok((await cta.getAttribute('href')).startsWith('/enquiry/'),route+' central enquiry href');
       await Promise.all([check.waitForURL(u=>u.pathname==='/enquiry/',{waitUntil:'domcontentloaded'}),cta.click()]);
       console.log('ENQUIRY CTA OK: '+route);
@@ -1223,6 +1229,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-enquiry .tq').count(),0);
       assert.ok(await city.locator('#stories .tq:not([aria-hidden])').count()>=4);
       assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
+      assert.ok(await city.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'city matched highlight corners');
       assert.equal(await city.locator('#city-hero.we-landing-hero.we-city-photo-hero').count(),1);
       assert.equal(await city.locator('#city-hero .hero-art').count(),0);
       assert.equal(await city.locator('#city-hero .we-landing-eyebrow').count(),0,'redundant brand eyebrow removed');
@@ -1265,6 +1272,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-enquiry .tq').count(),0);
         assert.ok(await country.locator('#stories .tq:not([aria-hidden])').count()>=4);
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
+      assert.ok(await country.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'country matched highlight corners');
         assert.equal(await country.locator('#city-hero .hero-art svg').count(),2);
         assert.equal(await country.locator('#city-services .office-special').count(),1);
         assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
