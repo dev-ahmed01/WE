@@ -547,3 +547,5 @@ html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):is(:lin
 .em-mega__country-link:hover{background:#fff0ef}
 .em-mega__country-link:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
 .em-mega__country-link svg{width:16px;height:16px;flex:none}
+
+.em-mega__country-link.em-nav__mobile-link{font-size:14px;font-weight:500}
