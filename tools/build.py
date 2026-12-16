@@ -1220,6 +1220,8 @@ def main():
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
         css = re.sub(r'#(?:ad1419|d81b1f|d51a1e|d91c20|dc1a20|d71920|bd151a|af1c22)\b', BRAND_RED, css, flags=re.I)
+        if page["key"] == "home":
+            home_landing_css = css
         if page["key"] == "category":
             category_benefits_css = css
         css_path = asset("css", page["key"], css)
@@ -1486,8 +1488,10 @@ def main():
     brochure_styles = (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
     # Apply the actual approved shared component CSS, not city-only lookalikes.
     city_clientele_css = "\n".join(line.replace(".hero .cl-logo", "#city-clientele .cl-logo") for line in (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    city_office_css = "\n".join(line.replace("#offices", "#city-services") for line in (SRC / "managed-review.css").read_text(encoding="utf-8").splitlines() if line.startswith("html#we-site body #offices") and ".office-" in line)
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
+    from country_page import component_styles
+    city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
+    city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
