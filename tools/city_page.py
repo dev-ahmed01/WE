@@ -90,11 +90,16 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     reviews = re.findall(r'<figure class="tq\b[^>]*>[\s\S]*?</figure>', home_markup)
     if not reviews:
         raise SystemExit("City page: existing customer testimonials missing")
-    review = next((r for r in reviews if "Jayanagar" in r), reviews[0])
-    # Preserve original quote and attribution, omit homepage-specific animation classes.
-    quote_text = require(r'<blockquote>([\s\S]*?)</blockquote>', review, "testimonial quote").group(1)
-    author = require(r'<figcaption[^>]*>[\s\S]*?<b>(.*?)</b>[\s\S]*?<span>(.*?)</span>', review, "testimonial author")
-    parts.append('<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+'<figure class="we-city-review"><blockquote>'+quote_text+'</blockquote><figcaption><strong>'+author.group(1)+'</strong><span>'+author.group(2)+'</span></figcaption></figure></div>'+form+'</section>'+script)
+    # Reuse two original customer quotes and attributions, without inventing reviews.
+    chosen = [next((r for r in reviews if "Jayanagar" in r), reviews[0])]
+    chosen += [r for r in reviews if r not in chosen][:1]
+    review_html = '<div class="we-city-reviews" aria-label="Customer testimonials">'
+    for review in chosen:
+        quote_text = require(r'<blockquote>([\s\S]*?)</blockquote>', review, "testimonial quote").group(1)
+        author = require(r'<figcaption[^>]*>[\s\S]*?<b>(.*?)</b>[\s\S]*?<span>(.*?)</span>', review, "testimonial author")
+        review_html += '<figure class="we-city-review"><blockquote>'+quote_text+'</blockquote><figcaption><strong>'+author.group(1)+'</strong><span>'+author.group(2)+'</span></figcaption></figure>'
+    review_html += '</div>'
+    parts.append('<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+review_html+'</div>'+form+'</section>'+script)
     parts.append('<section id="city-faq" class="we-city-section we-city-faq"><div class="we-city-section-head"><h2>Before you <span class="red">decide.</span></h2><p>Frequently asked questions about workspaces in '+esc(name)+'.</p></div><div class="legal-accordions">'+''.join('<details class="we-policy-section"><summary>'+esc(q)+'</summary><div class="we-policy-body"><p>'+esc(a)+'</p></div></details>' for q,a in city["faqs"])+'</div></section>')
     parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)
