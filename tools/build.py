@@ -1044,16 +1044,58 @@ PATCHES["one-person"] = patch_one_person
 # ----------------------------------------------------------------------------------------------- main
 
 
+DEDICATED_ENQUIRY_FORM = """<form id="weDedicatedEnquiry" class="we-enquiry-page-form we-form-panel we-form we-form-main"><p class="we-form-kicker">Let's talk</p><h2>Enquire about an office</h2><p class="we-form-intro">Tell us what you need and our team will get in touch shortly.</p><div class="field-grid">
+    <div class="we-field"><label for="dedicatedFirst">First name</label><input id="dedicatedFirst" name="name" autocomplete="given-name" placeholder=" " required maxlength="120"></div>
+    <div class="we-field"><label for="dedicatedLast">Last name (optional)</label><input id="dedicatedLast" name="lastName" autocomplete="family-name" placeholder=" " maxlength="120"></div>
+    <div class="we-field"><label for="dedicatedWhatsApp">WhatsApp number</label><input id="dedicatedWhatsApp" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="32"></div>
+    <div class="we-field"><label for="dedicatedEmail">Email</label><input id="dedicatedEmail" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="160"></div>
+    <div class="we-field"><label for="dedicatedTeam">Team size</label><select id="dedicatedTeam" name="teamSize" required><option value=""></option><option>1 person</option><option>2–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51+ people</option></select></div>
+    <div class="we-field"><label for="dedicatedCity">Preferred city</label><select id="dedicatedCity" name="location" required><option value=""></option><option>Bangalore</option><option>Birmingham</option></select></div>
+    <div class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></div>
+    <div class="we-field field full"><label for="dedicatedRequirements">Requirements (optional)</label><textarea id="dedicatedRequirements" name="requirements" placeholder=" " rows="4" maxlength="2000"></textarea></div>
+    </div><p class="we-dedicated-privacy">By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
+    <button type="submit" class="callback-btn">Request a callback <svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p id="weDedicatedEnquiryStatus" class="form-status" role="status" hidden></p></form>"""
+
+
 def home_brochure(body):
-    """Replace the old workspace quiz and its modal/script with a real brochure download."""
+    """Replace the workspace quiz with a brochure lead magnet and enquiry dialog."""
+    brochure_form = DEDICATED_ENQUIRY_FORM.replace("weDedicatedEnquiry", "weBrochureEnquiry").replace("dedicated", "brochure").replace("Let's talk", "Free workspace guide").replace("Enquire about an office", "Download your brochure").replace("Tell us what you need and our team will get in touch shortly.", "Complete the form to access your free PDF.").replace("Request a callback", "Download brochure")
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
-    <div class="we-brochure-copy">
-    <h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2></div>
-    <div class="we-brochure-action">
-    <ul class="we-brochure-benefits" aria-label="What you can learn from the brochure"><li>Avoid unexpected deposits and setup costs</li><li>Plan your move-in and save setup time</li><li>Understand what your monthly rent includes</li><li>Choose flexible terms that suit your team</li></ul>
-    <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-    <small>Free PDF &middot; 2 pages</small></div>
-    </div></section>"""
+    <div class="we-brochure-copy"><h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2>
+    <button type="button" class="we-brochure-download" id="weBrochureOpen" aria-haspopup="dialog">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button><small class="we-brochure-meta">Free PDF</small></div>
+    <div class="we-brochure-action"><ul class="we-brochure-benefits" aria-label="What you can learn from the brochure"><li>Avoid unexpected deposits and setup costs</li><li>Plan your move-in and save setup time</li><li>Understand what your monthly rent includes</li><li>Choose flexible terms that suit your team</li></ul></div></div></section>
+    <template id="weBrochureTemplate"><dialog id="weBrochureDialog" aria-labelledby="weBrochureDialogTitle"><button class="we-brochure-close" type="button" aria-label="Close brochure form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>"""+brochure_form.replace("<h2>", '<h2 id="weBrochureDialogTitle">', 1)+"""<a id="weBrochurePdf" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf" hidden>Download PDF again</a></dialog></template>
+    <script>(function(){
+      var trigger=document.getElementById('weBrochureOpen'),template=document.getElementById('weBrochureTemplate'),dialog=null,closing=false,sending=false,previousOverflow='';
+      function closeDialog(){
+        if(!dialog||closing)return;closing=true;
+        var current=dialog;current.classList.remove('is-visible');current.classList.add('is-closing');
+        var finish=function(){if(dialog!==current)return;current.close();current.remove();dialog=null;closing=false;sending=false;document.body.style.overflow=previousOverflow;trigger.focus({preventScroll:true});};
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}setTimeout(finish,220);
+      }
+      trigger.addEventListener('click',function(){
+        if(dialog)return;
+        document.body.appendChild(template.content.cloneNode(true));dialog=document.getElementById('weBrochureDialog');
+        var current=dialog,form=current.querySelector('form'),status=current.querySelector('[role=status]'),pdf=current.querySelector('#weBrochurePdf'),submit=form.querySelector('[type=submit]');
+        previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';current.showModal();
+        requestAnimationFrame(function(){requestAnimationFrame(function(){if(dialog===current&&!closing)current.classList.add('is-visible');});});
+        current.querySelector('.we-brochure-close').addEventListener('click',closeDialog);
+        current.addEventListener('cancel',function(e){e.preventDefault();closeDialog();});
+        current.addEventListener('click',function(e){if(e.target!==current)return;var r=current.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();});
+        form.addEventListener('submit',function(e){
+          e.preventDefault();if(sending||closing||!form.reportValidity())return;
+          if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or contact our team.';return;}
+          var payload=Object.assign({source:'home-brochure'},Object.fromEntries(new FormData(form)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');
+          sending=true;submit.disabled=true;
+          EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I would like your workspace brochure.'),payload,status).then(function(result){
+            if(dialog!==current||closing)return;pdf.hidden=false;pdf.click();
+            if(result.mode==='api'){form.reset();status.textContent='Thank you. Your brochure is ready to download.';}
+            else{status.textContent='Your brochure is ready. Please press Send in WhatsApp to complete your enquiry.';}
+            status.hidden=false;
+          }).catch(function(){}).finally(function(){if(dialog===current&&!closing){sending=false;submit.disabled=false;}});
+        });
+      });
+    })();</script>"""
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
     if n != 1:
@@ -1216,6 +1258,7 @@ def main():
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8")
             css += "\n/* Homepage photographic solution groups */\n" + (SRC / "home-photo-solutions.css").read_text(encoding="utf-8")
+            css += "\n/* Home brochure enquiry dialog */\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -1333,17 +1376,7 @@ def main():
         write(url.strip("/")+"/index.html",'<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Dedicated enquiry destination; use the existing lead delivery contract (CRM or WhatsApp).
     enquiry_markup = """<div class="legal-intro"><h1>Talk with <span class="red">us.</span></h1><p>Tell us what your business needs and our team will help you find the right workspace.</p></div>
-    <section class="we-enquiry-page"><form id="weDedicatedEnquiry" class="we-enquiry-page-form we-form-panel we-form we-form-main"><p class="we-form-kicker">Let's talk</p><h2>Enquire about an office</h2><p class="we-form-intro">Tell us what you need and our team will get in touch shortly.</p><div class="field-grid">
-    <div class="we-field"><label for="dedicatedFirst">First name</label><input id="dedicatedFirst" name="name" autocomplete="given-name" placeholder=" " required maxlength="120"></div>
-    <div class="we-field"><label for="dedicatedLast">Last name (optional)</label><input id="dedicatedLast" name="lastName" autocomplete="family-name" placeholder=" " maxlength="120"></div>
-    <div class="we-field"><label for="dedicatedWhatsApp">WhatsApp number</label><input id="dedicatedWhatsApp" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="32"></div>
-    <div class="we-field"><label for="dedicatedEmail">Email</label><input id="dedicatedEmail" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="160"></div>
-    <div class="we-field"><label for="dedicatedTeam">Team size</label><select id="dedicatedTeam" name="teamSize" required><option value=""></option><option>1 person</option><option>2–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51+ people</option></select></div>
-    <div class="we-field"><label for="dedicatedCity">Preferred city</label><select id="dedicatedCity" name="location" required><option value=""></option><option>Bangalore</option><option>Birmingham</option></select></div>
-    <div class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></div>
-    <div class="we-field field full"><label for="dedicatedRequirements">Requirements (optional)</label><textarea id="dedicatedRequirements" name="requirements" placeholder=" " rows="4" maxlength="2000"></textarea></div>
-    </div><p class="we-dedicated-privacy">By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p>
-    <button type="submit" class="callback-btn">Request a callback <svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p id="weDedicatedEnquiryStatus" class="form-status" role="status" hidden></p></form>
+    <section class="we-enquiry-page">"""+DEDICATED_ENQUIRY_FORM+"""
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
     <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     dedicated_cards = '<div class="we-enquiry-values">'+''.join(
