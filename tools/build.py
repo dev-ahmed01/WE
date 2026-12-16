@@ -261,6 +261,7 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
         parts.append(f'<link rel="stylesheet" href="{html.escape(font_url, quote=True)}">')
     parts.append(f'<link rel="stylesheet" href="{css_path}">')
     parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
+    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(SRC / "matched-card-corners.css").read_text(encoding="utf-8"))+'">')
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
@@ -1342,7 +1343,7 @@ def main():
             tag = match.group(0)
             href = "/enquiry/"
             if 'id="dpCta"' in tag:
-                href += "?solution=day-pass"
+                href = "https://hub.workspacebyemlen.com/book"
             elif page["key"] in ("category", "one-person"):
                 href += "?solution=managed-office"
             return re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
