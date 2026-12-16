@@ -1069,6 +1069,9 @@ async function checkHomeDiscovery(page,mobile){
       const options=locations.locator('#directorySolutionOptions');
       assert.ok(await options.isVisible());
       assert.equal(await options.getByRole('option').count(),8);
+      assert.equal(await locations.locator('.we-filter-icon').count(),0,'decorative filter icons removed');
+      assert.ok(await options.evaluate(e=>getComputedStyle(e).overflowY==='visible'&&e.scrollHeight<=e.clientHeight+1),'all categories fit without internal scrolling');
+      assert.ok(await locations.locator('.we-location-filters').evaluate(e=>e.getBoundingClientRect().width<=820.5&&getComputedStyle(e).borderTopWidth==='0px'),'compact borderless bar');
       await options.getByRole('option',{name:'Coworking Solutions',exact:true}).click();
       assert.equal(await services.inputValue(),'coworking-solutions');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);

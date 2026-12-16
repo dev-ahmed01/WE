@@ -5,7 +5,6 @@
     var groups=Array.from(document.querySelectorAll('.we-location-country'));
     var keys={bangalore:'india',bengaluru:'india',india:'india',birmingham:'uk',uk:'uk','location-jayanagar':'india','location-jp-nagar':'india','location-bannerghatta-road':'india','location-arekere':'india','location-birmingham':'uk'};
     var aliases={managed:'managed-office','managed-offices':'managed-office','one-person-office':'managed-office','one-person-offices':'managed-office','small-team-office':'managed-office','small-team-offices':'managed-office','large-team-office':'managed-office','large-team-offices':'managed-office','specialist-office':'managed-office',coworking:'coworking-solutions','dedicated-desk':'coworking-solutions','access-plans':'coworking-solutions','coworking-access-plans':'coworking-solutions','day-coworking':'day-pass','day-office':'day-pass','day-offices':'day-pass','part-time-office':'day-pass',meeting:'meeting-room','meeting-rooms':'meeting-room','conference-rooms':'meeting-room','interview-rooms':'meeting-room','training-rooms':'meeting-room','hourly-meetings':'meeting-room','event-space':'meeting-room','event-spaces':'meeting-room','private-offices':'private-office','business-address':'virtual-office','company-registration':'virtual-office','call-answering':'virtual-office','vo-pro-plans':'virtual-office','enterprise-gcc':'enterprise-solutions','full-floor-office':'enterprise-solutions','full-floor-offices':'enterprise-solutions','entire-building':'enterprise-solutions'};
-    var icons=['<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>','<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'];
     var controls=[], opened=null, reduce=matchMedia('(prefers-reduced-motion: reduce)');
     function close(focus){if(!opened)return;var item=opened;opened=null;item.panel.hidden=true;item.button.setAttribute('aria-expanded','false');item.field.classList.remove('is-open','opens-up');if(focus)item.button.focus();}
     function render(item){
@@ -26,14 +25,15 @@
       if(opened===item){close(true);return;}
       close(false);opened=item;item.panel.hidden=false;item.field.classList.add('is-open');item.button.setAttribute('aria-expanded','true');
       var rect=item.field.getBoundingClientRect(),spaceBelow=innerHeight-rect.bottom,spaceAbove=rect.top-110;
-      if(spaceBelow<Math.min(item.panel.scrollHeight+12,300)&&spaceAbove>spaceBelow)item.field.classList.add('opens-up');
+      if(spaceBelow<item.panel.offsetHeight+8&&spaceAbove>spaceBelow)item.field.classList.add('opens-up');
       var choices=Array.from(item.panel.children),target=last?choices[choices.length-1]:item.panel.querySelector('[aria-selected="true"]')||choices[0];
-      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'instant'});}
+      if(target)target.focus({preventScroll:true});
+      var bounds=item.panel.getBoundingClientRect();if(bounds.bottom>innerHeight||bounds.top<110)item.panel.scrollIntoView({block:bounds.top<110?'center':'end',behavior:reduce.matches?'instant':'smooth'});
     }
-    [country,city,solution].forEach(function(select,index){
+    [country,city,solution].forEach(function(select){
       var field=select.parentElement,label=field.querySelector('span').textContent;
       var button=document.createElement('button');button.type='button';button.className='we-filter-trigger';button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',select.id+'Options');
-      button.innerHTML='<svg class="we-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[index]+'</svg><span class="we-filter-copy"><span class="we-filter-label"></span><span class="we-filter-value"></span></span><svg class="we-filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      button.innerHTML='<span class="we-filter-copy"><span class="we-filter-label"></span><span class="we-filter-value"></span></span><svg class="we-filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
       button.querySelector('.we-filter-label').textContent=label;
       var panel=document.createElement('div');panel.id=select.id+'Options';panel.className='we-filter-panel';panel.hidden=true;panel.setAttribute('role','listbox');panel.setAttribute('aria-label',label);
       var item={select:select,field:field,label:label,button:button,panel:panel,value:button.querySelector('.we-filter-value')};controls.push(item);
