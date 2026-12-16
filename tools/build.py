@@ -538,6 +538,7 @@ def founder_values():
         ("No Deception in Dealing", "Straightforward conversations and honest dealings."),
         ("No Unnecessary Constraints", "Flexible workspace options built around your business."),
         ("No Compromise on Quality", "A workplace designed for a dependable everyday experience."),
+        ("No Hidden Terms & Charges", "Clear pricing and transparent terms, so you know what to expect before committing."),
     ]
     return values
 
@@ -570,6 +571,13 @@ def founder_enquiry(body, key):
         for (old_title, old_copy), (title, copy) in zip(originals, values):
             section = rep(section, "<h3>"+old_title+"</h3>", VALUE_PLUS+"<h3>"+title+"</h3>", label="enquiry value title "+key)
             section = rep(section, old_copy, copy, label="enquiry value copy "+key)
+        title, copy = values[-1]
+        card_body = VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p>'
+        if key == "home":
+            marker = '<div class="eq-c eq-s">'
+            section = section.replace(marker, '<div class="eq-c">'+card_body+'</div>'+marker, 1)
+        else:
+            section = rep(section, '</article>\n</div>\n<div class="stats-grid">', '</article><article class="benefit-card glass">'+card_body+'</article>\n</div>\n<div class="stats-grid">', label="fourth enquiry value")
     else:
         cards = '<div class="we-enquiry-values">'+''.join(
             '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
