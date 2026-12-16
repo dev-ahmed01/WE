@@ -701,7 +701,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(state.originalHidden, route + ': inaccessible duplicate header');
       assert.ok(state.withinViewport, route + ': header fits viewport');
       assert.ok(await desktop.locator('.em-nav').evaluate(e=>{const n=e.getBoundingClientRect(),m=e.querySelector('.em-nav__links').getBoundingClientRect();return Math.abs((n.left+n.width/2)-(m.left+m.width/2))<=2}),route+': navigation group is centred');
-      assert.equal(state.callHref, '/enquiry/?solution=day-pass', route + ': day pass enquiry URL');
+      assert.equal(state.callHref, 'https://hub.workspacebyemlen.com/login', route + ': day pass Hub login URL');
       assert.equal(state.callText, 'Book Day Pass', route + ': Day Pass visible');
       assert.equal(state.enquireHref, '/locations/', route + ': Find Office opens locations');
       assert.equal(await desktop.locator('.em-nav__cta').innerText(),'Find Office');
@@ -806,7 +806,8 @@ async function checkHomeDiscovery(page,mobile){
         await desktop.keyboard.press('Escape');
         assert.equal(await mega.isVisible(),false,route+': Escape closes panel');
       }
-      assert.equal(await desktop.locator('.em-nav__call').getAttribute('href'),'/enquiry/?solution=day-pass');
+      assert.equal(await desktop.locator('.em-nav__call').getAttribute('href'),'https://hub.workspacebyemlen.com/login');
+      assert.equal(await desktop.locator('#em-mega-locations .em-mega__country-link').count(),0);
       await desktop.mouse.move(2,130);
       assert.equal(await desktop.locator('footer a[href="/legal/"]').count(),1);
       if(route==='/'){
@@ -926,6 +927,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true', route + ': hamburger opens');
       assert.equal(await mobile.locator('.em-nav__mobile').isVisible(), true, route + ': mobile panel visible');
       assert.equal(await mobile.locator('.em-nav__mobile-call').innerText(), 'Book Day Pass');
+      assert.equal(await mobile.locator('.em-nav__mobile-call').getAttribute('href'),'https://hub.workspacebyemlen.com/login');
       assert.ok(await mobile.locator('.em-nav__mobile-call').isEnabled());
       assert.deepEqual(await mobile.locator('.em-nav__mobile-call').evaluate(e=>{const s=getComputedStyle(e);return [s.borderTopColor,s.color]}),['rgb(237, 32, 36)','rgb(237, 32, 36)']);
       assert.equal(await mobile.locator('.em-nav__mobile-cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)');
