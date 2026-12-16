@@ -60,3 +60,20 @@ html#we-site body #workspace-locations-directory .we-filter-option[aria-selected
 @keyframes weFilterOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){html#we-site body #workspace-locations-directory .we-location-filters{grid-template-columns:1fr;gap:0;border-radius:17px;padding:4px;margin-bottom:24px}html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:3px}html#we-site body #workspace-locations-directory .we-location-filters .lc-picker+.lc-picker{border-left:0;border-top:1px solid #e7e3e0}html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:48px;padding:7px 12px}#workspace-locations-directory .we-filter-panel{left:3px;right:3px;top:calc(100% + 5px)}#workspace-locations-directory .opens-up .we-filter-panel{bottom:calc(100% + 5px)}html#we-site body #workspace-locations-directory .we-filter-option{min-height:40px}}
 @media(prefers-reduced-motion:reduce){#workspace-locations-directory .we-filter-panel{animation:none}#workspace-locations-directory :is(.we-filter-trigger,.we-filter-chevron){transition:none}}
+
+/* Full-width filter bar aligned with the property cards. */
+html#we-site body #workspace-locations-directory .we-location-filters{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;border-radius:22px;margin-bottom:30px}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:0 7px}
+html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:64px;padding:10px 18px;border-radius:16px;gap:16px}
+#workspace-locations-directory .we-filter-copy{gap:4px}
+#workspace-locations-directory .we-filter-label{font-size:12px}
+#workspace-locations-directory .we-filter-value{font-size:14px}
+#workspace-locations-directory .we-filter-chevron{width:18px;height:18px}
+#workspace-locations-directory .we-filter-panel{left:7px;right:7px;padding:7px;border-radius:16px}
+html#we-site body #workspace-locations-directory .we-filter-option{min-height:40px;padding:8px 12px;font-size:14px;border-radius:10px}
+@media(max-width:700px){
+ html#we-site body #workspace-locations-directory .we-location-filters{grid-template-columns:minmax(0,1fr);padding:5px;border-radius:18px;margin-bottom:24px}
+ html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:4px}
+ html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:58px;padding:9px 14px;border-radius:13px}
+ #workspace-locations-directory .we-filter-panel{left:4px;right:4px}
+}
