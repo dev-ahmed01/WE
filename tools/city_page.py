@@ -48,7 +48,7 @@ BANGALORE = {
 # Shared landing sections used by city and country pages.
 def landing_hero(city, image, photo_label, explore_href="#city-locations"):
     name = city["name"]
-    return '<section id="city-hero" class="we-city-hero"><div class="we-city-hero-copy"><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p>'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div><div class="we-city-hero-photo"><img src="'+esc(image)+'" alt="Workspace by Emlen office interior" width="800" height="600" fetchpriority="high"><div class="we-city-photo-label"><span>Workspace by Emlen</span><strong>South '+esc(name)+'</strong></div></div></section>'
+    return '<section id="city-hero" class="we-city-hero"><div class="we-city-hero-copy"><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p>'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div><div class="we-city-hero-photo"><img src="'+esc(image)+'" alt="Workspace by Emlen office interior" width="800" height="600" fetchpriority="high"><div class="we-city-photo-label"><span>Workspace by Emlen</span><strong>'+esc(photo_label)+'</strong></div></div></section>'
 
 def landing_highlights(city):
     # Run the same quadrant component transformation and animation as Managed Offices.
