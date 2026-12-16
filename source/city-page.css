@@ -198,3 +198,27 @@ html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-column
   #we-city-main .we-city-photo-hero .we-city-actions{margin-top:18px}
   #we-city-main .we-city-photo-hero .we-city-hero-side-photo{height:auto;aspect-ratio:1.6;border-radius:14px}
 }
+
+/* Bangalore editorial composition: larger landscape photos, a quieter masthead,
+   and a centred text column. Country heroes keep their existing design. */
+html#we-site body #we-city-main #city-hero.we-city-photo-hero{padding-top:12px;row-gap:28px}
+#we-city-main .we-city-photo-hero::before{background:radial-gradient(ellipse at 6% 24%,#fff8ef 0%,transparent 58%),radial-gradient(ellipse at 94% 18%,#fdf1f1 0%,transparent 58%),linear-gradient(#fff,#fff)}
+#we-city-main .we-city-photo-hero .we-city-hero-side-photo{aspect-ratio:1.52;border-radius:26px;box-shadow:0 10px 28px rgba(22,22,22,.08)}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-hero-copy h1{max-width:16ch;line-height:1.05!important;text-wrap:balance}
+html#we-site body #we-city-main .we-city-photo-hero .we-landing-intro{max-width:53ch;line-height:1.65;margin-top:16px}
+#we-city-main .we-city-photo-hero .we-city-actions{margin-top:20px}
+@media(min-width:1100px){
+ html#we-site body #we-city-main #city-hero.we-city-photo-hero{grid-template-columns:minmax(0,1.38fr) minmax(0,1.65fr) minmax(0,1.38fr);column-gap:clamp(16px,1.75vw,28px);row-gap:30px;padding-top:16px}
+ #we-city-main .we-city-photo-hero .we-city-hero-side-photo{aspect-ratio:1.42;border-radius:28px}
+ #we-city-main .we-city-photo-hero .we-landing-hero-copy{padding:0}
+ html#we-site body #we-city-main .we-city-photo-hero .we-landing-hero-copy h1{max-width:14ch;font-size:clamp(38px,3.5vw,48px)!important}
+ #we-city-main .we-city-photo-hero .we-city-actions{gap:8px}
+ #we-city-main .we-city-photo-hero .we-city-actions a{padding-inline:12px;gap:8px}
+}
+@media(min-width:1100px) and (max-width:1250px){
+ #we-city-main .we-city-photo-hero .we-city-actions{flex-direction:column;align-items:center}
+}
+@media(max-width:760px){
+ html#we-site body #we-city-main #city-hero.we-city-photo-hero{padding-top:8px;row-gap:20px}
+ #we-city-main .we-city-photo-hero .we-city-hero-side-photo{aspect-ratio:1.45;border-radius:16px}
+}
