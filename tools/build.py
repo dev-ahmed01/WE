@@ -1477,7 +1477,10 @@ def main():
     city_body = standardise_contact_fields(apply_shared_footer(city_body, "legal"))
     city_body = extract_scripts(city_body, "city-bangalore")
     brochure_styles = (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
-    city_css = legal_css + "\n" + (SRC / "site-forms.css").read_text(encoding="utf-8") + "\n/* Homepage brochure:" + brochure_styles + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
+    # Apply the actual approved shared component CSS, not city-only lookalikes.
+    city_clientele_css = "\n".join(line.replace(".hero .cl-logo", "#city-clientele .cl-logo") for line in (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
+    city_office_css = "\n".join(line.replace("#offices", "#city-services") for line in (SRC / "managed-review.css").read_text(encoding="utf-8").splitlines() if line.startswith("html#we-site body #offices") and ".office-" in line)
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
