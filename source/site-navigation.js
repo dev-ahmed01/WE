@@ -112,7 +112,7 @@
       '</nav>' +
       '<div class="em-nav__actions">' +
         '<a class="em-nav__cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
-        '<a class="em-nav__call" href="/enquiry/?solution=day-pass">Book Day Pass</a>' +
+        '<a class="em-nav__call" href="https://hub.workspacebyemlen.com/login">Book Day Pass</a>' +
         '<button type="button" class="em-nav__toggle" aria-controls="em-nav-mobile-panel"' +
           ' aria-expanded="false" aria-label="Open navigation">' +
           '<span></span><span></span><span></span>' +
@@ -126,7 +126,7 @@
         '</nav>' +
         '<div class="em-nav__mobile-actions">' +
           '<a class="em-nav__mobile-cta" href="/locations/"'+(path==='/locations/'?' aria-current="page"':'')+'>Find Office</a>' +
-          '<a class="em-nav__mobile-call" href="/enquiry/?solution=day-pass">Book Day Pass</a>' +
+          '<a class="em-nav__mobile-call" href="https://hub.workspacebyemlen.com/login">Book Day Pass</a>' +
         '</div>' +
       '</div>';
 
