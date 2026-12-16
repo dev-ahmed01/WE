@@ -798,7 +798,9 @@ async function checkHomeDiscovery(page,mobile){
           await mega.locator('[data-solution-group="india-locations"]').hover();
           assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Bangalore']);
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
-          await mega.locator('[data-solution-group="uk-locations"]').click();
+          assert.equal(await mega.locator('[data-solution-group="india-locations"]').getAttribute('href'),'/locations/india/');
+          await mega.locator('[data-solution-group="uk-locations"]').hover();
+          assert.equal(await mega.locator('[data-solution-group="uk-locations"]').getAttribute('href'),'/locations/united-kingdom/');
           assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Birmingham']);
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').getAttribute('href'),'/locations/?location=birmingham');
           assert.match(await mega.locator('.em-mega__discount').innerText(),/30%/);
@@ -941,7 +943,8 @@ async function checkHomeDiscovery(page,mobile){
       const locationMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').first();
       await locationMenu.locator(':scope > summary').click();
       const india=locationMenu.locator('.em-mega-mobile-category').first();
-      await india.locator(':scope > summary').click();
+      assert.equal(await india.getByRole('link',{name:'India',exact:true}).getAttribute('href'),'/locations/india/');
+      await india.locator('.em-mobile-country-chevron').click();
       assert.ok(await india.getByRole('link',{name:'Bangalore',exact:true}).isVisible());
       assert.equal(await india.getByRole('link',{name:'Bangalore',exact:true}).getAttribute('href'),'/locations/bangalore/');
       await locationMenu.locator(':scope > summary').click();
@@ -960,6 +963,24 @@ async function checkHomeDiscovery(page,mobile){
       console.log('BROWSER NAVIGATION OK: ' + route);
     }
 
+    // Direct country navigation is now on the country name, not an extra row.
+    for(const [width,slug,group] of [[1440,'india','india-locations'],[1440,'united-kingdom','uk-locations'],[390,'india','india-locations'],[390,'united-kingdom','uk-locations']]){
+      const check=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+      await check.goto(BASE+'/locations/',{waitUntil:'domcontentloaded'});
+      const header=check.locator('#we-global-nav');
+      let link;
+      if(width>1180){
+        await header.locator('[data-mega="locations"]').hover();
+        link=header.locator('#em-mega-locations [data-solution-group="'+group+'"]');
+      }else{
+        await header.locator('.em-nav__toggle').click();
+        await header.locator('.em-nav__mobile-pages > .em-mega-mobile').first().locator(':scope > summary').click();
+        link=header.locator('.em-mobile-country-name[href="/locations/'+slug+'/"]');
+      }
+      await Promise.all([check.waitForURL('**/locations/'+slug+'/'),link.click()]);
+      assert.ok(await check.locator('#we-city-main.we-country-main').isVisible());
+      await check.close();
+    }
     // Short laptop windows and browser zoom must not hide the approved floating amenities.
     for(const [width,height] of [[1536,720],[1440,650],[1280,640],[1200,680],[1024,650]]){
       const laptop=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -1044,9 +1065,8 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
       assert.deepEqual(await locations.locator('.we-location-country h2').allTextContents(),['Bangalore, India','Birmingham, United Kingdom']);
-      assert.deepEqual(await locations.locator('.we-country-links a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['/locations/india/','/locations/united-kingdom/']);
-      await locations.locator('.we-country-links a[href="/locations/india/"]').click();
-      await locations.waitForURL('**/locations/india/');
+      assert.equal(await locations.locator('.we-country-links').count(),0,'no duplicate country shortcuts in directory');
+      assert.equal(await locations.locator('.we-location-country h2 a').count(),0,'plain city headings');
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
       await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
