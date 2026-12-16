@@ -3,7 +3,7 @@ import re
 from urllib.parse import urlencode
 from city_page import (BANGALORE, esc, require, landing_hero, landing_highlights,
                        landing_services, landing_guide, landing_clientele,
-                       landing_enquiry, landing_faq, OFFICE_ARROW)
+                       landing_enquiry, landing_faq, landing_stories, landing_motion, OFFICE_ARROW)
 
 COUNTRIES = [
     {
@@ -85,9 +85,7 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
     else:
         # Birmingham does not yet have an approved property photograph.
         city_media=require(r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',property_card,"country photo placeholder").group(0)
-    hero=landing_hero(country,image,city)
-    if not image:
-        hero=re.sub(r'<img\b[^>]*\bsrc=""[^>]*>',lambda _:city_media,hero,count=1)
+    hero=landing_hero(country)
     # Link UK enquiries locally rather than sending them to India-specific product pages.
     links={}
     if country["slug"]=="united-kingdom":
@@ -96,17 +94,18 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
     city_card='<section id="city-locations" class="we-city-section we-country-presence"><div class="we-city-section-head"><h2>Our city <span class="red">presence.</span></h2><p>'+esc(country["presence"])+'</p></div><div class="office-grid"><a class="office-tile" href="'+esc(country["city_href"])+'">'+city_media+'<span class="office-glass"><strong>'+esc(city)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a></div></section>'
     return "".join([
         hero,
-        landing_highlights(country),
         landing_services(country,products,links),
         city_card,
         landing_guide(home_markup),
         landing_benefits(category_markup,name),
-        landing_clientele(home_markup),
+        landing_clientele(home_markup, moving=True),
         landing_enquiry(name,city,"country-"+country["slug"],enquiry_markup,home_markup,values,metrics,founder),
+        landing_stories(home_markup),
         landing_faq(country),
+        landing_motion(),
     ])
 
-def benefit_styles(css):
+def component_styles(css, pattern, keyframe_pattern=None):
     """Retain the exact rules for the shared benefits component, including media queries.
     Avoid importing the entire category stylesheet and changing other landing sections."""
     css=re.sub(r'/\*[\s\S]*?\*/','',css)
@@ -129,11 +128,14 @@ def benefit_styles(css):
                     if selector.startswith(('@media','@supports','@layer')):
                         nested=walk(body)
                         if nested: result.append(selector+'{'+nested+'}')
-                    elif selector.startswith('@keyframes') or selector.startswith('@-webkit-keyframes'):
-                        result.append(selector+'{'+body+'}')
-                    elif re.search(r'\.bn[-_]|#benefits\b|\.benefits-section\b',selector):
+                    elif selector.startswith(('@keyframes','@-webkit-keyframes')):
+                        if keyframe_pattern is None or re.search(keyframe_pattern,selector): result.append(selector+'{'+body+'}')
+                    elif re.search(pattern,selector):
                         # Keep only the benefit selectors in grouped rules.
                         # Complex :is() lists retain their full declaration.
                         result.append(selector+'{'+body+'}')
         return '\n'.join(result)
     return walk(css)
+
+def benefit_styles(css):
+    return component_styles(css,r'\.bn[-_]|#benefits\b|\.benefits-section\b')
