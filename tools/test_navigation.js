@@ -236,6 +236,14 @@ async function checkSectionPanels(page,route,mobile){
     assert.ok(item.bg.includes('linear-gradient'),route+': retained glass or brand surface '+item.cls);
   }
   if(route==='/workspaces/'){
+    const more=page.locator('#property-about .we-property-more');
+    assert.equal(await more.count(),1);
+    assert.ok(!(await more.locator('p').isVisible()),'description starts compact');
+    await more.locator('summary').click();
+    assert.ok(await more.locator('p').isVisible(),'full property description expands');
+    assert.equal(await more.locator('summary').innerText(),'View less');
+    await more.locator('summary').click();
+    assert.ok(!(await more.locator('p').isVisible()),'description collapses again');
     const tiles=page.locator('#weGal .we-tile');
     assert.ok(await tiles.count()>=5,'gallery tiles retained');
     for(const tile of await tiles.all()){
@@ -251,7 +259,7 @@ async function checkFaqIndicators(page,route){
   const sideStyle=await side.evaluate(el=>({position:getComputedStyle(el).position,align:getComputedStyle(el).alignSelf}));
   assert.equal(sideStyle.position,(await page.viewportSize()).width>=1101?'sticky':'relative',route+': FAQ side remains anchored');
   assert.equal(sideStyle.align,'start',route+': FAQ left aligns at top');
-  if(route==='/workspaces/')assert.equal(await side.locator('.solid-btn svg.we-action-chevron').count(),1,'FAQ action has shared chevron');
+  assert.equal(await side.locator('a').count(),0,'FAQ introduction has no CTA');
   if((await page.viewportSize()).width>=1101){
     const aligned=await side.evaluate(e=>{const r=e.closest('.faq-grid,.faq-layout').getBoundingClientRect(),l=e.closest('.faq-grid,.faq-layout').querySelector('.faq-list').getBoundingClientRect();return Math.abs(r.top-l.top)<=1});
     assert.ok(aligned,route+': FAQ list begins at grid top');
@@ -385,7 +393,7 @@ async function checkFinalConsistency(page,route,mobile){
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
     const property=route==='/workspaces/';
-    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'16px':'45px';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'10px':'45px';
     const bottom=property&&s.id==='photos'?'0px':'45px';
     assert.equal(s.top,top,route+': spacing '+s.id);
     assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
@@ -1166,7 +1174,7 @@ async function checkHomeDiscovery(page,mobile){
     for(const route of ['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/']){
       const check=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
       await check.goto(BASE+route,{waitUntil:'domcontentloaded'});
-      const selectors={'/':'#dpCta','/workspaces/':'#faqs a[href^="/enquiry/"]','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#faqs a[href^="/enquiry/"]'};
+      const selectors={'/':'#dpCta','/workspaces/':'#weTalk, #top a[href^="/enquiry/"]','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#unlock-offer'};
       const cta=check.locator(selectors[route]).first();
       await cta.waitFor({state:'visible'});
       if(route==='/'){
