@@ -1,6 +1,7 @@
 """Reusable city landing-page composition, using the published property and service inventory."""
 import html
 import re
+from pathlib import Path
 from urllib.parse import quote
 from shared_cards import quadrant_highlights
 from managed_review import ARROW as OFFICE_ARROW
@@ -46,9 +47,11 @@ BANGALORE = {
 }
 
 # Shared landing sections used by city and country pages.
-def landing_hero(city, image, photo_label, explore_href="#city-locations"):
+def landing_hero(city, image=None, photo_label=None, explore_href="#city-locations"):
+    # Section 1B is inside the same illustrated hero, like Managed Offices.
     name = city["name"]
-    return '<section id="city-hero" class="we-city-hero"><div class="we-city-hero-copy"><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p>'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div><div class="we-city-hero-photo"><img src="'+esc(image)+'" alt="Workspace by Emlen office interior" width="800" height="600" fetchpriority="high"><div class="we-city-photo-label"><span>Workspace by Emlen</span><strong>'+esc(photo_label)+'</strong></div></div></section>'
+    artwork = (Path(__file__).resolve().parents[1] / "source" / "managed-office-split-illustration.html").read_text(encoding="utf-8")
+    return '<section id="city-hero" class="we-landing-hero"><div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p class="we-landing-intro">'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'+artwork+landing_highlights(city)+'</section>'
 
 def landing_highlights(city):
     # Run the same quadrant component transformation and animation as Managed Offices.
@@ -57,17 +60,21 @@ def landing_highlights(city):
         for title, description, _ in city["highlights"])+'</div>'
     return '<section id="city-highlights" class="we-city-section" aria-label="Workspace highlights">'+quadrant_highlights(highlights,"category")+'</section>'
 
-def landing_clientele(home_markup):
+def landing_clientele(home_markup, moving=False):
     clientele = require(r'<div class="cl" aria-label="Clientele">[\s\S]*?</ul></div>', home_markup, "shared clientele").group(0)
-    return '<section id="city-clientele" class="we-city-section" aria-label="Clientele">'+clientele+'</section>'
+    if moving:
+        grid = require(r'<ul class="cl-logo-grid">[\s\S]*?</ul>', clientele, "clientele logo grid").group(0)
+        duplicate = grid.replace('<ul ', '<ul aria-hidden="true" ', 1)
+        clientele = clientele.replace(grid, '<div class="we-logo-viewport"><div class="we-logo-track">'+grid+duplicate+'</div></div><button class="we-motion-toggle" type="button" aria-pressed="false">Pause logos</button>', 1)
+    return '<section id="city-clientele" class="we-city-section'+(' we-moving-clientele' if moving else '')+'" aria-label="Clientele">'+clientele+'</section>'
 
 def landing_services(city, products, links=None):
     name = city["name"]
     links = links or {}
     parts = ['<section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="office-grid">']
-    for label, key in city["services"]:
+    for index, (label, key) in enumerate(city["services"]):
         product = products[key]
-        parts.append('<a class="office-tile" href="'+esc(links.get(key,product["href"]))+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(label)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
+        parts.append('<a class="office-tile'+(' tile-3' if index==2 else '')+'" href="'+esc(links.get(key,product["href"]))+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(label)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
     return "".join(parts)+'</div></section>'
 
 def landing_guide(home_markup):
@@ -85,14 +92,16 @@ def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values
     form = form.replace('<option>Managed office</option>', '<option>Managed office</option><option>Private office</option>')
     script = require(r'<script>\(function\(\)\{var f=document\.getElementById\(\x27weDedicatedEnquiry\x27\)[\s\S]*?</script>', enquiry_markup, "shared enquiry handler").group(0)
     script = script.replace("source:'dedicated-enquiry'", "source:'"+source+"'").replace("if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');", "")
-    reviews = re.findall(r'<figure class="tq\b[^>]*>[\s\S]*?</figure>', home_markup)
-    if not reviews:
-        raise SystemExit("City page: existing customer testimonials missing")
-    # Reuse two original customer quotes and attributions, without inventing reviews.
-    chosen = [next((r for r in reviews if "Jayanagar" in r), reviews[0])]
-    chosen += [r for r in reviews if r not in chosen][:1]
-    review_html = '<div class="we-city-reviews" aria-label="Customer testimonials"><p class="we-landing-review-label">Customer experiences across Workspace by Emlen</p>'+''.join(r.replace('class="tq rv"', 'class="tq"') for r in chosen)+'</div>'
-    return '<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+review_html+'</div>'+form+'</section>'+script
+    return '<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+'</div>'+form+'</section>'+script
+
+def landing_stories(home_markup):
+    stories = require(r'<section\b(?=[^>]*\bid="stories")[^>]*>[\s\S]*?</section>', home_markup, "homepage testimonials").group(0)
+    stories = stories.replace('class="tm-hd rv"', 'class="tm-hd"').replace('class="tq rv"', 'class="tq"')
+    stories = stories.replace('</div><div class="tm-tr">', '<button class="we-motion-toggle" type="button" aria-pressed="false">Pause testimonials</button></div><div class="tm-tr">', 1)
+    return stories
+
+def landing_motion():
+    return """<script>(function(){document.querySelectorAll('#we-city-main .we-motion-toggle').forEach(function(b){var section=b.closest('section'),label=b.textContent.replace('Pause ','');b.addEventListener('click',function(){var paused=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(paused));section.classList.toggle('we-motion-paused',paused);b.textContent=(paused?'Resume ':'Pause ')+label;});});})();</script>"""
 
 def landing_faq(city):
     name = city["name"]
@@ -107,7 +116,7 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     source_rows = re.findall(r"\{name:'([^']+)',img:'[^']*',address:'([^']+)',landmarks:\[([^\]]*)\],map:'([^']+)',exact:(true|false)\}", loc_source)
     data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
             for n, address, landmarks, query, exact in source_rows}
-    parts = [landing_hero(city, products["Managed Offices"]["img"], "South "+name), landing_highlights(city), landing_clientele(home_markup), landing_services(city, products)]
+    parts = [landing_hero(city, products["Managed Offices"]["img"], "South "+name), landing_clientele(home_markup), landing_services(city, products)]
     parts.append('<section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
     rows = []
     for index, key in enumerate(city["locations"]):
@@ -128,6 +137,6 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
         parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
     parts.append('</div><div class="we-city-map we-lc__mapcard"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
-    parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_faq(city)])
+    parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city), landing_motion()])
     parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)
