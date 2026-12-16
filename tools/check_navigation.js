@@ -25,7 +25,7 @@ for (const route of routes) {
   if (!/src="\/assets\/js\/site-navigation\.[a-f0-9]{10}\.js"/.test(html)) throw new Error(route + ': versioned navigation JS missing');
   const enquiryPage=cfg.enquire.startsWith('/')?fs.readFileSync(path.join(root,cfg.enquire.split('#')[0].slice(1),'index.html'),'utf8'):html;
   if (!enquiryPage.includes('id="' + cfg.enquire.split('#')[1] + '"')) throw new Error(route + ': enquiry anchor missing');
-  if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('href="/enquiry/">Talk with us') || !nav.includes('class="em-nav__call" href="https://hub.workspacebyemlen.com/login">Book Day Pass') || !nav.includes('class="em-nav__mobile-call" href="https://hub.workspacebyemlen.com/login">Book Day Pass')) {
+  if (!nav.includes("var phone = 'tel:+919814953954'") || !nav.includes('href="/enquiry/">Talk with us') || !nav.includes('class="em-nav__call" href="https://hub.workspacebyemlen.com/book">Book Day Pass') || !nav.includes('class="em-nav__mobile-call" href="https://hub.workspacebyemlen.com/book">Book Day Pass')) {
     throw new Error(route + ': Contact or Book Day Pass Hub destination missing');
   }
   if (nav.includes('em-mega__country-link')) throw new Error(route + ': redundant country navigation links');
