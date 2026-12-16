@@ -1124,18 +1124,20 @@ async function checkHomeDiscovery(page,mobile){
       await country.selectOption('');
       const services=locations.locator('#directorySolution');
       const labels=(await services.locator('option').allTextContents()).slice(1);
-      assert.deepEqual(labels,['Coworking']);
+      assert.deepEqual(labels,['Coworking Solutions','Day Pass','Enterprise Solutions','Managed Office','Meeting Room','Private Office','Virtual Office']);
       const triggers=locations.locator('.we-filter-trigger');
       assert.equal(await triggers.count(),3);
       await triggers.nth(2).click();
       const options=locations.locator('#directorySolutionOptions');
       assert.ok(await options.isVisible());
-      assert.equal(await options.getByRole('option').count(),2);
+      assert.equal(await options.getByRole('option').count(),8);
       assert.equal(await locations.locator('.we-filter-icon').count(),0,'decorative filter icons removed');
       assert.ok(await options.evaluate(e=>getComputedStyle(e).overflowY==='visible'&&e.scrollHeight<=e.clientHeight+1),'all categories fit without internal scrolling');
-      assert.ok(await locations.locator('.we-location-filters').evaluate(e=>e.getBoundingClientRect().width<=820.5&&getComputedStyle(e).borderTopWidth==='0px'),'compact borderless bar');
-      await options.getByRole('option',{name:'Coworking',exact:true}).click();
+      assert.ok(await locations.locator('.we-location-filters').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return Math.abs(a.width-b.width)<=2&&getComputedStyle(e).borderTopWidth==='0px'&&[...e.querySelectorAll('.we-filter-trigger')].every(x=>x.getBoundingClientRect().height>=58); }),'full-width bar and larger filter targets');
+      await options.getByRole('option',{name:'Coworking Solutions',exact:true}).click();
       assert.equal(await services.inputValue(),'coworking-solutions');
+       for(const value of ['day-pass','enterprise-solutions','managed-office','meeting-room','private-office','virtual-office']){await services.selectOption(value);assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1,'verified inventory for '+value);assert.ok(await locations.locator('#location-jayanagar').isVisible());}
+       await services.selectOption('coworking-solutions');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.ok(await locations.locator('#location-jayanagar').isVisible());
       await country.selectOption('uk');
