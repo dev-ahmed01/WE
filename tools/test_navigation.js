@@ -613,7 +613,7 @@ async function checkHomeFit(page,mobile){
   assert.ok(pdf.ok(),'brochure download serves successfully');
   assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-','real PDF document');
   assert.equal(await brochure.locator('img,.we-brochure-art,.we-brochure-back').count(),0,'no decorative brochure illustration');
-  assert.equal(await brochure.locator('.we-brochure-copy small').innerText(),'Free PDF');
+  assert.equal(await brochure.locator('.we-brochure-copy small').count(),0,'no PDF label below CTA');
   assert.equal(await brochure.locator('.we-brochure-wrap').evaluate(e=>getComputedStyle(e,'::before').display),'none');
   const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-action').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1&&e.querySelector('.we-brochure-wrap').scrollWidth<=e.querySelector('.we-brochure-wrap').clientWidth+1,height:w.height,stacked:innerWidth<=900}});
   assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
@@ -631,6 +631,9 @@ async function checkHomeFit(page,mobile){
   await link.click();
   const modal=page.locator('#weBrochureDialog');
   await modal.waitFor({state:'visible'});
+  await page.waitForFunction(()=>{const d=document.getElementById('weBrochureDialog');return d&&d.classList.contains('is-visible');});
+  const fit=await modal.evaluate(d=>({scroll:d.scrollHeight,client:d.clientHeight,submit:d.querySelector('button[type=submit]').getBoundingClientRect().bottom,bottom:d.getBoundingClientRect().bottom}));
+  assert.ok(fit.scroll<=fit.client+1&&fit.submit<=fit.bottom+1,'complete brochure form fits without scrolling '+JSON.stringify(fit));
   assert.deepEqual(await modal.locator('form .we-field :is(input,select,textarea)').evaluateAll(els=>els.map(e=>[e.name,e.required])),[['name',true],['lastName',false],['phone',true],['email',true],['teamSize',true],['location',true],['workspaceType',true],['requirements',false]]);
   assert.equal(await modal.locator('input[type=email]').evaluate(e=>e.checkValidity()),false);
   await modal.locator('.we-brochure-close').click();
