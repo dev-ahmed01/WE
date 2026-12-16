@@ -204,20 +204,57 @@ html#we-site body #why .home-solution-category-link:focus-visible{outline:2px so
 
 /* Homepage brochure: one compact, customer-benefit-led surface. */
 html#we-site body #find-fit.we-brochure-section{background:#fff!important;overflow:visible!important}
-html#we-site body #find-fit .we-brochure-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);width:min(1324px,calc(100% - 96px));margin:0 auto;padding:clamp(26px,3vw,40px);box-sizing:border-box;border:1px solid #e8e3df;border-radius:24px;background:#fff;position:relative;overflow:hidden}
-html#we-site body #find-fit .we-brochure-wrap::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:4px;background:#FFB900;border-radius:0 4px 4px 0}
+html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);width:min(1324px,calc(100% - 96px));margin:0 auto;padding:clamp(26px,3vw,40px);box-sizing:border-box;border:1px solid #e8e3df;border-radius:24px;background:#fff;position:relative;overflow:hidden}
+html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{content:"";display:block;position:absolute;left:0;top:26px;bottom:26px;width:4px;background:#FFB900;border-radius:0 4px 4px 0}
+html#we-site body #find-fit.we-brochure-section .we-brochure-copy{min-width:0;padding:0}
+html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{font:700 var(--we-type-section)/1.16 var(--we-type-heading)!important;letter-spacing:-.025em;margin:0;color:#161616;max-width:21ch}
+html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2 em{font-style:normal;color:#ED2024}
+html#we-site body #find-fit.we-brochure-section .we-brochure-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;justify-self:stretch;padding:0 0 0 clamp(24px,3vw,36px);border-radius:0;border-left:1px solid #e8e3df;background:#fff;box-sizing:border-box}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{list-style:none;display:grid;gap:10px;margin:0 0 10px;padding:0}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li{display:flex;align-items:flex-start;gap:10px;color:#161616;font:500 14px/1.5 var(--we-type-body)}
+html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li::before{content:"";width:8px;height:13px;box-sizing:border-box;border:solid #ED2024;border-width:0 2px 2px 0;transform:rotate(45deg);flex:0 0 8px;margin:2px 3px 0 0}
+html#we-site body #find-fit.we-brochure-section .we-brochure-download{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;min-height:52px;padding:14px 24px;border-radius:13px;background:#d21b20;color:#fff!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none;box-shadow:0 6px 16px #ed20241a;transition:background .2s}
+html#we-site body #find-fit.we-brochure-section .we-brochure-download svg{flex:none}
+html#we-site body #find-fit.we-brochure-section .we-brochure-download:hover{background:#c9181b}
+html#we-site body #find-fit.we-brochure-section .we-brochure-download:focus{outline:2px solid #161616!important;outline-offset:4px!important}
+html#we-site body #find-fit.we-brochure-section .we-brochure-action small{font:400 12px/1.5 var(--we-type-body);margin:0;text-align:center;color:#595959}
+@media(max-width:900px){html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:22px}html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{max-width:none}html#we-site body #find-fit.we-brochure-section .we-brochure-action{border-left:0;border-top:1px solid #e8e3df;padding:18px 0 0}}
+@media(max-width:640px){html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{width:calc(100% - 36px);padding:20px;border-radius:20px;gap:16px}html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{top:20px;bottom:20px}html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:16px 0 0;gap:8px}html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{gap:8px;margin-bottom:8px}html#we-site body #find-fit.we-brochure-section .we-brochure-download{width:100%}}
+@media(prefers-reduced-motion:reduce){html#we-site body #find-fit.we-brochure-section .we-brochure-download{transition:none}}
+
+/* Compact editorial download banner: no decorative brochure mockup. */
+html#we-site body #find-fit.we-brochure-section{background:#fff!important;overflow:visible!important}
+html#we-site body #find-fit .we-brochure-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,.85fr);align-items:center;gap:clamp(24px,3vw,42px);width:min(1324px,calc(100% - 96px));margin:0 auto;padding:clamp(26px,3vw,40px);box-sizing:border-box;border:1px solid #e8e3df;border-radius:24px;background:#fff;position:relative;overflow:hidden}
+html#we-site body #find-fit .we-brochure-wrap::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:4px;background:#ED2024;border-radius:0 4px 4px 0}
 html#we-site body #find-fit .we-brochure-copy{min-width:0;padding:0}
-html#we-site body #find-fit .we-brochure-copy h2{font:700 var(--we-type-section)/1.16 var(--we-type-heading)!important;letter-spacing:-.025em;margin:0;color:#161616;max-width:21ch}
+html#we-site body #find-fit .we-brochure-kicker{display:block;font:600 13px/1.5 var(--we-type-body);letter-spacing:.06em;color:#ED2024;margin-bottom:10px}
+html#we-site body #find-fit .we-brochure-copy h2{font:700 var(--we-type-section)/1.16 var(--we-type-heading)!important;letter-spacing:-.025em;margin:0 0 12px;color:#161616}
 html#we-site body #find-fit .we-brochure-copy h2 em{font-style:normal;color:#ED2024}
-html#we-site body #find-fit .we-brochure-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;justify-self:stretch;padding:0 0 0 clamp(24px,3vw,36px);border-left:1px solid #e8e3df;background:#fff;box-sizing:border-box}
-html#we-site body #find-fit .we-brochure-benefits{list-style:none;display:grid;gap:10px;margin:0 0 10px;padding:0}
-html#we-site body #find-fit .we-brochure-benefits li{display:flex;align-items:flex-start;gap:10px;color:#161616;font:500 14px/1.5 var(--we-type-body)}
-html#we-site body #find-fit .we-brochure-benefits li::before{content:"";width:8px;height:13px;box-sizing:border-box;border:solid #ED2024;border-width:0 2px 2px 0;transform:rotate(45deg);flex:0 0 8px;margin:2px 3px 0 0}
+html#we-site body #find-fit .we-brochure-copy p{font:400 14px/1.65 var(--we-type-body);max-width:70ch;margin:0;color:#595959}
+html#we-site body #find-fit .we-brochure-action{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;justify-self:stretch;padding:24px;border-radius:0;background:#fff;border-left:1px solid #e8e3df;box-sizing:border-box}
 html#we-site body #find-fit .we-brochure-download{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;min-height:52px;padding:14px 24px;border-radius:13px;background:#d21b20;color:#fff!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none;box-shadow:0 6px 16px #ed20241a;transition:background .2s}
 html#we-site body #find-fit .we-brochure-download svg{flex:none}
 html#we-site body #find-fit .we-brochure-download:hover{background:#c9181b}
-html#we-site body #find-fit .we-brochure-download:focus{outline:2px solid #161616!important;outline-offset:4px!important}
+html#we-site body #find-fit .we-brochure-download:focus-visible{outline:2px solid #161616;outline-offset:4px}
 html#we-site body #find-fit .we-brochure-action small{font:400 12px/1.5 var(--we-type-body);margin:0;text-align:center;color:#595959}
-@media(max-width:900px){html#we-site body #find-fit .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:22px}html#we-site body #find-fit .we-brochure-copy h2{max-width:none}html#we-site body #find-fit .we-brochure-action{border-left:0;border-top:1px solid #e8e3df;padding:18px 0 0}}
-@media(max-width:640px){html#we-site body #find-fit .we-brochure-wrap{width:calc(100% - 36px);padding:20px;border-radius:20px;gap:16px}html#we-site body #find-fit .we-brochure-wrap::before{top:20px;bottom:20px}html#we-site body #find-fit .we-brochure-action{padding:16px 0 0;gap:8px}html#we-site body #find-fit .we-brochure-benefits{gap:8px;margin-bottom:8px}html#we-site body #find-fit .we-brochure-download{width:100%}}
+@media(max-width:900px){html#we-site body #find-fit .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:22px}html#we-site body #find-fit .we-brochure-action{justify-self:start}}
+@media(max-width:640px){html#we-site body #find-fit .we-brochure-wrap{width:calc(100% - 36px);padding:24px;border-radius:20px}html#we-site body #find-fit .we-brochure-wrap::before{top:24px;bottom:24px}html#we-site body #find-fit .we-brochure-action{justify-self:stretch}html#we-site body #find-fit .we-brochure-download{width:100%}}
 @media(prefers-reduced-motion:reduce){html#we-site body #find-fit .we-brochure-download{transition:none}}
+
+html#we-site body #find-fit .we-brochure-wrap::before{display:none}
+html#we-site body #find-fit .we-brochure-benefits{list-style:none;display:grid;gap:10px;margin:20px 0 0;padding:0}
+html#we-site body #find-fit .we-brochure-benefits li{display:flex;align-items:center;gap:9px;color:#161616;font:500 14px/1.5 var(--we-type-body)}
+html#we-site body #find-fit .we-brochure-benefits li::before{content:"";width:8px;height:13px;box-sizing:border-box;border:solid #ED2024;border-width:0 2px 2px 0;transform:rotate(45deg);flex:0 0 8px;margin-right:3px;margin-bottom:3px}
+html#we-site body #find-fit .we-brochure-action-kicker{font:600 12px/1.5 var(--we-type-body);letter-spacing:.05em;color:#ED2024}
+html#we-site body #find-fit .we-brochure-action p{font:400 14px/1.65 var(--we-type-body);color:#161616;margin:0 0 10px}
+@media(max-width:900px){html#we-site body #find-fit .we-brochure-action{justify-self:stretch}}
+@media(max-width:640px){html#we-site body #find-fit .we-brochure-wrap{padding:22px;gap:20px}html#we-site body #find-fit .we-brochure-action{padding:18px}html#we-site body #find-fit .we-brochure-benefits{gap:8px}}
+
+/* Refine the original savings-led banner with Emlen's yellow accent and a visible keyboard focus. */
+html#we-site body #find-fit .we-brochure-wrap::before{display:block;background:#FFB900}
+html#we-site body #find-fit .we-brochure-action-kicker{color:#161616;font-weight:600}
+html#we-site body #find-fit .we-brochure-download:focus{outline:2px solid #161616!important;outline-offset:4px!important}
+
+/* Keep the download area white and compact; avoid a nested tinted card. */
+@media(max-width:900px){html#we-site body #find-fit .we-brochure-action{border-left:0;border-top:1px solid #e8e3df;padding:16px 0 0}}
+@media(max-width:640px){html#we-site body #find-fit .we-brochure-wrap{padding:18px;gap:16px}html#we-site body #find-fit .we-brochure-action{padding:14px 0 0;gap:8px}html#we-site body #find-fit .we-brochure-benefits{margin-top:16px}}
