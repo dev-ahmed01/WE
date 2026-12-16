@@ -1165,7 +1165,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-guide a[download]').count(),1);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
       assert.ok(await city.locator('#weDedicatedEnquiry input[type=email]').evaluate(e=>e.required&&!e.checkValidity()));
-      assert.ok(await city.locator('#city-enquiry .we-city-review').isVisible());
+      assert.equal(await city.locator('#city-enquiry .we-city-review:visible').count(),2);
       assert.equal(await city.locator('#city-faq details').count(),6);
       await city.locator('#city-faq summary').first().click();
       assert.ok(await city.locator('#city-faq details').first().evaluate(e=>e.open));
