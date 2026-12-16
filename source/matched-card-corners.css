@@ -29,3 +29,5 @@ html#we-site body #benefits :is(.bn-card,.bn-row,.bn-front,.bn-back,.bn-photo,.b
   border-radius:var(--we-matched-card-radius)!important;
 }
 html#we-site body #we-city-main .we-city-property>img{border-radius:inherit!important}
+
+html#we-site body #locations#locations#locations .location-card.choose-location .location-label,html#we-site body #locations#locations#locations .location-card.choose-location:is(:hover,:focus-visible) .location-label,html#we-site body #options#options#options .sol-card .sol-glass,html#we-site body #options#options#options .sol-card:is(:hover,:focus-visible) .sol-glass{border-radius:var(--we-matched-card-radius)!important}
