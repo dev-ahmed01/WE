@@ -1174,7 +1174,8 @@ async function checkHomeDiscovery(page,mobile){
     for(const route of ['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/']){
       const check=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
       await check.goto(BASE+route,{waitUntil:'domcontentloaded'});
-      const selectors={'/':'#dpCta','/workspaces/':'#weTalk, #top a[href^="/enquiry/"]','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#unlock-offer'};
+      const selectors={'/':'#dpCta','/workspaces/':'#em-mega-locations .em-mega__talk','/managed-office/south-bangalore/':'.hero .actions a[href^="/enquiry/"]','/managed-office/one-person-office/':'#unlock-offer'};
+      if(route==='/workspaces/')await check.locator('[data-mega="locations"]').hover();
       const cta=check.locator(selectors[route]).first();
       await cta.waitFor({state:'visible'});
       if(route==='/'){
