@@ -1,7 +1,9 @@
 """Reusable city landing-page composition, using the published property and service inventory."""
 import html
 import re
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
+from shared_cards import quadrant_highlights
+from managed_review import ARROW as OFFICE_ARROW
 
 def esc(value):
     return html.escape(value, quote=True)
@@ -52,13 +54,17 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
             for n, address, landmarks, query, exact in source_rows}
     parts = ['<section id="city-hero" class="we-city-hero"><div class="we-city-hero-copy"><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p>'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="#city-locations">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div><div class="we-city-hero-photo"><img src="'+esc(products["Managed Offices"]["img"])+'" alt="Workspace by Emlen office interior" width="800" height="600" fetchpriority="high"><div class="we-city-photo-label"><span>Workspace by Emlen</span><strong>South '+esc(name)+'</strong></div></div></section>']
-    parts.append('<section id="city-highlights" class="we-city-section" aria-label="Workspace highlights"><div class="we-city-highlights">')
-    for title, description, shape in city["highlights"]:
-        parts.append('<article class="we-city-highlight"><div class="we-city-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg></div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></article>')
-    parts.append('</div></section><section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="we-city-services">')
+    # Run the same quadrant component transformation and animation as Managed Offices.
+    highlights = '<div class="we-hl" id="managedHl" data-card-variant="text-heading">'+''.join(
+        '<article class="we-hl__card"><div class="we-hl__art"><h3>'+esc(title)+'</h3></div><div class="we-hl__txt"><p>'+esc(description)+'</p></div></article>'
+        for title, description, _ in city["highlights"])+'</div>'
+    parts.append('<section id="city-highlights" class="we-city-section" aria-label="Workspace highlights">'+quadrant_highlights(highlights,"category")+'</section>')
+    clientele = require(r'<div class="cl" aria-label="Clientele">[\s\S]*?</ul></div>', home_markup, "shared clientele").group(0)
+    parts.append('<section id="city-clientele" class="we-city-section" aria-label="Clientele">'+clientele+'</section>')
+    parts.append('<section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="office-grid">')
     for label, key in city["services"]:
         product = products[key]
-        parts.append('<a class="we-city-service" href="'+esc(product["href"])+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy"><span class="we-city-service-label"><strong>'+esc(label)+'</strong><span>'+OUT+'</span></span></a>')
+        parts.append('<a class="office-tile" href="'+esc(product["href"])+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(label)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
     parts.append('</div></section><section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
     rows = []
     for index, key in enumerate(city["locations"]):
@@ -78,13 +84,17 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     parts.append('</div><div class="we-city-location-layout"><div class="we-city-location-cards">')
     for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
         parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
-    parts.append('</div><div class="we-city-map"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
+    parts.append('</div><div class="we-city-map we-lc__mapcard"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
     brochure = require(r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>', home_markup, "homepage brochure").group(0)
     parts.append('<div id="city-guide" class="we-city-section">'+brochure+'</div>')
     # Reuse the exact shared form and existing EmlenLead submission handler.
     form = require(r'<form id="weDedicatedEnquiry"[^>]*>[\s\S]*?</form>', enquiry_markup, "shared enquiry form").group(0)
     form = form.replace('Enquire about an office', 'Enquire about an office in '+name)
-    form = form.replace('<option value=""></option><option>Bangalore</option><option>Birmingham</option>', '<option selected>Bangalore</option>')
+    # Match the compact commercial-page form; retain city and requirements payload.
+    form = re.sub(r'<div class="we-field"><label for="dedicatedCity">[\s\S]*?</select></div>', '<input type="hidden" name="location" value="'+esc(name)+'">', form, count=1)
+    form = re.sub(r'<div class="we-field field full"><label for="dedicatedRequirements">[\s\S]*?</textarea></div>', '<input type="hidden" name="requirements" value="">', form, count=1)
+    form = form.replace('class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option>', 'class="we-field field"><label for="dedicatedSolution">Office preference (optional)</label><select id="dedicatedSolution" name="workspaceType"><option value="Help me choose">Help me choose</option>')
+    form = form.replace('<option>Managed office</option>', '<option>Managed office</option><option>Private office</option>')
     script = require(r'<script>\(function\(\)\{var f=document\.getElementById\(\x27weDedicatedEnquiry\x27\)[\s\S]*?</script>', enquiry_markup, "shared enquiry handler").group(0)
     script = script.replace("source:'dedicated-enquiry'", "source:'city-"+city["slug"]+"'").replace("if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');", "")
     reviews = re.findall(r'<figure class="tq\b[^>]*>[\s\S]*?</figure>', home_markup)
@@ -93,13 +103,8 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     # Reuse two original customer quotes and attributions, without inventing reviews.
     chosen = [next((r for r in reviews if "Jayanagar" in r), reviews[0])]
     chosen += [r for r in reviews if r not in chosen][:1]
-    review_html = '<div class="we-city-reviews" aria-label="Customer testimonials">'
-    for review in chosen:
-        quote_text = require(r'<blockquote>([\s\S]*?)</blockquote>', review, "testimonial quote").group(1)
-        author = require(r'<figcaption[^>]*>[\s\S]*?<b>(.*?)</b>[\s\S]*?<span>(.*?)</span>', review, "testimonial author")
-        review_html += '<figure class="we-city-review"><blockquote>'+quote_text+'</blockquote><figcaption><strong>'+author.group(1)+'</strong><span>'+author.group(2)+'</span></figcaption></figure>'
-    review_html += '</div>'
+    review_html = '<div class="we-city-reviews" aria-label="Customer testimonials">'+''.join(r.replace('class="tq rv"', 'class="tq"') for r in chosen)+'</div>'
     parts.append('<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+review_html+'</div>'+form+'</section>'+script)
-    parts.append('<section id="city-faq" class="we-city-section we-city-faq"><div class="we-city-section-head"><h2>Before you <span class="red">decide.</span></h2><p>Frequently asked questions about workspaces in '+esc(name)+'.</p></div><div class="legal-accordions">'+''.join('<details class="we-policy-section"><summary>'+esc(q)+'</summary><div class="we-policy-body"><p>'+esc(a)+'</p></div></details>' for q,a in city["faqs"])+'</div></section>')
+    parts.append('<section id="city-faq" class="we-city-section we-city-faq"><div class="we-city-section-head"><h2>Before you <span class="red">decide.</span></h2><p>Frequently asked questions about workspaces in '+esc(name)+'.</p></div><div class="faq-list">'+''.join('<details class="faq-item"><summary>'+esc(q)+'<span aria-hidden="true" class="faq-toggle">+</span></summary><div class="faq-answer">'+esc(a)+'</div></details>' for q,a in city["faqs"])+'</div></section>')
     parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)
