@@ -1153,8 +1153,11 @@ async function checkHomeDiscovery(page,mobile){
       await city.goto(BASE+'/locations/bangalore/',{waitUntil:'domcontentloaded'});
       assert.equal(await city.locator('h1').innerText(),'Workspaces in Bangalore.');
       assert.equal(await city.locator('.em-nav').count(),1);
-      assert.equal(await city.locator('.we-city-highlight').count(),4);
-      assert.equal(await city.locator('.we-city-service').count(),7);
+      assert.equal(await city.locator('#managedHl[data-card-variant=quadrant] .we-hl__card').count(),4);
+      assert.equal(await city.locator('#managedHl .we-quadrant-plus').count(),4);
+      assert.ok(await city.locator('#city-clientele .cl-logo-cell').count()>=12);
+      assert.equal(await city.locator('#city-clientele').evaluate(e=>e.tagName),'SECTION');
+      assert.equal(await city.locator('#city-services .office-tile .office-glass').count(),7);
       assert.equal(await city.locator('.we-city-property').count(),4);
       assert.equal(await city.locator('.we-city-property:visible').count(),1);
       const tabs=city.locator('[data-city-location]');
@@ -1165,8 +1168,10 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-guide a[download]').count(),1);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
       assert.ok(await city.locator('#weDedicatedEnquiry input[type=email]').evaluate(e=>e.required&&!e.checkValidity()));
-      assert.equal(await city.locator('#city-enquiry .we-city-review:visible').count(),2);
-      assert.equal(await city.locator('#city-faq details').count(),6);
+      assert.equal(await city.locator('#city-enquiry .tq:visible').count(),2);
+      assert.equal(await city.locator('#weDedicatedEnquiry .we-field').count(),6);
+      assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').getAttribute('type'),'hidden');
+      assert.equal(await city.locator('#city-faq details.faq-item').count(),6);
       await city.locator('#city-faq summary').first().click();
       assert.ok(await city.locator('#city-faq details').first().evaluate(e=>e.open));
       const layout=await city.evaluate(()=>{const a=document.querySelector('.we-city-location-cards').getBoundingClientRect(),b=document.querySelector('.we-city-map').getBoundingClientRect();return {fit:document.documentElement.scrollWidth<=innerWidth+2,side:a.right<=b.left+1,stack:a.bottom<=b.top+1,ratio:b.width/a.width}});
