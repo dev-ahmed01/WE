@@ -236,3 +236,11 @@ html#we-site body .we-footer-bottom{justify-content:flex-start;margin-top:24px;p
 
 /* SEO directory sits above the closing copyright line. */
 html#we-site body footer.we-universal-footer .we-footer-bottom{margin-top:24px;padding-top:12px}
+
+/* Keep the footer directory in its own normal-flow row. Legacy page footer
+   sizing/positioning must not cause the navigation grid to cover the summary. */
+html#we-site body footer.we-universal-footer .we-footer-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important;min-height:0!important;position:relative;isolation:isolate}
+html#we-site body footer.we-universal-footer .we-footer-grid{position:relative!important;inset:auto!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;z-index:0;grid-auto-rows:auto!important}
+html#we-site body footer.we-universal-footer .we-footer-directory{position:relative!important;inset:auto!important;flex:0 0 auto!important;height:auto!important;max-height:none!important;z-index:1}
+html#we-site body footer.we-universal-footer .we-footer-directory>summary{position:relative!important;inset:auto!important;min-height:44px;box-sizing:border-box}
+html#we-site body footer.we-universal-footer .we-footer-bottom{position:relative!important;inset:auto!important;flex:0 0 auto!important}
