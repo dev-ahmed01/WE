@@ -51,8 +51,8 @@ DIRECTORY_CATEGORIES = [
 ]
 
 def directory_solution_options():
-    # The directory exposes only Coworking; retain the full property service inventory.
-    return '<option value="">All solutions</option><option value="coworking-solutions">Coworking</option>'
+    # Expose every supported category while retaining verified property inventory.
+    return '<option value="">All solutions</option>'+''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in DIRECTORY_CATEGORIES)
 
 def navigation_solution_groups():
     """Keep the original six homepage categories; retain existing product pages in navigation."""
