@@ -1172,7 +1172,12 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-guide a[download]').count(),1);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
       assert.ok(await city.locator('#weDedicatedEnquiry input[type=email]').evaluate(e=>e.required&&!e.checkValidity()));
-      assert.equal(await city.locator('#city-enquiry .tq:visible').count(),2);
+      assert.equal(await city.locator('#city-enquiry .tq').count(),0);
+      assert.ok(await city.locator('#stories .tq:not([aria-hidden])').count()>=4);
+      assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
+      assert.equal(await city.locator('#city-hero .hero-art svg').count(),2);
+      assert.equal(await city.locator('#city-services .office-special').count(),1);
+      assert.equal(await city.locator('#city-clientele .we-logo-track').count(),0);
       assert.equal(await city.locator('#weDedicatedEnquiry .we-field').count(),6);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').getAttribute('type'),'hidden');
       assert.equal(await city.locator('#city-faq details.faq-item').count(),6);
@@ -1199,15 +1204,26 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await country.locator('#city-clientele .cl-logo-cell').count()>=12);
         assert.equal(await country.locator('#weDedicatedEnquiry [name=location]').inputValue(),locality);
         assert.equal(await country.locator('#weDedicatedEnquiry .we-field').count(),6);
-        assert.equal(await country.locator('#city-enquiry .tq').count(),2);
+        assert.equal(await country.locator('#city-enquiry .tq').count(),0);
+        assert.ok(await country.locator('#stories .tq:not([aria-hidden])').count()>=4);
+        assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
+        assert.equal(await country.locator('#city-hero .hero-art svg').count(),2);
+        assert.equal(await country.locator('#city-services .office-special').count(),1);
+        assert.equal(await country.locator('#city-clientele .we-logo-track > .cl-logo-grid').count(),2);
         assert.equal(await country.locator('#city-faq details.faq-item').count(),6);
-        assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-highlights','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','city-faq']);
+        assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','stories','city-faq']);
         if(slug==='united-kingdom'){
           assert.equal(await country.locator('#city-locations .lc-photo-placeholder').count(),1);
           assert.equal(await country.locator('#city-locations .lc-photo-placeholder small').innerText(),'Photos coming soon');
           assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>els.every(e=>e.getAttribute('href').startsWith('/enquiry/?city=Birmingham'))));
         }
         assert.ok(await country.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'country has no horizontal overflow');
+        await country.emulateMedia({reducedMotion:'no-preference'});
+        assert.equal(await country.locator('.we-logo-track').evaluate(e=>getComputedStyle(e).animationName),'weCountryLogos');
+        const pause=country.locator('#city-clientele .we-motion-toggle');
+        await pause.click();
+        assert.equal(await pause.getAttribute('aria-pressed'),'true');
+        assert.equal(await country.locator('.we-logo-track').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
         await country.close();
       }
     }
