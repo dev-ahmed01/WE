@@ -285,8 +285,10 @@ async function checkSharedFooter(page){
   assert.equal(await icons.count(),6,'two social and four AI icons');
   assert.equal(await footer.locator('.we-footer-ai-row a').count(),4);
   assert.equal(await footer.locator('.we-footer-follow-row a').count(),2);
-  assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),4);
-  assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>{const a=e.querySelector('.we-footer-ai-row').getBoundingClientRect(),i=e.querySelector('.we-footer-follow-row').getBoundingClientRect(),l=e.querySelector('.we-footer-login').getBoundingClientRect();return i.top>a.bottom&&l.top>=i.bottom+8&&Math.abs(l.left-i.left)<=2&&Math.abs(a.left-i.left)<=2;}),'login aligned below icons');
+  assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),0);
+  assert.equal(await footer.locator('.we-footer-right .we-footer-ai').count(),4);
+  assert.equal(await footer.locator('.we-footer-right .we-footer-follow-row a').count(),2);
+  assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>e.querySelector('.we-footer-login').getBoundingClientRect().top>=e.querySelector('p').getBoundingClientRect().bottom+8),'login directly below brand copy');
   for(const ai of await footer.locator('.we-footer-ai').all()){const href=new URL(await ai.getAttribute('href'));assert.ok(['chatgpt.com','www.perplexity.ai','claude.ai','gemini.google.com'].includes(href.hostname));if(['chatgpt.com','www.perplexity.ai'].includes(href.hostname))assert.match(href.searchParams.get('q'),/Workspace by Emlen/);assert.equal(await ai.getAttribute('target'),'_blank');}
   await page.mouse.move(0,0);
   assert.deepEqual(await login.evaluate(e=>{const s=getComputedStyle(e);return {bg:s.backgroundColor,color:s.color,opacity:s.opacity,role:s.getPropertyValue('--we-control-role').trim(),border:s.borderTopWidth};}),{bg:'rgb(237, 32, 36)',color:'rgb(255, 255, 255)',opacity:'1',role:'main',border:'0px'},'solid red visible login');
@@ -296,13 +298,16 @@ async function checkSharedFooter(page){
   assert.equal(s.space,s.width<=640?'47px':s.width<=760?'63px':'78px','consistent responsive footer clearance');
   assert.equal(s.bg,'rgb(255, 255, 255)');
   assert.equal(s.align,'left');
-  assert.equal(s.columns,s.width<=900?2:5);
+  assert.equal(s.columns,s.width<=1100?2:5);
   assert.equal(s.bottom,'0px','no footer divider');
   assert.ok(!s.overflow,'footer fits viewport');
-  assert.deepEqual(await footer.locator('h4').allTextContents(),['Explore','Locations','Contact','Legal']);
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Workspace Solutions','Properties','Contact','Legal']);
   const legalColumn=footer.locator('.we-footer-legal-column');
   assert.deepEqual(await legalColumn.locator('a').allTextContents(),['Privacy Policy','Terms and Conditions','Payment & Refund','House Rules','All policies']);
-  if(s.width>900)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.previousElementSibling.getBoundingClientRect().right-1),'legal column right of Contact');
+  if(s.width>1100)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.closest('.we-footer-grid').querySelector('.we-footer-contact').getBoundingClientRect().right-1),'legal column right of Contact');
+  assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
+  assert.equal(await footer.locator('.we-footer-properties a').count(),6);
+  assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),15);
   const directory=footer.locator('.we-footer-directory');
   assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
   assert.equal(await directory.count(),1);
@@ -350,8 +355,8 @@ async function checkFinalConsistency(page,route,mobile){
   assert.ok((await founder.textContent()).includes('109+ companies'));
   const trust=page.locator(route==='/'?'#enquire .eq-l':route==='/workspaces/'?'#enquiry .enquiry-copy':'#why-us :is(.why-copy,.why-left)');
   const copy=await trust.textContent();
-  for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
-  assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
+  for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','No Hidden Terms & Charges','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
+  assert.equal(await trust.locator('.we-value-plus').count(),4,route+': four branded promise cards');
   assert.ok(await trust.locator('.we-value-plus').evaluateAll(icons=>icons.every(icon=>{const card=icon.parentElement,h=card.querySelector('h3'),p=card.querySelector('p');return h.getBoundingClientRect().left>=icon.getBoundingClientRect().right-1&&Math.abs(h.getBoundingClientRect().left-p.getBoundingClientRect().left)<=1;})),route+': value title and copy aligned in a full-width row');
   assert.ok(await trust.locator('.we-value-plus').evaluateAll(icons=>icons.every(icon=>{const h=icon.parentElement.querySelector('h3'),a=icon.getBoundingClientRect(),b=h.getBoundingClientRect();return a.right<=b.left+1&&a.top>=b.top-4&&a.top<=b.bottom;})),route+': branded plus aligned beside heading');
   assert.equal(await page.locator('.we-footer-socials a').count(),6,route+': footer social and AI icons');
@@ -372,7 +377,8 @@ async function checkFinalConsistency(page,route,mobile){
     assert.equal(await page.locator('.ap-bt').count(),0,'unfinished app download controls removed');
     assert.equal(await page.locator('#dpCta').count(),1,'Day Pass CTA retained');
   }
-  assert.deepEqual(state.footerLinks,['/','/workspaces/','/managed-office/south-bangalore/','/managed-office/one-person-office/'],route+': common footer links');
+  assert.equal(state.footerLinks.length,15,route+': complete workspace solution directory');
+  assert.ok(state.footerLinks.includes('/managed-office/one-person-office/')&&state.footerLinks.includes('/managed-office/south-bangalore/'));
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
