@@ -1,42 +1,97 @@
-/* Grouped solution directory: the existing WE glass surfaces, type scale and
-   outline icon treatment, in a two-column category matrix. */
+/* Solutions directory: six distinct layouts within one red-and-glass system.
+   Product inventory, anchors and typography are deliberately unchanged. */
 html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:45px}
 html#we-site body #workspace-solutions-catalogue .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
 .we-catalogue .catalogue-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
-html#we-site body #workspace-solutions-catalogue .catalogue-category{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0;box-sizing:border-box;padding:20px;margin:0;scroll-margin-top:var(--legal-anchor-offset);border-radius:var(--we-card-radius-large);border:1px solid var(--we-card-line);background:linear-gradient(145deg,#fff 0%,#f9f6f2 100%);box-shadow:var(--we-card-shadow);isolation:isolate}
-.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;grid-auto-rows:minmax(118px,1fr)}
-.we-catalogue .catalogue-tile:last-child:nth-child(odd){grid-column:1/-1}
-html#we-site body #workspace-solutions-catalogue .catalogue-tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:28px;min-width:0;padding:18px;box-sizing:border-box;border-radius:var(--we-card-radius-inner);border:1px solid var(--we-card-glass-line);background:var(--we-card-glass);backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);box-shadow:0 3px 12px rgba(22,22,22,.045),inset 0 1px 0 #fff;color:var(--we-type-ink);text-decoration:none;font:500 var(--we-type-copy)/1.5 var(--we-type-body)!important;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
-.we-catalogue .catalogue-tile>svg{width:28px;height:28px;flex:none;color:var(--we-type-red);transition:color .2s}
-.we-catalogue .catalogue-tile>span{overflow-wrap:anywhere}
-html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,#fff3df,#ffebba);border-color:rgba(255,185,0,.5);box-shadow:0 5px 15px rgba(22,22,22,.06)}
-html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:0 4px 4px;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important}
-html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--we-type-ink);font-family:var(--we-type-heading)!important;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25;letter-spacing:-.025em}
-.we-catalogue .catalogue-group-link>span{min-width:0;overflow-wrap:anywhere}
-.we-catalogue .catalogue-group-link svg{width:22px;height:22px;flex:0 0 22px;color:var(--we-type-red);transition:transform .2s}
-html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{color:var(--we-type-red)}
-.we-catalogue .catalogue-group-link:hover svg{transform:translate(2px,-2px)}
-.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid var(--we-type-red);outline-offset:3px}
-@media(max-width:900px){.we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:20px}}
-@media(max-width:760px){html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:30px}html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:14px;gap:20px}.we-catalogue .catalogue-cards{gap:10px;grid-auto-rows:minmax(106px,1fr)}html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:13px;gap:20px}.we-catalogue .catalogue-tile>svg{width:25px;height:25px}}
-@media(max-width:350px){.we-catalogue .catalogue-cards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.we-catalogue :is(.catalogue-tile,.catalogue-group-link svg){transition:none;transform:none!important}}
-
-/* Keep category deep links clear of the fixed global navigation. */
-html#we-site body .catalogue-category{scroll-margin-top:112px}
-
-/* Homepage blush palette, with genuine translucent glass instead of opaque white tiles. */
-html#we-site body #workspace-solutions-catalogue .catalogue-category{position:relative;overflow:hidden;padding:20px;gap:18px;background:radial-gradient(ellipse at 0% 0%,#f9caca 0%,transparent 63%),radial-gradient(ellipse at 100% 100%,#fce1db 0%,transparent 62%),linear-gradient(135deg,#fff4f2,#fce4e3);border-color:rgba(237,32,36,.10);box-shadow:0 6px 22px #16161608}
-.we-catalogue .catalogue-cards{gap:10px;grid-auto-rows:minmax(96px,1fr)}
-html#we-site body #workspace-solutions-catalogue .catalogue-tile{position:relative;padding:14px 16px;gap:15px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 4px 14px rgba(129,46,35,.06),inset 0 1px 0 rgba(255,255,255,.94);transition:background .24s,border-color .24s,box-shadow .24s,transform .24s}
-.we-catalogue .catalogue-tile>svg{width:26px;height:26px}
-.we-catalogue .catalogue-tile>span{padding-right:24px}
-.we-catalogue .catalogue-tile::after{content:"";position:absolute;right:17px;bottom:18px;width:8px;height:8px;border:solid #ED2024;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);opacity:.8;transition:transform .2s}
-html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:rgba(255,255,255,.94);border-color:rgba(237,32,36,.24);box-shadow:0 8px 20px #9b332114;transform:translateY(-2px)}
+html#we-site body #workspace-solutions-catalogue .catalogue-category{
+  --catalogue-red:#DF2024;
+  --catalogue-deep:#B51620;
+  --catalogue-glass:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(42,0,7,.25);
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;box-sizing:border-box;padding:20px;margin:0;scroll-margin-top:112px;
+  border-radius:var(--we-card-radius-large);border:1px solid rgba(150,0,10,.15);
+  background:radial-gradient(ellipse at 95% 0%,rgba(255,255,255,.15),transparent 52%),linear-gradient(125deg,var(--catalogue-red) 30%,var(--catalogue-deep));
+  box-shadow:0 8px 24px rgba(123,0,12,.11)
+}
+.we-catalogue .catalogue-category::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--catalogue-pattern,none);opacity:.85}
+.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1;grid-auto-rows:minmax(96px,1fr);min-width:0}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:15px;min-width:0;box-sizing:border-box;padding:15px 16px;border-radius:var(--we-card-radius-inner);
+  border:1px solid rgba(255,255,255,.34);background:var(--catalogue-glass);
+  backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(67,0,8,.13);
+  color:#fff;text-decoration:none;font:500 var(--we-type-copy)/1.5 var(--we-type-body)!important;
+  transition:background .22s,border-color .22s,box-shadow .22s,transform .22s
+}
+.we-catalogue .catalogue-tile>svg{width:27px;height:27px;flex:none;color:#fff}
+.we-catalogue .catalogue-tile>span{min-width:0;overflow-wrap:anywhere;padding-right:20px}
+.we-catalogue .catalogue-tile::after{content:"";position:absolute;right:17px;bottom:20px;width:7px;height:7px;border:solid #fff;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);opacity:.9;transition:transform .2s}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.11)),rgba(55,0,9,.35);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 16px rgba(62,0,8,.18);transform:translateY(-2px)}
 .we-catalogue .catalogue-tile:is(:hover,:focus-visible)::after{transform:translateX(3px) rotate(45deg)}
-html#we-site body #workspace-solutions-catalogue .catalogue-category h2{padding:1px 3px 1px}
-.we-catalogue .catalogue-group-link svg{width:24px;height:24px;flex-basis:24px}
-@keyframes weCatalogueEnter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.we-catalogue .catalogue-enter{animation:weCatalogueEnter .42s cubic-bezier(.2,.7,.2,1) both}
-@media(max-width:760px){html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:12px;gap:15px}.we-catalogue .catalogue-cards{gap:8px;grid-auto-rows:minmax(90px,1fr)}html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:12px;gap:12px}.we-catalogue .catalogue-tile>svg{width:23px;height:23px}.we-catalogue .catalogue-tile::after{right:13px;bottom:15px}.we-catalogue .catalogue-tile>span{padding-right:13px}}
-@media(prefers-reduced-motion:reduce){.we-catalogue .catalogue-enter{animation:none}.we-catalogue .catalogue-tile::after{transition:none}}
+html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:2px 3px;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:#fff;font-family:var(--we-type-heading)!important;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25;letter-spacing:-.025em}
+.we-catalogue .catalogue-group-link>span{min-width:0;overflow-wrap:anywhere}
+.we-catalogue .catalogue-group-link svg{width:24px;height:24px;flex:0 0 24px;color:#fff;transition:transform .2s}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{color:#fff}
+.we-catalogue .catalogue-group-link:hover svg{transform:translate(2px,-2px)}
+.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* 01 / Office spaces — architectural four-cell matrix. */
+.we-catalogue #office-spaces{--catalogue-pattern:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.07) 1px,transparent 1px)}
+.we-catalogue #office-spaces::before{background-size:34px 34px}
+.we-catalogue #office-spaces .catalogue-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* 02 / Coworking — bento with a tall dedicated-desk panel. */
+.we-catalogue #coworking-spaces{--catalogue-pattern:radial-gradient(ellipse at 18% 95%,rgba(255,210,196,.26),transparent 55%)}
+.we-catalogue #coworking-spaces .catalogue-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:span 2}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child>svg{width:48px;height:48px}
+
+/* 03 / Flexible offices — compact horizontal glass rows. */
+.we-catalogue #flexible-offices{--catalogue-pattern:repeating-linear-gradient(135deg,transparent 0 36px,rgba(255,255,255,.055) 36px 37px)}
+.we-catalogue #flexible-offices .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(62px,1fr)}
+html#we-site body #workspace-solutions-catalogue #flexible-offices .catalogue-tile{flex-direction:row;justify-content:flex-start;align-items:center;gap:15px;padding-right:36px}
+.we-catalogue #flexible-offices .catalogue-tile>span{padding-right:0}
+.we-catalogue #flexible-offices .catalogue-tile::after{bottom:auto;top:calc(50% - 4px)}
+
+/* 04 / Virtual offices — a single spacious feature panel. */
+.we-catalogue #additional-solutions{--catalogue-pattern:radial-gradient(circle at 100% 100%,transparent 0 66px,rgba(255,255,255,.14) 67px 68px,transparent 69px 100px,rgba(255,255,255,.10) 101px 102px,transparent 103px 134px,rgba(255,255,255,.07) 135px 136px,transparent 137px)}
+.we-catalogue #additional-solutions .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(134px,1fr)}
+html#we-site body #workspace-solutions-catalogue #additional-solutions .catalogue-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:20px 38px 20px 20px}
+.we-catalogue #additional-solutions .catalogue-tile>svg{width:52px;height:52px;padding:8px;box-sizing:content-box;border:1px solid rgba(255,255,255,.26);border-radius:20px;background:rgba(255,255,255,.08)}
+.we-catalogue #additional-solutions .catalogue-tile>span{padding-right:0}
+.we-catalogue #additional-solutions .catalogue-tile::after{bottom:auto;top:calc(50% - 4px)}
+
+/* 05 / Meetings & events — wide meeting panel over two supporting tiles. */
+.we-catalogue #meeting-events{--catalogue-pattern:radial-gradient(ellipse at 50% -45%,rgba(255,225,200,.38),transparent 74%)}
+.we-catalogue #meeting-events .catalogue-tile:first-child{grid-column:1/-1}
+html#we-site body #workspace-solutions-catalogue #meeting-events .catalogue-tile:first-child{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding-right:36px}
+.we-catalogue #meeting-events .catalogue-tile:first-child>svg{width:36px;height:36px}
+.we-catalogue #meeting-events .catalogue-tile:first-child::after{bottom:auto;top:calc(50% - 4px)}
+
+/* 06 / Managed & enterprise — asymmetric paired glass panels. */
+.we-catalogue #managed-enterprise{--catalogue-pattern:linear-gradient(120deg,transparent 45%,rgba(255,255,255,.08) 45% 62%,transparent 62% 70%,rgba(255,255,255,.045) 70% 80%,transparent 80%)}
+.we-catalogue #managed-enterprise .catalogue-cards{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+html#we-site body #workspace-solutions-catalogue #managed-enterprise .catalogue-tile{justify-content:flex-end;gap:24px}
+.we-catalogue #managed-enterprise .catalogue-tile>svg{width:44px;height:44px;margin-bottom:auto}
+.we-catalogue #managed-enterprise .catalogue-tile:nth-child(2){background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(56,0,10,.32)}
+
+@keyframes weCatalogueEnter{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.we-catalogue .catalogue-enter{animation:weCatalogueEnter .36s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:900px){.we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){
+  html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:30px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:14px;gap:16px}
+  .we-catalogue .catalogue-cards{gap:8px;grid-auto-rows:minmax(92px,1fr)}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:12px;gap:12px}
+  .we-catalogue .catalogue-tile>svg{width:24px;height:24px}
+  .we-catalogue .catalogue-tile::after{right:12px;bottom:17px}
+  .we-catalogue .catalogue-tile>span{padding-right:14px}
+  .we-catalogue #coworking-spaces .catalogue-tile:first-child>svg,.we-catalogue #managed-enterprise .catalogue-tile>svg{width:38px;height:38px}
+  .we-catalogue #additional-solutions .catalogue-tile>svg{width:40px;height:40px}
+}
+@media(max-width:350px){
+  .we-catalogue #office-spaces .catalogue-cards,.we-catalogue #coworking-spaces .catalogue-cards,.we-catalogue #meeting-events .catalogue-cards,.we-catalogue #managed-enterprise .catalogue-cards{grid-template-columns:minmax(0,1fr)}
+  .we-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){.we-catalogue .catalogue-enter{animation:none}.we-catalogue :is(.catalogue-tile,.catalogue-tile::after,.catalogue-group-link svg){transition:none;transform:none!important}.we-catalogue .catalogue-tile::after{transform:rotate(45deg)!important}}
+@media(forced-colors:active){.we-catalogue .catalogue-category,.we-catalogue .catalogue-tile{border:1px solid CanvasText}.we-catalogue .catalogue-tile::after{border-color:LinkText}.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline-color:Highlight}}
