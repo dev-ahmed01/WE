@@ -794,6 +794,7 @@ async function checkHomeDiscovery(page,mobile){
         }
         if(label==='locations'){
           assert.deepEqual(await mega.locator('.em-mega__label').allTextContents(),['India','United Kingdom']);
+          assert.equal(await mega.locator('.em-mega__country-link').count(),0);
           await mega.locator('[data-solution-group="india-locations"]').hover();
           assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Bangalore']);
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/locations/');
@@ -1177,6 +1178,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
       assert.equal(await city.locator('#city-hero .hero-art svg').count(),2);
       assert.equal(await city.locator('#city-services .office-special').count(),1);
+      assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
+      assert.equal(await city.locator('.we-motion-toggle').count(),0);
+      assert.ok(await city.locator('#stories .tq:not([aria-hidden])').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width<=341&&r.height<=300&&parseFloat(getComputedStyle(e).borderRadius)>=20;})),'compact rounded reviews');
       assert.equal(await city.locator('#city-clientele .we-logo-track').count(),0);
       assert.equal(await city.locator('#weDedicatedEnquiry .we-field').count(),6);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').getAttribute('type'),'hidden');
@@ -1209,6 +1213,9 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
         assert.equal(await country.locator('#city-hero .hero-art svg').count(),2);
         assert.equal(await country.locator('#city-services .office-special').count(),1);
+        assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
+      assert.equal(await country.locator('.we-motion-toggle').count(),0);
+      assert.ok(await country.locator('#stories .tq:not([aria-hidden])').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width<=341&&r.height<=300&&parseFloat(getComputedStyle(e).borderRadius)>=20;})),'compact rounded reviews');
         assert.equal(await country.locator('#city-clientele .we-logo-track > .cl-logo-grid').count(),2);
         assert.equal(await country.locator('#city-faq details.faq-item').count(),6);
         assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','stories','city-faq']);
@@ -1220,10 +1227,10 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await country.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'country has no horizontal overflow');
         await country.emulateMedia({reducedMotion:'no-preference'});
         assert.equal(await country.locator('.we-logo-track').evaluate(e=>getComputedStyle(e).animationName),'weCountryLogos');
-        const pause=country.locator('#city-clientele .we-motion-toggle');
-        await pause.click();
-        assert.equal(await pause.getAttribute('aria-pressed'),'true');
+        await country.locator('.we-logo-viewport').focus();
         assert.equal(await country.locator('.we-logo-track').evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+        const presence=await country.locator('#city-locations').evaluate(e=>{const a=e.querySelector('.we-city-section-head').getBoundingClientRect(),b=e.querySelector('.office-grid').getBoundingClientRect();return {side:a.right<=b.left+2,stack:a.bottom<=b.top+2};});
+        assert.ok(width>760?presence.side:presence.stack,'responsive city presence');
         await country.close();
       }
     }
