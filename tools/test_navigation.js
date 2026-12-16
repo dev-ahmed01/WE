@@ -341,6 +341,7 @@ async function checkFinalConsistency(page,route,mobile){
   const copy=await trust.textContent();
   for(const value of ['No Deception in Dealing','No Unnecessary Constraints','No Compromise on Quality','500+','109+'])assert.ok(copy.includes(value),route+': '+value);
   assert.equal(await trust.locator('.we-value-plus').count(),3,route+': three branded plus symbols');
+  assert.ok(await trust.locator('.we-value-plus').evaluateAll(icons=>icons.every(icon=>{const h=icon.parentElement.querySelector('h3'),a=icon.getBoundingClientRect(),b=h.getBoundingClientRect();return a.right<=b.left+1&&a.top>=b.top-4&&a.top<=b.bottom;})),route+': branded plus aligned beside heading');
   assert.equal(await page.locator('.we-footer-socials a').count(),6,route+': footer social and AI icons');
   assert.ok(await page.locator('.we-footer-socials a').evaluateAll(els=>els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),ai=e.classList.contains('we-footer-ai');return s.borderTopWidth==='1px'&&s.borderRadius===(ai?'12px':'50%')&&r.width===42&&r.height===42&&s.backgroundColor===(ai?'rgb(244, 245, 246)':'rgb(255, 255, 255)')&&!!e.querySelector('svg path');})),route+': branded AI tiles and circular social buttons');
   assert.equal(await page.getByText('We use your details only to get back to you about this enquiry.',{exact:true}).count(),0);
@@ -413,6 +414,7 @@ async function checkSharedForm(page,route,mobile){
   assert.ok(await form.locator('input[type=email]').evaluate(e=>e.required&&!e.checkValidity()),route+': missing email is invalid');
   assert.equal(await form.locator('input[type=email]').evaluate(e=>e.labels[0].textContent.trim()),'Email');
   assert.equal(await form.locator('input[type=tel]').evaluate(e=>e.labels[0].textContent.trim()),'WhatsApp number');
+  assert.ok(await form.locator('input[required],select[required],textarea[required]').evaluateAll(els=>els.every(e=>e.labels?.[0]&&getComputedStyle(e.labels[0],'::after').content.includes('*'))),route+': required fields visibly marked');
   await form.locator('button[type=submit] svg.we-action-chevron').waitFor({state:'attached'});
   assert.equal(await form.locator('button[type=submit] svg.we-action-chevron path').getAttribute('d'),'M9 5l7 7-7 7');
   if(route==='/workspaces/'){
@@ -1111,6 +1113,11 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await form.locator('input[type=tel]').evaluate(e=>e.labels[0].textContent),'WhatsApp number');
       assert.equal(await trust.locator('a[href^="tel:"]').count(),0);
       assert.equal(await trust.locator('a[href="https://wa.me/919814953954"]').count(),1);
+      assert.equal(await trust.locator('.we-quick-chat h3').innerText(),'Prefer a quick chat?');
+      assert.equal(await trust.evaluate(e=>getComputedStyle(e).position),width>900?'sticky':'static');
+      assert.ok(await form.locator('input[required],select[required]').evaluateAll(els=>els.every(e=>getComputedStyle(e.labels[0],'::after').content.includes('*'))),'dedicated required labels');
+      assert.equal(await form.locator('#dedicatedLast').evaluate(e=>getComputedStyle(e.labels[0],'::after').content),'none');
+      assert.equal(await form.locator('#dedicatedFirst').evaluate(e=>getComputedStyle(e).height),'48px');
       assert.equal(await form.locator('[name=workspaceType]').inputValue(),'Day pass');
       assert.equal(await form.locator('[name=location]').inputValue(),'Bangalore');
       assert.equal(await enquiry.locator('#enquiry-clientele .cl-logo-cell').count(),12);
