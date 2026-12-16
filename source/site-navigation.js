@@ -19,6 +19,8 @@
     '/workspaces/': { original: 'header.we-nav', enquire: '#enquiry' },
     '/solutions/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
     '/locations/': { original: 'header.legal-original', enquire: '/#enquire' },
+    '/locations/india/': { original: 'header.legal-original', enquire: '#city-enquiry' },
+    '/locations/united-kingdom/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/locations/bangalore/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
     '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
@@ -37,9 +39,9 @@
   var solutionGroups = /* SOLUTION_CATALOGUE */ [];
   var menus = [
     {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
-      {id:'india-locations',title:'India',products:[
+      {id:'india-locations',title:'India',href:'/locations/india/',products:[
         {name:'Bangalore',href:'/locations/bangalore/'}]},
-      {id:'uk-locations',title:'United Kingdom',products:[
+      {id:'uk-locations',title:'United Kingdom',href:'/locations/united-kingdom/',products:[
         {name:'Birmingham',href:'/locations/?location=birmingham'}]}]},
     {id:'solutions',label:'Workspace solutions',description:'Workspace solutions built around your business needs.',href:'/solutions/',groups:solutionGroups},
 
@@ -63,7 +65,8 @@
       }).join('');
     }
     function productLinks(group,mobile){
-      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('');
+      var countryLink=group.href?'<a class="em-mega__country-link'+(mobile?' em-nav__mobile-link':'')+'" href="'+group.href+'">Explore '+group.title+arrow+'</a>':'';
+      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('')+countryLink;
     }
     function groups(menu,mobile){
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){
@@ -228,7 +231,8 @@
     var interest=link.dataset.office||link.dataset.service;
     if(interest)dest.searchParams.set('interest',interest);
     if(link.dataset.service){var service=link.dataset.service.toLowerCase();if(service.includes('coworking'))dest.searchParams.set('solution','coworking');else if(/meeting|conference|interview|training/.test(service))dest.searchParams.set('solution','meeting');else if(/virtual|registration|answering/.test(service))dest.searchParams.set('solution','virtual-office');else dest.searchParams.set('solution','other');}
-    if(location.pathname==='/locations/bangalore/')dest.searchParams.set('city','Bangalore');
+    if(['/locations/bangalore/','/locations/india/'].includes(location.pathname))dest.searchParams.set('city','Bangalore');
+    if(location.pathname==='/locations/united-kingdom/')dest.searchParams.set('city','Birmingham');
     if(location.pathname==='/workspaces/'){dest.searchParams.set('city','Bangalore');dest.searchParams.set('property','Jayanagar');}
     if(location.pathname.startsWith('/managed-office/')){dest.searchParams.set('city','Bangalore');if(!dest.searchParams.has('solution'))dest.searchParams.set('solution','managed-office');}
     location.assign(dest.href);

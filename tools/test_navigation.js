@@ -1179,6 +1179,30 @@ async function checkHomeDiscovery(page,mobile){
       await city.screenshot({path:path.join(SHOTS,'bangalore-'+width+'.png'),fullPage:true,animations:'disabled'});
       await city.close();
     }
+    for(const [slug,name,locality,target] of [['india','India','Bangalore','/locations/bangalore/'],['united-kingdom','the United Kingdom','Birmingham','/locations/?location=birmingham']]){
+      for(const width of [1440,390]){
+        const country=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+        await country.goto(BASE+'/locations/'+slug+'/',{waitUntil:'domcontentloaded'});
+        assert.equal(await country.locator('h1').innerText(),'Flexible workspaces in '+name+'.');
+        assert.equal(await country.locator('.em-nav').count(),1);
+        assert.equal(await country.locator('#managedHl[data-card-variant=quadrant] .we-hl__card').count(),4);
+        assert.equal(await country.locator('#city-services .office-tile').count(),7);
+        assert.equal(await country.locator('#city-locations .office-tile').getAttribute('href'),target);
+        assert.equal(await country.locator('#city-locations .office-tile strong').innerText(),locality);
+        assert.equal(await country.locator('#city-guide a[download]').count(),1);
+        assert.equal(await country.locator('#benefits .bn-card').count(),4);
+        assert.equal(await country.locator('#benefits .bn-card .bn-points li').count(),16);
+        assert.ok(await country.locator('#city-clientele .cl-logo-cell').count()>=12);
+        assert.equal(await country.locator('#weDedicatedEnquiry [name=location]').inputValue(),locality);
+        assert.equal(await country.locator('#weDedicatedEnquiry .we-field').count(),6);
+        assert.equal(await country.locator('#city-enquiry .tq').count(),2);
+        assert.equal(await country.locator('#city-faq details.faq-item').count(),6);
+        assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-highlights','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','city-faq']);
+        if(slug==='united-kingdom')assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>els.every(e=>e.getAttribute('href').startsWith('/enquiry/?city=Birmingham'))));
+        assert.ok(await country.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'country has no horizontal overflow');
+        await country.close();
+      }
+    }
     const category = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await category.goto(BASE + '/managed-office/south-bangalore/', { waitUntil: 'domcontentloaded' });
     const card = category.locator('#one-person-office');

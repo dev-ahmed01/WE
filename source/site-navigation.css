@@ -541,3 +541,11 @@ html#we-site body #we-global-nav :is(.em-nav__call,.em-nav__mobile-call):is(:lin
  html#we-site body #we-global-nav .em-nav__actions{margin-left:auto}
 }
 @media(min-width:1181px) and (max-width:1280px){html#we-site body #we-global-nav .em-nav__links{gap:2px;max-width:34%}}
+
+/* Country landing destinations, separate from city entries in the location menu. */
+.em-mega__country-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;color:#ED2024!important;text-decoration:none;font:600 13px/1.4 var(--we-type-body);border-radius:10px}
+.em-mega__country-link:hover{background:#fff0ef}
+.em-mega__country-link:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+.em-mega__country-link svg{width:16px;height:16px;flex:none}
+
+.em-mega__country-link.em-nav__mobile-link{font-size:14px;font-weight:500}
