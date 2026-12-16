@@ -596,10 +596,12 @@ async function checkHomeFit(page,mobile){
   assert.equal(await brochure.locator('.we-brochure-action small').innerText(),'Free PDF · 2 pages');
   const geometry=await brochure.evaluate(e=>{const w=e.querySelector('.we-brochure-wrap').getBoundingClientRect(),a=e.querySelector('.we-brochure-copy').getBoundingClientRect(),b=e.querySelector('.we-brochure-action').getBoundingClientRect();return {side:a.right<=b.left+1,stack:a.bottom<=b.top+1,fit:w.left>=-1&&w.right<=innerWidth+1&&e.querySelector('.we-brochure-wrap').scrollWidth<=e.querySelector('.we-brochure-wrap').clientWidth+1,height:w.height,stacked:innerWidth<=900}});
   assert.ok(geometry.fit&&(geometry.stacked?geometry.stack:geometry.side),'responsive brochure layout '+JSON.stringify(geometry));
-  assert.deepEqual(await brochure.locator('.we-brochure-benefits li').allTextContents(),['Deposits, fit-out and furniture costs','Office setup and move-in timelines','Utilities, maintenance and extra charges','Lock-in terms and room to expand']);
+  assert.deepEqual(await brochure.locator('.we-brochure-benefits li').allTextContents(),["Avoid unexpected deposits and setup costs","Plan your move-in and save setup time","Understand what your monthly rent includes","Choose flexible terms that suit your team"]);
   assert.ok(geometry.height<=(geometry.stacked?580:340),'compact benefit-led brochure banner '+JSON.stringify(geometry));
   assert.equal(await brochure.locator('h2').innerText(),'Before signing up for an office, check these first.');
-  assert.equal(await brochure.locator('.we-brochure-action p').innerText(),'The right questions today could save you money tomorrow. Get your free office checklist before you sign.');
+  assert.equal(await brochure.locator('.we-brochure-kicker,.we-brochure-action-kicker,.we-brochure-copy p,.we-brochure-action p').count(),0,'remove redundant guide labels and paragraphs');
+  assert.equal(await brochure.locator('.we-brochure-copy .we-brochure-benefits').count(),0,'checklist moved out of headline column');
+  assert.equal(await brochure.locator('.we-brochure-action .we-brochure-benefits + a[download]').count(),1,'benefits immediately precede download');
   assert.equal(await brochure.locator('.we-brochure-wrap').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
   assert.equal(await brochure.locator('.we-brochure-action').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
   await link.focus();
