@@ -2,6 +2,8 @@
 import re
 from html import escape
 from urllib.parse import urlencode
+from pathlib import Path
+import json
 # Only link to existing published destinations. Birmingham is a location enquiry,
 # not a claim of confirmed product inventory or a separate product landing page.
 BIRMINGHAM = "/locations/?location=birmingham#location-birmingham"
@@ -66,6 +68,23 @@ FOOTER_ICONS = {
     "whatsapp": '<svg viewBox="0 0 24 24" fill="#25D366" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
 }
 
+def footer_solution_links():
+    """List every canonical product once, grouped into two balanced columns."""
+    catalogue = json.loads((Path(__file__).resolve().parents[1] / "source" / "solution-catalogue.json").read_text(encoding="utf-8"))
+    products = {p["name"]: p["href"] for group in catalogue for p in group["products"]}
+    columns = [
+        [("Offices", ["Managed Offices", "Private Offices", "One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office", "Day Office"]), ("Enterprise", ["Enterprise & GCC"])],
+        [("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass"]), ("Meetings & events", ["Meeting Rooms", "Training Rooms", "Event Space"]), ("Virtual office", ["Virtual Office"])],
+    ]
+    names = [name for column in columns for _, entries in column for name in entries]
+    if sorted(names) != sorted(products):
+        raise SystemExit("Footer must list every workspace solution exactly once")
+    return '<div class="we-footer-solution-grid">' + ''.join(
+        '<div>'+''.join('<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+''.join(
+            '<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries
+        )+'</ul></div>' for label, entries in column)+'</div>' for column in columns
+    )+'</div>'
+
 def apply_shared_footer(body,key):
     logo = "/assets/img/workspace-by-emlen-d50fe795.png"
     ai_query = urlencode({"q": "What workspace options does Workspace by Emlen offer? Use https://workspacebyemlen.co.uk/ and other reliable public sources; distinguish confirmed details from estimates."})
@@ -87,11 +106,11 @@ def apply_shared_footer(body,key):
     footer = f'''<footer class="we-universal-footer">
       <div class="we-footer-inner">
         <div class="we-footer-grid">
-          <div class="we-footer-brand"><a href="/" aria-label="Workspace by Emlen home"><img src="{logo}" alt="Workspace by Emlen" width="640" height="85" loading="lazy"></a><p>Flexible workspaces across Bangalore and Birmingham.</p><div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-ai-label">Ask AI about Emlen</p><div class="we-footer-socials we-footer-ai-row" role="group" aria-labelledby="we-footer-ai-label">{ai_icons}</div></div><div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-follow-label">Follow us</p><div class="we-footer-socials we-footer-follow-row" role="group" aria-labelledby="we-footer-follow-label">{social_icons}</div></div><div class="we-footer-brand-login"><a class="we-footer-login" href="https://dashboard.workspacebyemlen.co.in/" target="_blank" rel="noopener noreferrer">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg></a></div></div>
-          <nav aria-label="Footer navigation"><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/workspaces/">Workspaces</a></li><li><a href="/managed-office/south-bangalore/">Managed Offices</a></li><li><a href="/managed-office/one-person-office/">One Person Office</a></li></ul></nav>
-          <div><h4>Locations</h4><ul><li><a href="/locations/">All locations</a></li><li><a href="/locations/india/">India</a></li><li><a href="/locations/united-kingdom/">United Kingdom</a></li><li><a href="/locations/bangalore/">Bangalore</a></li><li><a href="/locations/#location-jayanagar">Jayanagar, Bangalore</a></li><li><a href="/locations/#location-jp-nagar">JP Nagar, Bangalore</a></li><li><a href="/locations/#location-bannerghatta-road">Bannerghatta Road, Bangalore</a></li><li><a href="/locations/#location-arekere">Arekere, Bangalore</a></li><li><a href="/locations/#location-birmingham">Birmingham, United Kingdom</a></li></ul></div>
-          <div><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li></ul></div>
-          <nav class="we-footer-legal-column" aria-label="Legal policies"><h4>Legal</h4><ul><li><a href="/legal/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/terms-of-use/">Terms and Conditions</a></li><li><a href="/legal/payment-policy/">Payment &amp; Refund</a></li><li><a href="/legal/house-rules/">House Rules</a></li><li><a href="/legal/">All policies</a></li></ul></nav>
+          <div class="we-footer-brand"><a href="/" aria-label="Workspace by Emlen home"><img src="{logo}" alt="Workspace by Emlen" width="640" height="85" loading="lazy"></a><p>Flexible workspaces built around your business needs.</p><div class="we-footer-brand-login"><a class="we-footer-login" href="https://dashboard.workspacebyemlen.co.in/" target="_blank" rel="noopener noreferrer">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg></a></div></div>
+          <nav class="we-footer-solutions" aria-label="Workspace solutions"><h4>Workspace Solutions</h4>{footer_solution_links()}</nav>
+          <div class="we-footer-properties"><h4>Properties</h4><ul><li><a href="/locations/">All properties</a></li><li><a href="/workspaces/">Jayanagar</a></li><li><a href="/properties/jp-nagar/">JP Nagar</a></li><li><a href="/properties/bannerghatta-road/">Bannerghatta Road</a></li><li><a href="/properties/arekere/">Arekere</a></li><li><a href="/properties/birmingham/">Birmingham</a></li></ul></div>
+          <div class="we-footer-contact"><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li></ul></div>
+          <div class="we-footer-right"><nav class="we-footer-legal-column" aria-label="Legal policies"><h4>Legal</h4><ul><li><a href="/legal/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/terms-of-use/">Terms and Conditions</a></li><li><a href="/legal/payment-policy/">Payment &amp; Refund</a></li><li><a href="/legal/house-rules/">House Rules</a></li><li><a href="/legal/">All policies</a></li></ul></nav><div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-follow-label">Follow us</p><div class="we-footer-socials we-footer-follow-row" role="group" aria-labelledby="we-footer-follow-label">{social_icons}</div></div><div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-ai-label">Ask AI about Emlen</p><div class="we-footer-socials we-footer-ai-row" role="group" aria-labelledby="we-footer-ai-label">{ai_icons}</div></div></div>
         </div>
         {solution_directory()}
         <div class="we-footer-bottom"><small>© Workspace by Emlen. All rights reserved.</small></div>
