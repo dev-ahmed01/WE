@@ -939,7 +939,7 @@ async function checkHomeDiscovery(page,mobile){
       const india=locationMenu.locator('.em-mega-mobile-category').first();
       await india.locator(':scope > summary').click();
       assert.ok(await india.getByRole('link',{name:'Bangalore',exact:true}).isVisible());
-      assert.equal(await india.getByRole('link',{name:'Bangalore',exact:true}).getAttribute('href'),'/locations/?location=bangalore');
+      assert.equal(await india.getByRole('link',{name:'Bangalore',exact:true}).getAttribute('href'),'/locations/bangalore/');
       await locationMenu.locator(':scope > summary').click();
       assert.equal(await mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').count(),2);
       const mobileMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(1);
@@ -1146,6 +1146,33 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(layout.order&&layout.fit&&(width>900?layout.left:layout.above),'enquiry page layout '+JSON.stringify(layout));
       await enquiry.screenshot({path:path.join(SHOTS,'enquiry-'+width+'.png'),fullPage:true,animations:'disabled'});
       await enquiry.close();
+    }
+    for(const width of [1440,390]){
+      const city=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+      await city.route('https://maps.google.com/**',route=>route.fulfill({contentType:'text/html',body:'<html><body>Map embed test</body></html>'}));
+      await city.goto(BASE+'/locations/bangalore/',{waitUntil:'domcontentloaded'});
+      assert.equal(await city.locator('h1').innerText(),'Workspaces in Bangalore.');
+      assert.equal(await city.locator('.em-nav').count(),1);
+      assert.equal(await city.locator('.we-city-highlight').count(),4);
+      assert.equal(await city.locator('.we-city-service').count(),7);
+      assert.equal(await city.locator('.we-city-property').count(),4);
+      assert.equal(await city.locator('.we-city-property:visible').count(),1);
+      const tabs=city.locator('[data-city-location]');
+      await tabs.nth(3).click();
+      assert.equal(await city.locator('#city-map-label').innerText(),'Arekere');
+      assert.ok((await city.locator('#city-map-frame').getAttribute('src')).includes('Arekere'));
+      assert.equal(await city.locator('.we-city-property:visible h3').innerText(),'Arekere');
+      assert.equal(await city.locator('#city-guide a[download]').count(),1);
+      assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
+      assert.ok(await city.locator('#weDedicatedEnquiry input[type=email]').evaluate(e=>e.required&&!e.checkValidity()));
+      assert.equal(await city.locator('#city-enquiry .we-city-review:visible').count(),2);
+      assert.equal(await city.locator('#city-faq details').count(),6);
+      await city.locator('#city-faq summary').first().click();
+      assert.ok(await city.locator('#city-faq details').first().evaluate(e=>e.open));
+      const layout=await city.evaluate(()=>{const a=document.querySelector('.we-city-location-cards').getBoundingClientRect(),b=document.querySelector('.we-city-map').getBoundingClientRect();return {fit:document.documentElement.scrollWidth<=innerWidth+2,side:a.right<=b.left+1,stack:a.bottom<=b.top+1,ratio:b.width/a.width}});
+      assert.ok(layout.fit&&(width>760?layout.side&&layout.ratio>=2.9:layout.stack),'city responsive map layout '+JSON.stringify(layout));
+      await city.screenshot({path:path.join(SHOTS,'bangalore-'+width+'.png'),fullPage:true,animations:'disabled'});
+      await city.close();
     }
     const category = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await category.goto(BASE + '/managed-office/south-bangalore/', { waitUntil: 'domcontentloaded' });

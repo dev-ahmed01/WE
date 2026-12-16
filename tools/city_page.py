@@ -1,0 +1,105 @@
+"""Reusable city landing-page composition, using the published property and service inventory."""
+import html
+import re
+from urllib.parse import quote, urlencode
+
+def esc(value):
+    return html.escape(value, quote=True)
+
+def require(pattern, text, label):
+    match = re.search(pattern, text, re.S)
+    if not match:
+        raise SystemExit("City page: missing " + label)
+    return match
+
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
+
+BANGALORE = {
+    "name": "Bangalore",
+    "slug": "bangalore",
+    "locations": ["location-jayanagar", "location-jp-nagar", "location-bannerghatta-road", "location-arekere"],
+    "headline": "Workspaces in",
+    "intro": "Find flexible office space in Bangalore, from a desk for the day to a fully managed office for your team. Explore our South Bangalore locations and find a workspace that fits the way you work.",
+    "highlights": [
+        ("Ready to move in", "Start work in furnished spaces without managing a separate office setup.", '<path d="M3 21h18M6 21V3h12v18M14 12h1"/>'),
+        ("Flexible workspace options", "Choose a desk, private office or managed space as your requirements evolve.", '<path d="M3 8h18m-4-4 4 4-4 4M21 16H3m4-4-4 4 4 4"/>'),
+        ("South Bangalore locations", "Explore Jayanagar, JP Nagar, Bannerghatta Road and Arekere.", '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'),
+        ("A team that supports you", "Speak directly with our team about your workspace and day-to-day requirements.", '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM17 19c0 2-2 2-5 2"/>'),
+    ],
+    "services": [
+        ("Managed Office", "Managed Offices"), ("Private Office", "Private Offices"),
+        ("Coworking Solutions", "Dedicated Desk"), ("Meeting Rooms", "Meeting Rooms"),
+        ("Virtual Office", "Virtual Office"), ("Day Pass", "Day Pass"),
+        ("Enterprise Solutions", "Enterprise & GCC"),
+    ],
+    "faqs": [
+        ("Where are your workspaces in Bangalore?", "Explore our featured locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere. Use the location explorer above to compare the areas and contact our team to confirm the property address and availability."),
+        ("What types of workspace can I enquire about?", "You can enquire about managed offices, private offices, coworking, meeting rooms, virtual offices, day passes and enterprise solutions. Options vary by property; our team can confirm what is available."),
+        ("Can I book a workspace for just one day?", "Day passes and day office options are part of our workspace offering. Contact our team for current availability, inclusions and pricing."),
+        ("What is included in a managed office?", "Managed office options are designed to reduce the work of setting up and operating an office. Furniture, facilities and other inclusions depend on the property and agreement. Ask for a quote that explains the inclusions."),
+        ("Can I visit a workspace before deciding?", "Yes. Request a callback with your preferred location and team size so our team can help arrange a visit."),
+        ("How do I get a price for an office in Bangalore?", "Use the enquiry form or contact our team with your preferred location, team size and workspace type. We can discuss a suitable option and confirm the applicable price and terms."),
+    ],
+}
+
+def compose_city(city, products, location_cards, raw_property, home_markup, enquiry_markup, values, metrics, founder):
+    name = city["name"]
+    # Reuse the existing property page's approved landmarks and map queries;
+    # no invented street addresses, distances or coordinates.
+    loc_source = require(r"const locations=\[([\s\S]*?)\];", raw_property, "property location data").group(1)
+    source_rows = re.findall(r"\{name:'([^']+)',img:'[^']*',address:'([^']+)',landmarks:\[([^\]]*)\],map:'([^']+)',exact:(true|false)\}", loc_source)
+    data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
+            for n, address, landmarks, query, exact in source_rows}
+    parts = ['<section id="city-hero" class="we-city-hero"><div class="we-city-hero-copy"><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p>'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="#city-locations">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div><div class="we-city-hero-photo"><img src="'+esc(products["Managed Offices"]["img"])+'" alt="Workspace by Emlen office interior" width="800" height="600" fetchpriority="high"><div class="we-city-photo-label"><span>Workspace by Emlen</span><strong>South '+esc(name)+'</strong></div></div></section>']
+    parts.append('<section id="city-highlights" class="we-city-section" aria-label="Workspace highlights"><div class="we-city-highlights">')
+    for title, description, shape in city["highlights"]:
+        parts.append('<article class="we-city-highlight"><div class="we-city-highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg></div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></article>')
+    parts.append('</div></section><section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="we-city-services">')
+    for label, key in city["services"]:
+        product = products[key]
+        parts.append('<a class="we-city-service" href="'+esc(product["href"])+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy"><span class="we-city-service-label"><strong>'+esc(label)+'</strong><span>'+OUT+'</span></span></a>')
+    parts.append('</div></section><section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
+    rows = []
+    for index, key in enumerate(city["locations"]):
+        card = location_cards[key]
+        code = html.unescape(require(r'<h3>(.*?)</h3>', card, key+" name").group(1))
+        title = next((n for n in data if "location-"+n.lower().replace(" ", "-") == key), None)
+        if title is None:
+            raise SystemExit("City page: no matching location data for "+key)
+        address = html.unescape(require(r'<p class="lk-a">(.*?)</p>', card, key+" address").group(1))
+        img = require(r'<img\b[^>]*\bsrc="([^"]+)"', card, key+" photo").group(1)
+        href = require(r'<a class="lk-c" href="([^"]+)"', card, key+" link").group(1)
+        _, landmarks, query, exact = data[title]
+        maps = "https://www.google.com/maps/search/?api=1&query="+quote(query)
+        embed = "https://maps.google.com/maps?q="+quote(query)+"&z=14&output=embed"
+        rows.append((title, address, img, href, landmarks, maps, embed, exact, code))
+        parts.append('<button type="button" data-city-location="'+str(index)+'" aria-pressed="'+str(index==0).lower()+'" aria-controls="city-property-'+str(index)+'">'+esc(title)+'</button>')
+    parts.append('</div><div class="we-city-location-layout"><div class="we-city-location-cards">')
+    for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
+        parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
+    parts.append('</div><div class="we-city-map"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
+    brochure = require(r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>', home_markup, "homepage brochure").group(0)
+    parts.append('<div id="city-guide" class="we-city-section">'+brochure+'</div>')
+    # Reuse the exact shared form and existing EmlenLead submission handler.
+    form = require(r'<form id="weDedicatedEnquiry"[^>]*>[\s\S]*?</form>', enquiry_markup, "shared enquiry form").group(0)
+    form = form.replace('Enquire about an office', 'Enquire about an office in '+name)
+    form = form.replace('<option value=""></option><option>Bangalore</option><option>Birmingham</option>', '<option selected>Bangalore</option>')
+    script = require(r'<script>\(function\(\)\{var f=document\.getElementById\(\x27weDedicatedEnquiry\x27\)[\s\S]*?</script>', enquiry_markup, "shared enquiry handler").group(0)
+    script = script.replace("source:'dedicated-enquiry'", "source:'city-"+city["slug"]+"'").replace("if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');", "")
+    reviews = re.findall(r'<figure class="tq\b[^>]*>[\s\S]*?</figure>', home_markup)
+    if not reviews:
+        raise SystemExit("City page: existing customer testimonials missing")
+    # Reuse two original customer quotes and attributions, without inventing reviews.
+    chosen = [next((r for r in reviews if "Jayanagar" in r), reviews[0])]
+    chosen += [r for r in reviews if r not in chosen][:1]
+    review_html = '<div class="we-city-reviews" aria-label="Customer testimonials">'
+    for review in chosen:
+        quote_text = require(r'<blockquote>([\s\S]*?)</blockquote>', review, "testimonial quote").group(1)
+        author = require(r'<figcaption[^>]*>[\s\S]*?<b>(.*?)</b>[\s\S]*?<span>(.*?)</span>', review, "testimonial author")
+        review_html += '<figure class="we-city-review"><blockquote>'+quote_text+'</blockquote><figcaption><strong>'+author.group(1)+'</strong><span>'+author.group(2)+'</span></figcaption></figure>'
+    review_html += '</div>'
+    parts.append('<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+review_html+'</div>'+form+'</section>'+script)
+    parts.append('<section id="city-faq" class="we-city-section we-city-faq"><div class="we-city-section-head"><h2>Before you <span class="red">decide.</span></h2><p>Frequently asked questions about workspaces in '+esc(name)+'.</p></div><div class="legal-accordions">'+''.join('<details class="we-policy-section"><summary>'+esc(q)+'</summary><div class="we-policy-body"><p>'+esc(a)+'</p></div></details>' for q,a in city["faqs"])+'</div></section>')
+    parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
+    return "".join(parts)

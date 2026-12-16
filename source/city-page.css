@@ -1,0 +1,80 @@
+/* City landing pages — shared tokens and familiar Emlen glass treatments. */
+html#we-site body #we-city-main{padding-bottom:72px;min-width:0}
+#we-city-main .we-city-section{margin-top:90px;scroll-margin-top:var(--legal-anchor-offset,120px);min-width:0}
+#we-city-main :is(h1,h2,h3,p,figure){margin:0}
+#we-city-main .we-city-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+#we-city-main .we-city-hero-copy h1{font:700 var(--we-type-hero,48px)/1.1 var(--we-type-heading);letter-spacing:-.045em;max-width:13ch}
+#we-city-main .we-city-hero-copy p{font:400 14px/1.8 var(--we-type-body);max-width:53ch;margin-top:18px;color:#595959}
+#we-city-main .we-city-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#we-city-main :is(.we-city-primary,.we-city-secondary){display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:44px;padding:11px 18px;box-sizing:border-box;border:1px solid #ED2024;border-radius:13px;font:600 13px/1.4 var(--we-type-body);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+#we-city-main .we-city-primary{background:#ED2024;color:#fff}
+#we-city-main .we-city-secondary{background:#fff;color:#ED2024}
+#we-city-main .we-city-primary:hover{background:#c9161b;transform:translateY(-1px)}
+#we-city-main .we-city-secondary:hover{background:#fff1f0}
+#we-city-main :is(.we-city-primary,.we-city-secondary) svg{width:17px;height:17px;flex:none}
+#we-city-main :is(a,button):focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+#we-city-main .we-city-hero-photo{position:relative;min-width:0;overflow:hidden;border-radius:30px;aspect-ratio:1.65;background:#f3eeea}
+#we-city-main .we-city-hero-photo>img{width:100%;height:100%;display:block;object-fit:cover}
+#we-city-main .we-city-photo-label{position:absolute;bottom:16px;left:16px;right:16px;display:grid;gap:3px;padding:16px 19px;border:1px solid var(--we-nav-edge,#fff);border-radius:16px;background:var(--we-nav-material,rgba(255,255,255,.88));backdrop-filter:blur(26px) saturate(125%);box-shadow:var(--we-nav-shadow,0 5px 20px #16161612)}
+#we-city-main .we-city-photo-label span{font-size:12px;color:#595959}
+#we-city-main .we-city-photo-label strong{font:600 21px/1.25 var(--we-type-heading)}
+#we-city-main #city-highlights{margin-top:28px}
+#we-city-main .we-city-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#we-city-main .we-city-highlight{min-width:0;padding:20px;border:1px solid #e9e5e2;border-radius:22px;background:#fff;box-shadow:0 5px 20px #16161606}
+#we-city-main .we-city-highlight-icon{display:grid;place-items:center;width:43px;height:43px;background:#fff0ef;border-radius:13px;color:#ED2024;margin-bottom:17px}
+#we-city-main .we-city-highlight-icon svg{width:25px;height:25px}
+#we-city-main .we-city-highlight h3{font:600 21px/1.25 var(--we-type-heading);letter-spacing:-.025em}
+#we-city-main .we-city-highlight p{font:400 14px/1.6 var(--we-type-body);color:#595959;margin-top:9px}
+#we-city-main .we-city-section-head{margin-bottom:24px}
+#we-city-main .we-city-section-head h2,#we-city-main .we-city-trust>h2{font:700 var(--we-type-section,36px)/1.16 var(--we-type-heading);letter-spacing:-.035em}
+#we-city-main .we-city-section-head p,#we-city-main .we-city-trust>p{font:400 14px/1.7 var(--we-type-body);color:#595959;margin-top:10px;max-width:65ch}
+#we-city-main .we-city-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#we-city-main .we-city-service{position:relative;display:block;aspect-ratio:1.22;min-width:0;overflow:hidden;border-radius:24px;background:#eee9e5;color:#161616;text-decoration:none;isolation:isolate}
+#we-city-main .we-city-service:nth-child(n+5){aspect-ratio:auto;min-height:200px}
+#we-city-main .we-city-service:last-child{grid-column:span 2}
+#we-city-main .we-city-service>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#we-city-main .we-city-service-label{position:absolute;bottom:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:9px 10px 9px 14px;border-radius:14px;border:1px solid var(--we-nav-edge,#fff);background:var(--we-nav-material,rgba(255,255,255,.9));backdrop-filter:blur(26px) saturate(125%);box-shadow:var(--we-nav-shadow,0 5px 20px #16161615)}
+#we-city-main .we-city-service-label strong{font:600 18px/1.2 var(--we-type-heading)}
+#we-city-main .we-city-service-label>span{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#ED2024;flex:none;transition:background .2s,color .2s}
+#we-city-main .we-city-service-label svg{width:15px;height:15px}
+#we-city-main .we-city-service:is(:hover,:focus-visible)>img{transform:scale(1.045)}
+#we-city-main .we-city-service:is(:hover,:focus-visible) .we-city-service-label>span{background:#ED2024;color:#fff}
+#we-city-main .we-city-location-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+#we-city-main .we-city-location-tabs button{border:0;border-radius:10px;min-height:44px;padding:10px 17px;background:#f5f3f2;color:#161616;font:500 13px/1.4 var(--we-type-body);cursor:pointer;transition:background .2s,color .2s}
+#we-city-main .we-city-location-tabs button[aria-pressed=true]{background:#fff0ef;color:#c81c20;font-weight:600}
+#we-city-main .we-city-location-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;align-items:stretch}
+#we-city-main .we-city-location-cards{min-width:0;display:grid}
+#we-city-main .we-city-property{border:1px solid #e7e3e0;border-radius:23px;padding:8px;background:#fff;min-width:0;overflow:hidden}
+#we-city-main .we-city-property[hidden]{display:none!important}
+#we-city-main .we-city-property>img{display:block;width:100%;height:160px;object-fit:cover;border-radius:16px}
+#we-city-main .we-city-property-copy{padding:12px 9px 10px;display:flex;flex-direction:column;gap:7px}
+#we-city-main .we-city-property-code{font:600 11px/1.4 var(--we-type-body);color:#ED2024}
+#we-city-main .we-city-property h3{font:600 21px/1.25 var(--we-type-heading)}
+#we-city-main .we-city-property p{font-size:13px;line-height:1.5;color:#595959}
+#we-city-main .we-city-property h4{font:600 13px/1.4 var(--we-type-body);margin:6px 0 0}
+#we-city-main .we-city-property ul{margin:0 0 4px;padding:0 0 0 16px;font:400 12px/1.6 var(--we-type-body);color:#595959}
+#we-city-main .we-city-property small{font-size:11px;line-height:1.45;color:#595959}
+#we-city-main .we-city-property .we-city-primary{margin-top:6px;padding:10px 9px;gap:7px}
+#we-city-main .we-city-map{min-width:0;border-radius:23px;overflow:hidden;background:#f0efed;border:1px solid #e7e3e0;display:flex;flex-direction:column}
+#we-city-main .we-city-map iframe{display:block;width:100%;flex:1;border:0;min-height:365px}
+#we-city-main .we-city-map-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#fff}
+#we-city-main .we-city-map-caption a{display:flex;align-items:center;gap:7px;color:#ED2024;text-decoration:none;font-weight:600;font-size:13px}
+#we-city-main .we-city-map-caption svg{width:15px;height:15px}
+#we-city-main #find-fit .we-brochure-wrap{width:100%;max-width:none}
+#we-city-main .we-city-enquiry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+#we-city-main .we-city-trust{min-width:0}
+#we-city-main .we-city-trust .we-enquiry-values{grid-template-columns:minmax(0,1fr);gap:10px;margin:20px 0 14px}
+#we-city-main .we-city-trust .we-founder-note{margin-top:16px}
+#we-city-main .we-city-review{padding:19px 22px;margin-top:14px;border:1px solid #e9e5e2;border-radius:20px;background:#fff}
+#we-city-main .we-city-review blockquote{margin:0 0 12px;font:500 14px/1.65 var(--we-type-body)}
+#we-city-main .we-city-review figcaption{display:grid;gap:3px}
+#we-city-main .we-city-review figcaption span{font-size:12px;color:#595959}
+#we-city-main #weDedicatedEnquiry{align-self:start;position:sticky;top:var(--legal-anchor-offset,110px)}
+#we-city-main #weDedicatedEnquiry .we-dedicated-privacy{margin:12px 0 6px;font-size:12px;color:#595959}
+#we-city-main #weDedicatedEnquiry .we-action-chevron{width:16px;height:16px}
+#we-city-main .we-city-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:35px;align-items:start}
+#we-city-main .we-city-faq .we-policy-section{margin:0}
+@media(max-width:1000px){#we-city-main .we-city-highlights,#we-city-main .we-city-services{grid-template-columns:repeat(2,minmax(0,1fr))}#we-city-main .we-city-location-layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#we-city-main .we-city-section{margin-top:64px}}
+@media(max-width:760px){#we-city-main .we-city-hero,#we-city-main .we-city-location-layout,#we-city-main .we-city-enquiry,#we-city-main .we-city-faq{grid-template-columns:minmax(0,1fr);gap:18px}#we-city-main .we-city-hero-copy h1{max-width:none}#we-city-main .we-city-hero-photo{border-radius:22px}#we-city-main .we-city-section{margin-top:48px}#we-city-main #city-highlights{margin-top:20px}#we-city-main .we-city-highlight{padding:15px}#we-city-main .we-city-highlight h3{font-size:18px}#we-city-main .we-city-highlight p{font-size:13px}#we-city-main .we-city-service{border-radius:18px;min-height:140px!important}#we-city-main .we-city-service-label{padding:7px 8px;min-height:44px;bottom:7px;left:7px;right:7px}#we-city-main .we-city-service-label strong{font-size:16px}#we-city-main .we-city-service-label>span{width:25px;height:25px}#we-city-main .we-city-property>img{height:180px}#we-city-main .we-city-map iframe{min-height:300px}#we-city-main #weDedicatedEnquiry{position:static}#we-city-main .we-city-faq .we-city-section-head{margin-bottom:0}}
+@media(max-width:400px){#we-city-main .we-city-actions{flex-direction:column}#we-city-main .we-city-actions a{width:100%}#we-city-main .we-city-highlights,#we-city-main .we-city-services{gap:9px}#we-city-main .we-city-highlight{padding:12px}#we-city-main .we-city-location-tabs button{flex:1 1 42%}#we-city-main .we-city-service-label strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#we-city-main *{transition:none!important;animation:none!important}}

@@ -1456,7 +1456,7 @@ def main():
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
-        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+city+', <span class="we-location-city-name">'+country+'</span></h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-labelledby="country-'+country_id+'"><h2 id="country-'+country_id+'">'+('<a href="/locations/bangalore/" class="we-city-directory-link">'+city+', <span class="we-location-city-name">'+country+'</span></a>' if city_id=="bangalore" else city+', <span class="we-location-city-name">'+country+'</span>')+'</h2><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
     location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
@@ -1466,6 +1466,21 @@ def main():
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
+    # City landing pages share the original service catalogue, location inventory,
+    # enquiry form and legal-shell navigation/footer. No second property database.
+    from city_page import BANGALORE, compose_city
+    city_markup = compose_city(BANGALORE, products, location_cards, raw_property,
+                               home_markup, enquiry_markup, dedicated_cards,
+                               dedicated_metrics, founder_note())
+    city_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", city_markup, label="city page content")
+    city_body = rep(city_body, 'class="legal-main"', 'id="we-city-main" class="legal-main"', label="city page layout")
+    city_body = standardise_contact_fields(apply_shared_footer(city_body, "legal"))
+    city_body = extract_scripts(city_body, "city-bangalore")
+    brochure_styles = (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
+    city_css = legal_css + "\n" + (SRC / "site-forms.css").read_text(encoding="utf-8") + "\n/* Homepage brochure:" + brochure_styles + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
+    city_css_path = asset("css", "city-bangalore", city_css)
+    city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
+    write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
     policy_descriptions = {
         "privacy-policy": "Understand how we collect, use and protect your personal information.",
         "terms-of-use": "Read the terms that govern the use of our websites and services.",
