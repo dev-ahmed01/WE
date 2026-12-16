@@ -1188,7 +1188,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#managedHl[data-card-variant=quadrant] .we-hl__card').count(),4);
         assert.equal(await country.locator('#city-services .office-tile').count(),7);
         assert.equal(await country.locator('#city-locations .office-tile').getAttribute('href'),target);
-        assert.equal(await country.locator('#city-locations .office-tile strong').innerText(),locality);
+        assert.equal(await country.locator('#city-locations .office-tile .office-glass > strong').innerText(),locality);
         assert.equal(await country.locator('#city-guide a[download]').count(),1);
         assert.equal(await country.locator('#benefits .bn-card').count(),4);
         assert.equal(await country.locator('#benefits .bn-card .bn-points li').count(),16);
@@ -1198,7 +1198,11 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-enquiry .tq').count(),2);
         assert.equal(await country.locator('#city-faq details.faq-item').count(),6);
         assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-highlights','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','city-faq']);
-        if(slug==='united-kingdom')assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>els.every(e=>e.getAttribute('href').startsWith('/enquiry/?city=Birmingham'))));
+        if(slug==='united-kingdom'){
+          assert.equal(await country.locator('#city-locations .lc-photo-placeholder').count(),1);
+          assert.equal(await country.locator('#city-locations .lc-photo-placeholder small').innerText(),'Photos coming soon');
+          assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>els.every(e=>e.getAttribute('href').startsWith('/enquiry/?city=Birmingham'))));
+        }
         assert.ok(await country.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'country has no horizontal overflow');
         await country.close();
       }
