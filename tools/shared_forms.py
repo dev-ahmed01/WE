@@ -66,5 +66,8 @@ def standardise_contact_fields(body):
             if not re.search(r'\brequired(?:\s|=|/?>)',tag):
                 tag=tag[:-2]+' required />' if tag.endswith('/>') else tag[:-1]+' required>'
             return tag
+        # The homepage's legacy JS already validates these fields; expose the
+        # same requirement to native semantics and the shared visual marker.
+        form = re.sub(r'<input\b(?=[^>]*\bid="(?:eqN|eqP)")[^>]*>', email_required, form)
         return re.sub(r'<input\b(?=[^>]*\btype="email")[^>]*>', email_required, form)
     return re.sub(r'<form\b[^>]*>[\s\S]*?</form>',patch,body)

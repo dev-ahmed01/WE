@@ -590,3 +590,24 @@ html#we-site body .we-value-plus .we-q-horizontal{stroke:#161616}
 html#we-site body .we-value-plus .we-q-vertical{stroke:#ED2024}
 html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3{border-left:0!important;padding-left:0!important}
 html#we-site body #enquiry-status[hidden]{display:none!important}
+
+/* Compact enquiry forms and consistent required-field markers. Keep original field bindings. */
+html#we-site body :is(#eqForm,#enquiryForm,#enquiry-form .field-grid,#officeEnquiry .field-grid,#weDedicatedEnquiry .field-grid){gap:9px 12px!important}
+html#we-site body .we-form-panel :is(.we-form-kicker,.form-kicker){margin-bottom:8px!important}
+html#we-site body .we-form-panel :is(.we-form-intro,.form-subtitle,.section-note){margin-bottom:18px!important}
+html#we-site body .we-form .we-field:has(:is(input,select,textarea)[required])>label::after,
+html#we-site body .we-form label.we-field.fld:has(:is(input,select,textarea)[required])>span::after{content:" *";color:#ED2024;font-weight:600}
+html#we-site body .we-form .we-field:has(:is(input,select,textarea)[required])>label>span[aria-hidden=true]{display:none}
+html#we-site body .we-form .we-field:has(:is(input,select,textarea)[required])>label{overflow:visible}
+@media(max-width:640px){html#we-site body :is(#eqForm,#enquiryForm,#enquiry-form .field-grid,#officeEnquiry .field-grid,#weDedicatedEnquiry .field-grid){gap:8px!important}}
+
+/* Place the branded plus beside the value heading, not on its own row.
+   Retain equal-height cards and remove the legacy headline decoration. */
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){display:grid!important;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;align-items:start;column-gap:9px;row-gap:12px;min-width:0;box-sizing:border-box;padding:18px 15px!important}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>.we-value-plus{grid-column:1;grid-row:1;width:22px;height:22px;margin:2px 0 0!important}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3{grid-column:2;grid-row:1;min-width:0;margin:0!important;padding:0!important;border:0!important;font:600 18px/1.26 var(--we-type-heading)!important;letter-spacing:-.025em;overflow-wrap:normal;hyphens:auto}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3::before,
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3::after{display:none!important;content:none!important}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>p{grid-column:1/-1;grid-row:2;margin:0!important;min-width:0;font:400 14px/1.6 var(--we-type-body)!important}
+@media(min-width:641px) and (max-width:1200px){html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){grid-template-columns:18px minmax(0,1fr);padding:14px 10px!important;column-gap:6px}html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>.we-value-plus{width:18px;height:18px}html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>h3{font-size:16px!important;overflow-wrap:anywhere}}
+@media(max-width:640px){html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){padding:16px!important;row-gap:8px;grid-template-rows:auto auto}html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)>p{grid-column:2}}
