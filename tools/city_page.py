@@ -74,7 +74,11 @@ def landing_services(city, products, links=None):
     parts = ['<section id="city-services" class="we-city-section"><div class="we-city-section-head"><h2>Find your kind of <span class="red">workspace.</span></h2><p>Explore workspace solutions in '+esc(name)+' and choose what works for your business.</p></div><div class="office-grid">']
     for index, (label, key) in enumerate(city["services"]):
         product = products[key]
-        parts.append('<a class="office-tile'+(' tile-3' if index==2 else '')+'" href="'+esc(links.get(key,product["href"]))+'"><img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async"><span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(label)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
+        special = key == "Enterprise & GCC"
+        classes = 'office-tile'+(' tile-3' if index==2 else '')+(' office-special' if special else '')
+        media = '<div class="we-landing-enterprise"><h3>Enterprise &amp; GCC Solutions</h3><ul><li>Emergency office</li><li>Specialist office</li></ul></div>' if special else '<img src="'+esc(product["img"])+'" alt="" loading="lazy" decoding="async">'
+        caption = "Explore enterprise solutions" if special else label
+        parts.append('<a class="'+classes+'" href="'+esc(links.get(key,product["href"]))+'">'+media+'<span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(caption)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
     return "".join(parts)+'</div></section>'
 
 def landing_guide(home_markup):
