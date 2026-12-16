@@ -161,3 +161,37 @@ html#we-site body #we-city-main #stories .tq-p span{font-size:12px!important}
 @media(max-width:640px){html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:245px;gap:12px}html#we-site body #we-city-main #stories{margin-top:48px}}
 /* The landing masthead uses the content frame, not a scrollbar-inclusive 100vw. */
 #we-city-main .we-landing-hero::before{inset:-150px 0 0;width:auto;max-width:none;transform:none}
+
+/* City-only editorial masthead. No country-page artwork or gradient reuse.
+   Property photos, existing CTA styles and quadrant component remain shared. */
+html#we-site body #we-city-main #city-hero.we-city-editorial{position:relative;min-width:0;padding:0;margin:0;text-align:left}
+#we-city-main .we-city-editorial-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,4vw,56px);min-width:0}
+#we-city-main .we-city-editorial-copy{min-width:0;padding:12px 0}
+#we-city-main .we-city-editorial-kicker{display:flex;align-items:center;gap:7px;color:#DF2024;font:600 13px/1.4 var(--we-type-body);margin:0 0 16px}
+#we-city-main .we-city-editorial-kicker svg{width:19px;height:19px;flex:none}
+html#we-site body #we-city-main .we-city-editorial-copy h1{font:700 var(--we-type-hero,48px)/1.08 var(--we-type-heading)!important;letter-spacing:-.045em!important;text-align:left;max-width:15ch;margin:0}
+#we-city-main .we-city-editorial-intro{font:400 14px/1.75 var(--we-type-body);max-width:53ch;color:#595959;margin:18px 0 0}
+#we-city-main .we-city-editorial .we-city-actions{justify-content:flex-start;margin-top:22px}
+#we-city-main .we-city-editorial-areas{margin-top:28px;padding-top:17px;border-top:1px solid #e9e5e2}
+#we-city-main .we-city-editorial-areas>span{display:block;font:500 12px/1.4 var(--we-type-body);color:#595959;margin-bottom:10px}
+#we-city-main .we-city-editorial-areas>div{display:flex;flex-wrap:wrap;gap:7px}
+#we-city-main .we-city-editorial-areas a{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;box-sizing:border-box;border-radius:9px;background:#f5f3f2;color:#161616;text-decoration:none;font:500 12px/1.4 var(--we-type-body);transition:background .2s,color .2s}
+#we-city-main .we-city-editorial-areas a:is(:hover,:focus-visible){background:#fff0ef;color:#DF2024}
+#we-city-main .we-city-editorial-photos{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;height:clamp(300px,30vw,390px);min-width:0}
+#we-city-main .we-city-editorial-photo{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:24px;isolation:isolate;background:#f1eeeb;margin:0}
+#we-city-main .we-city-editorial-photo.is-main{grid-row:1/3}
+#we-city-main .we-city-editorial-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#we-city-main .we-city-editorial-photo figcaption{position:absolute;inset:auto 10px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;border:1px solid rgba(255,255,255,.7);border-radius:13px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);font:600 16px/1.3 var(--we-type-heading);color:#161616}
+#we-city-main .we-city-editorial-photo figcaption a{display:grid;place-items:center;width:32px;height:32px;background:#161616;color:#fff;border-radius:9px;flex:none;transition:background .2s}
+#we-city-main .we-city-editorial-photo figcaption a:hover{background:#DF2024}
+#we-city-main .we-city-editorial-photo figcaption svg{width:16px;height:16px}
+#we-city-main .we-city-editorial-count{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:14px 16px;border-radius:20px;background:#161616;color:#fff;box-sizing:border-box;min-width:0}
+#we-city-main .we-city-editorial-count strong{font:700 42px/1 var(--we-type-heading);letter-spacing:-.05em;color:#FFB900}
+#we-city-main .we-city-editorial-count>span{font:500 12px/1.45 var(--we-type-body)}
+#we-city-main .we-city-editorial-count>a{grid-column:2;justify-self:end;color:#fff;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#333}
+#we-city-main .we-city-editorial-count>a:hover{background:#DF2024}
+#we-city-main .we-city-editorial-count svg{width:17px;height:17px}
+html#we-site body #we-city-main #city-hero.we-city-editorial #city-highlights{margin-top:32px}
+@media(max-width:1000px){#we-city-main .we-city-editorial-grid{gap:24px}#we-city-main .we-city-editorial-count{padding:12px;gap:7px}#we-city-main .we-city-editorial-count strong{font-size:35px}}
+@media(max-width:760px){#we-city-main .we-city-editorial-grid{grid-template-columns:minmax(0,1fr);gap:20px}#we-city-main .we-city-editorial-copy{padding:0}#we-city-main .we-city-editorial-photos{height:clamp(235px,62vw,340px);gap:9px}#we-city-main .we-city-editorial-photo{border-radius:18px}#we-city-main .we-city-editorial-areas{margin-top:20px}html#we-site body #we-city-main #city-hero.we-city-editorial #city-highlights{margin-top:22px}}
+@media(max-width:400px){#we-city-main .we-city-editorial-photos{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#we-city-main .we-city-editorial-count{padding:9px}#we-city-main .we-city-editorial-count strong{font-size:30px}#we-city-main .we-city-editorial-count>span{font-size:11px}}

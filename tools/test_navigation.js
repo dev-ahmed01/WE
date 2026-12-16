@@ -1198,7 +1198,15 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-enquiry .tq').count(),0);
       assert.ok(await city.locator('#stories .tq:not([aria-hidden])').count()>=4);
       assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
-      assert.equal(await city.locator('#city-hero .hero-art svg').count(),2);
+      assert.equal(await city.locator('#city-hero.we-city-editorial').count(),1);
+      assert.equal(await city.locator('#city-hero .hero-art').count(),0);
+      assert.equal(await city.locator('.we-city-editorial-photo img').count(),2);
+      assert.equal(await city.locator('.we-city-editorial-areas a').count(),4);
+      assert.ok(await city.locator('.we-city-editorial-photo img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
+      const heroGeometry=await city.locator('.we-city-editorial-grid').evaluate(e=>{const a=e.firstElementChild.getBoundingClientRect(),b=e.lastElementChild.getBoundingClientRect();return {side:a.right<=b.left+2,stack:a.bottom<=b.top+2}});
+      assert.ok(width>760?heroGeometry.side:heroGeometry.stack,'city editorial hero responsive layout');
+      await city.locator('.we-city-editorial-areas [data-city-jump="1"]').click();
+      assert.equal(await city.locator('#city-map-label').innerText(),'JP Nagar');
       assert.equal(await city.locator('#city-services .office-special').count(),1);
       assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
