@@ -35,3 +35,11 @@ html#we-site body #locations.lc .lc-photo-placeholder>small{font:400 12px/1.4 Po
 
 html#we-site body #locations.lc a.lk-c{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
 html#we-site body #locations.lc .lc-picker{max-width:100%;width:min(100%,340px)}
+
+/* Direct country destinations, independent of property filters. */
+html#we-site body .we-country-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+html#we-site body .we-country-links a{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 12px;box-sizing:border-box;background:#f5f3f2;border-radius:9px;color:#161616;text-decoration:none;font:500 13px/1.4 var(--we-type-body,Poppins,sans-serif);transition:background .2s,color .2s}
+html#we-site body .we-country-links a span{color:#ED2024;font-size:16px;line-height:1}
+html#we-site body .we-country-links a:is(:hover,:focus-visible){background:#fff0ef;color:#ED2024}
+html#we-site body .we-country-links a:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html#we-site body .we-country-links a{transition:none}}
