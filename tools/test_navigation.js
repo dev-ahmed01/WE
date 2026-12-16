@@ -816,10 +816,11 @@ async function checkHomeDiscovery(page,mobile){
         const legal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
         try{
           await legal.goto(new URL('/legal/',desktop.url()).href,{waitUntil:'domcontentloaded'});
-          const expected=["privacy-policy","terms-of-use","payment-policy","house-rules","equal-opportunity-statement","meeting-policy","internet-access-tos"];
+          const expected=["privacy-policy","terms-of-use","payment-policy","house-rules","meeting-policy","internet-access-tos"];
           assert.equal(await legal.locator('.legal-directory a').count(),expected.length);
-          assert.equal(await legal.locator('.we-legal-tile-icon').count(),7);
-          assert.ok(await legal.locator('.we-legal-tile-copy>span').count()===7);
+          assert.equal(await legal.locator('.we-legal-tile-icon').count(),expected.length);
+          assert.equal(await legal.locator('.we-legal-tile-copy>span').count(),expected.length);
+          assert.equal(await legal.locator('.legal-directory a[href="/legal/equal-opportunity-statement/"]').count(),0);
           assert.equal(await legal.locator('.legal-directory details').count(),0,'no accordion in legal directory');
           for(const slug of expected){
             assert.equal(await legal.locator('.legal-directory a[href="/legal/'+slug+'/"]').count(),1);
@@ -851,10 +852,12 @@ async function checkHomeDiscovery(page,mobile){
             await legal.locator('.legal-back').click();
             await legal.waitForURL('**/legal/');
           }
+          await legal.goto(new URL('/legal/equal-opportunity-statement/',desktop.url()).href,{waitUntil:'domcontentloaded'});
+          assert.equal(await legal.locator('.legal-article .legal-source-link').count(),1,'direct policy route retained');
           // Verify the shared header actually renders on every legal route, not just the directory.
           for(const size of [{width:1440,height:900},{width:390,height:844}]){
             await legal.setViewportSize(size);
-            for(const slug of ['',...expected]){
+            for(const slug of ['',...expected,'equal-opportunity-statement']){
               await legal.goto(new URL('/legal/'+(slug?slug+'/':''),desktop.url()).href,{waitUntil:'domcontentloaded'});
               const header=legal.locator('#we-global-nav');
               await header.waitFor({state:'visible'});
