@@ -47,34 +47,22 @@ BANGALORE = {
 }
 
 # Shared landing sections used by city and country pages.
-def landing_hero(city, image=None, photo_label=None, explore_href="#city-locations"):
+def landing_hero(city, image=None, photo_label=None, explore_href="#city-locations", artwork=None):
     # Section 1B is inside the same illustrated hero, like Managed Offices.
     name = city["name"]
-    artwork = (Path(__file__).resolve().parents[1] / "source" / "managed-office-split-illustration.html").read_text(encoding="utf-8")
+    if artwork is None:
+        artwork = (Path(__file__).resolve().parents[1] / "source" / "managed-office-split-illustration.html").read_text(encoding="utf-8")
     return '<section id="city-hero" class="we-landing-hero"><div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p class="we-landing-intro">'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'+artwork+landing_highlights(city)+'</section>'
 
-def city_editorial_hero(city, location_cards):
-    """Photo-led city masthead. Country pages retain the illustrated hero."""
-    name = city["name"]
+def city_photo_hero(city, location_cards):
+    """Restore the centred hero, substituting actual property photos for artwork."""
     photos = []
     for key in city["locations"][:2]:
         image = require(r'<img\b[^>]*\bsrc="([^"]+)"', location_cards[key], key+" hero photo").group(1)
         label = key.removeprefix("location-").replace("-", " ").title().replace("Jp ", "JP ")
-        photos.append((image, label))
-    locality_links = "".join('<a href="#city-locations" data-city-jump="'+str(i)+'">'+esc(key.removeprefix("location-").replace("-", " ").title().replace("Jp ", "JP "))+'</a>' for i,key in enumerate(city["locations"]))
-    return (
-        '<section id="city-hero" class="we-city-editorial" aria-label="Workspaces in '+esc(name)+'">'
-        '<div class="we-city-editorial-grid"><div class="we-city-editorial-copy">'
-        '<p class="we-city-editorial-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>South '+esc(name)+', India</p>'
-        '<h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1>'
-        '<p class="we-city-editorial-intro">'+esc(city["intro"])+'</p>'
-        '<div class="we-city-actions"><a class="we-city-primary" href="#city-locations">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div>'
-        '<div class="we-city-editorial-areas"><span>Explore our neighbourhoods</span><div>'+locality_links+'</div></div></div>'
-        '<div class="we-city-editorial-photos"><figure class="we-city-editorial-photo is-main"><img src="'+esc(photos[0][0])+'" alt="'+esc(photos[0][1])+' workspace interior" fetchpriority="high" decoding="async"><figcaption><span>'+esc(photos[0][1])+'</span><a href="#city-locations" data-city-jump="0" aria-label="Explore '+esc(photos[0][1])+'">'+OUT+'</a></figcaption></figure>'
-        '<figure class="we-city-editorial-photo is-side"><img src="'+esc(photos[1][0])+'" alt="'+esc(photos[1][1])+' workspace interior" decoding="async"><figcaption><span>'+esc(photos[1][1])+'</span></figcaption></figure>'
-        '<div class="we-city-editorial-count"><strong>'+str(len(city["locations"]))+'</strong><span>Locations across<br>South '+esc(name)+'</span><a href="#city-locations" aria-label="Explore all '+esc(name)+' locations">'+ARROW+'</a></div>'
-        '</div></div>'+landing_highlights(city)+'</section>'
-    )
+        photos.append('<figure class="we-city-hero-side-photo"><img src="'+esc(image)+'" alt="'+esc(label)+' workspace interior" decoding="async"></figure>')
+    artwork = '<div class="we-city-hero-side-photos">'+''.join(photos)+'</div>'
+    return landing_hero(city, artwork=artwork).replace('class="we-landing-hero"', 'class="we-landing-hero we-city-photo-hero"', 1)
 
 def landing_highlights(city):
     # Run the same quadrant component transformation and animation as Managed Offices.
@@ -140,7 +128,7 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     source_rows = re.findall(r"\{name:'([^']+)',img:'[^']*',address:'([^']+)',landmarks:\[([^\]]*)\],map:'([^']+)',exact:(true|false)\}", loc_source)
     data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
             for n, address, landmarks, query, exact in source_rows}
-    parts = [city_editorial_hero(city, location_cards), landing_clientele(home_markup), landing_services(city, products)]
+    parts = [city_photo_hero(city, location_cards), landing_clientele(home_markup), landing_services(city, products)]
     parts.append('<section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
     rows = []
     for index, key in enumerate(city["locations"]):
@@ -162,5 +150,5 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
         parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
     parts.append('</div><div class="we-city-map we-lc__mapcard"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
     parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city)])
-    parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});document.querySelectorAll('[data-city-jump]').forEach(function(a){a.addEventListener('click',function(){var i=Number(a.dataset.cityJump);if(cards[i])choose(i);});});})();</script>""")
+    parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)
