@@ -307,7 +307,18 @@ async function checkSharedFooter(page){
   assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
   assert.equal(await directory.count(),1);
   assert.equal(await directory.locator(':scope > summary').innerText(),'Explore workspaces by location');
-  await directory.locator(':scope > summary').click();
+  const summary=directory.locator(':scope > summary');
+  // Use an instant, centered scroll before real pointer input. Mobile
+  // smooth scrolling and lazy image layout can otherwise move the hit target.
+  const clickSummary=async()=>{
+    await summary.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+    await summary.click({trial:true,timeout:10000}).catch(async error=>{
+      const diagnostics=await summary.evaluate(e=>{const rect=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2),grid=e.closest('footer').querySelector('.we-footer-grid');return {summary:rect(e),grid:rect(grid),hit:hit?.outerHTML.slice(0,250),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollY,visualViewport:window.visualViewport?{width:visualViewport.width,height:visualViewport.height,offsetTop:visualViewport.offsetTop,scale:visualViewport.scale}:null};});
+      console.error('FOOTER HIT TEST',JSON.stringify(diagnostics));throw error;
+    });
+    await summary.click();
+  };
+  await clickSummary();
   const categories=directory.getByRole('tab');
   const layout=await directory.locator('.we-footer-categories').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,width:innerWidth,top:getComputedStyle(e.parentElement).borderTopWidth,categoryTop:getComputedStyle(e.firstElementChild).borderTopWidth}));
   assert.equal(layout.columns,layout.width<=640?2:layout.width<=1100?3:6,'responsive category tabs');
@@ -327,7 +338,7 @@ async function checkSharedFooter(page){
   await categories.nth(1).press('ArrowLeft');
   assert.equal(await categories.first().getAttribute('aria-selected'),'true');
   assert.ok(await office.isVisible());
-  await directory.locator(':scope > summary').click();
+  await clickSummary();
   await page.evaluate(({x,y})=>{document.activeElement?.blur();scrollTo({left:x,top:y,behavior:'instant'});},priorScroll);
 }
 async function checkFinalConsistency(page,route,mobile){
