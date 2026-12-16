@@ -65,7 +65,7 @@ def landing_clientele(home_markup, moving=False):
     if moving:
         grid = require(r'<ul class="cl-logo-grid">[\s\S]*?</ul>', clientele, "clientele logo grid").group(0)
         duplicate = grid.replace('<ul ', '<ul aria-hidden="true" ', 1)
-        clientele = clientele.replace(grid, '<div class="we-logo-viewport"><div class="we-logo-track">'+grid+duplicate+'</div></div><button class="we-motion-toggle" type="button" aria-pressed="false">Pause logos</button>', 1)
+        clientele = clientele.replace(grid, '<div class="we-logo-viewport" tabindex="0" aria-label="Client logos; focus to pause movement"><div class="we-logo-track">'+grid+duplicate+'</div></div>', 1)
     return '<section id="city-clientele" class="we-city-section'+(' we-moving-clientele' if moving else '')+'" aria-label="Clientele">'+clientele+'</section>'
 
 def landing_services(city, products, links=None):
@@ -101,11 +101,8 @@ def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values
 def landing_stories(home_markup):
     stories = require(r'<section\b(?=[^>]*\bid="stories")[^>]*>[\s\S]*?</section>', home_markup, "homepage testimonials").group(0)
     stories = stories.replace('class="tm-hd rv"', 'class="tm-hd"').replace('class="tq rv"', 'class="tq"')
-    stories = stories.replace('</div><div class="tm-tr">', '<button class="we-motion-toggle" type="button" aria-pressed="false">Pause testimonials</button></div><div class="tm-tr">', 1)
+    stories = stories.replace('<div class="tm-tr">', '<div class="tm-tr" tabindex="0" aria-label="Customer testimonials; focus to pause movement">', 1)
     return stories
-
-def landing_motion():
-    return """<script>(function(){document.querySelectorAll('#we-city-main .we-motion-toggle').forEach(function(b){var section=b.closest('section'),label=b.textContent.replace('Pause ','');b.addEventListener('click',function(){var paused=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(paused));section.classList.toggle('we-motion-paused',paused);b.textContent=(paused?'Resume ':'Pause ')+label;});});})();</script>"""
 
 def landing_faq(city):
     name = city["name"]
@@ -141,6 +138,6 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
         parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
     parts.append('</div><div class="we-city-map we-lc__mapcard"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
-    parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city), landing_motion()])
+    parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city)])
     parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)

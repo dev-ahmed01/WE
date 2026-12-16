@@ -65,8 +65,7 @@
       }).join('');
     }
     function productLinks(group,mobile){
-      var countryLink=group.href?'<a class="em-mega__country-link'+(mobile?' em-nav__mobile-link':'')+'" href="'+group.href+'">Explore '+group.title+arrow+'</a>':'';
-      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('')+countryLink;
+      return group.products.map(function(p){return '<a class="em-mega__item'+(mobile?' em-nav__mobile-link':'')+'" href="'+p.href.replace(/&/g,'&amp;')+'"><strong>'+p.name.replace(/&/g,'&amp;')+'</strong>'+arrow+'</a>';}).join('');
     }
     function groups(menu,mobile){
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){

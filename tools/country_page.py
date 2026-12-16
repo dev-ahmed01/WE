@@ -3,7 +3,7 @@ import re
 from urllib.parse import urlencode
 from city_page import (BANGALORE, esc, require, landing_hero, landing_highlights,
                        landing_services, landing_guide, landing_clientele,
-                       landing_enquiry, landing_faq, landing_stories, landing_motion, OFFICE_ARROW)
+                       landing_enquiry, landing_faq, landing_stories, OFFICE_ARROW)
 
 COUNTRIES = [
     {
@@ -102,7 +102,6 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
         landing_enquiry(name,city,"country-"+country["slug"],enquiry_markup,home_markup,values,metrics,founder),
         landing_stories(home_markup),
         landing_faq(country),
-        landing_motion(),
     ])
 
 def component_styles(css, pattern, keyframe_pattern=None):

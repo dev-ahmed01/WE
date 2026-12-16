@@ -127,8 +127,7 @@ html#we-site body #we-city-main #city-services .office-tile.office-special{backg
 #we-city-main #stories .tm-rail{display:flex;width:max-content;animation:tmr 40s linear infinite}
 #we-city-main #stories .tm-rail .tq{flex:0 0 clamp(290px,29vw,430px)}
 #we-city-main #stories .tq{min-height:280px}
-#we-city-main .we-motion-toggle{display:block;margin:12px auto 0;padding:5px 10px;border:0;border-radius:8px;color:#595959;background:#f5f3f2;font:500 11px/1.4 var(--we-type-body);cursor:pointer}
-#we-city-main #stories.we-motion-paused .tm-rail,#we-city-main #stories .tm-tr:hover .tm-rail{animation-play-state:paused}
+#we-city-main #stories .tm-tr:focus-within .tm-rail,#we-city-main #stories .tm-tr:hover .tm-rail{animation-play-state:paused}
 #we-city-main .we-city-trust .we-founder-note{margin-top:24px}
 html#we-site body #we-city-main #weDedicatedEnquiry{padding:32px!important}
 html#we-site body #we-city-main #weDedicatedEnquiry .we-field :is(input,select){height:54px;min-height:54px}
@@ -137,4 +136,28 @@ html#we-site body #we-city-main #weDedicatedEnquiry .we-field:is(:focus-within,:
 @media(max-width:1000px){html#we-site body #we-city-main #city-services .office-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:760px){html#we-site body #we-city-main #city-hero.we-landing-hero{padding-top:16px}#we-city-main .we-landing-hero .hero-art{margin:20px 0 14px;min-height:0}#we-city-main .we-landing-hero .hero-art .illustration{flex-basis:48%;width:48%;max-height:110px}#we-city-main #stories{margin-top:48px}html#we-site body #we-city-main #weDedicatedEnquiry{padding:22px 18px!important}}
 @media(max-width:640px){html#we-site body #we-city-main #city-services .office-grid{grid-template-columns:1fr;gap:12px}html#we-site body #we-city-main #city-services .office-tile{height:250px}html#we-site body #we-city-main #city-services .office-tile.tile-3{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){#we-city-main #stories .tm-tr{overflow-x:auto}#we-city-main #stories .tm-rail{animation:none!important}#we-city-main #stories .tm-rail .tq[aria-hidden]{display:none!important}#we-city-main .we-motion-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){#we-city-main #stories .tm-tr{overflow-x:auto}#we-city-main #stories .tm-rail{animation:none!important}#we-city-main #stories .tm-rail .tq[aria-hidden]{display:none!important}}
+
+/* Shared landing card dimensions: border-box includes the special tile's padding.
+   This removes the extra 112px previously added to its height. */
+html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:clamp(240px,23vw,300px);align-items:stretch;grid-auto-rows:var(--we-landing-tile-height);gap:20px}
+html#we-site body #we-city-main #city-services#city-services#city-services .office-tile{box-sizing:border-box!important;height:100%!important;min-height:0!important;max-height:100%!important;align-self:stretch;min-width:0}
+html#we-site body #we-city-main #city-services#city-services#city-services .office-tile.office-special{box-sizing:border-box!important;padding:20px 18px 82px!important}
+#we-city-main .we-landing-enterprise h3{margin-bottom:14px}
+#we-city-main .we-landing-enterprise ul{gap:8px}
+/* Compact, softly rounded testimonials; preserve the complete quote and attribution. */
+html#we-site body #we-city-main #stories{margin-top:80px;padding-bottom:12px}
+html#we-site body #we-city-main #stories .tm-hd{margin-bottom:24px}
+html#we-site body #we-city-main #stories .tm-tr{padding:8px 0 24px;margin:0}
+html#we-site body #we-city-main #stories .tm-rail .tq{box-sizing:border-box!important;flex:0 0 clamp(260px,24vw,340px)!important;min-height:220px!important;height:auto!important;max-width:340px!important;padding:20px!important;border-radius:24px!important;margin:0 9px!important}
+html#we-site body #we-city-main #stories .tq blockquote{margin:16px 0!important;font:400 14px/1.55 var(--we-type-body)!important;letter-spacing:0!important}
+html#we-site body #we-city-main #stories .tq-e{font-size:12px!important;letter-spacing:.04em!important}
+html#we-site body #we-city-main #stories .tq-p{margin:0!important;padding-top:12px!important;gap:10px!important}
+html#we-site body #we-city-main #stories .tq-p i{width:36px;height:36px;border-radius:10px}
+html#we-site body #we-city-main #stories .tq-p b{font-size:14px!important}
+html#we-site body #we-city-main #stories .tq-p span{font-size:12px!important}
+#we-city-main :is(.tm-tr,.we-logo-viewport):focus-visible{outline:2px solid #ED2024;outline-offset:-2px}
+@media(max-width:1000px){html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:270px;gap:16px}}
+@media(max-width:640px){html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:245px;gap:12px}html#we-site body #we-city-main #stories{margin-top:48px}}
+/* The landing masthead uses the content frame, not a scrollbar-inclusive 100vw. */
+#we-city-main .we-landing-hero::before{inset:-150px 0 0;width:auto;max-width:none;transform:none}
