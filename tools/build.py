@@ -1348,6 +1348,14 @@ def main():
                 href += "?solution=managed-office"
             return re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
+        if page["key"] == "one-person":
+            # Move the existing consultation, retaining its CTA and offer ticket.
+            consultation = re.search(r'<section\\b(?=[^>]*\\bid="consultation")[^>]*>[\\s\\S]*?</section>', body)
+            calculator = re.search(r'<section\\b(?=[^>]*\\bid="customise")[^>]*>[\\s\\S]*?</section>', body)
+            if not consultation or not calculator:
+                raise SystemExit("One-person consultation or calculator missing")
+            banner = consultation.group(0)
+            body = body.replace(banner, "", 1).replace(calculator.group(0), banner, 1)
         body = standardise_contact_fields(body)
         body = normalize_brand_red(body)
         if page["key"] == "category":
