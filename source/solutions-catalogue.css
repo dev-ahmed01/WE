@@ -24,3 +24,19 @@ html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{col
 
 /* Keep category deep links clear of the fixed global navigation. */
 html#we-site body .catalogue-category{scroll-margin-top:112px}
+
+/* Homepage blush palette, with genuine translucent glass instead of opaque white tiles. */
+html#we-site body #workspace-solutions-catalogue .catalogue-category{position:relative;overflow:hidden;padding:20px;gap:18px;background:radial-gradient(ellipse at 0% 0%,#f9caca 0%,transparent 63%),radial-gradient(ellipse at 100% 100%,#fce1db 0%,transparent 62%),linear-gradient(135deg,#fff4f2,#fce4e3);border-color:rgba(237,32,36,.10);box-shadow:0 6px 22px #16161608}
+.we-catalogue .catalogue-cards{gap:10px;grid-auto-rows:minmax(96px,1fr)}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile{position:relative;padding:14px 16px;gap:15px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 4px 14px rgba(129,46,35,.06),inset 0 1px 0 rgba(255,255,255,.94);transition:background .24s,border-color .24s,box-shadow .24s,transform .24s}
+.we-catalogue .catalogue-tile>svg{width:26px;height:26px}
+.we-catalogue .catalogue-tile>span{padding-right:24px}
+.we-catalogue .catalogue-tile::after{content:"";position:absolute;right:17px;bottom:18px;width:8px;height:8px;border:solid #ED2024;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);opacity:.8;transition:transform .2s}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:rgba(255,255,255,.94);border-color:rgba(237,32,36,.24);box-shadow:0 8px 20px #9b332114;transform:translateY(-2px)}
+.we-catalogue .catalogue-tile:is(:hover,:focus-visible)::after{transform:translateX(3px) rotate(45deg)}
+html#we-site body #workspace-solutions-catalogue .catalogue-category h2{padding:1px 3px 1px}
+.we-catalogue .catalogue-group-link svg{width:24px;height:24px;flex-basis:24px}
+@keyframes weCatalogueEnter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.we-catalogue .catalogue-enter{animation:weCatalogueEnter .42s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:760px){html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:12px;gap:15px}.we-catalogue .catalogue-cards{gap:8px;grid-auto-rows:minmax(90px,1fr)}html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:12px;gap:12px}.we-catalogue .catalogue-tile>svg{width:23px;height:23px}.we-catalogue .catalogue-tile::after{right:13px;bottom:15px}.we-catalogue .catalogue-tile>span{padding-right:13px}}
+@media(prefers-reduced-motion:reduce){.we-catalogue .catalogue-enter{animation:none}.we-catalogue .catalogue-tile::after{transition:none}}
