@@ -12,3 +12,9 @@ html#we-site body #we-city-main.we-country-main #benefits .bn-inner.frame{width:
 .em-mega__country-link svg{width:16px;height:16px;flex:none}
 @media(max-width:760px){#we-city-main.we-country-main .we-country-presence .office-grid{grid-template-columns:1fr}#we-city-main.we-country-main .we-country-presence .office-tile{min-height:200px;aspect-ratio:1.5}#we-city-main.we-country-main #benefits{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){#we-city-main.we-country-main #benefits .bn-card{transition:none!important}}
+
+/* Use the same honest photo placeholder as the Birmingham location listing. */
+#we-city-main.we-country-main .lc-photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 80% 12%,#ffe4de,transparent 65%),linear-gradient(135deg,#f9f3ee,#eee9e5);color:#161616;text-align:center;padding:24px 24px 84px;box-sizing:border-box;z-index:-1}
+#we-city-main.we-country-main .we-city-hero-photo .lc-photo-placeholder{z-index:0}
+#we-city-main.we-country-main .lc-photo-placeholder strong{font:600 32px/1.2 var(--we-type-heading)}
+#we-city-main.we-country-main .lc-photo-placeholder span,#we-city-main.we-country-main .lc-photo-placeholder small{font:400 13px/1.5 var(--we-type-body);color:#595959}
