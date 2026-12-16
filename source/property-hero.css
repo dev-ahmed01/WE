@@ -351,3 +351,16 @@ html#we-site body #property-about .we-property-more:not([open]) .we-more-close,h
 html#we-site body #property-about .we-property-more>p{margin-top:10px!important}
 html#we-site body #property-about .we-property-more>summary:focus-visible{outline:2px solid #ED2024;outline-offset:3px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){html#we-site body #property-about .we-property-more>summary svg{transition:none}}
+
+/* Both overview paragraphs fill the same content frame, including when the
+   native disclosure is expanded. Do not inherit narrow editorial text widths
+   or generic disclosure panel padding. */
+html#we-site body #property-about>.container>.we-property-more{
+ display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ padding:0!important;border:0!important;margin:10px 0 0!important;background:none!important;box-shadow:none!important;
+}
+html#we-site body #property-about>.container>p,
+html#we-site body #property-about>.container>.we-property-more>p{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;max-inline-size:none!important;
+ padding:0!important;text-align:left!important;margin-inline:0!important;
+}
