@@ -1045,12 +1045,10 @@ PATCHES["one-person"] = patch_one_person
 def home_brochure(body):
     """Replace the old workspace quiz and its modal/script with a real brochure download."""
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
-    <div class="we-brochure-copy"><span class="we-brochure-kicker">WORKSPACE GUIDE</span>
-    <h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2>
-    <p>Look beyond the rent. Make sure you know exactly what you are paying for.</p>
-    <ul class="we-brochure-benefits"><li>Deposits, fit-out and furniture costs</li><li>Office setup and move-in timelines</li><li>Utilities, maintenance and extra charges</li><li>Lock-in terms and room to expand</li></ul></div>
-    <div class="we-brochure-action"><span class="we-brochure-action-kicker">A LITTLE HOMEWORK GOES A LONG WAY</span>
-    <p>The right questions today could save you money tomorrow. Get your free office checklist before you sign.</p>
+    <div class="we-brochure-copy">
+    <h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2></div>
+    <div class="we-brochure-action">
+    <ul class="we-brochure-benefits" aria-label="What you can learn from the brochure"><li>Avoid unexpected deposits and setup costs</li><li>Plan your move-in and save setup time</li><li>Understand what your monthly rent includes</li><li>Choose flexible terms that suit your team</li></ul>
     <a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
     <small>Free PDF &middot; 2 pages</small></div>
     </div></section>"""
