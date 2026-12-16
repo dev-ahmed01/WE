@@ -618,7 +618,9 @@ html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus
 html#we-site body #enquire .eq-g{row-gap:16px!important}
 html#we-site body #enquire .eq-g>.eq-s{margin-top:10px!important}
 html#we-site body :is(#enquiry .benefit-grid,#why-us .we-enquiry-values,.we-enquiry-values){grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
-html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border:1px solid #e8e4e0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 3px 14px rgba(22,22,22,.035)!important;padding:17px 18px!important}
+html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border:1px solid #e8e4e0!important;border-radius:24px!important;background:#fff!important;box-shadow:0 3px 14px rgba(22,22,22,.035)!important;padding:17px 18px!important}
 html#we-site body :is(.we-enquiry-values,.benefit-grid)+:is(.metrics,.stat-grid,.stats-grid,.we-dedicated-metrics){margin-top:26px!important}
 html#we-site body .we-founder-note{margin-top:26px}
 @media(max-width:640px){html#we-site body #enquire .eq-g{row-gap:12px!important}html#we-site body :is(#enquiry .benefit-grid,#why-us .we-enquiry-values,.we-enquiry-values){gap:12px!important}html#we-site body #enquire .eq-g>.eq-s{margin-top:0!important}}
+
+@media(max-width:640px){html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border-radius:22px!important}}
