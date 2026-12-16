@@ -1,97 +1,92 @@
-/* Solutions directory: six distinct layouts within one red-and-glass system.
-   Product inventory, anchors and typography are deliberately unchanged. */
-html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:45px}
+/* Workspace catalogue: porcelain glass over a slim, solid brand-red shell.
+   Six compositions, one consistent navigation and typographic system. */
+html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:34px}
 html#we-site body #workspace-solutions-catalogue .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
-.we-catalogue .catalogue-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.we-catalogue .catalogue-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
 html#we-site body #workspace-solutions-catalogue .catalogue-category{
-  --catalogue-red:#DF2024;
-  --catalogue-deep:#B51620;
-  --catalogue-glass:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(42,0,7,.25);
-  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;box-sizing:border-box;padding:20px;margin:0;scroll-margin-top:112px;
-  border-radius:var(--we-card-radius-large);border:1px solid rgba(150,0,10,.15);
-  background:radial-gradient(ellipse at 95% 0%,rgba(255,255,255,.15),transparent 52%),linear-gradient(125deg,var(--catalogue-red) 30%,var(--catalogue-deep));
-  box-shadow:0 8px 24px rgba(123,0,12,.11)
+  --catalogue-red:#DF2024;--catalogue-ink:#161616;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  min-width:0;box-sizing:border-box;padding:11px;margin:0;scroll-margin-top:112px;
+  border-radius:24px;border:1px solid rgba(150,0,10,.09);background:var(--catalogue-red);
+  box-shadow:0 5px 16px rgba(22,22,22,.07);
 }
-.we-catalogue .catalogue-category::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--catalogue-pattern,none);opacity:.85}
-.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1;grid-auto-rows:minmax(96px,1fr);min-width:0}
+.we-catalogue .catalogue-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1;grid-auto-rows:minmax(80px,1fr);min-width:0;padding:6px;background:linear-gradient(145deg,#ffffff35,#ffffff0d);border:1px solid #ffffff35;border-radius:17px;box-sizing:border-box}
 html#we-site body #workspace-solutions-catalogue .catalogue-tile{
-  position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:15px;min-width:0;box-sizing:border-box;padding:15px 16px;border-radius:var(--we-card-radius-inner);
-  border:1px solid rgba(255,255,255,.34);background:var(--catalogue-glass);
-  backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(67,0,8,.13);
-  color:#fff;text-decoration:none;font:500 var(--we-type-copy)/1.5 var(--we-type-body)!important;
-  transition:background .22s,border-color .22s,box-shadow .22s,transform .22s
+  --tile-glass:linear-gradient(125deg,rgba(255,255,255,.97),rgba(255,255,255,.86));
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:11px;
+  min-width:0;box-sizing:border-box;padding:12px 42px 12px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.95);background:var(--tile-glass);
+  backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(78,0,6,.07);
+  color:var(--catalogue-ink);text-decoration:none;font:500 var(--we-type-copy)/1.4 var(--we-type-body)!important;
+  transition:background .2s,border-color .2s,box-shadow .2s,transform .2s;
 }
-.we-catalogue .catalogue-tile>svg{width:27px;height:27px;flex:none;color:#fff}
-.we-catalogue .catalogue-tile>span{min-width:0;overflow-wrap:anywhere;padding-right:20px}
-.we-catalogue .catalogue-tile::after{content:"";position:absolute;right:17px;bottom:20px;width:7px;height:7px;border:solid #fff;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);opacity:.9;transition:transform .2s}
-html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.11)),rgba(55,0,9,.35);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 16px rgba(62,0,8,.18);transform:translateY(-2px)}
-.we-catalogue .catalogue-tile:is(:hover,:focus-visible)::after{transform:translateX(3px) rotate(45deg)}
-html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:2px 3px;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important}
-html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:#fff;font-family:var(--we-type-heading)!important;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25;letter-spacing:-.025em}
+.we-catalogue .catalogue-tile>svg{width:22px;height:22px;padding:9px;box-sizing:content-box;flex:none;color:var(--catalogue-red);background:rgba(237,32,36,.075);border-radius:10px;transition:background .2s,color .2s}
+.we-catalogue .catalogue-tile>span{min-width:0;overflow-wrap:anywhere;position:relative;z-index:1}
+.we-catalogue .catalogue-tile::after{content:"\2192";position:absolute;right:10px;top:calc(50% - 13px);width:26px;height:26px;display:grid;place-items:center;box-sizing:border-box;border:1px solid rgba(237,32,36,.14);border-radius:50%;color:var(--catalogue-red);background:rgba(255,255,255,.72);font:400 15px/1 Arial,sans-serif;transition:background .2s,color .2s,transform .2s}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){background:#fff;border-color:#fff;box-shadow:0 4px 11px rgba(90,0,8,.13);transform:translateY(-1px)}
+.we-catalogue .catalogue-tile:is(:hover,:focus-visible)>svg{background:var(--catalogue-red);color:#fff}
+.we-catalogue .catalogue-tile:is(:hover,:focus-visible)::after{background:var(--catalogue-red);color:#fff;transform:translateX(1px)}
+html#we-site body #workspace-solutions-catalogue .catalogue-category h2{margin:0;padding:0 5px 1px;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.025em!important}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:var(--we-type-heading)!important;font-size:var(--we-type-card)!important;font-weight:600!important;line-height:1.25;letter-spacing:-.025em}
 .we-catalogue .catalogue-group-link>span{min-width:0;overflow-wrap:anywhere}
-.we-catalogue .catalogue-group-link svg{width:24px;height:24px;flex:0 0 24px;color:#fff;transition:transform .2s}
+.we-catalogue .catalogue-group-link svg{width:20px;height:20px;padding:6px;box-sizing:content-box;flex:0 0 20px;color:#fff;border:1px solid #ffffff6b;border-radius:50%;transition:background .2s,color .2s}
 html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover{color:#fff}
-.we-catalogue .catalogue-group-link:hover svg{transform:translate(2px,-2px)}
-.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.we-catalogue .catalogue-group-link:hover svg{background:#fff;color:var(--catalogue-red)}
+.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.we-catalogue .catalogue-tile:focus-visible{outline:2px solid #161616;outline-offset:-3px}
 
-/* 01 / Office spaces — architectural four-cell matrix. */
-.we-catalogue #office-spaces{--catalogue-pattern:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.07) 1px,transparent 1px)}
-.we-catalogue #office-spaces::before{background-size:34px 34px}
+/* 1: Four equal, compact office choices. */
 .we-catalogue #office-spaces .catalogue-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.we-catalogue #office-spaces .catalogue-tile{min-height:84px}
 
-/* 02 / Coworking — bento with a tall dedicated-desk panel. */
-.we-catalogue #coworking-spaces{--catalogue-pattern:radial-gradient(ellipse at 18% 95%,rgba(255,210,196,.26),transparent 55%)}
-.we-catalogue #coworking-spaces .catalogue-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.we-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:span 2}
-.we-catalogue #coworking-spaces .catalogue-tile:first-child>svg{width:48px;height:48px}
+/* 2: Coworking uses a featured desk and a pair of compact options. */
+.we-catalogue #coworking-spaces .catalogue-cards{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+html#we-site body #workspace-solutions-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:span 2;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:15px;gap:10px}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child>svg{width:35px;height:35px;padding:10px;background:#fff;border:1px solid rgba(237,32,36,.12);border-radius:14px}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child>span{padding-right:32px}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child::after{top:auto;bottom:12px}
+.we-catalogue #coworking-spaces .catalogue-tile:first-child::before{content:"";position:absolute;z-index:-1;width:155px;height:155px;border:1px solid rgba(237,32,36,.10);border-radius:50%;right:-48px;top:-43px;box-shadow:0 0 0 18px rgba(237,32,36,.035),0 0 0 36px rgba(237,32,36,.025);pointer-events:none}
 
-/* 03 / Flexible offices — compact horizontal glass rows. */
-.we-catalogue #flexible-offices{--catalogue-pattern:repeating-linear-gradient(135deg,transparent 0 36px,rgba(255,255,255,.055) 36px 37px)}
-.we-catalogue #flexible-offices .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(62px,1fr)}
-html#we-site body #workspace-solutions-catalogue #flexible-offices .catalogue-tile{flex-direction:row;justify-content:flex-start;align-items:center;gap:15px;padding-right:36px}
-.we-catalogue #flexible-offices .catalogue-tile>span{padding-right:0}
-.we-catalogue #flexible-offices .catalogue-tile::after{bottom:auto;top:calc(50% - 4px)}
+/* 3: Flexible office choices are two low-profile horizontal rows. */
+.we-catalogue #flexible-offices .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(60px,1fr)}
+.we-catalogue #flexible-offices .catalogue-tile>svg{width:20px;height:20px;padding:7px}
 
-/* 04 / Virtual offices — a single spacious feature panel. */
-.we-catalogue #additional-solutions{--catalogue-pattern:radial-gradient(circle at 100% 100%,transparent 0 66px,rgba(255,255,255,.14) 67px 68px,transparent 69px 100px,rgba(255,255,255,.10) 101px 102px,transparent 103px 134px,rgba(255,255,255,.07) 135px 136px,transparent 137px)}
-.we-catalogue #additional-solutions .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(134px,1fr)}
-html#we-site body #workspace-solutions-catalogue #additional-solutions .catalogue-tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:20px 38px 20px 20px}
-.we-catalogue #additional-solutions .catalogue-tile>svg{width:52px;height:52px;padding:8px;box-sizing:content-box;border:1px solid rgba(255,255,255,.26);border-radius:20px;background:rgba(255,255,255,.08)}
-.we-catalogue #additional-solutions .catalogue-tile>span{padding-right:0}
-.we-catalogue #additional-solutions .catalogue-tile::after{bottom:auto;top:calc(50% - 4px)}
+/* 4: A single virtual office panel, with a contained orbit motif. */
+.we-catalogue #additional-solutions .catalogue-cards{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(126px,1fr)}
+html#we-site body #workspace-solutions-catalogue #additional-solutions .catalogue-tile{gap:16px;padding-left:20px}
+.we-catalogue #additional-solutions .catalogue-tile>svg{width:34px;height:34px;padding:14px;border-radius:16px;background:#fff;border:1px solid rgba(237,32,36,.13)}
+.we-catalogue #additional-solutions .catalogue-tile::before{content:"";position:absolute;z-index:-1;right:-20px;top:50%;width:190px;height:190px;transform:translateY(-50%);border-radius:50%;border:1px solid rgba(237,32,36,.12);box-shadow:0 0 0 20px rgba(237,32,36,.035),0 0 0 40px rgba(237,32,36,.022);pointer-events:none}
 
-/* 05 / Meetings & events — wide meeting panel over two supporting tiles. */
-.we-catalogue #meeting-events{--catalogue-pattern:radial-gradient(ellipse at 50% -45%,rgba(255,225,200,.38),transparent 74%)}
+/* 5: Meeting rooms sit above two complementary options. */
 .we-catalogue #meeting-events .catalogue-tile:first-child{grid-column:1/-1}
-html#we-site body #workspace-solutions-catalogue #meeting-events .catalogue-tile:first-child{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding-right:36px}
-.we-catalogue #meeting-events .catalogue-tile:first-child>svg{width:36px;height:36px}
-.we-catalogue #meeting-events .catalogue-tile:first-child::after{bottom:auto;top:calc(50% - 4px)}
+.we-catalogue #meeting-events .catalogue-tile:first-child>svg{width:26px;height:26px}
+.we-catalogue #meeting-events .catalogue-tile:first-child::before{content:"";position:absolute;z-index:-1;right:44px;top:-45px;width:150px;height:150px;border-radius:25px;transform:rotate(-25deg);background:rgba(237,32,36,.045);pointer-events:none}
 
-/* 06 / Managed & enterprise — asymmetric paired glass panels. */
-.we-catalogue #managed-enterprise{--catalogue-pattern:linear-gradient(120deg,transparent 45%,rgba(255,255,255,.08) 45% 62%,transparent 62% 70%,rgba(255,255,255,.045) 70% 80%,transparent 80%)}
-.we-catalogue #managed-enterprise .catalogue-cards{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-html#we-site body #workspace-solutions-catalogue #managed-enterprise .catalogue-tile{justify-content:flex-end;gap:24px}
-.we-catalogue #managed-enterprise .catalogue-tile>svg{width:44px;height:44px;margin-bottom:auto}
-.we-catalogue #managed-enterprise .catalogue-tile:nth-child(2){background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(56,0,10,.32)}
+/* 6: Managed/enterprise pair has an editorial vertical composition. */
+.we-catalogue #managed-enterprise .catalogue-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html#we-site body #workspace-solutions-catalogue #managed-enterprise .catalogue-tile{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px}
+.we-catalogue #managed-enterprise .catalogue-tile>svg{width:32px;height:32px;padding:11px;border-radius:12px}
+.we-catalogue #managed-enterprise .catalogue-tile>span{padding-right:28px}
+.we-catalogue #managed-enterprise .catalogue-tile::after{top:auto;bottom:12px}
+.we-catalogue #managed-enterprise .catalogue-tile:nth-child(2)::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:62%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(237,32,36,.055) 40% 60%,transparent 60% 68%,rgba(237,32,36,.035) 68% 84%,transparent 84%);pointer-events:none}
 
-@keyframes weCatalogueEnter{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.we-catalogue .catalogue-enter{animation:weCatalogueEnter .36s cubic-bezier(.2,.7,.2,1) both}
-@media(max-width:900px){.we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:20px}}
+@media(max-width:900px){.we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:18px}}
 @media(max-width:760px){
-  html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:30px}
-  html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:14px;gap:16px}
-  .we-catalogue .catalogue-cards{gap:8px;grid-auto-rows:minmax(92px,1fr)}
-  html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:12px;gap:12px}
-  .we-catalogue .catalogue-tile>svg{width:24px;height:24px}
-  .we-catalogue .catalogue-tile::after{right:12px;bottom:17px}
-  .we-catalogue .catalogue-tile>span{padding-right:14px}
-  .we-catalogue #coworking-spaces .catalogue-tile:first-child>svg,.we-catalogue #managed-enterprise .catalogue-tile>svg{width:38px;height:38px}
-  .we-catalogue #additional-solutions .catalogue-tile>svg{width:40px;height:40px}
+  html#we-site body #workspace-solutions-catalogue .legal-intro{margin-bottom:24px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:9px;gap:9px;border-radius:20px}
+  .we-catalogue .catalogue-cards{padding:4px;gap:5px;border-radius:13px;grid-auto-rows:minmax(90px,1fr)}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile{padding:10px 30px 10px 10px;gap:7px;flex-direction:column;align-items:flex-start;justify-content:space-between}
+  .we-catalogue .catalogue-tile>svg{width:20px;height:20px;padding:6px}
+  .we-catalogue .catalogue-tile::after{right:6px;top:auto;bottom:9px;width:22px;height:22px;font-size:13px}
+  html#we-site body #workspace-solutions-catalogue :is(#flexible-offices,#additional-solutions) .catalogue-tile,html#we-site body #workspace-solutions-catalogue #meeting-events .catalogue-tile:first-child{flex-direction:row;align-items:center;justify-content:flex-start}
+  .we-catalogue :is(#flexible-offices,#additional-solutions) .catalogue-tile::after,.we-catalogue #meeting-events .catalogue-tile:first-child::after{top:calc(50% - 11px);bottom:auto}
+  .we-catalogue #coworking-spaces .catalogue-tile:first-child>svg,.we-catalogue #managed-enterprise .catalogue-tile>svg{width:28px;height:28px;padding:8px}
+  .we-catalogue #additional-solutions .catalogue-tile>svg{width:30px;height:30px;padding:10px}
 }
 @media(max-width:350px){
-  .we-catalogue #office-spaces .catalogue-cards,.we-catalogue #coworking-spaces .catalogue-cards,.we-catalogue #meeting-events .catalogue-cards,.we-catalogue #managed-enterprise .catalogue-cards{grid-template-columns:minmax(0,1fr)}
-  .we-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:auto}
+  .we-catalogue :is(#office-spaces,#coworking-spaces,#meeting-events,#managed-enterprise) .catalogue-cards{grid-template-columns:minmax(0,1fr)}
+  html#we-site body #workspace-solutions-catalogue #coworking-spaces .catalogue-tile:first-child{grid-row:auto}
 }
-@media(prefers-reduced-motion:reduce){.we-catalogue .catalogue-enter{animation:none}.we-catalogue :is(.catalogue-tile,.catalogue-tile::after,.catalogue-group-link svg){transition:none;transform:none!important}.we-catalogue .catalogue-tile::after{transform:rotate(45deg)!important}}
+@media(prefers-reduced-motion:reduce){.we-catalogue :is(.catalogue-tile,.catalogue-tile>svg,.catalogue-tile::after,.catalogue-group-link svg){transition:none;transform:none!important}}
 @media(forced-colors:active){.we-catalogue .catalogue-category,.we-catalogue .catalogue-tile{border:1px solid CanvasText}.we-catalogue .catalogue-tile::after{border-color:LinkText}.we-catalogue :is(.catalogue-group-link,.catalogue-tile):focus-visible{outline-color:Highlight}}
