@@ -63,18 +63,21 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     rows = []
     for index, key in enumerate(city["locations"]):
         card = location_cards[key]
-        title = html.unescape(require(r'<h3>(.*?)</h3>', card, key+" name").group(1))
+        code = html.unescape(require(r'<h3>(.*?)</h3>', card, key+" name").group(1))
+        title = next((n for n in data if "location-"+n.lower().replace(" ", "-") == key), None)
+        if title is None:
+            raise SystemExit("City page: no matching location data for "+key)
         address = html.unescape(require(r'<p class="lk-a">(.*?)</p>', card, key+" address").group(1))
         img = require(r'<img\b[^>]*\bsrc="([^"]+)"', card, key+" photo").group(1)
         href = require(r'<a class="lk-c" href="([^"]+)"', card, key+" link").group(1)
         _, landmarks, query, exact = data[title]
         maps = "https://www.google.com/maps/search/?api=1&query="+quote(query)
         embed = "https://maps.google.com/maps?q="+quote(query)+"&z=14&output=embed"
-        rows.append((title, address, img, href, landmarks, maps, embed, exact))
+        rows.append((title, address, img, href, landmarks, maps, embed, exact, code))
         parts.append('<button type="button" data-city-location="'+str(index)+'" aria-pressed="'+str(index==0).lower()+'" aria-controls="city-property-'+str(index)+'">'+esc(title)+'</button>')
     parts.append('</div><div class="we-city-location-layout"><div class="we-city-location-cards">')
-    for i,(title,address,img,href,landmarks,maps,embed,exact) in enumerate(rows):
-        parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
+    for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
+        parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
     parts.append('</div><div class="we-city-map"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
     brochure = require(r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>', home_markup, "homepage brochure").group(0)
     parts.append('<div id="city-guide" class="we-city-section">'+brochure+'</div>')
