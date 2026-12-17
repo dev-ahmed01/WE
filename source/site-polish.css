@@ -624,3 +624,25 @@ html#we-site body .we-founder-note{margin-top:26px}
 @media(max-width:640px){html#we-site body #enquire .eq-g{row-gap:12px!important}html#we-site body :is(#enquiry .benefit-grid,#why-us .we-enquiry-values,.we-enquiry-values){gap:12px!important}html#we-site body #enquire .eq-g>.eq-s{margin-top:0!important}}
 
 @media(max-width:640px){html#we-site body :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border-radius:22px!important}}
+
+/* Full enquiry fields in the shared offer/consultation dialog. Keep the
+   compact two-column arrangement even on ordinary mobile screens. */
+html#we-site body #speak-dialog{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;border:0;border-radius:26px;background:#fff;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .22s ease,transform .22s ease;overflow:auto;overscroll-behavior:contain}
+html#we-site body #speak-dialog.is-visible{opacity:1;transform:none}
+html#we-site body #speak-dialog::backdrop{background:rgba(22,22,22,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
+html#we-site body #speak-dialog.is-visible::backdrop{background:rgba(22,22,22,.4);backdrop-filter:blur(5px)}
+html#we-site body #speak-dialog .we-form-panel{background:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:22px 26px!important;border-radius:26px!important}
+html#we-site body #speak-dialog .we-form-kicker{font-size:12px!important;margin:0 36px 6px 0!important}
+html#we-site body #speak-dialog h2{margin:0 36px 6px 0!important}
+html#we-site body #speak-dialog .we-form-intro{margin:0 0 12px!important;line-height:1.45}
+html#we-site body #speak-dialog #speak-form .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 12px!important}
+html#we-site body #speak-dialog #speak-form .field.full{grid-column:1/-1}
+html#we-site body #speak-dialog #speak-form .we-field :is(input,select){min-height:44px!important;height:44px!important}
+html#we-site body #speak-dialog #speak-form textarea{height:62px!important;min-height:62px!important;max-height:62px;resize:none}
+html#we-site body #speak-dialog .speak-privacy{font:400 12px/1.5 var(--we-type-body);margin:10px 0 6px}
+html#we-site body #speak-dialog .speak-privacy a{color:#ED2024;text-decoration:underline}
+html#we-site body #speak-dialog #speak-form button[type=submit]{min-height:44px;padding:10px 14px!important;margin-top:4px!important}
+html#we-site body #speak-dialog .modal-close{width:36px;height:36px;border-radius:50%}
+@media(max-width:640px){html#we-site body #speak-dialog .we-form-panel{padding:18px!important;border-radius:22px!important}html#we-site body #speak-dialog #speak-form .field-grid{gap:8px!important}}
+@media(max-width:350px){html#we-site body #speak-dialog #speak-form .field-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){html#we-site body #speak-dialog,html#we-site body #speak-dialog::backdrop{transition:none!important}}
