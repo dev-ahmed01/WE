@@ -126,12 +126,15 @@ fs.mkdirSync(SHOTS, {recursive:true});
    await page.locator('#speak-name').fill('Browser test');
    await page.locator('#speak-phone').fill('9999999999');
    await page.locator('#speak-email').fill('test@example.com');
-   await page.locator('#speak-team').selectOption('1–10 people');
+   await page.locator('#speak-team').selectOption('1 person');
+   await page.locator('#speak-city').selectOption('Bangalore');
+   await page.locator('#speak-workspace').selectOption('Managed office');
    await page.evaluate(()=>{window.EmlenLead.deliver=async(m,p,s)=>{window.testLead=p;s.textContent='Test captured';return {mode:'api'}}});
    await page.locator('#speak-form button[type=submit]').click();
    assert.equal(await page.locator('#speak-status').innerText(),'Test captured');
    assert.equal(await page.evaluate(()=>window.testLead.source),'category-consultation');
    await page.keyboard.press('Escape');
+   await page.locator('#speak-dialog').waitFor({state:'hidden'});
    assert.equal(await page.locator('#speak-dialog').isVisible(),false,'dialog closes');
    const formGrid=await page.locator('#enquiry-form .field-grid').evaluate(e=>{
      const s=getComputedStyle(e);
