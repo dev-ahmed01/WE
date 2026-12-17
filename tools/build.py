@@ -1385,6 +1385,14 @@ def main():
                 raise SystemExit("One-person consultation or calculator missing")
             banner = consultation.group(0)
             body = body.replace(banner, "", 1).replace(calculator.group(0), banner, 1)
+            # Match the enquiry section's team-size and workspace fields, while
+            # preserving property selection and the existing lead delivery.
+            body, changed = re.subn(r'<label for="timeline">Move-in timeline</label><select\b[^>]*id="timeline"[^>]*>[\s\S]*?</select>', '<label for="timeline">Team size</label><select id="timeline" name="teamSize" required><option value=""></option><option>Just me</option><option>2 – 5</option><option>6 – 15</option><option>15+</option></select>', body, count=1)
+            if changed != 1:
+                raise SystemExit("One-person team size field missing")
+            body = body.replace("'Move-in timeline: '", "'Team size: '").replace("timeline:document.getElementById('timeline').value", "teamSize:document.getElementById('timeline').value")
+            body = body.replace("document.getElementById('officeEnquiry').addEventListener('submit',function(e){e.preventDefault();", "document.getElementById('officeEnquiry').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;")
+
         # FAQ introductions are informational; retain all other enquiry actions.
         body = remove_faq_actions(body)
         body = standardise_contact_fields(body)
