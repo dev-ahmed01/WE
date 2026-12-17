@@ -649,3 +649,10 @@ html#we-site body #speak-dialog .modal-close{width:36px;height:36px;border-radiu
 
 /* Native modal visibility follows the open attribute, independent of legacy panels. */
 html#we-site body #speak-dialog[open]{display:block}
+
+/* Actions must not move or disappear under a pointer while the offer animates. */
+html#we-site body #consultation #open-speak,
+html#we-site body #home #unlock-offer{
+ opacity:1!important;transform:none!important;animation:none!important;
+ transition:background-color .18s ease,box-shadow .18s ease,color .18s ease!important;
+}
