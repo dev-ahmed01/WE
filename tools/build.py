@@ -223,9 +223,10 @@ def extract_scripts(body, key):
             continue
         # The lead dialog must initialise even if an unrelated legacy
         # animation script throws. Give it an independent deferred asset.
-        if "/* we-independent-consultation */" in code:
+        if "/* we-independent-consultation */" in code or "/* we-independent-property-drawer */" in code:
             flush()
-            out.append(f'<script src="{asset("js", f"{key}-consultation", code.strip())}" defer></script>')
+            suffix = "property-drawer" if "/* we-independent-property-drawer */" in code else "consultation"
+            out.append(f'<script src="{asset("js", f"{key}-{suffix}", code.strip())}" defer></script>')
             continue
         pending.append(code.strip() + ";")
     flush()
@@ -1350,7 +1351,7 @@ def main():
         body = apply_shared_cards(body, page["key"])
         body = apply_shared_forms(body, page["key"])
         if page["key"] == "workspaces":
-            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about" aria-label="About our Jayanagar workspace"><div class="container"><p>Located in Jayanagar 3rd Block, Bangalore, our WE 1001 workspace brings together furnished private offices, coworking spaces and meeting rooms in a professional setting. Whether you work independently or manage a growing team, explore flexible workspace options with everyday office essentials.</p><details class="we-property-more"><summary><span class="we-more-open">View more</span><span class="we-more-close">View less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><p>Our team can help you choose the right setup for your business, from your team size and preferred office layout to move-in requirements and available plans.</p></details></div></section><section class="section" id="highlights">', label="property overview after gallery")
+            body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about" aria-label="About our Jayanagar workspace"><div class="container"><p>Located in Jayanagar 3rd Block, Bangalore, our WE 1001 workspace brings together furnished private offices, coworking spaces and meeting rooms in a professional setting. Whether you work independently or manage a growing team, explore flexible workspace options with everyday office essentials.</p><button type="button" class="we-property-more" id="wePropertyMore" aria-haspopup="dialog" aria-controls="wePropertyDrawer">View more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></section><section class="section" id="highlights">', label="property overview after gallery")
             body = rep(body, '<section class="section" id="testimonials">', brochure_component(property_guide=True)+'<section class="section" id="testimonials">', label="brochure after locations")
         body = apply_shared_footer(body, page["key"])
         if page["key"] == "category":
@@ -1407,6 +1408,19 @@ def main():
             category_benefit_scripts = [m.group(0) for m in SCRIPT_RE.finditer(body) if re.match(r"\s*/\*!\s*\n\s*\*\s*(GSAP|ScrollTrigger)\s+", m.group(2)) or "const sec=document.getElementById('benefits')" in m.group(2)]
             if len(category_benefit_scripts) != 3:
                 raise SystemExit("Expected the three existing managed-office benefit scripts")
+        if page["key"] == "workspaces":
+            body += """<dialog id="wePropertyDrawer" aria-labelledby="wePropertyDrawerTitle"><div class="we-property-drawer-head"><img src="/assets/img/workspace-by-emlen-d50fe795.png" alt="Workspace by Emlen" width="640" height="85"><button type="button" id="wePropertyDrawerClose" aria-label="Close property description"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="we-property-drawer-body"><span class="we-property-drawer-kicker">THE WORKSPACE</span><h2 id="wePropertyDrawerTitle">About WE 1001<span>.</span></h2><p>Located in Jayanagar 3rd Block, Bangalore, our WE 1001 workspace brings together furnished private offices, coworking spaces and meeting rooms in a professional setting. Whether you work independently or manage a growing team, explore flexible workspace options with everyday office essentials.</p><h3>Find the right setup for your team</h3><p>Our team can help you choose the right setup for your business, from your team size and preferred office layout to move-in requirements and available plans.</p></div></dialog><script>/* we-independent-property-drawer */
+(()=>{const trigger=document.getElementById('wePropertyMore'),drawer=document.getElementById('wePropertyDrawer'),closeButton=document.getElementById('wePropertyDrawerClose');if(!trigger||!drawer||!closeButton)return;
+let closing=false,previousOverflow='',timer;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function open(){if(drawer.open||closing)return;previousOverflow=document.body.style.overflow;drawer.showModal();document.body.style.overflow='hidden';drawer.querySelector('.we-property-drawer-body').scrollTop=0;closeButton.focus({preventScroll:true});if(reduced()){drawer.classList.add('is-visible');return;}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(drawer.open&&!closing)drawer.classList.add('is-visible')}));}
+function close(){if(!drawer.open||closing)return;closing=true;drawer.classList.remove('is-visible');if(reduced()){drawer.close();return;}timer=setTimeout(()=>{if(drawer.open)drawer.close()},300);}
+trigger.addEventListener('click',open);closeButton.addEventListener('click',close);
+drawer.addEventListener('cancel',e=>{e.preventDefault();close()});
+drawer.addEventListener('click',e=>{if(e.target!==drawer)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
+drawer.addEventListener('close',()=>{clearTimeout(timer);closing=false;drawer.classList.remove('is-visible');document.body.style.overflow=previousOverflow;trigger.focus({preventScroll:true})});
+drawer.dataset.ready='true';
+})();</script>"""
         body = extract_scripts(body, page["key"])
         if page["key"] == "home":
             logo = re.search(r'<img src="(/assets/img/workspace-by-emlen-[^"]+)"', body).group(1)
