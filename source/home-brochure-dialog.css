@@ -1,22 +1,22 @@
-/* Homepage only: text and download action on the left, aligned checklist on the right. */
-html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
-html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
-html#we-site body #find-fit.we-brochure-section .we-brochure-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{margin:0 0 6px;max-width:23ch}
-html#we-site body #find-fit.we-brochure-section .we-brochure-download{border:0;cursor:pointer;justify-content:space-between;width:min(100%,290px);min-height:50px;background:#ED2024;color:#fff!important}
-html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:8px 0 8px clamp(24px,3vw,40px);border-left:1px solid #e8e3df;border-top:0;justify-content:center}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{margin:0;gap:18px}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li{align-items:center;gap:13px}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li::before{margin:0 4px 3px 0}
+/* Shared brochure component: text and download action on the left, aligned checklist on the right. */
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{margin:0 0 6px;max-width:23ch}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{border:0;cursor:pointer;justify-content:space-between;width:min(100%,290px);min-height:50px;background:#ED2024;color:#fff!important}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:8px 0 8px clamp(24px,3vw,40px);border-left:1px solid #e8e3df;border-top:0;justify-content:center}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{margin:0;gap:18px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li{align-items:center;gap:13px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li::before{margin:0 4px 3px 0}
 @media(max-width:900px){
- html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
- html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{max-width:none}
- html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:18px 0 0;border-left:0;border-top:1px solid #e8e3df}
- html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{gap:12px}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{max-width:none}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:18px 0 0;border-left:0;border-top:1px solid #e8e3df}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{gap:12px}
 }
 @media(max-width:640px){
- html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{padding:20px}
- html#we-site body #find-fit.we-brochure-section .we-brochure-download{width:100%}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{padding:20px}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{width:100%}
 }
 /* Native modal: top layer, keyboard focus containment and animated backdrop. */
 html#we-site body #weBrochureDialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:0;border-radius:26px;overflow:auto;background:#fff;color:#161616;box-shadow:0 20px 80px rgba(22,22,22,.24);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
@@ -59,3 +59,7 @@ html#we-site body #weBrochureDialog #weBrochurePdf:not([hidden]){margin:0 26px 1
  html#we-site body #weBrochureDialog .field-grid{gap:8px!important}
  html#we-site body #weBrochureDialog .we-brochure-close{top:12px;right:12px}
 }
+
+/* Keep the common card frame and checklist on all landing pages. */
+html#we-site body #we-city-main #find-fit .we-brochure-wrap{width:100%;max-width:none}
+html#we-site body #we-city-main #find-fit .we-brochure-action{justify-self:stretch}
