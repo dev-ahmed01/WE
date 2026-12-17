@@ -455,8 +455,12 @@ async function checkSharedForm(page,route,mobile){
     assert.equal(await page.locator('#speak-dialog').count(),1);
     assert.equal(await page.locator('#speak-form .we-field').count(),8);
     assert.equal(await page.locator('#speak-dialog').getAttribute('data-ready'),'true','independent consultation handler initialised');
-    await page.locator('#open-speak').click();
-    assert.ok(await page.locator('#speak-dialog').evaluate(e=>e.open),'consultation native modal opened');
+    const consultationTrigger=page.locator('#open-speak');
+    const dialog=page.locator('#speak-dialog');
+    await consultationTrigger.scrollIntoViewIfNeeded();
+    await consultationTrigger.click();
+    const activation=await dialog.evaluate(e=>({open:e.open,activation:e.dataset.activation,ready:e.dataset.ready,active:document.activeElement?.id}));
+    assert.ok(activation.open,'consultation native modal opened '+JSON.stringify(activation));
     await page.locator('#speak-dialog').waitFor({state:'visible'});
     assert.ok(await page.locator('#speak-dialog').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'consultation fits viewport');
     await page.locator('#speak-close').click();
@@ -1193,7 +1197,8 @@ async function checkHomeDiscovery(page,mobile){
       if(route==='/managed-office/one-person-office/'){
         assert.equal(await check.locator('#speak-dialog').getAttribute('data-ready'),'true','offer handler initialised');
         await cta.click();
-        assert.ok(await check.locator('#speak-dialog').evaluate(e=>e.open),'offer native modal opened');
+        const activation=await check.locator('#speak-dialog').evaluate(e=>({open:e.open,activation:e.dataset.activation,ready:e.dataset.ready,active:document.activeElement?.id}));
+        assert.ok(activation.open,'offer native modal opened '+JSON.stringify(activation));
         await check.locator('#speak-dialog').waitFor({state:'visible'});
         assert.equal(await check.locator('#speak-title').innerText(),'Unlock your office offer');
         assert.equal(await check.locator('#speak-form .we-field').count(),8);
