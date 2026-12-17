@@ -2129,7 +2129,7 @@ html body section#benefits.bn-section{background:linear-gradient(180deg,#fffaf7 
       <div class="ticket-title">Get <strong>1 month rent free</strong></div>
     </div>
     <span aria-hidden="true" class="ticket-perf"></span>
-    <div class="ticket-stub"><a class="ticket-unlock" href="#enquiry" id="unlock-offer">Unlock offer</a></div>
+    <div class="ticket-stub"><button class="ticket-unlock" type="button" id="unlock-offer" aria-haspopup="dialog">Unlock offer</button></div>
     <span aria-hidden="true" class="ticket-sheen"></span>
   </div>
 </div>
@@ -2578,7 +2578,8 @@ document.getElementById('officeEnquiry').addEventListener('submit',function(e){e
  const n=document.querySelector('#consultation .lm-num'); if(!n||!window.gsap||!window.ScrollTrigger)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced)return;
  const banner=document.querySelector('#consultation .lm-banner'),to=+n.dataset.to,o={v:0};
- const copy=banner.querySelectorAll('.lm-copy>*'),offer=banner.querySelector('.lm-offer');
+ // Keep the primary action visible and stationary during the entrance reveal.
+ const copy=banner.querySelectorAll('.lm-copy>*:not(.lm-cta)'),offer=banner.querySelector('.lm-offer');
  gsap.set(copy,{y:26,opacity:0});gsap.set(offer,{y:40,opacity:0});
  gsap.timeline({scrollTrigger:{trigger:banner,start:'top 78%',once:true,refreshPriority:-1},defaults:{ease:'power3.out'}})
   .to(copy,{y:0,opacity:1,duration:.7,stagger:.08,clearProps:'transform,opacity'})
