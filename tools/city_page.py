@@ -55,12 +55,12 @@ def landing_hero(city, image=None, photo_label=None, explore_href="#city-locatio
     return '<section id="city-hero" class="we-landing-hero"><div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p class="we-landing-intro">'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'+artwork+landing_highlights(city)+'</section>'
 
 def city_photo_hero(city, location_cards):
-    """Restore the centred hero, substituting actual property photos for artwork."""
+    """Editorial hero with two existing property photos and location captions."""
     photos = []
     for key in city["locations"][:2]:
         image = require(r'<img\b[^>]*\bsrc="([^"]+)"', location_cards[key], key+" hero photo").group(1)
         label = key.removeprefix("location-").replace("-", " ").title().replace("Jp ", "JP ")
-        photos.append('<figure class="we-city-hero-side-photo"><img src="'+esc(image)+'" alt="'+esc(label)+' workspace interior" decoding="async"></figure>')
+        photos.append('<figure class="we-city-hero-side-photo"><img src="'+esc(image)+'" alt="'+esc(label)+' workspace interior" decoding="async"><figcaption>'+esc(label)+'</figcaption></figure>')
     artwork = '<div class="we-city-hero-side-photos">'+''.join(photos)+'</div>'
     return landing_hero(city, artwork=artwork).replace('class="we-landing-hero"', 'class="we-landing-hero we-city-photo-hero"', 1).replace('<p class="we-landing-eyebrow">Workspace by Emlen</p>', '', 1)
 
