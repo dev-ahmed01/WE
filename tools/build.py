@@ -1066,8 +1066,8 @@ DEDICATED_ENQUIRY_FORM = """<form id="weDedicatedEnquiry" class="we-enquiry-page
     <button type="submit" class="callback-btn">Request a callback <svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p id="weDedicatedEnquiryStatus" class="form-status" role="status" hidden></p></form>"""
 
 
-def home_brochure(body):
-    """Replace the workspace quiz with a brochure lead magnet and enquiry dialog."""
+def brochure_component(property_guide=False):
+    """One brochure layout and enquiry dialog, with the appropriate PDF per page."""
     brochure_form = DEDICATED_ENQUIRY_FORM.replace("weDedicatedEnquiry", "weBrochureEnquiry").replace("dedicated", "brochure").replace("Let's talk", "Free workspace guide").replace("Enquire about an office", "Download your brochure").replace("Tell us what you need and our team will get in touch shortly.", "Complete the form to download your brochure.").replace("Request a callback", "Download brochure")
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
     <div class="we-brochure-copy"><h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2>
@@ -1105,6 +1105,34 @@ def home_brochure(body):
         });
       });
     })();</script>"""
+    if property_guide:
+        content = content.replace('class="we-brochure-section" id="find-fit"', 'class="section we-brochure-section" id="property-brochure"', 1)
+        content = content.replace('Before signing up for an office, <em>check these first.</em>', 'Finding your next office <em>in Jayanagar?</em>')
+        for before, after in (
+            ("Avoid unexpected deposits and setup costs", "Private offices and furnished workspaces"),
+            ("Plan your move-in and save setup time", "Coworking and day access options"),
+            ("Understand what your monthly rent includes", "Meeting room facilities"),
+            ("Choose flexible terms that suit your team", "Property location and contact details"),
+        ):
+            content = content.replace(before, after)
+        content = content.replace('/assets/files/workspace-by-emlen-brochure.pdf', '/assets/files/we-1001-jayanagar.pdf').replace('Workspace-by-Emlen-Brochure.pdf', 'WE-1001-Jayanagar.pdf').replace("source:'home-brochure'", "source:'property-brochure'")
+    return content
+
+
+def brochure_dialog(source):
+    return brochure_component().split('</section>', 1)[1].replace("source:'home-brochure'", "source:'"+source+"'")
+
+
+def remove_faq_actions(body):
+    """Remove introductory FAQ action links, not question toggles or answer links."""
+    def strip(match):
+        section = match.group(0)
+        return re.sub(r'<a\b[^>]*>(?:\s|<[^>]+>)*(?:Talk to our team|Talk with us|Request a callback|Enquire now|Contact us)\b[\s\S]*?</a>', '', section, flags=re.I)
+    return re.sub(r'<section\b(?=[^>]*\bid="(?:faqs?|city-faq)")[^>]*>[\s\S]*?</section>', strip, body, flags=re.I)
+
+
+def home_brochure(body):
+    content = brochure_component()
     pattern = r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>\s*<script\b[^>]*>\s*var CONFIG=[\s\S]*?</script>'
     body, n = re.subn(pattern, lambda _:content, body, count=1)
     if n != 1:
@@ -1259,7 +1287,7 @@ def main():
             # Reuse the homepage guide component without loading unrelated homepage styles.
             guide_css = (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").split("/* Compact editorial download banner:", 1)[1]
             css += "\n/* Shared brochure component */\n/* Compact editorial download banner:" + guide_css.replace("#find-fit", "#property-brochure")
-            css += "\nhtml#we-site body #property-brochure .we-brochure-wrap{width:100%;max-width:none}\n"
+            css += "\nhtml#we-site body #property-brochure .we-brochure-wrap{width:var(--container);max-width:none}\n"
         if page["key"] == "category":
             css += "\n/* Client-approved Managed Offices review */\n" + (SRC / "managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (SRC / "site-polish.css").read_text(encoding="utf-8")
@@ -1267,7 +1295,8 @@ def main():
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8")
             css += "\n/* Homepage photographic solution groups */\n" + (SRC / "home-photo-solutions.css").read_text(encoding="utf-8")
-            css += "\n/* Home brochure enquiry dialog */\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
+        if page["key"] in ("home", "workspaces"):
+            css += "\n/* Shared brochure enquiry dialog */\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -1316,7 +1345,7 @@ def main():
         body = apply_shared_forms(body, page["key"])
         if page["key"] == "workspaces":
             body = rep(body, '<section class="section" id="highlights">', '<section class="section we-property-about" id="property-about" aria-label="About our Jayanagar workspace"><div class="container"><p>Located in Jayanagar 3rd Block, Bangalore, our WE 1001 workspace brings together furnished private offices, coworking spaces and meeting rooms in a professional setting. Whether you work independently or manage a growing team, explore flexible workspace options with everyday office essentials.</p><details class="we-property-more"><summary><span class="we-more-open">View more</span><span class="we-more-close">View less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><p>Our team can help you choose the right setup for your business, from your team size and preferred office layout to move-in requirements and available plans.</p></details></div></section><section class="section" id="highlights">', label="property overview after gallery")
-            body = rep(body, '<section class="section" id="testimonials">', '<section class="section we-brochure-section" id="property-brochure" aria-labelledby="wePropertyGuideTitle"><div class="container"><div class="we-brochure-wrap"><div class="we-brochure-copy"><span class="we-brochure-kicker">JAYANAGAR WORKSPACE GUIDE</span><h2 id="wePropertyGuideTitle">Finding your next office <em>in Jayanagar?</em></h2><p>Get to know our WE 1001 workspace before planning your next move.</p><ul class="we-brochure-benefits"><li>Private offices and furnished workspaces</li><li>Coworking and day access options</li><li>Meeting room facilities</li><li>Property location and contact details</li></ul></div><div class="we-brochure-action"><span class="we-brochure-action-kicker">YOUR NEXT OFFICE STARTS HERE</span><p>Take a closer look at the space and share the property guide with your team before you decide.</p><a class="we-brochure-download" href="/assets/files/we-1001-jayanagar.pdf" download="WE-1001-Jayanagar.pdf">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><small>Free PDF &middot; 1 page</small></div></div></div></section><section class="section" id="testimonials">', label="brochure after locations")
+            body = rep(body, '<section class="section" id="testimonials">', brochure_component(property_guide=True)+'<section class="section" id="testimonials">', label="brochure after locations")
         body = apply_shared_footer(body, page["key"])
         if page["key"] == "category":
             body = patch_managed_review(body)
@@ -1357,10 +1386,7 @@ def main():
             banner = consultation.group(0)
             body = body.replace(banner, "", 1).replace(calculator.group(0), banner, 1)
         # FAQ introductions are informational; retain all other enquiry actions.
-        if page["key"] in ("workspaces", "category", "one-person"):
-            def remove_faq_cta(match):
-                return re.sub(r'<a\b[^>]*>[\s]*Talk to our team\b[\s\S]*?</a>', '', match.group(0), flags=re.I)
-            body = re.sub(r'<section\b(?=[^>]*\bid="faqs?")[^>]*>[\s\S]*?</section>', remove_faq_cta, body)
+        body = remove_faq_actions(body)
         body = standardise_contact_fields(body)
         body = normalize_brand_red(body)
         if page["key"] == "category":
@@ -1539,14 +1565,14 @@ def main():
     city_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", city_markup, label="city page content")
     city_body = rep(city_body, 'class="legal-main"', 'id="we-city-main" class="legal-main"', label="city page layout")
     city_body = standardise_contact_fields(apply_shared_footer(city_body, "legal"))
-    city_body = extract_scripts(city_body, "city-bangalore")
+    city_body = extract_scripts(remove_faq_actions(city_body) + brochure_dialog("city-brochure"), "city-bangalore")
     brochure_styles = (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
     # Apply the actual approved shared component CSS, not city-only lookalikes.
     city_clientele_css = "\n".join(line.replace(".hero .cl-logo", "#city-clientele .cl-logo") for line in (SRC / "home-photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
     from country_page import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8")
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
@@ -1564,7 +1590,7 @@ def main():
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup + "\n".join(category_benefit_scripts), label=key+" content")
         body = rep(body, 'class="legal-main"', 'id="we-city-main" class="legal-main we-country-main"', label=key+" layout")
         body = standardise_contact_fields(apply_shared_footer(body,"legal"))
-        body = extract_scripts(body,key)
+        body = extract_scripts(remove_faq_actions(body) + brochure_dialog(key+"-brochure"),key)
         country_name = country["name"].removeprefix("the ")
         title = "Office Space & Coworking in " + country_name + " | Workspace by Emlen"
         head = make_head(dict(key=key,url=url), {"description":country["description"]}, country_css_path, font_url, title)
