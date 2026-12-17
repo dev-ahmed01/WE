@@ -646,3 +646,6 @@ html#we-site body #speak-dialog .modal-close{width:36px;height:36px;border-radiu
 @media(max-width:640px){html#we-site body #speak-dialog .we-form-panel{padding:18px!important;border-radius:22px!important}html#we-site body #speak-dialog #speak-form .field-grid{gap:8px!important}}
 @media(max-width:350px){html#we-site body #speak-dialog #speak-form .field-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){html#we-site body #speak-dialog,html#we-site body #speak-dialog::backdrop{transition:none!important}}
+
+/* Native modal visibility follows the open attribute, independent of legacy panels. */
+html#we-site body #speak-dialog[open]{display:block}
