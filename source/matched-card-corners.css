@@ -36,3 +36,10 @@ html#we-site body #locations#locations#locations .location-card.choose-location 
 html#we-site body #offices#offices#offices .office-tile,
 html#we-site body #offices#offices#offices .office-tile .office-glass,
 html#we-site body #offices#offices#offices .office-tile:is(:hover,:focus-visible) .office-glass{border-radius:var(--we-matched-card-radius)!important}
+
+/* Equal radii are required on every quadrant card, including solution-page
+   wrappers that do not use the original grid identifier. */
+html#we-site body [data-card-variant="quadrant"] > article.we-hl__card,
+html#we-site body [data-card-variant="quadrant"] > article.we-hl__card > div.we-hl__art{
+ border-radius:var(--we-matched-card-radius)!important;
+}
