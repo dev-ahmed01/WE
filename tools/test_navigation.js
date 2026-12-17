@@ -393,7 +393,7 @@ async function checkFinalConsistency(page,route,mobile){
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
     const property=route==='/workspaces/';
-    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'10px':'45px';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'16px':'45px';
     const bottom=property&&s.id==='photos'?'0px':'45px';
     assert.equal(s.top,top,route+': spacing '+s.id);
     assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
@@ -453,6 +453,12 @@ async function checkSharedForm(page,route,mobile){
     assert.equal(await page.locator('#customise').count(),0,'calculator replaced by consultation');
     assert.ok(await page.locator('#consultation').evaluate(e=>!!(e.compareDocumentPosition(document.getElementById('benefits'))&Node.DOCUMENT_POSITION_FOLLOWING)),'consultation precedes benefits');
     assert.equal(await page.locator('#speak-dialog').count(),1);
+    assert.equal(await page.locator('#speak-form .we-field').count(),8);
+    await page.locator('#open-speak').click();
+    await page.locator('#speak-dialog').waitFor({state:'visible'});
+    assert.ok(await page.locator('#speak-dialog').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'consultation fits viewport');
+    await page.locator('#speak-close').click();
+    await page.locator('#speak-dialog').waitFor({state:'hidden'});
     await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#home.hero-section').dataset.visibleNavGap)-80)<=1);
     const materials=await page.locator('#home .hero-panel,#options .sol-glass,#locations .location-label,#why-us #enquiry.we-form-panel').evaluateAll(els=>{
       const nav=document.querySelector('.em-nav'),s=getComputedStyle(nav),r=getComputedStyle(nav,'::before'),b=getComputedStyle(nav,'::after');
@@ -1180,6 +1186,13 @@ async function checkHomeDiscovery(page,mobile){
       await cta.waitFor({state:'visible'});
       if(route==='/'){
         assert.equal(await cta.getAttribute('href'),'https://hub.workspacebyemlen.com/book','home Day Pass booking destination');
+        await check.close();continue;
+      }
+      if(route==='/managed-office/one-person-office/'){
+        await cta.click();
+        await check.locator('#speak-dialog').waitFor({state:'visible'});
+        assert.equal(await check.locator('#speak-title').innerText(),'Unlock your office offer');
+        assert.equal(await check.locator('#speak-form .we-field').count(),8);
         await check.close();continue;
       }
       assert.ok((await cta.getAttribute('href')).startsWith('/enquiry/'),route+' central enquiry href');
