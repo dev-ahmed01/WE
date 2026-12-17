@@ -94,14 +94,6 @@ def landing_services(city, products, links=None):
 
 def landing_guide(home_markup):
     brochure = require(r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>', home_markup, "homepage brochure").group(0)
-    # The homepage has an enquiry-gated modal; location pages retain their
-    # independent direct download instead of inheriting an orphaned button.
-    trigger = require(r'<button\b[^>]*\bid="weBrochureOpen"[^>]*>([\s\S]*?)</button>', brochure, "home brochure trigger")
-    direct = '<a class="we-brochure-download" href="/assets/files/workspace-by-emlen-brochure.pdf" download="Workspace-by-Emlen-Brochure.pdf">'+trigger.group(1)+'</a>'
-    brochure = brochure.replace(trigger.group(0), '').replace('<small class="we-brochure-meta">Free PDF</small>', '')
-    brochure = brochure.replace('</ul></div></div></section>', '</ul>'+direct+'<small>Free PDF</small></div></div></section>', 1)
-    if direct not in brochure:
-        raise SystemExit("Location brochure download placement missing")
     return '<div id="city-guide" class="we-city-section">'+brochure+'</div>'
 
 def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values, metrics, founder):
