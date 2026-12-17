@@ -364,3 +364,7 @@ html#we-site body #property-about>.container>.we-property-more>p{
  box-sizing:border-box!important;width:100%!important;max-width:none!important;max-inline-size:none!important;
  padding:0!important;text-align:left!important;margin-inline:0!important;
 }
+
+/* Match the reference: a small breathing space and an obvious View more link. */
+html#we-site body:has(#top.hp-b) main>section#property-about.section{padding-top:16px!important}
+html#we-site body #property-about .we-property-more>summary{font-weight:600;min-height:28px;gap:8px}
