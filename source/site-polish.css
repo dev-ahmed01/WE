@@ -632,7 +632,7 @@ html#we-site body #speak-dialog.is-visible{opacity:1;transform:none}
 html#we-site body #speak-dialog::backdrop{background:rgba(22,22,22,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
 html#we-site body #speak-dialog.is-visible::backdrop{background:rgba(22,22,22,.4);backdrop-filter:blur(5px)}
 html#we-site body #speak-dialog .we-form-panel{background:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:22px 26px!important;border-radius:26px!important}
-html#we-site body #speak-dialog .we-form-kicker{font-size:12px!important;margin:0 36px 6px 0!important}
+html#we-site body #speak-dialog .we-form-kicker{font-size:16px!important;line-height:1.35!important;margin:0 36px 6px 0!important}
 html#we-site body #speak-dialog h2{margin:0 36px 6px 0!important}
 html#we-site body #speak-dialog .we-form-intro{margin:0 0 12px!important;line-height:1.45}
 html#we-site body #speak-dialog #speak-form .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 12px!important}
