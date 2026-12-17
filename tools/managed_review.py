@@ -20,13 +20,14 @@ SCRIPT=r'''/* we-independent-consultation */
  function open(button){
    if(d.open||closing||sending)return;
    trigger=button;offer=button.id==='unlock-offer';
-   f.reset();status.hidden=true;status.textContent='';
+   d.dataset.activation=button.id;
+   HTMLFormElement.prototype.reset.call(f);status.hidden=true;status.textContent='';
    document.getElementById('speak-kicker').textContent=offer?'SPECIAL OFFER':'OFFICE CONSULTATION';
    document.getElementById('speak-title').textContent=offer?'Unlock your office offer':'Book a consultation';
    field('workspaceType').value='Managed office';
    if(offer)field('requirements').value='Interested in the 1 month rent free offer (subject to selected plans and terms).';
    previousOverflow=document.body.style.overflow;
-   d.showModal();document.body.style.overflow='hidden';
+   d.showModal();d.dataset.activation='opened:'+button.id;document.body.style.overflow='hidden';
    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-visible')}));
  }
  function close(){
@@ -36,11 +37,13 @@ SCRIPT=r'''/* we-independent-consultation */
  }
  // Delegate in the capture phase so older anchor and scroll handlers
  // cannot intercept these two dedicated lead actions.
- document.querySelectorAll('#open-speak,#unlock-offer').forEach(b=>b.setAttribute('aria-haspopup','dialog'));
- window.addEventListener('click',e=>{
-   const button=e.target instanceof Element?e.target.closest('#open-speak,#unlock-offer'):null;
-   if(!button)return;e.preventDefault();e.stopImmediatePropagation();open(button);
- },true);
+ document.querySelectorAll('#open-speak,#unlock-offer').forEach(button=>{
+   button.setAttribute('aria-haspopup','dialog');
+   button.addEventListener('click',e=>{
+     e.preventDefault();e.stopImmediatePropagation();
+     try{open(button)}catch(error){d.dataset.activation='error:'+error.message;console.error('Consultation dialog:',error);throw error}
+   },true);
+ });
  document.getElementById('speak-close').addEventListener('click',close);
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
