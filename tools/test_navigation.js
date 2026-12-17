@@ -454,7 +454,9 @@ async function checkSharedForm(page,route,mobile){
     assert.ok(await page.locator('#consultation').evaluate(e=>!!(e.compareDocumentPosition(document.getElementById('benefits'))&Node.DOCUMENT_POSITION_FOLLOWING)),'consultation precedes benefits');
     assert.equal(await page.locator('#speak-dialog').count(),1);
     assert.equal(await page.locator('#speak-form .we-field').count(),8);
+    assert.equal(await page.locator('#speak-dialog').getAttribute('data-ready'),'true','independent consultation handler initialised');
     await page.locator('#open-speak').click();
+    assert.ok(await page.locator('#speak-dialog').evaluate(e=>e.open),'consultation native modal opened');
     await page.locator('#speak-dialog').waitFor({state:'visible'});
     assert.ok(await page.locator('#speak-dialog').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'consultation fits viewport');
     await page.locator('#speak-close').click();
@@ -1189,7 +1191,9 @@ async function checkHomeDiscovery(page,mobile){
         await check.close();continue;
       }
       if(route==='/managed-office/one-person-office/'){
+        assert.equal(await check.locator('#speak-dialog').getAttribute('data-ready'),'true','offer handler initialised');
         await cta.click();
+        assert.ok(await check.locator('#speak-dialog').evaluate(e=>e.open),'offer native modal opened');
         await check.locator('#speak-dialog').waitFor({state:'visible'});
         assert.equal(await check.locator('#speak-title').innerText(),'Unlock your office offer');
         assert.equal(await check.locator('#speak-form .we-field').count(),8);
