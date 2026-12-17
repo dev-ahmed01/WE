@@ -1234,7 +1234,12 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-map-label').innerText(),'Arekere');
       assert.ok((await city.locator('#city-map-frame').getAttribute('src')).includes('Arekere'));
       assert.equal(await city.locator('.we-city-property:visible h3').innerText(),'Arekere');
-      assert.equal(await city.locator('#city-guide a[download]').count(),1);
+      assert.equal(await city.locator('#city-guide #weBrochureOpen').count(),1);
+       await city.locator('#city-guide #weBrochureOpen').click();
+       await city.locator('#weBrochureDialog').waitFor({state:'visible'});
+       assert.equal(await city.locator('#weBrochureDialog .we-field').count(),8);
+       await city.locator('#weBrochureDialog .we-brochure-close').click();
+       await city.locator('#weBrochureDialog').waitFor({state:'detached'});
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
       assert.ok(await city.locator('#weDedicatedEnquiry input[type=email]').evaluate(e=>e.required&&!e.checkValidity()));
       assert.equal(await city.locator('#city-enquiry .tq').count(),0);
@@ -1274,7 +1279,12 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-services .office-tile').count(),7);
         assert.equal(await country.locator('#city-locations .office-tile').getAttribute('href'),target);
         assert.equal(await country.locator('#city-locations .office-tile .office-glass > strong').innerText(),locality);
-        assert.equal(await country.locator('#city-guide a[download]').count(),1);
+        assert.equal(await country.locator('#city-guide #weBrochureOpen').count(),1);
+       await country.locator('#city-guide #weBrochureOpen').click();
+       await country.locator('#weBrochureDialog').waitFor({state:'visible'});
+       assert.equal(await country.locator('#weBrochureDialog .we-field').count(),8);
+       await country.locator('#weBrochureDialog .we-brochure-close').click();
+       await country.locator('#weBrochureDialog').waitFor({state:'detached'});
         assert.equal(await country.locator('#benefits .bn-card').count(),4);
         assert.equal(await country.locator('#benefits .bn-card .bn-points li').count(),16);
         assert.ok(await country.locator('#city-clientele .cl-logo-cell').count()>=12);
