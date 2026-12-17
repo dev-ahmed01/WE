@@ -11,11 +11,52 @@ DIALOG='''<dialog id="speak-dialog" aria-labelledby="speak-title"><div class="we
 <div class="field full we-field"><label for="speak-workspace">Office preference</label><select id="speak-workspace" name="workspaceType" required><option value=""></option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></div>
 <div class="field full we-field"><label for="speak-requirements">Requirements (optional)</label><textarea id="speak-requirements" name="requirements" placeholder=" " rows="2" maxlength="2000"></textarea></div>
 </div><p class="speak-privacy">By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p><button type="submit">Request a callback</button><p class="form-status" id="speak-status" role="status" hidden></p></form></div></dialog>'''
-SCRIPT=r'''(()=>{const d=document.getElementById('speak-dialog'),f=document.getElementById('speak-form'),status=document.getElementById('speak-status');if(!d||!f)return;let trigger=null,closing=false,sending=false,previousOverflow='',offer=false;
-function open(e){e.preventDefault();e.stopImmediatePropagation();if(d.open||closing)return;trigger=e.currentTarget;offer=trigger.id==='unlock-offer';f.reset();status.hidden=true;status.textContent='';document.getElementById('speak-kicker').textContent=offer?'SPECIAL OFFER':'OFFICE CONSULTATION';document.getElementById('speak-title').textContent=offer?'Unlock your office offer':'Book a consultation';f.elements.workspaceType.value='Managed office';if(offer)f.elements.requirements.value='Interested in the 1 month rent free offer (subject to selected plans and terms).';previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';d.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-visible')}));}
-function close(){if(!d.open||closing)return;closing=true;d.classList.remove('is-visible');const finish=()=>{d.close();closing=false;};if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,220);}
-document.querySelectorAll('#open-speak,#unlock-offer').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',open,true)});document.getElementById('speak-close').addEventListener('click',close);d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});d.addEventListener('close',()=>{d.classList.remove('is-visible');document.body.style.overflow=previousOverflow;trigger?.focus({preventScroll:true})});
-f.addEventListener('submit',async e=>{e.preventDefault();if(sending||closing||!f.reportValidity())return;const payload=Object.assign({source:offer?'one-person-unlock-offer':'category-consultation'},Object.fromEntries(new FormData(f)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');if(offer){payload.office='One Person Office';payload.offer='1 month rent free';}const submit=f.querySelector('button[type=submit]');sending=true;submit.disabled=true;try{const result=await EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I would like to discuss my office options.'),payload,status);if(result.mode==='api')f.reset();}catch(err){status.hidden=false;status.textContent='We could not send your request. Please try again or call +91 98149 53954.'}finally{sending=false;submit.disabled=false}})})();'''
+SCRIPT=r'''/* we-independent-consultation */
+(()=> {
+ const d=document.getElementById('speak-dialog'),f=document.getElementById('speak-form'),status=document.getElementById('speak-status');
+ if(!d||!f||d.dataset.ready==='true')return;
+ let trigger=null,closing=false,sending=false,previousOverflow='',offer=false;
+ const field=name=>f.elements.namedItem(name);
+ function open(button){
+   if(d.open||closing||sending)return;
+   trigger=button;offer=button.id==='unlock-offer';
+   f.reset();status.hidden=true;status.textContent='';
+   document.getElementById('speak-kicker').textContent=offer?'SPECIAL OFFER':'OFFICE CONSULTATION';
+   document.getElementById('speak-title').textContent=offer?'Unlock your office offer':'Book a consultation';
+   field('workspaceType').value='Managed office';
+   if(offer)field('requirements').value='Interested in the 1 month rent free offer (subject to selected plans and terms).';
+   previousOverflow=document.body.style.overflow;
+   d.showModal();document.body.style.overflow='hidden';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-visible')}));
+ }
+ function close(){
+   if(!d.open||closing)return;closing=true;d.classList.remove('is-visible');
+   const finish=()=>{if(d.open)d.close();closing=false};
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,220);
+ }
+ // Delegate in the capture phase so older anchor and scroll handlers
+ // cannot intercept these two dedicated lead actions.
+ document.querySelectorAll('#open-speak,#unlock-offer').forEach(b=>b.setAttribute('aria-haspopup','dialog'));
+ window.addEventListener('click',e=>{
+   const button=e.target instanceof Element?e.target.closest('#open-speak,#unlock-offer'):null;
+   if(!button)return;e.preventDefault();e.stopImmediatePropagation();open(button);
+ },true);
+ document.getElementById('speak-close').addEventListener('click',close);
+ d.addEventListener('cancel',e=>{e.preventDefault();close()});
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
+ d.addEventListener('close',()=>{d.classList.remove('is-visible');document.body.style.overflow=previousOverflow;trigger?.focus({preventScroll:true})});
+ f.addEventListener('submit',async e=>{
+   e.preventDefault();if(sending||closing||!f.reportValidity())return;
+   const payload=Object.assign({source:offer?'one-person-unlock-offer':'category-consultation'},Object.fromEntries(new FormData(f)));
+   payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');
+   if(offer){payload.office='One Person Office';payload.offer='1 month rent free';}
+   const submit=f.querySelector('button[type=submit]');sending=true;submit.disabled=true;
+   try{const result=await EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I would like to discuss my office options.'),payload,status);if(result.mode==='api')f.reset();}
+   catch(err){status.hidden=false;status.textContent='We could not send your request. Please try again or call +91 98149 53954.'}
+   finally{sending=false;submit.disabled=false}
+ });
+ d.dataset.ready='true';
+})();'''
 def patch_managed_review(body):
     # Keep navigation reflections intact while the original More Services
     # shine sweeps on its own non-interactive, aria-hidden layer.
