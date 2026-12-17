@@ -221,6 +221,12 @@ def extract_scripts(body, key):
             flush()
             out.append(f'<script src="{asset("js", f"vendor/{vendor.group(1).lower()}-{vendor.group(2)}", code)}" defer></script>')
             continue
+        # The lead dialog must initialise even if an unrelated legacy
+        # animation script throws. Give it an independent deferred asset.
+        if "/* we-independent-consultation */" in code:
+            flush()
+            out.append(f'<script src="{asset("js", f"{key}-consultation", code.strip())}" defer></script>')
+            continue
         pending.append(code.strip() + ";")
     flush()
     out.append(body[pos:])
