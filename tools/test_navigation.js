@@ -236,14 +236,20 @@ async function checkSectionPanels(page,route,mobile){
     assert.ok(item.bg.includes('linear-gradient'),route+': retained glass or brand surface '+item.cls);
   }
   if(route==='/workspaces/'){
-    const more=page.locator('#property-about .we-property-more');
+    const more=page.locator('#wePropertyMore'),drawer=page.locator('#wePropertyDrawer');
     assert.equal(await more.count(),1);
-    assert.ok(!(await more.locator('p').isVisible()),'description starts compact');
-    await more.locator('summary').click();
-    assert.ok(await more.locator('p').isVisible(),'full property description expands');
-    assert.equal(await more.locator('summary').innerText(),'View less');
-    await more.locator('summary').click();
-    assert.ok(!(await more.locator('p').isVisible()),'description collapses again');
+    assert.equal(await more.innerText(),'View more');
+    assert.equal(await drawer.getAttribute('data-ready'),'true');
+    assert.ok(!(await drawer.isVisible()),'description drawer initially closed');
+    await more.click();
+    await drawer.waitFor({state:'visible'});
+    await page.waitForFunction(()=>{const d=document.getElementById('wePropertyDrawer');return d.open&&Math.abs(d.getBoundingClientRect().right-innerWidth)<1});
+    assert.ok(await drawer.locator('p').last().isVisible(),'full property description visible');
+    await page.locator('#wePropertyDrawerClose').click();
+    await drawer.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>document.activeElement?.id==='wePropertyMore');
+    await more.click();await drawer.waitFor({state:'visible'});
+    await page.keyboard.press('Escape');await drawer.waitFor({state:'hidden'});
     const tiles=page.locator('#weGal .we-tile');
     assert.ok(await tiles.count()>=5,'gallery tiles retained');
     for(const tile of await tiles.all()){
@@ -393,7 +399,7 @@ async function checkFinalConsistency(page,route,mobile){
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
     const property=route==='/workspaces/';
-    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'16px':'45px';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'28px':'45px';
     const bottom=property&&s.id==='photos'?'0px':'45px';
     assert.equal(s.top,top,route+': spacing '+s.id);
     assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
