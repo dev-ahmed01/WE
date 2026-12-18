@@ -293,7 +293,7 @@ async function checkSharedFooter(page){
   const footer=page.locator('footer.we-universal-footer');
   assert.equal(await footer.count(),1,'exactly one shared footer');
   const login=footer.locator('.we-footer-login');
-  assert.equal(await login.getAttribute('href'),'https://dashboard.workspacebyemlen.co.in/');
+  assert.equal(await login.getAttribute('href'),'https://hub.workspacebyemlen.com/login');
   assert.equal(await footer.locator('.we-footer-brand .we-footer-login').count(),1,'login in left brand column');
   assert.equal(await footer.locator('.we-footer-bottom .we-footer-login').count(),0);
   const icons=footer.locator('.we-footer-socials a');
@@ -302,7 +302,10 @@ async function checkSharedFooter(page){
   assert.equal(await footer.locator('.we-footer-follow-row a').count(),2);
   assert.equal(await footer.locator('.we-footer-brand .we-footer-ai').count(),0);
   assert.equal(await footer.locator('.we-footer-right .we-footer-ai').count(),4);
-  assert.equal(await footer.locator('.we-footer-right .we-footer-follow-row a').count(),2);
+  assert.equal(await footer.locator('.we-footer-right .we-footer-follow-row a').count(),0);
+  assert.equal(await footer.locator('.we-footer-bottom .we-footer-follow-row a').count(),2,'social buttons in closing copyright row');
+  assert.ok(await footer.locator('.we-footer-follow-row svg').evaluateAll(els=>els.every(e=>getComputedStyle(e).fill==='rgb(89, 89, 89)')),'monochrome social marks');
+  assert.ok(await footer.locator('.we-footer-bottom').evaluate(e=>{const row=e.getBoundingClientRect(),copy=e.querySelector('small').getBoundingClientRect(),social=e.querySelector('.we-footer-follow-row').getBoundingClientRect();return Math.abs(row.right-social.right)<=2&&(innerWidth>640?Math.abs((copy.top+copy.bottom)-(social.top+social.bottom))<=4:social.top>=copy.bottom-1||social.left>=copy.right); }),'socials right-aligned with copyright without overlap');
   assert.ok(await footer.locator('.we-footer-brand').evaluate(e=>e.querySelector('.we-footer-login').getBoundingClientRect().top>=e.querySelector('p').getBoundingClientRect().bottom+8),'login directly below brand copy');
   for(const ai of await footer.locator('.we-footer-ai').all()){const href=new URL(await ai.getAttribute('href'));assert.ok(['chatgpt.com','www.perplexity.ai','claude.ai','gemini.google.com'].includes(href.hostname));if(['chatgpt.com','www.perplexity.ai'].includes(href.hostname))assert.match(href.searchParams.get('q'),/Workspace by Emlen/);assert.equal(await ai.getAttribute('target'),'_blank');}
   await page.mouse.move(0,0);
@@ -316,12 +319,13 @@ async function checkSharedFooter(page){
   assert.equal(s.columns,s.width<=1100?2:5);
   assert.equal(s.bottom,'0px','no footer divider');
   assert.ok(!s.overflow,'footer fits viewport');
-  assert.deepEqual(await footer.locator('h4').allTextContents(),['Workspace Solutions','Properties','Contact','Legal']);
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Solutions','Workspaces','Contact','Legal']);
   const legalColumn=footer.locator('.we-footer-legal-column');
-  assert.deepEqual(await legalColumn.locator('a').allTextContents(),['Privacy Policy','Terms and Conditions','Payment & Refund','House Rules','All policies']);
+  assert.deepEqual(await legalColumn.locator('a').allTextContents(),['All policies','Privacy Policy','Terms and Conditions','Payment & Refund','House Rules']);
   if(s.width>1100)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.closest('.we-footer-grid').querySelector('.we-footer-contact').getBoundingClientRect().right-1),'legal column right of Contact');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
   assert.equal(await footer.locator('.we-footer-properties a').count(),6);
+  assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
   assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),15);
   const directory=footer.locator('.we-footer-directory');
   assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
