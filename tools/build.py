@@ -571,6 +571,10 @@ def founder_enquiry(body, key):
     if not match:
         raise SystemExit("Founder enquiry section missing: "+key)
     section = match.group(0)
+    # The homepage is the canonical trust heading and introduction.
+    section = re.sub(r'<h2(?:\s[^>]*)?>[\s\S]*?</h2>', '<h2>A workspace partner for <em>your business growth.</em></h2>', section, count=1)
+    section = re.sub(r'(<h2>A workspace partner for <em>your business growth.</em></h2>)\s*<p(?:\s[^>]*)?>[\s\S]*?</p>', lambda m:m[1]+'<p class="we-shared-enquiry-intro">Move in to a fully managed office, scale at your pace and stay focused on your business.</p>', section, count=1)
+    section = section.replace("Enquire about an office", "Enquire about a workspace").replace("Successful Years", "Years of Experience")
     if key in ("home","workspaces"):
         originals = [
             ("Move in, hassle-free", "A ready-to-use workspace so your team can get started without the usual setup work."),
@@ -793,11 +797,9 @@ def patch_workspaces(b):
   <p id="weOfferIntro">Tell us what you need and our team will help you explore the best available offer for your workspace.</p>
   <div class="we-offer-selection" id="weOfferSelection"></div>
   <form class="we-form" id="weOfferForm">
-    <div class="we-field"><label for="weOfferFirst">First name</label><input id="weOfferFirst" name="firstName" autocomplete="given-name" placeholder=" " required maxlength="80"></div>
-    <div class="we-field"><label for="weOfferLast">Last name</label><input id="weOfferLast" name="lastName" autocomplete="family-name" placeholder=" " required maxlength="80"></div>
+    <div class="we-field we-offer-wide"><label for="weOfferFirst">Full name</label><input id="weOfferFirst" name="name" autocomplete="name" placeholder=" " required maxlength="80"></div>
     <div class="we-field"><label for="weOfferMobile">Mobile number</label><input id="weOfferMobile" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="24"></div>
     <div class="we-field"><label for="weOfferEmail">Email (optional)</label><input id="weOfferEmail" name="email" type="email" autocomplete="email" placeholder=" " maxlength="180"></div>
-    <div class="we-field we-offer-wide"><label for="weOfferNote">Note (optional)</label><textarea id="weOfferNote" name="requirements" placeholder=" " maxlength="1000"></textarea></div>
     <button type="submit" class="we-offer-wide">Unlock offer</button>
     <p class="form-status we-offer-wide" id="weOfferStatus" role="status" aria-live="polite" hidden></p>
   </form>
@@ -961,13 +963,13 @@ document.addEventListener('we:hero-gallery',e=>{
     });
   });
   const dialog=document.querySelector('#weOfferDialog'),form=document.querySelector('#weOfferForm');
-  const first=document.querySelector('#weOfferFirst'),last=document.querySelector('#weOfferLast'),mobile=document.querySelector('#weOfferMobile'),email=document.querySelector('#weOfferEmail'),note=document.querySelector('#weOfferNote'),status=document.querySelector('#weOfferStatus'),submit=form.querySelector('button[type=submit]');
+  const first=document.querySelector('#weOfferFirst'),mobile=document.querySelector('#weOfferMobile'),email=document.querySelector('#weOfferEmail'),status=document.querySelector('#weOfferStatus'),submit=form.querySelector('button[type=submit]');
   let selected=null,trigger=null,sending=false;
   panel.addEventListener('click',e=>{
     const button=e.target.closest('[data-solution]');if(!button)return;
     const category=tabs[active].dataset.category,item=solutionData[category][Number(button.dataset.solution)];if(!item)return;
     selected={category,name:item.name};trigger=button;
-    form.reset();mobile.setCustomValidity('');first.setCustomValidity('');last.setCustomValidity('');
+    form.reset();mobile.setCustomValidity('');first.setCustomValidity('');
     status.hidden=true;status.textContent='';submit.disabled=false;sending=false;
     document.querySelector('#weOfferSelection').textContent=item.name+' · Jayanagar';
     dialog.showModal();first.focus({preventScroll:true});
@@ -976,14 +978,13 @@ document.addEventListener('we:hero-gallery',e=>{
   dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
   dialog.addEventListener('click',e=>{if(e.target!==dialog||sending)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
   dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true});});
-  [first,last,mobile].forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
+  [first,mobile].forEach(field=>field.addEventListener('input',()=>field.setCustomValidity('')));
   form.addEventListener('submit',e=>{
     e.preventDefault();if(sending||!selected)return;
-    if(!first.value.trim()){first.setCustomValidity('Enter your first name.');first.reportValidity();return;}
-    if(!last.value.trim()){last.setCustomValidity('Enter your last name.');last.reportValidity();return;}
+    if(!first.value.trim()){first.setCustomValidity('Enter your full name.');first.reportValidity();return;}
     const digits=mobile.value.replace(/\D/g,'');
     if(!/^\+?[\d\s()-]+$/.test(mobile.value.trim())||digits.length<8||digits.length>15){mobile.setCustomValidity('Enter a valid mobile number.');mobile.reportValidity();return;}
-    const payload={source:'workspaces-unlock-offer',name:first.value.trim()+' '+last.value.trim(),firstName:first.value.trim(),lastName:last.value.trim(),phone:mobile.value.trim(),email:email.value.trim(),requirements:note.value.trim(),workspaceType:selected.category,office:selected.name,location:'Jayanagar'};
+    const payload={source:'workspaces-unlock-offer',name:first.value.trim(),phone:mobile.value.trim(),email:email.value.trim(),workspaceType:selected.category,office:selected.name,location:'Jayanagar'};
     const intro='Hello Workspace by Emlen, I would like to explore the best available offer for '+selected.name+'.';
     const message=window.EmlenLead.format(payload,intro);
     sending=true;submit.disabled=true;status.hidden=false;status.textContent='Sending…';
@@ -1028,7 +1029,7 @@ def patch_category(b):
     return b
 
 from one_person_approved import apply_approved_sections
-from shared_forms import apply_shared_forms, standardise_contact_fields
+from shared_forms import apply_shared_forms, standardise_contact_fields, align_enquiry_fields
 from shared_cards import apply_shared_cards
 from shared_footer import apply_shared_footer
 from managed_review import patch_managed_review
@@ -1076,6 +1077,12 @@ DEDICATED_ENQUIRY_FORM = """<form id="weDedicatedEnquiry" class="we-enquiry-page
 def brochure_component(property_guide=False):
     """One brochure layout and enquiry dialog, with the appropriate PDF per page."""
     brochure_form = DEDICATED_ENQUIRY_FORM.replace("weDedicatedEnquiry", "weBrochureEnquiry").replace("dedicated", "brochure").replace("Let's talk", "Free workspace guide").replace("Enquire about an office", "Download your brochure").replace("Tell us what you need and our team will get in touch shortly.", "Complete the form to download your brochure.").replace("Request a callback", "Download brochure")
+    # A guide request needs only three contact fields; don't collect office preferences twice.
+    brochure_form = re.sub(r'<div class="field-grid">[\s\S]*?</div><p class="we-brochure-privacy">', '''<div class="field-grid we-short-lead-fields">
+    <div class="we-field field full"><label for="brochureFirst">Full name</label><input id="brochureFirst" name="name" autocomplete="name" placeholder=" " required maxlength="120"></div>
+    <div class="we-field"><label for="brochureWhatsApp">WhatsApp number</label><input id="brochureWhatsApp" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="32"></div>
+    <div class="we-field"><label for="brochureEmail">Email</label><input id="brochureEmail" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="160"></div>
+    </div><p class="we-brochure-privacy">''', brochure_form, count=1)
     content = """<section class="we-brochure-section" id="find-fit" aria-labelledby="weBrochureTitle"><div class="we-brochure-wrap">
     <div class="we-brochure-copy"><h2 id="weBrochureTitle">Before signing up for an office, <em>check these first.</em></h2>
     <button type="button" class="we-brochure-download" id="weBrochureOpen" aria-haspopup="dialog">Download brochure <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></div>
@@ -1101,12 +1108,13 @@ def brochure_component(property_guide=False):
         form.addEventListener('submit',function(e){
           e.preventDefault();if(sending||closing||!form.reportValidity())return;
           if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or contact our team.';return;}
-          var payload=Object.assign({source:'home-brochure'},Object.fromEntries(new FormData(form)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');
+          var payload=Object.assign({source:'home-brochure'},Object.fromEntries(new FormData(form)));payload.name=payload.name.trim();
           sending=true;submit.disabled=true;
           EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I would like your workspace brochure.'),payload,status).then(function(result){
-            if(dialog!==current||closing)return;pdf.hidden=false;pdf.click();
-            if(result.mode==='api'){form.reset();status.textContent='Thank you. Your brochure is ready to download.';}
-            else{status.textContent='Your brochure is ready. Please press Send in WhatsApp to complete your enquiry.';}
+            if(dialog!==current||closing)return;
+            if(pdf){pdf.hidden=false;pdf.click();}
+            if(result.mode==='api'){form.reset();status.textContent=pdf?'Thank you. Your brochure is ready to download.':'Thank you. Our team will be in touch shortly.';}
+            else{status.textContent=pdf?'Your brochure is ready. Please press Send in WhatsApp to complete your enquiry.':'Please press Send in WhatsApp to complete your enquiry.';}
             status.hidden=false;
           }).catch(function(){}).finally(function(){if(dialog===current&&!closing){sending=false;submit.disabled=false;}});
         });
@@ -1114,7 +1122,7 @@ def brochure_component(property_guide=False):
     })();</script>"""
     if property_guide:
         content = content.replace('class="we-brochure-section" id="find-fit"', 'class="section we-brochure-section" id="property-brochure"', 1)
-        content = content.replace('Before signing up for an office, <em>check these first.</em>', 'Finding your next office <em>in Jayanagar?</em>')
+        content = content.replace('Before signing up for an office, <em>check these first.</em>', 'Get to know <em>WE 1001, Jayanagar.</em>')
         for before, after in (
             ("Avoid unexpected deposits and setup costs", "Private offices and furnished workspaces"),
             ("Plan your move-in and save setup time", "Coworking and day access options"),
@@ -1122,8 +1130,21 @@ def brochure_component(property_guide=False):
             ("Choose flexible terms that suit your team", "Property location and contact details"),
         ):
             content = content.replace(before, after)
-        content = content.replace('/assets/files/workspace-by-emlen-brochure.pdf', '/assets/files/we-1001-jayanagar.pdf').replace('Workspace-by-Emlen-Brochure.pdf', 'WE-1001-Jayanagar.pdf').replace("source:'home-brochure'", "source:'property-brochure'")
+        content = content.replace('/assets/files/workspace-by-emlen-brochure.pdf', '/assets/files/we-1001-jayanagar.pdf').replace('Workspace-by-Emlen-Brochure.pdf', 'WE-1001-Jayanagar.pdf').replace("source:'home-brochure'", "source:'property-brochure',property:'WE 1001 - Jayanagar',location:'Bangalore'")
+        content = content.replace("Free workspace guide", "WE 1001 · Jayanagar").replace("Download your brochure", "Download the WE 1001 brochure").replace("Complete the form to download your brochure.", "Explore the workspace, its facilities and location.")
     return content
+
+
+def location_help_dialog():
+    dialog = brochure_dialog("locations-consultation")
+    dialog = re.sub(r'<a id="weBrochurePdf"[^>]*>[^<]*</a>', '', dialog, count=1)
+    return (dialog.replace("Free workspace guide", "Workspace assistance")
+        .replace("Download your brochure", "Find your ideal location")
+        .replace("Complete the form to download your brochure.", "Tell us how to reach you and we'll help you find a suitable workspace.")
+        .replace("Download brochure", "Talk with us")
+        .replace("Close brochure form", "Close workspace assistance form")
+        .replace("I would like your workspace brochure.", "I am looking for a workspace in a different location.")
+        .replace("source:'locations-consultation'", "source:'locations-consultation',location:document.getElementById('directoryLocation').selectedOptions[0]?.textContent||''"))
 
 
 def brochure_dialog(source):
@@ -1233,11 +1254,11 @@ def make_property_brochure():
     if photos:
         with Image.open(photos[0]) as photo:
             image.paste(ImageOps.fit(photo.convert("RGB"), (1060, 500)), (90, 365))
-    draw.text((90, 915), "Workspace solutions", font=font(46), fill="#161616")
-    for y, line in enumerate(("Private offices", "Coworking and day access", "Meeting rooms")):
+    draw.text((90, 915), "Explore WE 1001", font=font(46), fill="#161616")
+    for y, line in enumerate(("Furnished private offices", "Coworking and day access", "Meeting and conference facilities")):
         draw.text((100, 1000+y*66), "-  "+line, font=font(34), fill="#161616")
-    draw.text((90, 1250), "Talk to our team about your requirements.", font=font(34), fill="#161616")
-    draw.text((90, 1320), "Confirm current availability and workspace options.", font=font(30), fill="#161616")
+    draw.text((90, 1250), "Visit: Jayanagar 3rd Block, Bangalore.", font=font(34), fill="#161616")
+    draw.text((90, 1320), "Ask us about amenities, plans and current availability.", font=font(30), fill="#161616")
     draw.rectangle((0, 1440, 1240, 1754), fill="#161616")
     draw.text((90, 1510), "+91 98149 53954", font=font(38), fill="white")
     draw.text((90, 1582), "workspacebyemlen.co.uk/enquiry/", font=font(32), fill="white")
@@ -1403,6 +1424,7 @@ def main():
         # FAQ introductions are informational; retain all other enquiry actions.
         body = remove_faq_actions(body)
         body = standardise_contact_fields(body)
+        body = align_enquiry_fields(body, page["key"])
         body = normalize_brand_red(body)
         if page["key"] == "category":
             category_benefit_scripts = [m.group(0) for m in SCRIPT_RE.finditer(body) if re.match(r"\s*/\*!\s*\n\s*\*\s*(GSAP|ScrollTrigger)\s+", m.group(2)) or "const sec=document.getElementById('benefits')" in m.group(2)]
@@ -1568,19 +1590,20 @@ drawer.dataset.ready='true';
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
     location_parts = [
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>' ,
-        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters" role="group" aria-label="Filter workspace locations"><div class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></div><div class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></div><div class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></div></div><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
+        '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters" role="group" aria-label="Filter workspace locations"><div class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></div><div class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></div><div class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></div></div><div class="we-location-results-layout"><div class="we-location-results"><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
     ]
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
         location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
-    location_parts.append('</section><script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
+    location_parts.append('</div><aside class="we-location-help"><h2>Looking for a different location?</h2><p>Let our team help you find a workspace that fits your business.</p><ul><li>Compare workspace options</li><li>Find a suitable location</li><li>Work within your budget</li></ul><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk with us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>'+ (SRC / "locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
     location_css = legal_css + "\n" + (SRC / "home-location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "locations-directory.css").read_text(encoding="utf-8")
+    location_css += "\n" + (SRC / "site-forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
@@ -1601,6 +1624,9 @@ drawer.dataset.ready='true';
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
     city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("site-sections.css","site-forms.css","quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "home-brochure-dialog.css").read_text(encoding="utf-8")
+    shared_enquiry_css = (SRC / "site-polish.css").read_text(encoding="utf-8").split("/* Shared home enquiry design", 1)[1]
+    shared_enquiry_css = "/* Shared home enquiry design"+shared_enquiry_css
+    city_css += "\n"+shared_enquiry_css
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
@@ -1608,7 +1634,7 @@ drawer.dataset.ready='true';
     # section functions and the original compiled managed-office benefits.
     from country_page import COUNTRIES, compose_country, benefit_styles
     category_markup = (OUT / "managed-office/south-bangalore/index.html").read_text(encoding="utf-8")
-    country_css = city_css + "\n" + benefit_styles(category_benefits_css) + "\n" + (SRC / "country-page.css").read_text(encoding="utf-8")
+    country_css = city_css + "\n" + benefit_styles(category_benefits_css) + "\n" + (SRC / "country-page.css").read_text(encoding="utf-8") + "\n" + shared_enquiry_css
     country_css_path = asset("css", "country-landing", normalize_brand_red(country_css))
     for country in COUNTRIES:
         key = "country-" + country["slug"]
