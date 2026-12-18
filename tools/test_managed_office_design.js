@@ -126,9 +126,6 @@ fs.mkdirSync(SHOTS, {recursive:true});
    await page.locator('#speak-name').fill('Browser test');
    await page.locator('#speak-phone').fill('9999999999');
    await page.locator('#speak-email').fill('test@example.com');
-   await page.locator('#speak-team').selectOption('1 person');
-   await page.locator('#speak-city').selectOption('Bangalore');
-   await page.locator('#speak-workspace').selectOption('Managed office');
    await page.evaluate(()=>{window.EmlenLead.deliver=async(m,p,s)=>{window.testLead=p;s.textContent='Test captured';return {mode:'api'}}});
    await page.locator('#speak-form button[type=submit]').click();
    assert.equal(await page.locator('#speak-status').innerText(),'Test captured');
@@ -138,13 +135,13 @@ fs.mkdirSync(SHOTS, {recursive:true});
    assert.equal(await page.locator('#speak-dialog').isVisible(),false,'dialog closes');
    const formGrid=await page.locator('#enquiry-form .field-grid').evaluate(e=>{
      const s=getComputedStyle(e);
-     const fields=[...e.querySelectorAll(':scope > .field')].map(f=>({id:f.querySelector('input,select')?.id,x:f.getBoundingClientRect().x,y:f.getBoundingClientRect().y,w:f.getBoundingClientRect().width,placement:getComputedStyle(f).gridColumn}));
+     const fields=[...e.querySelectorAll(':scope > .field')].map(f=>({id:f.querySelector('input,select,textarea')?.id,x:f.getBoundingClientRect().x,y:f.getBoundingClientRect().y,w:f.getBoundingClientRect().width,placement:getComputedStyle(f).gridColumn}));
      return {cols:s.gridTemplateColumns.split(' ').length,gap:s.rowGap,tracks:s.gridTemplateColumns,fields,hidden:getComputedStyle(e.querySelector('input[type=hidden]')).display};
    });
    assert.equal(formGrid.cols,mobile?1:2,'exact enquiry tracks '+JSON.stringify(formGrid));
    assert.equal(formGrid.gap,'14px','compact field row gap');
    assert.equal(formGrid.hidden,'none');
-   assert.deepEqual(formGrid.fields.map(f=>f.id),['fullName','lastName','phone','email','team','interest']);
+   assert.deepEqual(formGrid.fields.map(f=>f.id),['fullName','lastName','phone','email','team','interest','categoryRequirements']);
    assert.equal(await page.locator('#lastName').getAttribute('required'),null);
    for(const selector of ['#enquiry-form','#speak-form']){
      const controls=await page.locator(selector+' .we-field').evaluateAll(els=>els.map(el=>{const c=el.querySelector('input,select,textarea');return {id:c.id,tag:c.tagName,marker:getComputedStyle(el,'::after').display,bg:getComputedStyle(c).backgroundImage};}));
