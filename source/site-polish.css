@@ -696,3 +696,21 @@ html#we-site body #speak-form .we-short-lead-fields>.field.full{grid-column:1/-1
 html#we-site body #weBrochureDialog .we-short-lead-fields>.field.full{grid-column:1/-1}
 
 @media(max-width:640px){html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border-radius:22px!important}}
+
+/* Same shared form dimensions beat earlier page-specific compact rules. */
+html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(#eqForm,#enquiryForm,#enquiry-form,#officeEnquiry,#weDedicatedEnquiry) .we-field :is(input,select){height:54px!important;min-height:54px!important}
+html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(#eqForm,#enquiryForm,#enquiry-form,#officeEnquiry,#weDedicatedEnquiry) .we-field textarea{height:108px!important;min-height:108px!important}
+html#we-site body #why-us #officeEnquiry .field-grid{gap:14px 15px!important}
+html#we-site body #why-us #officeEnquiry .we-field:not(:has(textarea))>label{top:27px}
+html#we-site body #why-us #officeEnquiry .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:6px}
+html#we-site body #why-us #enquiry.we-form-panel:has(#officeEnquiry){padding:34px 32px 29px!important}
+html#we-site body #why-us #enquiry:has(#officeEnquiry) :is(.we-form-kicker,.form-kicker){margin:0 0 14px!important}
+html#we-site body #why-us #enquiry:has(#officeEnquiry) :is(.we-form-intro,.section-note){margin:0 0 25px!important}
+html#we-site body #enquiry-form > .field-grid > .field:has(textarea){grid-column:1/-1!important}
+html#we-site body > main > section#solutions{--we-section-end-space:18px}
+html#we-site body > main > section#property-brochure{--we-section-space:18px}
+html#we-site body > main > section#testimonials{padding-top:18px!important}
+@media(max-width:640px){
+ html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){border-radius:16px!important}
+ html#we-site body #why-us #enquiry.we-form-panel:has(#officeEnquiry){padding:24px 18px!important}
+}
