@@ -77,3 +77,27 @@ html#we-site body #workspace-locations-directory .we-filter-option{min-height:40
  html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:58px;padding:9px 14px;border-radius:13px}
  #workspace-locations-directory .we-filter-panel{left:4px;right:4px}
 }
+
+/* Listing archive: each property is its own horizontal card and help remains in view. */
+html#we-site body #workspace-locations-directory .we-location-results-layout{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(245px,1fr);gap:24px;align-items:start}
+html#we-site body #workspace-locations-directory .we-location-results{min-width:0}
+html#we-site body #workspace-locations-directory .we-location-country{margin:0 0 12px}
+html#we-site body #workspace-locations-directory .we-location-country:last-child{margin-bottom:0}
+html#we-site body #workspace-locations-directory .we-location-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+html#we-site body #workspace-locations-directory #locations.lc .lk{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:stretch;gap:16px;padding:8px;border-radius:20px;background:#fff;box-shadow:none!important;border:1px solid #e5e2e0}
+html#we-site body #workspace-locations-directory #locations.lc .lk>img,
+html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder{height:100%;min-height:170px;max-height:215px;aspect-ratio:auto;object-fit:cover;border-radius:13px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 12px 12px 0;min-width:0;justify-content:center}
+html#we-site body #workspace-locations-directory #locations.lc .lk h3{font-size:24px!important}
+html#we-site body #workspace-locations-directory #locations.lc .lk-a{margin:8px 0 16px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-c{align-self:flex-end;margin-top:auto;min-height:40px!important}
+html#we-site body #workspace-locations-directory .we-location-help{position:sticky;top:110px;box-sizing:border-box;padding:26px 22px;border-radius:25px;background:linear-gradient(155deg,#f44749,#ED2024 55%,#c71519);color:#fff;box-shadow:0 12px 26px #ed202420;display:grid;gap:14px;min-width:0}
+html#we-site body #workspace-locations-directory .we-location-help h2{font:700 27px/1.16 var(--we-type-heading)!important;letter-spacing:-.035em;color:#fff;margin:0;text-wrap:balance}
+html#we-site body #workspace-locations-directory .we-location-help p{font:400 14px/1.55 var(--we-type-body)!important;color:#fff;margin:0}
+html#we-site body #workspace-locations-directory .we-location-help ul{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+html#we-site body #workspace-locations-directory .we-location-help li{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#ffffff29;border:1px solid #ffffff38;border-radius:11px;font:500 12px/1.45 var(--we-type-body)}
+html#we-site body #workspace-locations-directory .we-location-help li::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;color:#ED2024;font-weight:700}
+html#we-site body #workspace-locations-directory .we-location-help-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 0;padding:13px 15px;min-height:46px;border:0;border-radius:12px;background:white;color:#ED2024;font:600 14px/1.4 var(--we-type-body);cursor:pointer}
+html#we-site body #workspace-locations-directory .we-location-help-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:900px){html#we-site body #workspace-locations-directory .we-location-results-layout{grid-template-columns:minmax(0,1fr);gap:18px}html#we-site body #workspace-locations-directory .we-location-help{position:relative;top:auto}}
+@media(max-width:600px){html#we-site body #workspace-locations-directory #locations.lc .lk{grid-template-columns:minmax(0,1fr);gap:0}html#we-site body #workspace-locations-directory #locations.lc .lk>img,html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder{aspect-ratio:1.75;height:auto;min-height:0;max-height:none}html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 10px 10px}html#we-site body #workspace-locations-directory #locations.lc .lk-c{align-self:stretch;width:100%;justify-content:space-between}}
