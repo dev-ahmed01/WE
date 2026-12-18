@@ -254,7 +254,7 @@ html#we-site body footer.we-universal-footer .we-footer-grid{grid-template-colum
 html#we-site body footer.we-universal-footer .we-footer-grid h4{margin-bottom:18px}
 html#we-site body footer.we-universal-footer .we-footer-solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 html#we-site body footer.we-universal-footer .we-footer-link-group + .we-footer-link-group{margin-top:16px}
-html#we-site body footer.we-universal-footer .we-footer-link-group h5{font:600 12px/1.45 var(--we-type-body)!important;color:#595959;margin:0 0 8px}
+html#we-site body footer.we-universal-footer .we-footer-link-group h5{font:700 12px/1.45 var(--we-type-body)!important;color:#161616;margin:0 0 8px}
 html#we-site body footer.we-universal-footer .we-footer-grid ul{gap:8px}
 html#we-site body footer.we-universal-footer .we-footer-grid li{min-width:0;overflow-wrap:anywhere}
 html#we-site body footer.we-universal-footer .we-footer-brand-login{margin-top:20px}
