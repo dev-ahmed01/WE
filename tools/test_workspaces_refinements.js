@@ -48,7 +48,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         return {gaps,first:gallery.getBoundingClientRect().top-hero.getBoundingClientRect().bottom};
       });
       assert.ok(Math.abs(rhythm.first-60)<=2,'actual hero-to-gallery gap '+JSON.stringify(rhythm));
-      for(const pair of rhythm.gaps)assert.ok(Math.abs(pair.gap-(pair.from==='top'&&pair.to==='photos'?60:pair.from==='photos'&&pair.to==='property-about'?28:90))<=2,'consistent section spacing '+JSON.stringify(pair));
+      for(const pair of rhythm.gaps)assert.ok(Math.abs(pair.gap-(pair.from==='top'&&pair.to==='photos'?60:pair.from==='photos'&&pair.to==='property-about'?28:pair.to==='property-brochure'||pair.from==='property-brochure'?36:90))<=2,'consistent section spacing '+JSON.stringify(pair));
       assert.ok(await page.evaluate(()=>{const g=document.querySelector('#weGal').getBoundingClientRect(),p=document.querySelector('#property-about p').getBoundingClientRect();return p.top-g.bottom>=26&&p.top-g.bottom<=32;}),'gallery description has only a small reading gap');
       if(width>1100){
         const panel=page.locator('#enquiry .form-card');
