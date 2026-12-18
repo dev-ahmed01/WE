@@ -669,7 +669,7 @@ html#we-site body :is(#enquire .eq-g,#enquiry .benefit-grid,#why-us .we-enquiry-
 html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){min-height:110px!important;padding:22px 24px!important;border:1px solid #e8e4e0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 3px 14px rgba(22,22,22,.035)!important;box-sizing:border-box;min-width:0}
 html#we-site body :is(#enquire .eq-g>.eq-s b,#enquiry .stat-big,#why-us .metric>strong,#why-us .stat-card>strong,#city-enquiry .we-dedicated-metrics strong){font:800 34px/1.05 var(--we-type-heading)!important;color:#ED2024!important;letter-spacing:-.035em}
 html#we-site body :is(#enquire .eq-g>.eq-s:nth-last-child(2) b,#enquiry .stat-card:nth-child(2) .stat-big,#why-us .metric:nth-child(2)>strong,#why-us .stat-card:nth-child(2)>strong,#city-enquiry .we-dedicated-metrics>div:nth-child(2) strong){color:#161616!important}
-html#we-site body :is(#enquire .eq-g>.eq-s span,#enquiry .stat-card p,#why-us .metric>span,#why-us .stat-card>span,#city-enquiry .we-dedicated-metrics span){font:600 14px/1.45 var(--we-type-body)!important;color:#161616!important;white-space:normal!important}
+html#we-site body :is(#enquire .eq-g>.eq-s span,#enquiry .stat-card p,#why-us .metric>span,#why-us .stat-card>span,#city-enquiry .we-dedicated-metrics span){font:600 16px/1.45 var(--we-type-body)!important;color:#161616!important;white-space:normal!important}
 html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-panel{padding:34px 32px 29px!important}
 html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field :is(input,select){height:54px!important;min-height:54px!important}
 html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field textarea{height:108px!important;min-height:108px!important}
@@ -694,3 +694,5 @@ html#we-site body #weBrochureDialog .we-short-lead-fields{grid-template-columns:
 html#we-site body #officeEnquiry .field-grid>.field[hidden]{display:none!important}
 html#we-site body #speak-form .we-short-lead-fields>.field.full{grid-column:1/-1}
 html#we-site body #weBrochureDialog .we-short-lead-fields>.field.full{grid-column:1/-1}
+
+@media(max-width:640px){html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border-radius:22px!important}}
