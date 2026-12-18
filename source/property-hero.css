@@ -116,12 +116,12 @@ html#we-site body #weAmPop .we-pop__tile h3{white-space:normal;overflow-wrap:nor
    optional controls; unusually short screens can scroll the panel itself. */
 html#we-site body:has(#top.hp-b) #enquiry .enquiry-grid{overflow:visible!important;align-items:start!important}
 html#we-site body:has(#top.hp-b) #enquiry .form-card.we-form-panel{
-  padding:22px 24px!important;
+  padding:34px 32px 29px!important;
 }
-html#we-site body:has(#top.hp-b) #enquiry .we-form-kicker{margin-bottom:8px!important}
-html#we-site body:has(#top.hp-b) #enquiry .we-form-intro{margin-bottom:14px!important}
-html#we-site body:has(#top.hp-b) #enquiry #enquiryForm{gap:10px 16px!important}
-html#we-site body:has(#top.hp-b) #enquiry #message{height:80px!important;min-height:80px!important}
+html#we-site body:has(#top.hp-b) #enquiry .we-form-kicker{margin-bottom:14px!important}
+html#we-site body:has(#top.hp-b) #enquiry .we-form-intro{margin-bottom:25px!important}
+html#we-site body:has(#top.hp-b) #enquiry #enquiryForm{gap:14px 15px!important}
+html#we-site body:has(#top.hp-b) #enquiry #message{height:108px!important;min-height:108px!important}
 html#we-site body:has(#top.hp-b) #enquiry #enquiryForm button[type=submit]{margin-top:8px!important}
 @media(min-width:1101px){
   html#we-site body:has(#top.hp-b) #enquiry .form-card.we-form-panel{
