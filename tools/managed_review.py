@@ -1,15 +1,10 @@
 """Managed Offices client review, scoped to the existing category page."""
 import re
 ARROW='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
-DIALOG='''<dialog id="speak-dialog" aria-labelledby="speak-title"><div class="we-form-panel"><button type="button" class="modal-close" id="speak-close" aria-label="Close consultation form">×</button><p class="we-form-kicker" id="speak-kicker">OFFICE CONSULTATION</p><h2 id="speak-title">Book a consultation</h2><p class="we-form-intro">Tell us what you need and our team will get in touch shortly.</p><form id="speak-form" class="we-form we-form-modal"><div class="field-grid">
-<div class="field we-field"><label for="speak-name">First name</label><input id="speak-name" name="name" required autocomplete="given-name" placeholder=" " maxlength="120"></div>
-<div class="field we-field"><label for="speak-last">Last name (optional)</label><input id="speak-last" name="lastName" autocomplete="family-name" placeholder=" " maxlength="120"></div>
+DIALOG='''<dialog id="speak-dialog" aria-labelledby="speak-title"><div class="we-form-panel"><button type="button" class="modal-close" id="speak-close" aria-label="Close consultation form">×</button><p class="we-form-kicker" id="speak-kicker">OFFICE CONSULTATION</p><h2 id="speak-title">Book a consultation</h2><p class="we-form-intro">Tell us what you need and our team will get in touch shortly.</p><form id="speak-form" class="we-form we-form-modal"><div class="field-grid we-short-lead-fields">
+<div class="field full we-field"><label for="speak-name">Full name</label><input id="speak-name" name="name" required autocomplete="name" placeholder=" " maxlength="120"></div>
 <div class="field we-field"><label for="speak-phone">WhatsApp number</label><input id="speak-phone" name="phone" required autocomplete="tel" type="tel" inputmode="tel" placeholder=" " maxlength="32"></div>
 <div class="field we-field"><label for="speak-email">Email</label><input id="speak-email" name="email" required autocomplete="email" type="email" placeholder=" " maxlength="160"></div>
-<div class="field we-field"><label for="speak-team">Team size</label><select id="speak-team" name="teamSize" required><option value=""></option><option>1 person</option><option>2–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51+ people</option></select></div>
-<div class="field we-field"><label for="speak-city">Preferred city</label><select id="speak-city" name="location" required><option value=""></option><option>Bangalore</option><option>Birmingham</option></select></div>
-<div class="field full we-field"><label for="speak-workspace">Office preference</label><select id="speak-workspace" name="workspaceType" required><option value=""></option><option>Managed office</option><option>Coworking</option><option>Day pass</option><option>Meeting and conference rooms</option><option>Virtual office</option><option>Enterprise and GCC</option><option>Other</option></select></div>
-<div class="field full we-field"><label for="speak-requirements">Requirements (optional)</label><textarea id="speak-requirements" name="requirements" placeholder=" " rows="2" maxlength="2000"></textarea></div>
 </div><p class="speak-privacy">By submitting, you agree to our <a href="/legal/privacy-policy/">Privacy Policy</a>.</p><button type="submit">Request a callback</button><p class="form-status" id="speak-status" role="status" hidden></p></form></div></dialog>'''
 SCRIPT=r'''/* we-independent-consultation */
 (()=> {
@@ -24,8 +19,7 @@ SCRIPT=r'''/* we-independent-consultation */
    HTMLFormElement.prototype.reset.call(f);status.hidden=true;status.textContent='';
    document.getElementById('speak-kicker').textContent=offer?'SPECIAL OFFER':'OFFICE CONSULTATION';
    document.getElementById('speak-title').textContent=offer?'Unlock your office offer':'Book a consultation';
-   field('workspaceType').value='Managed office';
-   if(offer)field('requirements').value='Interested in the 1 month rent free offer (subject to selected plans and terms).';
+
    previousOverflow=document.body.style.overflow;
    d.showModal();d.dataset.activation='opened:'+button.id;document.body.style.overflow='hidden';
    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-visible')}));
@@ -51,7 +45,7 @@ SCRIPT=r'''/* we-independent-consultation */
  f.addEventListener('submit',async e=>{
    e.preventDefault();if(sending||closing||!f.reportValidity())return;
    const payload=Object.assign({source:offer?'one-person-unlock-offer':'category-consultation'},Object.fromEntries(new FormData(f)));
-   payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');
+   payload.name=payload.name.trim();payload.workspaceType='Managed office';
    if(offer){payload.office='One Person Office';payload.offer='1 month rent free';}
    const submit=f.querySelector('button[type=submit]');sending=true;submit.disabled=true;
    try{const result=await EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I would like to discuss my office options.'),payload,status);if(result.mode==='api')f.reset();}
