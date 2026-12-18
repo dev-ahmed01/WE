@@ -239,7 +239,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       const dialog=page.locator('#weOfferDialog');
       await dialog.waitFor({state:'visible'});
       assert.equal(await dialog.locator('#weOfferSelection').innerText(),'One Person Office · Jayanagar');
-      assert.deepEqual(await dialog.locator('input,textarea').evaluateAll(els=>els.map(e=>[e.name,e.required])),[['firstName',true],['lastName',true],['phone',true],['email',true],['requirements',false]]);
+      assert.deepEqual(await dialog.locator('input,textarea').evaluateAll(els=>els.map(e=>[e.name,e.required])),[['name',true],['phone',true],['email',true]]);
       await page.keyboard.press('Escape');
       await dialog.waitFor({state:'hidden'});
       await catalogue.locator('.we-solution-cta').nth(1).click();
