@@ -324,6 +324,8 @@ async function checkSharedFooter(page){
   assert.deepEqual(await legalColumn.locator('a').allTextContents(),['All policies','Privacy Policy','Terms and Conditions','Payment & Refund','House Rules']);
   if(s.width>1100)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.closest('.we-footer-grid').querySelector('.we-footer-contact').getBoundingClientRect().right-1),'legal column right of Contact');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
+  assert.equal(await footer.locator('.we-footer-solutions h5').filter({hasText:/virtual office/i}).count(),0,'virtual office is one link, not a repeated heading');
+  assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
   assert.equal(await footer.locator('.we-footer-properties a').count(),6);
   assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
   assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),15);
@@ -403,8 +405,8 @@ async function checkFinalConsistency(page,route,mobile){
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
     const property=route==='/workspaces/';
-    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'28px':'45px';
-    const bottom=property&&s.id==='photos'?'0px':'45px';
+    const top=property&&s.id==='photos'?'15px':property&&s.id==='property-about'?'28px':property&&['property-brochure','testimonials'].includes(s.id)?'18px':'45px';
+    const bottom=property&&s.id==='photos'?'0px':property&&['solutions','property-brochure'].includes(s.id)?'18px':'45px';
     assert.equal(s.top,top,route+': spacing '+s.id);
     assert.equal(s.bottom,bottom,route+': section bottom '+s.id);
   }
@@ -430,7 +432,7 @@ async function checkSharedForm(page,route,mobile){
   assert.ok(box.blur.includes('blur(26px)'),route+': common glass blur');
   assert.equal(box.radius,mobile?'25px':'30px',route+': common enclosure radius');
   assert.equal(box.title,'21px',route+': common form heading');
-  const fields=await form.locator('.we-field').evaluateAll(els=>els.map(el=>{
+  const fields=await form.locator('.we-field:not([hidden])').evaluateAll(els=>els.map(el=>{
     const c=el.querySelector('input,select,textarea'),label=el.querySelector('label,span');
     return {id:c.id,kind:c.tagName, height:getComputedStyle(c).height,radius:getComputedStyle(c).borderRadius,
       label:getComputedStyle(label).position,placeholder:c.getAttribute('placeholder'),marker:getComputedStyle(el,'::after').display,backgroundImage:getComputedStyle(c).backgroundImage};
@@ -438,7 +440,7 @@ async function checkSharedForm(page,route,mobile){
   assert.ok(fields.length>=5,route+': existing form fields preserved');
   for(const f of fields){
     assert.equal(f.radius,'13px',route+': '+f.id+' common field radius');
-    assert.equal(f.height,f.kind==='TEXTAREA'?(route==='/workspaces/'?'80px':route==='/managed-office/one-person-office/'?'72px':'108px'):(route==='/managed-office/one-person-office/'&&!mobile?'48px':'54px'),route+': '+f.id+' common field height');
+    assert.equal(f.height,f.kind==='TEXTAREA'?'108px':'54px',route+': '+f.id+' common field height');
     assert.equal(f.label,'absolute',route+': '+f.id+' internal label');
     assert.equal(f.marker,'none',route+': '+f.id+' no wrapper disclosure arrow');
     assert.equal(f.backgroundImage!=='none',f.kind==='SELECT',route+': '+f.id+' disclosure indicator only on select');
@@ -463,7 +465,7 @@ async function checkSharedForm(page,route,mobile){
     assert.equal(await page.locator('#customise').count(),0,'calculator replaced by consultation');
     assert.ok(await page.locator('#consultation').evaluate(e=>!!(e.compareDocumentPosition(document.getElementById('benefits'))&Node.DOCUMENT_POSITION_FOLLOWING)),'consultation precedes benefits');
     assert.equal(await page.locator('#speak-dialog').count(),1);
-    assert.equal(await page.locator('#speak-form .we-field').count(),8);
+    assert.equal(await page.locator('#speak-form .we-field').count(),3);
     assert.equal(await page.locator('#speak-dialog').getAttribute('data-ready'),'true','independent consultation handler initialised');
     const consultationTrigger=page.locator('#open-speak');
     const dialog=page.locator('#speak-dialog');
@@ -668,7 +670,7 @@ async function checkHomeFit(page,mobile){
   await page.waitForFunction(()=>{const d=document.getElementById('weBrochureDialog');return d&&d.classList.contains('is-visible');});
   const fit=await modal.evaluate(d=>({scroll:d.scrollHeight,client:d.clientHeight,submit:d.querySelector('button[type=submit]').getBoundingClientRect().bottom,bottom:d.getBoundingClientRect().bottom}));
   assert.ok(fit.scroll<=fit.client+1&&fit.submit<=fit.bottom+1,'complete brochure form fits without scrolling '+JSON.stringify(fit));
-  assert.deepEqual(await modal.locator('form .we-field :is(input,select,textarea)').evaluateAll(els=>els.map(e=>[e.name,e.required])),[['name',true],['lastName',false],['phone',true],['email',true],['teamSize',true],['location',true],['workspaceType',true],['requirements',false]]);
+  assert.deepEqual(await modal.locator('form .we-field :is(input,select,textarea)').evaluateAll(els=>els.map(e=>[e.name,e.required])),[['name',true],['phone',true],['email',true]]);
   assert.equal(await modal.locator('input[type=email]').evaluate(e=>e.checkValidity()),false);
   await modal.locator('.we-brochure-close').click();
   await modal.waitFor({state:'detached'});
@@ -1115,6 +1117,13 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
       }
       assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.equal(await locations.locator('.we-location-help').count(),1);
+      assert.ok(await locations.locator('.we-location-grid .lk').first().evaluate(e=>{const a=e.querySelector('img').getBoundingClientRect(),b=e.querySelector('.lk-g').getBoundingClientRect();return innerWidth<=600?a.bottom<=b.top+1:a.right<=b.left+1;}),'individual horizontal desktop listing cards');
+      await locations.locator('.we-location-help-cta').click();
+      await locations.locator('#weBrochureDialog').waitFor({state:'visible'});
+      assert.deepEqual(await locations.locator('#weBrochureDialog input').evaluateAll(els=>els.map(el=>el.name)),['name','phone','email']);
+      await locations.locator('#weBrochureDialog .we-brochure-close').click();
+      await locations.locator('#weBrochureDialog').waitFor({state:'detached'});
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
@@ -1211,7 +1220,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(activation.open,'offer native modal opened '+JSON.stringify(activation));
         await check.locator('#speak-dialog').waitFor({state:'visible'});
         assert.equal(await check.locator('#speak-title').innerText(),'Unlock your office offer');
-        assert.equal(await check.locator('#speak-form .we-field').count(),8);
+        assert.equal(await check.locator('#speak-form .we-field').count(),3);
         await check.close();continue;
       }
       assert.ok((await cta.getAttribute('href')).startsWith('/enquiry/'),route+' central enquiry href');
@@ -1269,7 +1278,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#city-guide #weBrochureOpen').count(),1);
        await city.locator('#city-guide #weBrochureOpen').click();
        await city.locator('#weBrochureDialog').waitFor({state:'visible'});
-       assert.equal(await city.locator('#weBrochureDialog .we-field').count(),8);
+       assert.equal(await city.locator('#weBrochureDialog .we-field').count(),3);
        await city.locator('#weBrochureDialog .we-brochure-close').click();
        await city.locator('#weBrochureDialog').waitFor({state:'detached'});
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').inputValue(),'Bangalore');
@@ -1292,7 +1301,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
       assert.ok(await city.locator('#stories .tq:not([aria-hidden])').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width<=341&&r.height<=300&&parseFloat(getComputedStyle(e).borderRadius)>=20;})),'compact rounded reviews');
       assert.equal(await city.locator('#city-clientele .we-logo-track').count(),0);
-      assert.equal(await city.locator('#weDedicatedEnquiry .we-field').count(),6);
+      assert.equal(await city.locator('#weDedicatedEnquiry .we-field').count(),7);
       assert.equal(await city.locator('#weDedicatedEnquiry [name=location]').getAttribute('type'),'hidden');
       assert.equal(await city.locator('#city-faq details.faq-item').count(),6);
       await city.locator('#city-faq summary').first().click();
@@ -1315,14 +1324,14 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-guide #weBrochureOpen').count(),1);
        await country.locator('#city-guide #weBrochureOpen').click();
        await country.locator('#weBrochureDialog').waitFor({state:'visible'});
-       assert.equal(await country.locator('#weBrochureDialog .we-field').count(),8);
+       assert.equal(await country.locator('#weBrochureDialog .we-field').count(),3);
        await country.locator('#weBrochureDialog .we-brochure-close').click();
        await country.locator('#weBrochureDialog').waitFor({state:'detached'});
         assert.equal(await country.locator('#benefits .bn-card').count(),4);
         assert.equal(await country.locator('#benefits .bn-card .bn-points li').count(),16);
         assert.ok(await country.locator('#city-clientele .cl-logo-cell').count()>=12);
         assert.equal(await country.locator('#weDedicatedEnquiry [name=location]').inputValue(),locality);
-        assert.equal(await country.locator('#weDedicatedEnquiry .we-field').count(),6);
+        assert.equal(await country.locator('#weDedicatedEnquiry .we-field').count(),7);
         assert.equal(await country.locator('#city-enquiry .tq').count(),0);
         assert.ok(await country.locator('#stories .tq:not([aria-hidden])').count()>=4);
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
