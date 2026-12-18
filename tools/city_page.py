@@ -99,15 +99,17 @@ def landing_guide(home_markup):
 def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values, metrics, founder):
     # Reuse the exact shared form and existing EmlenLead submission handler.
     form = require(r'<form id="weDedicatedEnquiry"[^>]*>[\s\S]*?</form>', enquiry_markup, "shared enquiry form").group(0)
-    form = form.replace('Enquire about an office', 'Enquire about an office in '+name)
     # Match the compact commercial-page form; retain city and requirements payload.
     form = re.sub(r'<div class="we-field"><label for="dedicatedCity">[\s\S]*?</select></div>', '<input type="hidden" name="location" value="'+esc(city_name)+'">', form, count=1)
-    form = re.sub(r'<div class="we-field field full"><label for="dedicatedRequirements">[\s\S]*?</textarea></div>', '<input type="hidden" name="requirements" value="">', form, count=1)
-    form = form.replace('class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option>', 'class="we-field field"><label for="dedicatedSolution">Office preference (optional)</label><select id="dedicatedSolution" name="workspaceType"><option value="Help me choose">Help me choose</option>')
+    form = form.replace('class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option>', 'class="we-field field"><label for="dedicatedSolution">Workspace type</label><select id="dedicatedSolution" name="workspaceType"><option value=""></option>')
     form = form.replace('<option>Managed office</option>', '<option>Managed office</option><option>Private office</option>')
+    from shared_forms import TEAM_OPTIONS, WORKSPACE_OPTIONS
+    for field_id, choices in (("dedicatedTeam", TEAM_OPTIONS), ("dedicatedSolution", WORKSPACE_OPTIONS)):
+        form = re.sub(r'(<select id="'+field_id+r'"[^>]*>)[\s\S]*?</select>', lambda m: m[1].replace(' required','')+'<option value=""></option>'+''.join('<option>'+esc(choice)+'</option>' for choice in choices)+'</select>', form, count=1)
+    form = form.replace("Enquire about an office", "Enquire about a workspace").replace("Requirements (optional)", "Any specific requirements? (optional)")
     script = require(r'<script>\(function\(\)\{var f=document\.getElementById\(\x27weDedicatedEnquiry\x27\)[\s\S]*?</script>', enquiry_markup, "shared enquiry handler").group(0)
     script = script.replace("source:'dedicated-enquiry'", "source:'"+source+"'").replace("if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');", "")
-    return '<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>More than office space <span class="red">for your business.</span></h2><p>Move into a workspace that suits your team, with straightforward conversations and flexible options as your business grows.</p>'+values+metrics+founder+'</div>'+form+'</section>'+script
+    return '<section id="city-enquiry" class="we-city-section we-city-enquiry"><div class="we-city-trust"><h2>A workspace partner for <span class="red">your business growth.</span></h2><p class="we-shared-enquiry-intro">Move in to a fully managed office, scale at your pace and stay focused on your business.</p>'+values+metrics+founder+'</div>'+form+'</section>'+script
 
 def landing_stories(home_markup):
     stories = require(r'<section\b(?=[^>]*\bid="stories")[^>]*>[\s\S]*?</section>', home_markup, "homepage testimonials").group(0)
