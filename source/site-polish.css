@@ -709,7 +709,9 @@ html#we-site body #why-us #enquiry:has(#officeEnquiry) :is(.we-form-intro,.secti
 html#we-site body #enquiry-form > .field-grid > .field:has(textarea){grid-column:1/-1!important}
 html#we-site body > main > section#solutions{--we-section-end-space:18px}
 html#we-site body > main > section#property-brochure{--we-section-space:18px}
-html#we-site body > main > section#testimonials{padding-top:18px!important}
+html#we-site body > main > section#testimonials{--we-section-space:18px;--we-section-end-space:45px;padding-top:18px!important}
+html#we-site body #why-us .why-layout:has(#officeEnquiry){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+@media(max-width:1000px){html#we-site body #why-us .why-layout:has(#officeEnquiry){grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:640px){
  html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){border-radius:16px!important}
  html#we-site body #why-us #enquiry.we-form-panel:has(#officeEnquiry){padding:24px 18px!important}
