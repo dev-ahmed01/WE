@@ -69,12 +69,13 @@ FOOTER_ICONS = {
 }
 
 def footer_solution_links():
-    """List every canonical product once, grouped into two balanced columns."""
+    """List every canonical product once, grouped into three compact columns."""
     catalogue = json.loads((Path(__file__).resolve().parents[1] / "source" / "solution-catalogue.json").read_text(encoding="utf-8"))
     products = {p["name"]: p["href"] for group in catalogue for p in group["products"]}
     columns = [
-        [("Offices", ["Managed Offices", "Private Offices", "One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office", "Day Office"]), ("Enterprise", ["Enterprise & GCC"])],
-        [("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass"]), ("Meetings & events", ["Meeting Rooms", "Training Rooms", "Event Space"]), ("Virtual office", ["Virtual Office"])],
+        [("Offices", ["Managed Offices", "Private Offices", "One-Person Office", "Small Team Office", "Large Team Office", "Full Floor Office", "Day Office"])],
+        [("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass"]), ("Enterprise", ["Enterprise & GCC"])],
+        [("Meetings & events", ["Meeting Rooms", "Training Rooms", "Event Space"]), ("Virtual office", ["Virtual Office"])],
     ]
     names = [name for column in columns for _, entries in column for name in entries]
     if sorted(names) != sorted(products):
@@ -105,14 +106,20 @@ def apply_shared_footer(body,key):
     ])
     footer = f'''<footer class="we-universal-footer">
       <div class="we-footer-inner">
+        <div class="we-footer-top">
+          <div class="we-footer-brand"><a href="/" aria-label="Workspace by Emlen home"><img src="{logo}" alt="Workspace by Emlen" width="640" height="85" loading="lazy"></a><p>Flexible workspaces built around your business needs.</p></div>
+          <div class="we-footer-contact"><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li></ul></div>
+          <div class="we-footer-brand-login"><a class="we-footer-login" href="https://hub.workspacebyemlen.com/login" target="_blank" rel="noopener noreferrer">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg></a></div>
+        </div>
         <div class="we-footer-grid">
-          <div class="we-footer-brand"><a href="/" aria-label="Workspace by Emlen home"><img src="{logo}" alt="Workspace by Emlen" width="640" height="85" loading="lazy"></a><p>Flexible workspaces built around your business needs.</p><div class="we-footer-brand-login"><a class="we-footer-login" href="https://hub.workspacebyemlen.com/login" target="_blank" rel="noopener noreferrer">Login <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-4-4 4 4-4 4"/></svg></a></div></div>
           <nav class="we-footer-solutions" aria-label="Workspace solutions"><h4>Solutions</h4>{footer_solution_links()}</nav>
           <div class="we-footer-properties"><h4>Workspaces</h4><ul><li><a href="/locations/">All workspaces</a></li><li><a href="/workspaces/">Jayanagar</a></li><li><a href="/properties/jp-nagar/">JP Nagar</a></li><li><a href="/properties/bannerghatta-road/">Bannerghatta Road</a></li><li><a href="/properties/arekere/">Arekere</a></li><li><a href="/properties/birmingham/">Birmingham</a></li></ul></div>
-          <div class="we-footer-contact"><h4>Contact</h4><ul><li><a href="tel:+919814953954">+91 98149 53954</a></li><li><a href="/workspaces/#faqs">FAQs</a></li></ul></div>
-          <div class="we-footer-right"><nav class="we-footer-legal-column" aria-label="Legal policies"><h4>Legal</h4><ul><li><a href="/legal/">All policies</a></li><li><a href="/legal/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/terms-of-use/">Terms and Conditions</a></li><li><a href="/legal/payment-policy/">Payment &amp; Refund</a></li><li><a href="/legal/house-rules/">House Rules</a></li></ul></nav><div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-ai-label">Ask AI about Emlen</p><div class="we-footer-socials we-footer-ai-row" role="group" aria-labelledby="we-footer-ai-label">{ai_icons}</div></div></div>
+          <nav class="we-footer-legal-column" aria-label="Legal policies"><h4>Legal</h4><ul><li><a href="/legal/">All policies</a></li><li><a href="/legal/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/terms-of-use/">Terms and Conditions</a></li><li><a href="/legal/payment-policy/">Payment &amp; Refund</a></li><li><a href="/legal/house-rules/">House Rules</a></li></ul></nav>
         </div>
-        {solution_directory()}
+        <div class="we-footer-utilities">
+          {solution_directory()}
+          <div class="we-footer-icon-group"><p class="we-footer-icon-label" id="we-footer-ai-label">Ask AI about Emlen</p><div class="we-footer-socials we-footer-ai-row" role="group" aria-labelledby="we-footer-ai-label">{ai_icons}</div></div>
+        </div>
         <div class="we-footer-bottom"><small>© Workspace by Emlen. All rights reserved.</small><div class="we-footer-socials we-footer-follow-row" role="group" aria-label="Follow us">{social_icons}</div></div>
       </div>
     </footer>'''
