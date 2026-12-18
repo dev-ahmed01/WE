@@ -84,6 +84,11 @@ html#we-site body #top.hp-b .hp-left{min-width:0;max-width:none}
 html#we-site body:has(#top.hp-b) main>section.section{
   padding-block:45px!important;margin-block:0!important;
 }
+/* These three related property sections use a tighter shared rhythm. */
+html#we-site body:has(#top.hp-b) main>section.section#solutions{padding-block:45px 18px!important}
+html#we-site body:has(#top.hp-b) main>section.section#property-brochure{padding-block:18px!important}
+html#we-site body:has(#top.hp-b) main>section.section#testimonials{padding-block:18px 45px!important}
+
 html#we-site body #top.hp-b{margin-bottom:0!important;padding-bottom:45px!important}
 /* No additional gallery header spacing: use the same 45 + 45 section rhythm. */
 html#we-site body #photos>.container{padding-block:0!important;margin-block:0!important}
