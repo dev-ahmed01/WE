@@ -35,8 +35,94 @@
       "Managed Office Solutions",
       [
         [
+          "Managed offices",
+          "Managed Offices"
+        ],
+        [
+          "Private offices",
+          "Private Offices"
+        ],
+        [
           "One person offices",
           "One-Person Office"
+        ],
+        [
+          "Small team office",
+          "Small Team Office"
+        ],
+        [
+          "Large team office",
+          "Large Team Office"
+        ],
+        [
+          "Full floor office",
+          "Full Floor Office"
+        ]
+      ]
+    ],
+    [
+      "coworking",
+      "Coworking Solutions",
+      [
+        [
+          "Dedicated desk",
+          "Dedicated Desk"
+        ],
+        [
+          "Coworking access plans",
+          "Coworking Access Plans"
+        ],
+        [
+          "Day pass",
+          "Day Pass"
+        ]
+      ]
+    ],
+    [
+      "meeting-events",
+      "Meeting & Event Spaces",
+      [
+        [
+          "Meeting rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Training rooms",
+          "Training Rooms"
+        ],
+        [
+          "Event space",
+          "Event Space"
+        ]
+      ]
+    ],
+    [
+      "virtual-office",
+      "Virtual Office Solutions",
+      [
+        [
+          "Virtual office",
+          "Virtual Office"
+        ]
+      ]
+    ],
+    [
+      "on-demand",
+      "On Demand Workspace Access",
+      [
+        [
+          "Day office",
+          "Day Office"
+        ]
+      ]
+    ],
+    [
+      "enterprise",
+      "Enterprises & GCC Solutions",
+      [
+        [
+          "Enterprise & GCC",
+          "Enterprise & GCC"
         ]
       ]
     ]
