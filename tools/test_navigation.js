@@ -868,7 +868,7 @@ async function checkHomeDiscovery(page,mobile){
             for(const href of hrefs){
               if(checked.has(href))continue;
               checked.add(href);
-              const response=await page.request.get(BASE+href);
+              const response=await desktop.request.get(BASE+href);
               assert.equal(response.status(),200,href+': linked solution route must exist');
             }
           }
