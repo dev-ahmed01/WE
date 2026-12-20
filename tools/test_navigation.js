@@ -1128,6 +1128,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
       }
       assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere','Birmingham']);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-code').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
       assert.equal(await locations.locator('.we-location-help').count(),1);
       assert.ok(await locations.locator('.we-location-grid .lk').first().evaluate(e=>{const a=e.querySelector('img').getBoundingClientRect(),b=e.querySelector('.lk-g').getBoundingClientRect();return innerWidth<=600?a.bottom<=b.top+1:a.right<=b.left+1;}),'individual horizontal desktop listing cards');
       await locations.locator('.we-location-help-cta').click();
