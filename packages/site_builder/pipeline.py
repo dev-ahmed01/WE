@@ -1345,6 +1345,7 @@ drawer.dataset.ready='true';
     # fingerprinted photos and approved property codes. Never invent a new property.
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
+    property_pages_data = []
     property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
     property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
     category_labels = dict(DIRECTORY_CATEGORIES)
@@ -1381,13 +1382,13 @@ drawer.dataset.ready='true';
         if location_id != "location-jayanagar":
             title = property_names[location_id]
             city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
-            name = html.escape(title)
             address = re.search(r'<p class="lk-a">([\s\S]*?)</p>', card)
-            media = re.search(r'<img\b[^>]*>', card)
-            image_markup = media.group(0) if media else ""
-            prop_query = "/enquiry/?city="+city+"&amp;property="+html.escape(title.replace(" ", "%20"), quote=True)
-            content = '<div class="legal-intro"><a class="legal-back" href="/locations/">All properties</a><h1>'+name+' workspace</h1><p>'+(address.group(1) if address else html.escape(city))+'</p></div><section class="we-enquiry-page we-property-detail"><div>'+image_markup+'<h2>Explore this workspace</h2><p>Discuss your business requirements with our team to confirm workspace options, availability and a suitable visit.</p></div><aside><h2>Talk with us</h2><p>Tell us your requirements for '+name+'.</p><a class="we-property-download-link" href="'+prop_query+'">Enquire about this property</a></aside></section>'
-            write_legal(property_routes[location_id], title+" workspace", content)
+            media = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', card)
+            property_pages_data.append({
+                "location_id": location_id, "name": title, "code": property_codes[location_id],
+                "address": (address.group(1) if address else html.escape(city)),
+                "image": (media.group(1) if media else None), "url": property_routes[location_id],
+            })
     write("index.html", home_markup)
     # Compose the enquiry page from the existing home clientele, trust cards,
     # property photos and FAQ content. All sections share the existing design tokens.
@@ -1492,6 +1493,17 @@ drawer.dataset.ready='true';
         + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
     ).replace("#workspace-locations-directory", "#we-solution-main").replace("#we-enquiry-main", "#we-solution-main").replace("#locations.lc", "#solution-locations.lc")
     solution_locations_css += "\n" + embedded_location_card_fix("#we-solution-main #solution-locations.lc")
+    # The Birmingham "photos coming soon" placeholder's own box styling (the
+    # cream gradient card, not just its text) lives in the homepage's
+    # location-discovery.css, scoped to #locations.lc -- never pulled into
+    # the reused location-card bundle above, so it rendered as plain
+    # unstyled text wherever these cards are reused (solution/category/
+    # property pages). Pull in just those rules, rescoped the same way.
+    from site_builder.pages.country import component_styles
+    solution_locations_css += "\n" + component_styles(
+        (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8"),
+        r'\.lc-photo-placeholder'
+    ).replace("#locations.lc", "#we-solution-main #solution-locations.lc")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
             "components/forms/forms.css", "components/cards/quadrant-highlights.css",
             "pages/city/city-page.css"))
@@ -1535,6 +1547,25 @@ drawer.dataset.ready='true';
         description = data["intro"][:155]
         head = make_head(dict(key="category-"+data["key"], url=data["url"]), {"description": description},
                           category_css_path, font_url, data["name"]+" Spaces | Workspace by Emlen")
+        write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+    # Property (single-location) pages: the same property-detail hero already
+    # approved for Jayanagar/the old stubs, plus the location directory,
+    # founder-note enquiry form and testimonials already shipping on every
+    # solution and category page. Reuses solution_css as-is (same wrapper id,
+    # we-solution-main, the CSS is already scoped to) -- see property.py.
+    from site_builder.pages.property import compose_property
+    for data in property_pages_data:
+        markup = compose_property(data, location_cards, home_markup,
+            enquiry_markup=enquiry_markup, values=dedicated_cards, metrics=dedicated_metrics, founder=founder_note())
+        body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["location_id"]+" property content")
+        body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["location_id"]+" property layout")
+        body = apply_shared_footer(body, "property")
+        body = standardise_contact_fields(body)
+        body = remove_faq_actions(body)
+        body = extract_scripts(body, "property-"+data["location_id"])
+        description = data["name"]+" workspace by Emlen: "+data["address"]
+        head = make_head(dict(key="property-"+data["location_id"], url=data["url"]), {"description": description[:155]},
+                          solution_css_path, font_url, data["name"]+" Workspace | Workspace by Emlen")
         write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Country -> city -> property hierarchy. Both countries use the same landing
     # section functions and the original compiled managed-office benefits.

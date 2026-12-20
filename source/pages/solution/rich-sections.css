@@ -1148,3 +1148,12 @@ html body #how-it-works .hs-inner{padding-top:56px !important}
 
 /* 5. Customise -> Benefits: Benefits had no background of its own (fully transparent), so it cut straight from Customise's cream to the page's flat white with nothing to carry the eye across. Continue Customise's cream in and fade it out. */
 html body section#benefits.bn-section{background:linear-gradient(180deg,#fffaf7 0,#fff 170px,#fff 100%) !important}
+/* Property (single-location) pages: an honest photo placeholder for a
+   location we don't yet have a confirmed photo for (matches the copy
+   already used on the homepage's own Birmingham card), sized for the
+   property-detail hero rather than a small directory card. New, additive
+   rule scoped to the property/solution page wrapper only. */
+html#we-site body #we-solution-main .we-property-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:1.6;max-height:480px;border-radius:22px;margin-bottom:24px;background:linear-gradient(145deg,#fff9ed,#f2efea);color:#161616;text-align:center;padding:24px;box-sizing:border-box}
+html#we-site body #we-solution-main .we-property-photo-placeholder span{font:700 12px/1.4 var(--we-type-body)!important;color:#ED2024;text-transform:uppercase;letter-spacing:.04em}
+html#we-site body #we-solution-main .we-property-photo-placeholder strong{font:700 22px/1.3 var(--we-type-heading)}
+html#we-site body #we-solution-main .we-property-photo-placeholder small{font:400 13px/1.4 var(--we-type-body);color:#6b6b6b}
