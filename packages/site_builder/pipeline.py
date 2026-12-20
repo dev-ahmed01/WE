@@ -461,9 +461,7 @@ def home_photo_solutions(body):
         "managed-office": "/managed-office/south-bangalore/",
         "coworking": "/solutions/#coworking-spaces",
         "meeting-events": "/solutions/#meeting-events",
-        "virtual-office": "/solutions/#additional-solutions",
-        "on-demand": "/solutions/#flexible-offices",
-        "enterprise": "/solutions/#managed-enterprise",
+        "virtual-enterprise": "/solutions/#additional-solutions",
     }
     category_arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
     for group_id, title, entries in groups:

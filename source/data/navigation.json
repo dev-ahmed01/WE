@@ -75,6 +75,10 @@
         [
           "Day pass",
           "Day Pass"
+        ],
+        [
+          "Day office",
+          "Day Office"
         ]
       ]
     ],
@@ -97,29 +101,13 @@
       ]
     ],
     [
-      "virtual-office",
-      "Virtual Office Solutions",
+      "virtual-enterprise",
+      "Virtual Office & Enterprise Solutions",
       [
         [
           "Virtual office",
           "Virtual Office"
-        ]
-      ]
-    ],
-    [
-      "on-demand",
-      "On Demand Workspace Access",
-      [
-        [
-          "Day office",
-          "Day Office"
-        ]
-      ]
-    ],
-    [
-      "enterprise",
-      "Enterprises & GCC Solutions",
-      [
+        ],
         [
           "Enterprise & GCC",
           "Enterprise & GCC"
