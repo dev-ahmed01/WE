@@ -1145,7 +1145,18 @@ async function checkHomeDiscovery(page,mobile){
       assert.deepEqual(await locations.locator('.we-location-country').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label'))),['Bangalore, India','Birmingham, United Kingdom']);
       assert.equal(await locations.locator('.we-country-links').count(),0,'no duplicate country shortcuts in directory');
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
-      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
+      await locations.waitForFunction(()=>document.getElementById('directoryLocation')?.value==='uk',null,{timeout:10000})
+        .catch(async error=>{
+          const state=await locations.evaluate(()=>({
+            url:location.href,
+            country:document.getElementById('directoryCountry')?.value,
+            city:document.getElementById('directoryLocation')?.value,
+            countryOptions:[...document.getElementById('directoryCountry')?.options||[]].map(o=>o.value),
+            cityOptions:[...document.getElementById('directoryLocation')?.options||[]].map(o=>o.value),
+            scripts:[...document.scripts].map(s=>s.src).filter(Boolean),
+          }));
+          throw new Error('Birmingham deep-link filter initialization failed: '+JSON.stringify(state),{cause:error});
+        });
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.equal(await locations.locator('#directoryCount').count(),0);
       assert.ok(await locations.evaluate(()=>scrollY<10),'direct city filter does not jump to section');
