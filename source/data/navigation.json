@@ -41,50 +41,204 @@
       ]
     ]
   ],
+  "catalogue_groups": [
+    [
+      "office-spaces",
+      "Office spaces",
+      "/managed-office/south-bangalore/#offices",
+      [
+        "One-Person Office",
+        "Small Team Office",
+        "Large Team Office",
+        "Full Floor Office"
+      ]
+    ],
+    [
+      "coworking-spaces",
+      "Coworking",
+      "/workspaces/?solution=Coworking#solutions",
+      [
+        "Dedicated Desk",
+        "Day Pass",
+        "Coworking Access Plans"
+      ]
+    ],
+    [
+      "flexible-offices",
+      "Flexible offices",
+      "/managed-office/south-bangalore/#offices",
+      [
+        "Private Offices",
+        "Day Office"
+      ]
+    ],
+    [
+      "additional-solutions",
+      "Virtual offices",
+      "/workspaces/?solution=Additional&product=Virtual%20Office#solutions",
+      [
+        "Virtual Office"
+      ]
+    ],
+    [
+      "meeting-events",
+      "Meeting rooms & events",
+      "/workspaces/?solution=Meeting%20Rooms#solutions",
+      [
+        "Meeting Rooms",
+        "Training Rooms",
+        "Event Space"
+      ]
+    ],
+    [
+      "managed-enterprise",
+      "Managed & enterprise offices",
+      "/managed-office/south-bangalore/",
+      [
+        "Managed Offices",
+        "Enterprise & GCC"
+      ]
+    ]
+  ],
   "nav_category_groups": [
     [
       "managed-office",
       "Managed Office Solutions",
       [
         [
-          "One person offices",
+          "Managed Offices",
+          "Managed Offices"
+        ],
+        [
+          "Private Offices",
+          "Private Offices"
+        ],
+        [
+          "One-Person Office",
           "One-Person Office"
+        ],
+        [
+          "Small Team Office",
+          "Small Team Office"
+        ],
+        [
+          "Large Team Office",
+          "Large Team Office"
+        ],
+        [
+          "Full Floor Office",
+          "Full Floor Office"
         ]
       ]
     ],
     [
       "coworking",
       "Coworking Solutions",
-      []
+      [
+        [
+          "Dedicated Desk",
+          "Dedicated Desk"
+        ],
+        [
+          "Coworking Access Plans",
+          "Coworking Access Plans"
+        ],
+        [
+          "Day Pass",
+          "Day Pass"
+        ]
+      ]
     ],
     [
       "meeting-events",
       "Meeting & Event Spaces",
-      []
+      [
+        [
+          "Meeting Rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Conference Rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Interview Rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Training Rooms",
+          "Training Rooms"
+        ],
+        [
+          "Event Space",
+          "Event Space"
+        ]
+      ]
     ],
     [
       "virtual-office",
       "Virtual Office Solutions",
-      []
+      [
+        [
+          "Virtual Office",
+          "Virtual Office"
+        ],
+        [
+          "Business Address",
+          "Virtual Office"
+        ],
+        [
+          "Company Registration",
+          "Virtual Office"
+        ],
+        [
+          "Call Answering",
+          "Virtual Office"
+        ]
+      ]
     ],
     [
       "on-demand",
       "On Demand Workspace Access",
-      []
+      [
+        [
+          "Day Office",
+          "Day Office"
+        ],
+        [
+          "Day Pass",
+          "Day Pass"
+        ],
+        [
+          "Hourly Meeting Rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Part-Time Office",
+          "Day Office"
+        ]
+      ]
     ],
     [
       "enterprise",
       "Enterprises & GCC Solutions",
-      []
-    ]
-  ],
-  "catalogue_groups": [
-    [
-      "office-spaces",
-      "Office spaces",
-      "/managed-office/one-person-office/",
       [
-        "One-Person Office"
+        [
+          "Enterprise & GCC",
+          "Enterprise & GCC"
+        ],
+        [
+          "Full Floor Office",
+          "Full Floor Office"
+        ],
+        [
+          "Managed Offices",
+          "Managed Offices"
+        ],
+        [
+          "Private Offices",
+          "Private Offices"
+        ]
       ]
     ]
   ]
