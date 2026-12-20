@@ -51,7 +51,12 @@
     var path = window.location.pathname.replace(/\/index\.html$/, '/');
     if (path !== '/' && !path.endsWith('/')) path += '/';
     // All standalone legal policies inherit the legal directory's shared header.
-    var config = byPage[path] || ((path.indexOf('/legal/') === 0 || path.indexOf('/properties/') === 0) ? byPage['/legal/'] : null);
+    var config = byPage[path] ||
+      ((path.indexOf('/legal/') === 0 || path.indexOf('/properties/') === 0) ? byPage['/legal/'] : null) ||
+      // CMS-created pages use the same existing master source, but their
+      // path did not exist at build time. Detect the source header safely.
+      (document.querySelector('header.site-nav') ? byPage['/managed-office/one-person-office/'] :
+        document.querySelector('nav.nav') ? byPage['/managed-office/south-bangalore/'] : null);
     if (!config) return;
 
     var original = document.querySelector(config.original);
@@ -137,6 +142,49 @@
     // Replace only the visual header once the shared header is ready.
     // Inert original stays in the DOM for legacy site-specific scripts.
     document.body.appendChild(header);
+
+    // Add only activated CMS links. The public feed is read-only, same-origin,
+    // and contains no draft content. Create text nodes, never inject CMS HTML.
+    fetch('/_we_live/pages', {cache: 'no-store', credentials: 'omit'})
+      .then(function(response){return response.ok ? response.json() : [];})
+      .then(function(items){
+        if (!Array.isArray(items) || items.length > 500) return;
+        var menuIndex = menus.findIndex(function(menu){return menu.id === 'solutions';});
+        var menu = menus[menuIndex];
+        if (!menu || !Array.isArray(menu.groups)) return;
+        var mobileMenus = header.querySelectorAll('.em-nav__mobile-pages > details');
+        var mobile = mobileMenus[menuIndex];
+        var mobileGroups = mobile ? mobile.querySelectorAll('.em-mega-mobile-category') : [];
+        items.forEach(function(item){
+          if (!item || typeof item.group !== 'string' ||
+              typeof item.name !== 'string' || item.name.length > 200 ||
+              typeof item.path !== 'string' ||
+              !/^\\/[a-z0-9-]+(?:\\/[a-z0-9-]+)*\\/$/.test(item.path)) return;
+          var index = menu.groups.findIndex(function(group){return group.id === item.group;});
+          if (index < 0) return;
+          var group = menu.groups[index];
+          var desktop = header.querySelector('#em-sol-' + group.id);
+          var mobileContent = mobileGroups[index] &&
+            mobileGroups[index].querySelector('.em-mega-mobile__content');
+          [desktop, mobileContent].forEach(function(container, i){
+            if (!container) return;
+            if (Array.from(container.querySelectorAll('a[href]')).some(
+              function(link){return link.getAttribute('href') === item.path;})) return;
+            var link = document.createElement('a');
+            link.className = 'em-mega__item' + (i ? ' em-nav__mobile-link' : '');
+            link.href = item.path;
+            var strong = document.createElement('strong');
+            strong.textContent = item.name;
+            link.appendChild(strong);
+            link.insertAdjacentHTML('beforeend', arrow);
+            if (item.kind === 'Solution Category' && container.firstChild) {
+              container.insertBefore(link, container.firstChild);
+            } else container.appendChild(link);
+          });
+        });
+      })
+      .catch(function(){/* The bundled static menu remains fully usable. */});
+
     original.setAttribute('inert', '');
     original.setAttribute('aria-hidden', 'true');
     original.classList.add('em-nav-replaced');
