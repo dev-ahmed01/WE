@@ -204,9 +204,13 @@ def extract_scripts(body, key):
             continue
         # The lead dialog must initialise even if an unrelated legacy
         # animation script throws. Give it an independent deferred asset.
-        if "/* we-independent-consultation */" in code or "/* we-independent-property-drawer */" in code:
+        if any(marker in code for marker in ("/* we-independent-consultation */",
+                                             "/* we-independent-property-drawer */",
+                                             "/* we-independent-location-directory */")):
             flush()
-            suffix = "property-drawer" if "/* we-independent-property-drawer */" in code else "consultation"
+            suffix = ("property-drawer" if "/* we-independent-property-drawer */" in code else
+                      "location-directory" if "/* we-independent-location-directory */" in code else
+                      "consultation")
             out.append(f'<script src="{asset("js", f"{key}-{suffix}", code.strip())}" defer></script>')
             continue
         pending.append(code.strip() + ";")
@@ -1413,7 +1417,7 @@ drawer.dataset.ready='true';
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
         location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
-    location_parts.append('</div><aside class="we-location-help"><h2>Didn\u2019t find your location?</h2><p>We build and manage fully fitted-out offices in new cities, ready for your team within 3 months.</p><ul><li>Dedicated office in your city</li><li>Live and ready in as little as 3 months</li><li>Managed end-to-end, from fit-out to facilities</li></ul><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk with us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>'+ (SRC / "pages/locations/locations-directory.js").read_text(encoding="utf-8") + '</script>'+
+    location_parts.append('</div><aside class="we-location-help"><h2>Didn\u2019t find your location?</h2><p>We build and manage fully fitted-out offices in new cities, ready for your team within 3 months.</p><ul><li>Dedicated office in your city</li><li>Live and ready in as little as 3 months</li><li>Managed end-to-end, from fit-out to facilities</li></ul><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk with us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>/* we-independent-location-directory */\n'+ (SRC / "pages/locations/locations-directory.js").read_text(encoding="utf-8") + '</script>'+
         '<script>/* we-independent-consultation */\n'+ (SRC / "pages/locations/locations-dialog-fallback.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
