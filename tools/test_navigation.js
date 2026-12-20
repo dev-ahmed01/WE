@@ -1312,8 +1312,8 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(heroGeometry.side&&heroGeometry.left&&heroGeometry.safe&&heroGeometry.below&&heroGeometry.fit&&heroGeometry.landscape,'editorial split hero with non-overlapping landscape photos and highlights below '+JSON.stringify(heroGeometry));
       if(width>=1440){assert.ok(heroGeometry.stagger>=40,'editorial stagger');assert.ok(await city.locator('.we-city-hero-side-photo img').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width>=280&&r.height>=190;})),'generous landscape photography');}
       assert.deepEqual(await city.locator('.we-city-hero-side-photo figcaption').allTextContents(),['Jayanagar','JP Nagar']);
-      assert.equal(await city.locator('#city-services .office-special').count(),1);
-      assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
+      assert.equal(await city.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
+      assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
       assert.ok(await city.locator('#stories .tq:not([aria-hidden])').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width<=341&&r.height<=300&&parseFloat(getComputedStyle(e).borderRadius)>=20;})),'compact rounded reviews');
       assert.equal(await city.locator('#city-clientele .we-logo-track').count(),0);
@@ -1334,7 +1334,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('h1').innerText(),'Flexible workspaces in '+name+'.');
         assert.equal(await country.locator('.em-nav').count(),1);
         assert.equal(await country.locator('#managedHl[data-card-variant=quadrant] .we-hl__card').count(),4);
-        assert.equal(await country.locator('#city-services .office-tile').count(),7);
+        assert.equal(await country.locator('#city-services .office-tile').count(),1);
         assert.equal(await country.locator('#city-locations .office-tile').getAttribute('href'),target);
         assert.equal(await country.locator('#city-locations .office-tile .office-glass > strong').innerText(),locality);
         assert.equal(await country.locator('#city-guide #weBrochureOpen').count(),1);
@@ -1353,8 +1353,8 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
       assert.ok(await country.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'country matched highlight corners');
         assert.equal(await country.locator('#city-hero .hero-art svg').count(),2);
-        assert.equal(await country.locator('#city-services .office-special').count(),1);
-        assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'all seven service cards have equal height');
+        assert.equal(await country.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
+        assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await country.locator('.we-motion-toggle').count(),0);
       assert.ok(await country.locator('#stories .tq:not([aria-hidden])').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width<=341&&r.height<=300&&parseFloat(getComputedStyle(e).borderRadius)>=20;})),'compact rounded reviews');
         assert.equal(await country.locator('#city-clientele .we-logo-track > .cl-logo-grid').count(),2);
