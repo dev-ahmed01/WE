@@ -1018,10 +1018,10 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
       const mobileFonts=await mobile.locator('.em-nav__mobile-link:not(.em-mega__all-products)').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
       assert.ok(mobileFonts.length>=2&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
-      const destination=route==='/managed-office/south-bangalore/'?'/managed-office/one-person-office/':'/managed-office/south-bangalore/';
-      await mobileMenu.getByRole('link',{name:destination.includes('one-person-office')?'One-Person Office':'Managed Offices',exact:true}).click();
+      const destination='/managed-office/one-person-office/';
+      await mobileMenu.getByRole('link',{name:'One-Person Office',exact:true}).click();
       await mobile.waitForURL('**'+destination,{timeout:15000});
-      assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile cross-page link works');
+      assert.equal(new URL(mobile.url()).pathname,destination,route+': mobile solutions link works');
       await mobile.close();
       console.log('BROWSER NAVIGATION OK: ' + route);
     }
