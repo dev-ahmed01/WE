@@ -625,20 +625,29 @@ async function checkHomeHero(page,mobile){
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
-  assert.equal(await section.locator('.home-solution-group').count(),1);
-  assert.equal(await section.locator('.home-solution-tile').count(),1);
+  const groupTileCounts=[6,3,3,1,1,1];
+  const totalTiles=groupTileCounts.reduce((a,b)=>a+b,0);
+  assert.equal(await section.locator('.home-solution-group').count(),groupTileCounts.length,'every nav category has its own homepage tile group');
+  assert.equal(await section.locator('.home-solution-tile').count(),totalTiles,'every named solution has its own homepage tile');
   assert.equal(await section.locator('.home-solution-tile img').count(),0);
-  assert.equal(await section.locator('.home-solution-icon').count(),1);
-  assert.equal(await section.locator('.home-solution-arrow').count(),1);
+  assert.equal(await section.locator('.home-solution-icon').count(),totalTiles);
+  assert.equal(await section.locator('.home-solution-arrow').count(),totalTiles);
   const categoryLinks=section.locator('.home-solution-category-link');
-  assert.equal(await categoryLinks.count(),1);
-  assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/managed-office/south-bangalore/']);
+  assert.equal(await categoryLinks.count(),groupTileCounts.length);
+  assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
+    '/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events',
+    '/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise'
+  ]);
   assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
-  assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),["Managed Office Solutions"]);
-  for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),1);
+  assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),[
+    "Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces",
+    "Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"
+  ]);
+  const groups=await section.locator('.home-solution-group').all();
+  for(let i=0;i<groups.length;i++)assert.equal(await groups[i].locator('.home-solution-tile').count(),groupTileCounts[i]);
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
-  assert.equal(await section.locator('.home-solution-tile:visible').count(),1,'the remaining category stays visible without filters or carousels');
+  assert.equal(await section.locator('.home-solution-tile:visible').count(),totalTiles,'every solution tile stays visible without filters or carousels');
   assert.ok(await section.locator('.home-solution-group').evaluateAll(groups=>groups.every(g=>getComputedStyle(g).backgroundColor==='rgb(237, 32, 36)')),'solid red category cards');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(t).backgroundImage==='none')),'individual tiles remain white');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
