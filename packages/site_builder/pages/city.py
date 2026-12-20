@@ -97,8 +97,18 @@ def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values
     # Reuse the exact shared form and existing EmlenLead submission handler.
     form = require(r'<form id="weDedicatedEnquiry"[^>]*>[\s\S]*?</form>', enquiry_markup, "shared enquiry form").group(0)
     # Match the compact commercial-page form; retain city and requirements payload.
-    form = re.sub(r'<div class="we-field"><label for="dedicatedCity">[\s\S]*?</select></div>', '<input type="hidden" name="location" value="'+esc(city_name)+'">', form, count=1)
-    form = form.replace('class="we-field field full"><label for="dedicatedSolution">Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option>', 'class="we-field field"><label for="dedicatedSolution">Workspace type</label><select id="dedicatedSolution" name="workspaceType"><option value=""></option>')
+    form, n = re.subn(r'<div class="we-field"><label for="dedicatedCity"[^>]*>[\s\S]*?</select></div>', '<input type="hidden" name="location" value="'+esc(city_name)+'">', form, count=1)
+    if n != 1:
+        raise AssertionError("city enquiry form: expected exactly one dedicatedCity select field to replace, found "+str(n))
+    # This compact commercial-page form overrides the field's label text, so
+    # strip its data-we-shared tag too - otherwise the live shared-modules
+    # feed would patch it straight back to the generic "Office preference".
+    form, n = re.subn(
+        r'class="we-field field full"><label for="dedicatedSolution"(?:\s+data-we-shared="[^"]*")?>Office preference</label><select id="dedicatedSolution" name="workspaceType" required><option value=""></option>',
+        'class="we-field field"><label for="dedicatedSolution">Workspace type</label><select id="dedicatedSolution" name="workspaceType"><option value=""></option>',
+        form, count=1)
+    if n != 1:
+        raise AssertionError("city enquiry form: expected exactly one dedicatedSolution field to relabel, found "+str(n))
     form = form.replace('<option>Managed office</option>', '<option>Managed office</option><option>Private office</option>')
     from site_builder.components.forms import TEAM_OPTIONS, WORKSPACE_OPTIONS
     for field_id, choices in (("dedicatedTeam", TEAM_OPTIONS), ("dedicatedSolution", WORKSPACE_OPTIONS)):
