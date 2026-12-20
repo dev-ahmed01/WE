@@ -850,6 +850,30 @@ async function checkHomeDiscovery(page,mobile){
           await mega.locator('[data-solution-group="managed-office"]').click();
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),6,'all managed-office sub-solutions are visible');
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
+          // Every category and named sub-solution must lead to its actual
+          // compiled standalone landing page, including aliases such as
+          // Conference Rooms -> Meeting Rooms and Business Address -> VO.
+          const definitions=JSON.parse(fs.readFileSync(path.join(__dirname,'../source/data/navigation.json'),'utf8')).nav_category_groups;
+          const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../source/data/solutions.json'),'utf8'))
+            .flatMap(group=>group.products);
+          const byName=new Map(products.map(product=>[product.name,product.href]));
+          const checked=new Set();
+          for(const [groupId,title,entries] of definitions){
+            const control=mega.locator('[data-solution-group="'+groupId+'"]');
+            await control.hover();
+            const visible=mega.locator('#em-sol-'+groupId+' a.em-mega__item');
+            assert.deepEqual(await visible.locator('strong').allTextContents(),entries.map(e=>e[0]),title+': every named sub-solution is visible');
+            const hrefs=await visible.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+            assert.deepEqual(hrefs,entries.map(e=>byName.get(e[1])),title+': every sub-solution points to its canonical page');
+            for(const href of hrefs){
+              if(checked.has(href))continue;
+              checked.add(href);
+              const response=await page.request.get(BASE+href);
+              assert.equal(response.status(),200,href+': linked solution route must exist');
+            }
+          }
+          assert.equal(checked.size,15,'six nav categories cover all canonical product destinations');
+          await mega.locator('[data-solution-group="managed-office"]').hover();
           assert.ok(await mega.evaluate(e=>e.scrollHeight<=e.clientHeight+2),'compact menu does not require vertical scrolling');
         }
         if(label==='locations'){
