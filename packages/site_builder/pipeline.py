@@ -589,10 +589,7 @@ def patch_workspaces(b):
   <h2 class="section-title" id="weSolutionsTitle">Explore our <span class="accent">workspace solutions.</span></h2>
   <p class="we-solutions-intro">Find the right space for the way you work, from a private office to a space for your entire team.</p>
   <div class="we-solutions-tabs" role="tablist" aria-label="Workspace solutions">
-    <button type="button" class="we-solution-tab" id="we-sol-tab-0" role="tab" aria-selected="true" aria-controls="we-sol-panel" data-category="Private Office">Private Office</button>
-    <button type="button" class="we-solution-tab" id="we-sol-tab-1" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Coworking">Coworking</button>
-    <button type="button" class="we-solution-tab" id="we-sol-tab-2" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Meeting Rooms">Meeting Rooms</button>
-    <button type="button" class="we-solution-tab" id="we-sol-tab-3" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Additional">Additional</button>
+    <button type="button" class="we-solution-tab" id="we-sol-tab-0" role="tab" aria-selected="true" aria-controls="we-sol-panel" data-category="One-Person Office">One-Person Office</button>
   </div>
   <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" tabindex="0"></div>
 </div>
@@ -733,18 +730,12 @@ document.addEventListener('we:hero-gallery',e=>{
   const tick=symbol('<path d="m5 12 4 4L19 6"/>');
   const arrow='<svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const privateHighlights=[
-    ['For one person','Private workspace','Move-in ready'],
-    ['For small teams','Dedicated office','Managed support'],
-    ['For growing teams','Flexible setup','Room to grow'],
-    ['For larger teams','Dedicated floor','Tailored options']
+    ['For one person','Private workspace','Move-in ready']
   ];
-  // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
-  // Hourly/booking services retain their original units. Do not treat these as approved rates.
+  // Sample daily equivalent from the existing placeholder monthly price (30 days, rounded).
+  // Do not treat this as an approved rate.
   const examplePrices={
-    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
-    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
-    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
-    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
+    'One-Person Office':['₹270 / day']
   };
   let active=0;
   function render(index){
@@ -752,9 +743,8 @@ document.addEventListener('we:hero-gallery',e=>{
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
-      const features=category==='Private Office'?privateHighlights[i]:item.chips;
-      const dailyEquivalent=category==='Private Office'||(category==='Coworking'&&i<2)||(category==='Additional'&&(i===0||i===3));
-      const rateLabel=dailyEquivalent?'Sample daily equivalent':'Sample rate';
+      const features=category==='One-Person Office'?privateHighlights[i]:item.chips;
+      const rateLabel='Sample daily equivalent';
       return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><div class="we-solution-rate-copy"><p class="we-solution-pricing">'+rateLabel+' <span>'+esc(examplePrices[category][i])+'</span></p><p class="we-solution-hook">Talk with us for a better offer.</p></div><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
     }).join('');
   }

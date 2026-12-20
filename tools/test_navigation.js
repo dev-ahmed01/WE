@@ -329,17 +329,12 @@ async function checkSharedFooter(page){
     return contact.top>=legal.bottom+24&&ai.top>=contact.bottom+24&&Math.abs(legal.left-contact.left)<1&&Math.abs(contact.left-ai.left)<1;
   }),'Legal, Contact and AI stack with clear gaps at every breakpoint');
   assert.ok(await footer.locator('.we-footer-inner').evaluate(e=>Math.abs(e.getBoundingClientRect().left-(innerWidth-e.getBoundingClientRect().right))<2),'equal footer outer padding');
-  assert.ok(await footer.locator('.we-footer-solution-grid').evaluate(e=>{
-    const enterprise=e.children[2].querySelector('a').getBoundingClientRect();
-    const virtual=e.children[3].querySelector('a').getBoundingClientRect();
-    return Math.abs(enterprise.top-virtual.top)<2;
-  }),'Virtual Office aligned with Enterprise');
-  assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
-  assert.equal(await footer.locator('.we-footer-solutions h5').filter({hasText:/^virtual office$/i}).count(),1,'virtual office has its own heading, like every other solution group');
+  assert.equal(await footer.locator('.we-footer-solution-grid').locator('> *').count(),1,'solutions footer reduced to a single group');
+  assert.equal(await footer.locator('.we-footer-solutions a').count(),1);
   assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
   assert.equal(await footer.locator('.we-footer-properties a').count(),6);
   assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
-  assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),15);
+  assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),1);
   const directory=footer.locator('.we-footer-directory');
   assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
   assert.equal(await directory.count(),1);
@@ -410,8 +405,8 @@ async function checkFinalConsistency(page,route,mobile){
     assert.equal(await page.locator('#dpCta').count(),1,'Day Pass CTA retained');
     assert.equal(await page.locator('#dpCta').getAttribute('href'),'https://hub.workspacebyemlen.com/book','Day Pass uses Hub booking');
   }
-  assert.equal(state.footerLinks.length,15,route+': complete workspace solution directory');
-  assert.ok(state.footerLinks.includes('/managed-office/one-person-office/')&&state.footerLinks.includes('/managed-office/south-bangalore/'));
+  assert.equal(state.footerLinks.length,1,route+': complete workspace solution directory');
+  assert.ok(state.footerLinks.includes('/managed-office/one-person-office/'));
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
   for(const s of state.sections){
@@ -630,20 +625,20 @@ async function checkHomeHero(page,mobile){
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
-  assert.equal(await section.locator('.home-solution-group').count(),6);
-  assert.equal(await section.locator('.home-solution-tile').count(),24);
+  assert.equal(await section.locator('.home-solution-group').count(),1);
+  assert.equal(await section.locator('.home-solution-tile').count(),1);
   assert.equal(await section.locator('.home-solution-tile img').count(),0);
-  assert.equal(await section.locator('.home-solution-icon').count(),24);
-  assert.equal(await section.locator('.home-solution-arrow').count(),24);
+  assert.equal(await section.locator('.home-solution-icon').count(),1);
+  assert.equal(await section.locator('.home-solution-arrow').count(),1);
   const categoryLinks=section.locator('.home-solution-category-link');
-  assert.equal(await categoryLinks.count(),6);
-  assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events','/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise']);
+  assert.equal(await categoryLinks.count(),1);
+  assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/managed-office/south-bangalore/']);
   assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
-  assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
-  for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),4);
+  assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),["Managed Office Solutions"]);
+  for(const group of await section.locator('.home-solution-group').all())assert.equal(await group.locator('.home-solution-tile').count(),1);
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
-  assert.equal(await section.locator('.home-solution-tile:visible').count(),24,'all categories remain visible without filters or carousels');
+  assert.equal(await section.locator('.home-solution-tile:visible').count(),1,'the remaining category stays visible without filters or carousels');
   assert.ok(await section.locator('.home-solution-group').evaluateAll(groups=>groups.every(g=>getComputedStyle(g).backgroundColor==='rgb(237, 32, 36)')),'solid red category cards');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(t).backgroundImage==='none')),'individual tiles remain white');
   assert.ok(await section.locator('.home-solution-tile').evaluateAll(tiles=>tiles.every(t=>getComputedStyle(t).animationName==='none')),'static solution cards');
@@ -849,13 +844,11 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),'/enquiry/');
         if(label==='solutions'){
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
-          assert.equal(await mega.locator('.em-mega__category').count(),6);
+          assert.equal(await mega.locator('.em-mega__category').count(),1);
           assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category subheadings');
-          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
-          await mega.locator('[data-solution-group="coworking"]').hover();
-          assert.deepEqual(await mega.locator('.em-mega__products:visible .em-mega__item strong').allTextContents(),['Dedicated Desk','Meeting rooms','Day coworking','Access plans']);
+          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions"]);
           await mega.locator('[data-solution-group="managed-office"]').click();
-          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),6);
+          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),1);
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
           assert.ok(await mega.evaluate(e=>e.scrollHeight<=e.clientHeight+2),'compact menu does not require vertical scrolling');
         }
@@ -1077,12 +1070,12 @@ async function checkHomeDiscovery(page,mobile){
       const catalogue=await browser.newPage({viewport:{width,height:900}});
       await catalogue.goto(BASE+'/solutions/',{waitUntil:'domcontentloaded'});
       await catalogue.locator('.em-nav').waitFor();
-      assert.equal(await catalogue.locator('.catalogue-category').count(),6);
-      assert.equal(await catalogue.locator('.catalogue-tile').count(),15);
-      assert.equal(await catalogue.locator('.catalogue-group-link').count(),6);
+      assert.equal(await catalogue.locator('.catalogue-category').count(),1);
+      assert.equal(await catalogue.locator('.catalogue-tile').count(),1);
+      assert.equal(await catalogue.locator('.catalogue-group-link').count(),1);
       await checkSharedFooter(catalogue);
       assert.equal(await catalogue.locator('.catalogue-tile img').count(),0,'no repetitive photo cards');
-      assert.equal(await catalogue.locator('.catalogue-tile svg').count(),15);
+      assert.equal(await catalogue.locator('.catalogue-tile svg').count(),1);
       const layout=await catalogue.locator('.catalogue-groups').evaluate(grid=>{
         const tiles=[...grid.querySelectorAll('.catalogue-tile')], title=grid.querySelector('.catalogue-group-link'), ts=getComputedStyle(title), tile=getComputedStyle(tiles[0]);
         return {columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,glass:tile.backdropFilter,copySize:tile.fontSize,titleSize:ts.fontSize,titleWeight:ts.fontWeight,titleFamily:ts.fontFamily,overflow:document.documentElement.scrollWidth>innerWidth+2,labels:tiles.map(t=>t.textContent.trim()),allLinks:tiles.every(t=>t.getAttribute('href')?.startsWith('/')),headingsBelow:[...grid.querySelectorAll('.catalogue-category')].every(g=>g.querySelector('.catalogue-cards').getBoundingClientRect().bottom<=g.querySelector('h2').getBoundingClientRect().top)};
@@ -1091,7 +1084,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(layout.titleWeight,'600');assert.ok(layout.titleFamily.includes('Bricolage Grotesque'));
       assert.equal(layout.titleSize,'21px','category heading matches homepage category scale');
       assert.ok(!layout.overflow&&layout.allLinks&&layout.headingsBelow);
-      assert.equal(new Set(layout.labels).size,15,'no duplicate products');
+      assert.equal(new Set(layout.labels).size,1,'no duplicate products');
       const one=catalogue.locator('.catalogue-tile').filter({hasText:'One-Person Office'});
       assert.equal(await one.getAttribute('href'),'/managed-office/one-person-office/');
       await catalogue.screenshot({path:path.join(SHOTS,'solutions-catalogue-'+width+'.png'),fullPage:true});
