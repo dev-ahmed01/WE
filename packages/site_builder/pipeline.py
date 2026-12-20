@@ -1401,7 +1401,23 @@ drawer.dataset.ready='true';
     enquiry_body = standardise_contact_fields(enquiry_body)
     enquiry_body = enquiry_body.replace("</body>", """<script>(function(){var a=document.querySelector(".we-dedicated-whatsapp");if(!a)return;var timer;function reset(){a.classList.remove("is-opening");}a.addEventListener("click",function(){a.classList.add("is-opening");clearTimeout(timer);timer=setTimeout(reset,550);});window.addEventListener("pageshow",reset);})();</script></body>""")
     enquiry_body = extract_scripts(enquiry_body, "enquiry")
+    def embedded_location_card_fix(scope):
+        """The location directory's horizontal 36/64 split card (see
+        locations-directory.css) is sized for its own wide single-column
+        results list. Reused at the narrower 3-up grid on the enquiry page
+        and solution pages, its <img> has no explicit width, so as a
+        replaced element it renders at its own intrinsic size instead of
+        filling its 36% column -- it spills across the card, overlapping
+        the heading and button. Override back to the proven vertical
+        home-carousel card shape there, keeping the code pill and tags."""
+        return (
+            "html#we-site body "+scope+" .lk{display:flex;flex-direction:column;grid-template-columns:none}"
+            "html#we-site body "+scope+" .lk>img,html#we-site body "+scope+" .lk>.lc-photo-placeholder{width:100%;height:auto;aspect-ratio:1.47;max-height:none;min-height:0}"
+            "html#we-site body "+scope+" .lk-g{padding:14px 10px 10px}"
+            "html#we-site body "+scope.rsplit(' ', 1)[0]+" .we-location-grid{align-items:start}"
+        )
     enquiry_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8").replace("#workspace-locations-directory", "#we-enquiry-main")
+    enquiry_css += "\n" + embedded_location_card_fix("#we-enquiry-main #locations.lc")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
     enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
     enquiry_css += "\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
@@ -1456,10 +1472,20 @@ drawer.dataset.ready='true';
     # location directory and the homepage testimonials -- no new illustrations,
     # no invented claims. See packages/site_builder/pages/solution.py.
     from site_builder.pages.solution import SOLUTIONS, compose_solution
+    # The enquiry page's and the location directory's rich location-card rules
+    # are scoped to their own page wrappers (#we-enquiry-main, #workspace-
+    # locations-directory #locations.lc). Solution pages embed the exact same
+    # cards under a different section id (#solution-locations), so without
+    # this rescoping the cards rendered with no code pill, no tags, no fixed
+    # image/card sizing at all -- a bare, broken-looking list.
+    solution_locations_css = ((SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
+        + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
+    ).replace("#workspace-locations-directory", "#we-solution-main").replace("#we-enquiry-main", "#we-solution-main").replace("#locations.lc", "#solution-locations.lc")
+    solution_locations_css += "\n" + embedded_location_card_fix("#we-solution-main #solution-locations.lc")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
             "components/forms/forms.css", "components/cards/quadrant-highlights.css",
-            "pages/city/city-page.css", "pages/enquiry/enquiry-page.css",
-            "pages/locations/locations-directory.css"))
+            "pages/city/city-page.css"))
+        + "\n" + solution_locations_css
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
