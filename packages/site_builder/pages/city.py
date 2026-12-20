@@ -31,15 +31,12 @@ BANGALORE = {
         ("A team that supports you", "Speak directly with our team about your workspace and day-to-day requirements.", '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM17 19c0 2-2 2-5 2"/>'),
     ],
     "services": [
-        ("Managed Office", "Managed Offices"), ("Private Office", "Private Offices"),
-        ("Coworking Solutions", "Dedicated Desk"), ("Meeting Rooms", "Meeting Rooms"),
-        ("Virtual Office", "Virtual Office"), ("Day Pass", "Day Pass"),
-        ("Enterprise Solutions", "Enterprise & GCC"),
+        ("One-Person Office", "One-Person Office"),
     ],
     "faqs": [
         ("Where are your workspaces in Bangalore?", "Explore our featured locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere. Use the location explorer above to compare the areas and contact our team to confirm the property address and availability."),
-        ("What types of workspace can I enquire about?", "You can enquire about managed offices, private offices, coworking, meeting rooms, virtual offices, day passes and enterprise solutions. Options vary by property; our team can confirm what is available."),
-        ("Can I book a workspace for just one day?", "Day passes and day office options are part of our workspace offering. Contact our team for current availability, inclusions and pricing."),
+        ("What types of workspace can I enquire about?", "You can enquire about a one-person office or a managed office for your team. Options vary by property; our team can confirm what is available."),
+        ("Can I book a workspace for just one day?", "Contact our team for current availability, inclusions and pricing."),
         ("What is included in a managed office?", "Managed office options are designed to reduce the work of setting up and operating an office. Furniture, facilities and other inclusions depend on the property and agreement. Ask for a quote that explains the inclusions."),
         ("Can I visit a workspace before deciding?", "Yes. Request a callback with your preferred location and team size so our team can help arrange a visit."),
         ("How do I get a price for an office in Bangalore?", "Use the enquiry form or contact our team with your preferred location, team size and workspace type. We can discuss a suitable option and confirm the applicable price and terms."),

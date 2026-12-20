@@ -42,11 +42,7 @@ def navigation_solution_groups():
     """Keep the original six homepage categories; retain existing product pages in navigation."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
     # Existing dedicated destinations remain discoverable, without adding categories.
-    extras = {
-        "managed-office": ["Managed Offices", "Private Offices"],
-        "meeting-events": ["Training Rooms"],
-        "enterprise": ["Enterprise & GCC"],
-    }
+    extras = {}
     labels = {"One-Person Office": "One-Person Office", "Dedicated Desk": "Dedicated Desk",
               "Coworking Access Plans": "Access plans", "Day Pass": "Day coworking"}
     groups = []
@@ -1489,7 +1485,11 @@ drawer.dataset.ready='true';
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
-    for data in SOLUTIONS:
+    # Workspace solutions were pared back to a single dedicated page
+    # (One-Person Office); the other 13 solution-type pages are retired from
+    # the public site. Private Office is republished independently through
+    # the CMS admin's Push Live mechanism rather than generated here.
+    for data in ():
         markup = compose_solution(data, products, location_cards, home_markup)
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
         body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["key"]+" layout")
