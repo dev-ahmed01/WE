@@ -251,6 +251,7 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
+    parts.append('<script src="'+asset("js", "we-cms-live", (SRC / "runtime/live-publication.js").read_text(encoding="utf-8"))+'" defer></script>')
     parts.append(f'<script src="/assets/js/site-navigation.{sha(normalize_brand_red(NAV_SCRIPT))}.js" defer></script>')
     return "\n".join(parts)
 
