@@ -37,9 +37,8 @@ def footer_solution_links():
     if sorted(names) != sorted(products):
         raise SystemExit("Footer must list every workspace solution exactly once")
     def group(label, entries):
-        heading = '' if label == "Virtual office" else '<h5>'+escape(label)+'</h5>'
         links = ''.join('<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries)
-        return '<div class="we-footer-link-group">'+heading+'<ul>'+links+'</ul></div>'
+        return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+links+'</ul></div>'
     offices, enterprise = columns[0]
     coworking, meetings, virtual = columns[1]
     return ('<div class="we-footer-solution-grid">'

@@ -88,8 +88,11 @@ html#we-site body #workspace-locations-directory #locations.lc .lk{display:grid;
 html#we-site body #workspace-locations-directory #locations.lc .lk>img,
 html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder{height:100%;min-height:170px;max-height:215px;aspect-ratio:auto;object-fit:cover;border-radius:13px}
 html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 12px 12px 0;min-width:0;justify-content:center}
-html#we-site body #workspace-locations-directory #locations.lc .lk h3{font-size:24px!important}
-html#we-site body #workspace-locations-directory #locations.lc .lk-a{margin:8px 0 16px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-code{display:inline-block;width:fit-content;margin:0 0 7px;padding:4px 10px;border-radius:999px;background:#fff0ef;color:#c8191d;font:700 11px/1.3 var(--we-type-body)!important;letter-spacing:.03em}
+html#we-site body #workspace-locations-directory #locations.lc .lk h3{font-size:24px!important;margin-top:0}
+html#we-site body #workspace-locations-directory #locations.lc .lk-a{margin:8px 0 12px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 16px;padding:0}
+html#we-site body #workspace-locations-directory #locations.lc .lk-tags li{padding:5px 11px;border-radius:8px;background:#f5f4f2;color:#464342;font:600 11px/1.3 var(--we-type-body)!important;white-space:nowrap}
 html#we-site body #workspace-locations-directory #locations.lc .lk-c{align-self:flex-end;margin-top:auto;min-height:40px!important}
 html#we-site body #workspace-locations-directory .we-location-help{position:sticky;top:110px;box-sizing:border-box;padding:26px 22px;border-radius:25px;background:linear-gradient(155deg,#f44749,#ED2024 55%,#c71519);color:#fff;box-shadow:0 12px 26px #ed202420;display:grid;gap:14px;min-width:0}
 html#we-site body #workspace-locations-directory .we-location-help h2{font:700 27px/1.16 var(--we-type-heading)!important;letter-spacing:-.035em;color:#fff;margin:0;text-wrap:balance}

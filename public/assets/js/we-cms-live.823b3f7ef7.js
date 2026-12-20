@@ -17,7 +17,8 @@
     '/meeting-rooms/training-rooms/': 'training-rooms',
     '/meeting-rooms/event-space/': 'event-space',
     '/virtual-office/': 'virtual-office',
-    '/workspaces/': 'we-1001-jayanagar'
+    '/workspaces/': 'we-1001-jayanagar',
+    '/legal/privacy-policy/': 'legal-privacy-policy'
   });
   const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
   const target = routes[path];

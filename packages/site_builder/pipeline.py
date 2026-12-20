@@ -930,12 +930,12 @@ def brochure_component(property_guide=False):
 def location_help_dialog():
     dialog = brochure_dialog("locations-consultation")
     dialog = re.sub(r'<a id="weBrochurePdf"[^>]*>[^<]*</a>', '', dialog, count=1)
-    return (dialog.replace("Free workspace guide", "Workspace assistance")
-        .replace("Download your brochure", "Find your ideal location")
-        .replace("Complete the form to download your brochure.", "Tell us how to reach you and we'll help you find a suitable workspace.")
+    return (dialog.replace("Free workspace guide", "New location enquiry")
+        .replace("Download your brochure", "Build an office in your city")
+        .replace("Complete the form to download your brochure.", "Tell us where you need an office and our team will get in touch to scope it out.")
         .replace("Download brochure", "Talk with us")
         .replace("Close brochure form", "Close workspace assistance form")
-        .replace("I would like your workspace brochure.", "I am looking for a workspace in a different location.")
+        .replace("I would like your workspace brochure.", "I'd like a managed office built in a new location.")
         .replace("source:'locations-consultation'", "source:'locations-consultation',location:document.getElementById('directoryLocation').selectedOptions[0]?.textContent||''"))
 
 
@@ -1191,11 +1191,16 @@ def main():
         def enquiry_link(match):
             tag = match.group(0)
             href = "/enquiry/"
+            external = False
             if 'id="dpCta"' in tag:
                 href = "https://hub.workspacebyemlen.com/book"
+                external = True
             elif page["key"] in ("category", "one-person"):
                 href += "?solution=managed-office"
-            return re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
+            tag = re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
+            if external and 'target=' not in tag:
+                tag = re.sub(r'^<a\b', '<a target="_blank" rel="noopener noreferrer"', tag, count=1)
+            return tag
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
         if page["key"] == "one-person":
             # Move the existing consultation, retaining its CTA and offer ticket.
@@ -1324,6 +1329,19 @@ drawer.dataset.ready='true';
     location_cards = {}
     property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
     property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
+    category_labels = dict(DIRECTORY_CATEGORIES)
+    def enrich_location_card(card, code, locality, categories):
+        """Give the plain homepage card a property-code eyebrow, the real
+        locality as its heading and -- only where confirmed -- its solution
+        badges, for the full /locations/ directory and the enquiry page's
+        location grid. Never invent badges for a property we have no
+        confirmed catalogue for."""
+        card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<p class="lk-code">'+html.escape(code)+'</p><h3>'+html.escape(locality)+'</h3>', card, count=1)
+        if categories:
+            chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
+            card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)', lambda m: m.group(1)+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
+        return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
+    property_codes = {"location-jayanagar": "WE 1001", "location-jp-nagar": "WE 1002", "location-bannerghatta-road": "WE 1003", "location-arekere": "WE 1004", "location-birmingham": "WE - 1111"}
     for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
         pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
         matches = re.findall(pattern, home_markup)
@@ -1333,10 +1351,12 @@ drawer.dataset.ready='true';
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
+        confirmed = ()
         if location_id == "location-jayanagar":
             # Existing Jayanagar property catalogue explicitly lists these services.
-            confirmed = {key for key, _ in DIRECTORY_CATEGORIES}
-            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(sorted(confirmed))+'"', 1)
+            confirmed = tuple(sorted(key for key, _ in DIRECTORY_CATEGORIES))
+            card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(confirmed)+'"', 1)
+        card = enrich_location_card(card, property_codes[location_id], property_names[location_id], confirmed)
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
@@ -1389,7 +1409,7 @@ drawer.dataset.ready='true';
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
         location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
-    location_parts.append('</div><aside class="we-location-help"><h2>Looking for a different location?</h2><p>Let our team help you find a workspace that fits your business.</p><ul><li>Compare workspace options</li><li>Find a suitable location</li><li>Work within your budget</li></ul><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk with us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>'+ (SRC / "pages/locations/locations-directory.js").read_text(encoding="utf-8") + '</script>')
+    location_parts.append('</div><aside class="we-location-help"><h2>Didn\u2019t find your location?</h2><p>We build and manage fully fitted-out offices in new cities, ready for your team within 3 months.</p><ul><li>Dedicated office in your city</li><li>Live and ready in as little as 3 months</li><li>Managed end-to-end, from fit-out to facilities</li></ul><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk with us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>'+ (SRC / "pages/locations/locations-directory.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
     location_body = apply_shared_footer(location_body, "legal")
@@ -1431,7 +1451,8 @@ drawer.dataset.ready='true';
             "components/forms/forms.css", "components/cards/quadrant-highlights.css",
             "pages/city/city-page.css", "pages/enquiry/enquiry-page.css",
             "pages/locations/locations-directory.css"))
-        + "\n" + city_stories_css)
+        + "\n" + city_stories_css
+        + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
     for data in SOLUTIONS:
         markup = compose_solution(data, products, location_cards, home_markup)

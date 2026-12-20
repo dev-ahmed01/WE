@@ -1948,10 +1948,10 @@ html#we-site body .we-country-links a:focus-visible{outline:2px solid #ED2024;ou
 @media(prefers-reduced-motion:reduce){html#we-site body .we-country-links a{transition:none}}
 
 /* All locations — reuse homepage photo cards, picker and shared WE tokens. */
-html#we-site body #we-enquiry-main{padding-bottom:72px}
-html#we-site body #we-enquiry-main .legal-intro{margin-bottom:36px}
-html#we-site body #we-enquiry-main .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
-html#we-site body #we-enquiry-main #locations.lc{overflow:visible;margin:0;padding:0!important}
+html#we-site body #workspace-locations-directory{padding-bottom:72px}
+html#we-site body #workspace-locations-directory .legal-intro{margin-bottom:36px}
+html#we-site body #workspace-locations-directory .legal-intro p{font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important}
+html#we-site body #workspace-locations-directory #locations.lc{overflow:visible;margin:0;padding:0!important}
 .we-location-filters{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0 0 38px}
 .we-location-filters .lc-picker{width:min(100%,265px);margin:0}
 .we-location-country{margin:0 0 54px;min-width:0}
@@ -1959,103 +1959,101 @@ html#we-site body #we-enquiry-main #locations.lc{overflow:visible;margin:0;paddi
 .we-location-country[hidden],.we-location-city[hidden]{display:none!important}
 .we-location-country h2{margin:0 0 12px}
 .we-location-city{scroll-margin-top:110px;min-width:0}
-html#we-site body #we-enquiry-main .we-location-city>h3{margin:0 0 20px;font:600 var(--we-type-card)/1.25 var(--we-type-heading)!important}
+html#we-site body #workspace-locations-directory .we-location-city>h3{margin:0 0 20px;font:600 var(--we-type-card)/1.25 var(--we-type-heading)!important}
 .we-location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-html#we-site body #we-enquiry-main #locations.lc .lk{position:relative;overflow:hidden;margin:0;width:100%;scroll-margin-top:110px;box-sizing:border-box}
-html#we-site body #we-enquiry-main #locations.lc .lk-c{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;min-height:44px!important}
+html#we-site body #workspace-locations-directory #locations.lc .lk{position:relative;overflow:hidden;margin:0;width:100%;scroll-margin-top:110px;box-sizing:border-box}
+html#we-site body #workspace-locations-directory #locations.lc .lk-c{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;min-height:44px!important}
 .we-location-grid .lk-c i{display:grid;place-items:center;flex:none}
 .we-location-grid .lk-c svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.we-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){html#we-site body #we-enquiry-main{padding-bottom:44px}.we-location-grid{grid-template-columns:minmax(0,1fr);gap:16px}.we-location-country{margin-bottom:36px}.we-location-filters{gap:12px;margin-bottom:26px}html#we-site body #we-enquiry-main .legal-intro{margin-bottom:26px}}
+@media(max-width:600px){html#we-site body #workspace-locations-directory{padding-bottom:44px}.we-location-grid{grid-template-columns:minmax(0,1fr);gap:16px}.we-location-country{margin-bottom:36px}.we-location-filters{gap:12px;margin-bottom:26px}html#we-site body #workspace-locations-directory .legal-intro{margin-bottom:26px}}
 
-html#we-site body #we-enquiry-main .we-location-country h2{margin:0 0 22px}
-html#we-site body #we-enquiry-main .we-location-city-name{color:inherit;font:inherit}
-html#we-site body #we-enquiry-main .we-location-filters .lc-picker{width:min(100%,340px)}
+html#we-site body #workspace-locations-directory .we-location-country h2{margin:0 0 22px}
+html#we-site body #workspace-locations-directory .we-location-city-name{color:inherit;font:inherit}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{width:min(100%,340px)}
 
-html#we-site body #we-enquiry-main .we-location-grid .lk[hidden]{display:none!important}
+html#we-site body #workspace-locations-directory .we-location-grid .lk[hidden]{display:none!important}
 
 /* Full-width, equally aligned location controls. */
-html#we-site body #we-enquiry-main .we-location-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
-html#we-site body #we-enquiry-main .we-location-filters .lc-picker{width:100%;max-width:none;min-width:0}
-html#we-site body #we-enquiry-main .lc-picker select{width:100%;min-height:52px;border-radius:13px;background-color:#fff}
-html#we-site body #we-enquiry-main .lc-picker select:disabled{cursor:not-allowed;background-color:#f5f5f5;color:#737373;opacity:1}
-html#we-site body #we-enquiry-main .lc-picker select:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
-html#we-site body #we-enquiry-main .we-location-empty{padding:22px;border:1px solid #e8e3df;border-radius:16px;margin:0}
-html#we-site body #we-enquiry-main .we-location-empty[hidden]{display:none!important}
-html#we-site body #we-enquiry-main .we-location-empty a{color:#ED2024}
-@media(max-width:700px){html#we-site body #we-enquiry-main .we-location-filters{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
+html#we-site body #workspace-locations-directory .we-location-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{width:100%;max-width:none;min-width:0}
+html#we-site body #workspace-locations-directory .lc-picker select{width:100%;min-height:52px;border-radius:13px;background-color:#fff}
+html#we-site body #workspace-locations-directory .lc-picker select:disabled{cursor:not-allowed;background-color:#f5f5f5;color:#737373;opacity:1}
+html#we-site body #workspace-locations-directory .lc-picker select:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+html#we-site body #workspace-locations-directory .we-location-empty{padding:22px;border:1px solid #e8e3df;border-radius:16px;margin:0}
+html#we-site body #workspace-locations-directory .we-location-empty[hidden]{display:none!important}
+html#we-site body #workspace-locations-directory .we-location-empty a{color:#ED2024}
+@media(max-width:700px){html#we-site body #workspace-locations-directory .we-location-filters{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:24px}}
 
 /* Compact borderless discovery bar. Native selects remain available without JS. */
-html#we-site body #we-enquiry-main .we-location-filters{position:relative;z-index:6;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:0;width:min(100%,820px);box-sizing:border-box;padding:5px;margin:0 0 30px;border:0;border-radius:17px;background:#f7f6f5;box-shadow:none;overflow:visible}
-html#we-site body #we-enquiry-main .we-location-filters .lc-picker{width:100%;max-width:none;min-width:0;margin:0;padding:0 4px;box-sizing:border-box}
-html#we-site body #we-enquiry-main .we-location-filters .lc-picker+.lc-picker{border-left:1px solid #e7e3e0}
-#we-enquiry-main .lc-picker.is-enhanced>span{display:none}
-#we-enquiry-main .lc-picker.is-enhanced select{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;top:50%;left:50%}
-html#we-site body #we-enquiry-main .we-filter-trigger{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:48px;padding:7px 12px;border:0;outline:none;border-radius:12px;background:transparent;color:#161616;cursor:pointer;box-sizing:border-box;box-shadow:none;transition:background .2s}
-html#we-site body #we-enquiry-main .we-filter-trigger:is(:hover,[aria-expanded=true]):not(:disabled){background:#fff}
-html#we-site body #we-enquiry-main :is(.we-filter-trigger,.we-filter-option):focus-visible{outline:2px solid #ED2024;outline-offset:-2px}
-html#we-site body #we-enquiry-main .we-filter-trigger:disabled{opacity:.48;cursor:not-allowed}
-#we-enquiry-main .we-filter-copy{min-width:0;display:grid;gap:2px;flex:1}
-#we-enquiry-main .we-filter-label{font:500 11px/1.3 var(--we-type-body);color:#706a67}
-#we-enquiry-main .we-filter-value{font:500 13px/1.4 var(--we-type-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#we-enquiry-main .we-filter-chevron{width:14px;height:14px;flex:none;color:#595959;transition:transform .2s}
-#we-enquiry-main .is-open .we-filter-chevron{transform:rotate(180deg)}
-#we-enquiry-main .we-filter-panel{position:absolute;top:calc(100% + 8px);left:4px;right:4px;z-index:20;display:grid;gap:2px;max-height:none;overflow:visible;padding:5px;border:0;border-radius:13px;background:#fff;box-shadow:0 10px 30px #16161620;animation:weFilterOpen .18s cubic-bezier(.2,.7,.2,1) both}
-#we-enquiry-main .we-filter-panel[hidden]{display:none!important}
-#we-enquiry-main .opens-up .we-filter-panel{top:auto;bottom:calc(100% + 8px)}
-html#we-site body #we-enquiry-main .we-filter-option{position:relative;display:flex;align-items:center;min-height:34px;text-align:left;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:#161616;font:500 13px/1.4 var(--we-type-body);cursor:pointer;box-shadow:none}
-html#we-site body #we-enquiry-main .we-filter-option:is(:hover,:focus-visible){background:#f7f4f2}
-html#we-site body #we-enquiry-main .we-filter-option[aria-selected=true]{background:#fff0ef;color:#c8191d}
+html#we-site body #workspace-locations-directory .we-location-filters{position:relative;z-index:6;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:0;width:min(100%,820px);box-sizing:border-box;padding:5px;margin:0 0 30px;border:0;border-radius:17px;background:#f7f6f5;box-shadow:none;overflow:visible}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{width:100%;max-width:none;min-width:0;margin:0;padding:0 4px;box-sizing:border-box}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker+.lc-picker{border-left:1px solid #e7e3e0}
+#workspace-locations-directory .lc-picker.is-enhanced>span{display:none}
+#workspace-locations-directory .lc-picker.is-enhanced select{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;top:50%;left:50%}
+html#we-site body #workspace-locations-directory .we-filter-trigger{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:48px;padding:7px 12px;border:0;outline:none;border-radius:12px;background:transparent;color:#161616;cursor:pointer;box-sizing:border-box;box-shadow:none;transition:background .2s}
+html#we-site body #workspace-locations-directory .we-filter-trigger:is(:hover,[aria-expanded=true]):not(:disabled){background:#fff}
+html#we-site body #workspace-locations-directory :is(.we-filter-trigger,.we-filter-option):focus-visible{outline:2px solid #ED2024;outline-offset:-2px}
+html#we-site body #workspace-locations-directory .we-filter-trigger:disabled{opacity:.48;cursor:not-allowed}
+#workspace-locations-directory .we-filter-copy{min-width:0;display:grid;gap:2px;flex:1}
+#workspace-locations-directory .we-filter-label{font:500 11px/1.3 var(--we-type-body);color:#706a67}
+#workspace-locations-directory .we-filter-value{font:500 13px/1.4 var(--we-type-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspace-locations-directory .we-filter-chevron{width:14px;height:14px;flex:none;color:#595959;transition:transform .2s}
+#workspace-locations-directory .is-open .we-filter-chevron{transform:rotate(180deg)}
+#workspace-locations-directory .we-filter-panel{position:absolute;top:calc(100% + 8px);left:4px;right:4px;z-index:20;display:grid;gap:2px;max-height:none;overflow:visible;padding:5px;border:0;border-radius:13px;background:#fff;box-shadow:0 10px 30px #16161620;animation:weFilterOpen .18s cubic-bezier(.2,.7,.2,1) both}
+#workspace-locations-directory .we-filter-panel[hidden]{display:none!important}
+#workspace-locations-directory .opens-up .we-filter-panel{top:auto;bottom:calc(100% + 8px)}
+html#we-site body #workspace-locations-directory .we-filter-option{position:relative;display:flex;align-items:center;min-height:34px;text-align:left;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:#161616;font:500 13px/1.4 var(--we-type-body);cursor:pointer;box-shadow:none}
+html#we-site body #workspace-locations-directory .we-filter-option:is(:hover,:focus-visible){background:#f7f4f2}
+html#we-site body #workspace-locations-directory .we-filter-option[aria-selected=true]{background:#fff0ef;color:#c8191d}
 @keyframes weFilterOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:700px){html#we-site body #we-enquiry-main .we-location-filters{grid-template-columns:1fr;gap:0;border-radius:17px;padding:4px;margin-bottom:24px}html#we-site body #we-enquiry-main .we-location-filters .lc-picker{padding:3px}html#we-site body #we-enquiry-main .we-location-filters .lc-picker+.lc-picker{border-left:0;border-top:1px solid #e7e3e0}html#we-site body #we-enquiry-main .we-filter-trigger{min-height:48px;padding:7px 12px}#we-enquiry-main .we-filter-panel{left:3px;right:3px;top:calc(100% + 5px)}#we-enquiry-main .opens-up .we-filter-panel{bottom:calc(100% + 5px)}html#we-site body #we-enquiry-main .we-filter-option{min-height:40px}}
-@media(prefers-reduced-motion:reduce){#we-enquiry-main .we-filter-panel{animation:none}#we-enquiry-main :is(.we-filter-trigger,.we-filter-chevron){transition:none}}
+@media(max-width:700px){html#we-site body #workspace-locations-directory .we-location-filters{grid-template-columns:1fr;gap:0;border-radius:17px;padding:4px;margin-bottom:24px}html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:3px}html#we-site body #workspace-locations-directory .we-location-filters .lc-picker+.lc-picker{border-left:0;border-top:1px solid #e7e3e0}html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:48px;padding:7px 12px}#workspace-locations-directory .we-filter-panel{left:3px;right:3px;top:calc(100% + 5px)}#workspace-locations-directory .opens-up .we-filter-panel{bottom:calc(100% + 5px)}html#we-site body #workspace-locations-directory .we-filter-option{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#workspace-locations-directory .we-filter-panel{animation:none}#workspace-locations-directory :is(.we-filter-trigger,.we-filter-chevron){transition:none}}
 
 /* Full-width filter bar aligned with the property cards. */
-html#we-site body #we-enquiry-main .we-location-filters{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;border-radius:22px;margin-bottom:30px}
-html#we-site body #we-enquiry-main .we-location-filters .lc-picker{padding:0 7px}
-html#we-site body #we-enquiry-main .we-filter-trigger{min-height:64px;padding:10px 18px;border-radius:16px;gap:16px}
-#we-enquiry-main .we-filter-copy{gap:4px}
-#we-enquiry-main .we-filter-label{font-size:12px}
-#we-enquiry-main .we-filter-value{font-size:14px}
-#we-enquiry-main .we-filter-chevron{width:18px;height:18px}
-#we-enquiry-main .we-filter-panel{left:7px;right:7px;padding:7px;border-radius:16px}
-html#we-site body #we-enquiry-main .we-filter-option{min-height:40px;padding:8px 12px;font-size:14px;border-radius:10px}
+html#we-site body #workspace-locations-directory .we-location-filters{width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;border-radius:22px;margin-bottom:30px}
+html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:0 7px}
+html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:64px;padding:10px 18px;border-radius:16px;gap:16px}
+#workspace-locations-directory .we-filter-copy{gap:4px}
+#workspace-locations-directory .we-filter-label{font-size:12px}
+#workspace-locations-directory .we-filter-value{font-size:14px}
+#workspace-locations-directory .we-filter-chevron{width:18px;height:18px}
+#workspace-locations-directory .we-filter-panel{left:7px;right:7px;padding:7px;border-radius:16px}
+html#we-site body #workspace-locations-directory .we-filter-option{min-height:40px;padding:8px 12px;font-size:14px;border-radius:10px}
 @media(max-width:700px){
- html#we-site body #we-enquiry-main .we-location-filters{grid-template-columns:minmax(0,1fr);padding:5px;border-radius:18px;margin-bottom:24px}
- html#we-site body #we-enquiry-main .we-location-filters .lc-picker{padding:4px}
- html#we-site body #we-enquiry-main .we-filter-trigger{min-height:58px;padding:9px 14px;border-radius:13px}
- #we-enquiry-main .we-filter-panel{left:4px;right:4px}
+ html#we-site body #workspace-locations-directory .we-location-filters{grid-template-columns:minmax(0,1fr);padding:5px;border-radius:18px;margin-bottom:24px}
+ html#we-site body #workspace-locations-directory .we-location-filters .lc-picker{padding:4px}
+ html#we-site body #workspace-locations-directory .we-filter-trigger{min-height:58px;padding:9px 14px;border-radius:13px}
+ #workspace-locations-directory .we-filter-panel{left:4px;right:4px}
 }
 
 /* Listing archive: each property is its own horizontal card and help remains in view. */
-html#we-site body #we-enquiry-main .we-location-results-layout{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(245px,1fr);gap:24px;align-items:start}
-html#we-site body #we-enquiry-main .we-location-results{min-width:0}
-html#we-site body #we-enquiry-main .we-location-country{margin:0 0 12px}
-html#we-site body #we-enquiry-main .we-location-country:last-child{margin-bottom:0}
-html#we-site body #we-enquiry-main .we-location-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-html#we-site body #we-enquiry-main #locations.lc .lk{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:stretch;gap:16px;padding:8px;border-radius:20px;background:#fff;box-shadow:none!important;border:1px solid #e5e2e0}
-html#we-site body #we-enquiry-main #locations.lc .lk>img,
-html#we-site body #we-enquiry-main #locations.lc .lk>.lc-photo-placeholder{height:100%;min-height:170px;max-height:215px;aspect-ratio:auto;object-fit:cover;border-radius:13px}
-html#we-site body #we-enquiry-main #locations.lc .lk-g{padding:14px 12px 12px 0;min-width:0;justify-content:center}
-html#we-site body #we-enquiry-main #locations.lc .lk h3{font-size:24px!important}
-html#we-site body #we-enquiry-main #locations.lc .lk-a{margin:8px 0 16px}
-html#we-site body #we-enquiry-main #locations.lc .lk-c{align-self:flex-end;margin-top:auto;min-height:40px!important}
-html#we-site body #we-enquiry-main .we-location-help{position:sticky;top:110px;box-sizing:border-box;padding:26px 22px;border-radius:25px;background:linear-gradient(155deg,#f44749,#ED2024 55%,#c71519);color:#fff;box-shadow:0 12px 26px #ed202420;display:grid;gap:14px;min-width:0}
-html#we-site body #we-enquiry-main .we-location-help h2{font:700 27px/1.16 var(--we-type-heading)!important;letter-spacing:-.035em;color:#fff;margin:0;text-wrap:balance}
-html#we-site body #we-enquiry-main .we-location-help p{font:400 14px/1.55 var(--we-type-body)!important;color:#fff;margin:0}
-html#we-site body #we-enquiry-main .we-location-help ul{list-style:none;display:grid;gap:7px;margin:0;padding:0}
-html#we-site body #we-enquiry-main .we-location-help li{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#ffffff29;border:1px solid #ffffff38;border-radius:11px;font:500 12px/1.45 var(--we-type-body)}
-html#we-site body #we-enquiry-main .we-location-help li::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;color:#ED2024;font-weight:700}
-html#we-site body #we-enquiry-main .we-location-help-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 0;padding:13px 15px;min-height:46px;border:0;border-radius:12px;background:white;color:#ED2024;font:600 14px/1.4 var(--we-type-body);cursor:pointer}
-html#we-site body #we-enquiry-main .we-location-help-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:900px){html#we-site body #we-enquiry-main .we-location-results-layout{grid-template-columns:minmax(0,1fr);gap:18px}html#we-site body #we-enquiry-main .we-location-help{position:relative;top:auto}}
-@media(max-width:600px){html#we-site body #we-enquiry-main #locations.lc .lk{grid-template-columns:minmax(0,1fr);gap:0}html#we-site body #we-enquiry-main #locations.lc .lk>img,html#we-site body #we-enquiry-main #locations.lc .lk>.lc-photo-placeholder{aspect-ratio:1.75;height:auto;min-height:0;max-height:none}html#we-site body #we-enquiry-main #locations.lc .lk-g{padding:14px 10px 10px}html#we-site body #we-enquiry-main #locations.lc .lk-c{align-self:stretch;width:100%;justify-content:space-between}}
+html#we-site body #workspace-locations-directory .we-location-results-layout{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(245px,1fr);gap:24px;align-items:start}
+html#we-site body #workspace-locations-directory .we-location-results{min-width:0}
+html#we-site body #workspace-locations-directory .we-location-country{margin:0 0 12px}
+html#we-site body #workspace-locations-directory .we-location-country:last-child{margin-bottom:0}
+html#we-site body #workspace-locations-directory .we-location-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+html#we-site body #workspace-locations-directory #locations.lc .lk{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:stretch;gap:16px;padding:8px;border-radius:20px;background:#fff;box-shadow:none!important;border:1px solid #e5e2e0}
+html#we-site body #workspace-locations-directory #locations.lc .lk>img,
+html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder{height:100%;min-height:170px;max-height:215px;aspect-ratio:auto;object-fit:cover;border-radius:13px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 12px 12px 0;min-width:0;justify-content:center}
+html#we-site body #workspace-locations-directory #locations.lc .lk-code{display:inline-block;width:fit-content;margin:0 0 7px;padding:4px 10px;border-radius:999px;background:#fff0ef;color:#c8191d;font:700 11px/1.3 var(--we-type-body)!important;letter-spacing:.03em}
+html#we-site body #workspace-locations-directory #locations.lc .lk h3{font-size:24px!important;margin-top:0}
+html#we-site body #workspace-locations-directory #locations.lc .lk-a{margin:8px 0 12px}
+html#we-site body #workspace-locations-directory #locations.lc .lk-tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 16px;padding:0}
+html#we-site body #workspace-locations-directory #locations.lc .lk-tags li{padding:5px 11px;border-radius:8px;background:#f5f4f2;color:#464342;font:600 11px/1.3 var(--we-type-body)!important;white-space:nowrap}
+html#we-site body #workspace-locations-directory #locations.lc .lk-c{align-self:flex-end;margin-top:auto;min-height:40px!important}
+html#we-site body #workspace-locations-directory .we-location-help{position:sticky;top:110px;box-sizing:border-box;padding:26px 22px;border-radius:25px;background:linear-gradient(155deg,#f44749,#ED2024 55%,#c71519);color:#fff;box-shadow:0 12px 26px #ed202420;display:grid;gap:14px;min-width:0}
+html#we-site body #workspace-locations-directory .we-location-help h2{font:700 27px/1.16 var(--we-type-heading)!important;letter-spacing:-.035em;color:#fff;margin:0;text-wrap:balance}
+html#we-site body #workspace-locations-directory .we-location-help p{font:400 14px/1.55 var(--we-type-body)!important;color:#fff;margin:0}
+html#we-site body #workspace-locations-directory .we-location-help ul{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+html#we-site body #workspace-locations-directory .we-location-help li{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#ffffff29;border:1px solid #ffffff38;border-radius:11px;font:500 12px/1.45 var(--we-type-body)}
+html#we-site body #workspace-locations-directory .we-location-help li::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;color:#ED2024;font-weight:700}
+html#we-site body #workspace-locations-directory .we-location-help-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 0;padding:13px 15px;min-height:46px;border:0;border-radius:12px;background:white;color:#ED2024;font:600 14px/1.4 var(--we-type-body);cursor:pointer}
+html#we-site body #workspace-locations-directory .we-location-help-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:900px){html#we-site body #workspace-locations-directory .we-location-results-layout{grid-template-columns:minmax(0,1fr);gap:18px}html#we-site body #workspace-locations-directory .we-location-help{position:relative;top:auto}}
+@media(max-width:600px){html#we-site body #workspace-locations-directory #locations.lc .lk{grid-template-columns:minmax(0,1fr);gap:0}html#we-site body #workspace-locations-directory #locations.lc .lk>img,html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder{aspect-ratio:1.75;height:auto;min-height:0;max-height:none}html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 10px 10px}html#we-site body #workspace-locations-directory #locations.lc .lk-c{align-self:stretch;width:100%;justify-content:space-between}}
 
-html#we-site body #enquiry-clientele .cl-logo-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px;width:min(1100px,calc(100% - 64px));margin:16px auto 0;padding:0}
-html#we-site body #enquiry-clientele .cl-logo-cell{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;max-width:150px;margin:0 auto}
-html#we-site body #enquiry-clientele .cl-logo-cell img{position:absolute;display:block;top:0;left:calc(var(--logo-index) * -100%);width:1200%;max-width:none;height:100%;object-fit:fill;animation:none;transform:none}
-@media(max-width:900px){html#we-site body #enquiry-clientele .cl-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;width:calc(100% - 40px)}}
-@media(max-width:540px){html#we-site body #enquiry-clientele .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;width:calc(100% - 36px)}}
 /* Universal enquiry component, based on the selected One Person Office glass form.
    Form presentation is reusable; individual business fields and bindings are not replaced. */
 html#we-site body .we-form-panel {
@@ -2150,60 +2148,68 @@ html#we-site body .we-form .we-field select:focus{
   background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:14px 14px!important;
 }
 
-/* Dedicated enquiry: composition only, existing WE cards, logo grid, forms and FAQ. */
-html#we-site body #we-enquiry-main{padding-bottom:80px}
-html#we-site body #we-enquiry-main .we-founder-enquiry-page{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:28px}
-html#we-site body #we-enquiry-main .we-founder-enquiry-page>.we-enquiry-page-form{position:static}
-html#we-site body #we-enquiry-main .we-dedicated-trust>h2{margin:0 0 20px}
-html#we-site body #we-enquiry-main .we-dedicated-trust .we-founder-note{margin:0}
-html#we-site body #we-enquiry-main .we-enquiry-block{margin:80px 0 0;padding:0}
-html#we-site body #we-enquiry-main .we-enquiry-block h2{margin:0 0 12px}
-html#we-site body #we-enquiry-main .we-enquiry-block p{margin:0 0 20px}
-html#we-site body #enquiry-clientele .cl-cap{text-align:center;color:#595959}
-html#we-site body #we-enquiry-main .we-enquiry-section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px}
-html#we-site body #we-enquiry-main .we-enquiry-section-heading .legal-back{margin:0;flex:none}
-html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-html#we-site body #we-enquiry-main #locations.lc .lk{width:100%;border-radius:20px}
-html#we-site body #we-enquiry-main .we-enquiry-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px}
-html#we-site body #we-enquiry-main .we-enquiry-faq .we-policy-section{margin:0}
-html#we-site body #we-enquiry-main .we-enquiry-faq .we-policy-body p{margin:0}
-@media(max-width:900px){html#we-site body #we-enquiry-main .we-founder-enquiry-page,html#we-site body #we-enquiry-main .we-enquiry-faq{grid-template-columns:minmax(0,1fr);gap:24px}html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){html#we-site body #we-enquiry-main .we-enquiry-block{margin-top:56px}html#we-site body #we-enquiry-main .we-enquiry-section-heading{align-items:flex-start;flex-direction:column}html#we-site body #we-enquiry-main #locations.lc .we-location-grid{grid-template-columns:minmax(0,1fr)}}
+/* Shared brochure component: text and download action on the left, aligned checklist on the right. */
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{margin:0 0 6px;max-width:23ch}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{border:0;cursor:pointer;justify-content:space-between;width:min(100%,290px);min-height:50px;background:#ED2024;color:#fff!important}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:8px 0 8px clamp(24px,3vw,40px);border-left:1px solid #e8e3df;border-top:0;justify-content:center}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{margin:0;gap:18px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li{align-items:center;gap:13px}
+html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li::before{margin:0 4px 3px 0}
+@media(max-width:900px){
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{max-width:none}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:18px 0 0;border-left:0;border-top:1px solid #e8e3df}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{gap:12px}
+}
+@media(max-width:640px){
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{padding:20px}
+ html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{width:100%}
+}
+/* Native modal: top layer, keyboard focus containment and animated backdrop. */
+html#we-site body #weBrochureDialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:0;border-radius:26px;overflow:auto;background:#fff;color:#161616;box-shadow:0 20px 80px rgba(22,22,22,.24);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
+html#we-site body #weBrochureDialog.is-visible{opacity:1;transform:none}
+html#we-site body #weBrochureDialog::backdrop{background:rgba(22,22,22,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
+html#we-site body #weBrochureDialog.is-visible::backdrop{background:rgba(22,22,22,.42);backdrop-filter:blur(5px)}
+html#we-site body #weBrochureDialog .we-form-panel{padding:28px!important;border:0!important;border-radius:26px!important;box-shadow:none!important;background:#fff!important}
+html#we-site body #weBrochureDialog .we-form-kicker{padding-right:38px}
+html#we-site body #weBrochureDialog .we-form-intro{margin-bottom:18px!important}
+html#we-site body #weBrochureDialog .we-brochure-privacy{font:400 12px/1.5 var(--we-type-body);margin:14px 0 8px}
+html#we-site body #weBrochureDialog .we-brochure-privacy a{color:#ED2024;text-decoration:underline}
+html#we-site body #weBrochureDialog .we-brochure-close{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #e8e3df;border-radius:50%;background:#f7f6f5;color:#161616;cursor:pointer;padding:0}
+#weBrochureDialog .we-brochure-close svg{width:20px;height:20px}
+#weBrochureDialog .we-brochure-close:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
+#weBrochureDialog #weBrochurePdf:not([hidden]){display:block;margin:0 28px 24px;color:#ED2024;text-decoration:underline;font:500 14px/1.5 var(--we-type-body)}
+@media(max-width:640px){html#we-site body #weBrochureDialog .we-form-panel{padding:22px 18px!important}html#we-site body #weBrochureDialog{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){html#we-site body #weBrochureDialog,html#we-site body #weBrochureDialog::backdrop{transition:none!important}}
 
-html#we-site body #we-enquiry-main #weDedicatedEnquiry{display:block}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 15px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-dedicated-privacy{font-size:12px;margin:14px 0 8px;color:#595959}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-action-chevron{width:16px;height:16px}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp{display:inline-flex;align-items:center;gap:10px;color:#161616;text-decoration:none;font-weight:600;border:1px solid #e3e3e3;padding:12px 16px;border-radius:13px}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp svg{width:22px;height:22px;color:#128C7E}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp:is(:hover,:focus-visible){border-color:#ED2024;color:#ED2024}
-@media(max-width:640px){html#we-site body #we-enquiry-main #weDedicatedEnquiry .field-grid{grid-template-columns:minmax(0,1fr)}}
+/* Keep the complete enquiry form in one view on ordinary screens. Only allow
+   overflow on unusually short screens or when zoom/keyboard reduces space. */
+html#we-site body #weBrochureDialog{width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 24px);scrollbar-width:thin}
+html#we-site body #weBrochureDialog .we-form-panel{padding:22px 26px!important}
+html#we-site body #weBrochureDialog .we-form-kicker{font-size:12px!important;line-height:1.35!important;margin:0 0 6px!important}
+html#we-site body #weBrochureDialog .we-form-panel h2{margin:0 34px 5px 0!important}
+html#we-site body #weBrochureDialog .we-form-intro{margin:0 0 12px!important;line-height:1.45!important}
+html#we-site body #weBrochureDialog .field-grid{gap:9px 12px!important}
+html#we-site body #weBrochureDialog .we-field :is(input,select){height:44px!important;min-height:44px!important}
+html#we-site body #weBrochureDialog .we-field>label{top:22px}
+html#we-site body #weBrochureDialog .we-field:has(textarea)>label{top:12px}
+html#we-site body #weBrochureDialog .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(textarea:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:4px}
+html#we-site body #weBrochureDialog .we-field textarea{height:62px!important;min-height:62px!important;max-height:62px;resize:none;padding:11px 14px!important}
+html#we-site body #weBrochureDialog .we-field:is(:focus-within,:has(textarea:not(:placeholder-shown))) textarea{padding-top:21px!important}
+html#we-site body #weBrochureDialog .we-brochure-privacy{margin:10px 0 4px}
+html#we-site body #weBrochureDialog .we-form button[type=submit]{min-height:44px;margin-top:5px!important;padding:10px 14px!important}
+html#we-site body #weBrochureDialog .we-form .form-status{margin-top:7px;font-size:12px!important}
+html#we-site body #weBrochureDialog #weBrochurePdf:not([hidden]){margin:0 26px 14px}
+@media(max-width:640px){
+ html#we-site body #weBrochureDialog{width:calc(100% - 24px)}
+ html#we-site body #weBrochureDialog .we-form-panel{padding:18px!important}
+ html#we-site body #weBrochureDialog .field-grid{gap:8px!important}
+ html#we-site body #weBrochureDialog .we-brochure-close{top:12px;right:12px}
+}
 
-/* Founder-led conversion panel: calm editorial card and direct contact below. */
-html#we-site body #we-enquiry-main .we-founder-enquiry-page{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(26px,4vw,52px);overflow:visible}
-html#we-site body #we-enquiry-main .we-dedicated-trust{min-width:0;align-self:start}
-html#we-site body #we-enquiry-main .we-dedicated-trust>h2{max-width:19ch;margin:0 0 16px;font-size:clamp(28px,3vw,36px)!important;line-height:1.16!important;letter-spacing:-.035em}
-html#we-site body #we-enquiry-main .we-dedicated-trust .we-founder-note{position:relative;overflow:hidden;padding:22px 24px;border-radius:22px;border:1px solid #eee3de;background:linear-gradient(145deg,#fff7f5 0%,#fff 62%);box-shadow:0 6px 20px #16161608}
-html#we-site body #we-enquiry-main .we-founder-person{gap:13px;margin-bottom:13px}
-html#we-site body #we-enquiry-main .we-founder-person img{width:64px;height:64px;flex-basis:64px;box-shadow:0 0 0 3px #fff}
-html#we-site body #we-enquiry-main .we-founder-note>p{font-size:14px;line-height:1.65}
-html#we-site body #we-enquiry-main .we-quick-chat{margin-top:14px;padding:0;border:0;border-radius:16px;background:transparent}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:56px;box-sizing:border-box;gap:16px;padding:12px 18px;border:1px solid #e7e4e1;border-radius:16px;background:#fff;color:#161616;font:600 16px/1.3 var(--we-type-heading);text-decoration:none;transition:color .24s,border-color .24s}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left center;background:#e7f7ee;transition:transform .42s cubic-bezier(.22,.8,.2,1)}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp>span{min-width:0}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp>svg{flex:none;width:28px;height:28px;color:#128C7E;transition:transform .42s cubic-bezier(.22,.8,.2,1)}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp:is(:hover,:focus-visible,.is-opening){border-color:#b8e0ca;color:#145a43}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp:is(:hover,:focus-visible,.is-opening)::before{transform:scaleX(1)}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp:is(:hover,:focus-visible,.is-opening)>svg{transform:translateX(3px)}
-html#we-site body #we-enquiry-main .we-dedicated-whatsapp:focus-visible{outline:2px solid #128C7E;outline-offset:3px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry{padding:24px 26px!important}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .field-grid{gap:9px 12px!important}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-field :is(input,select){height:48px;min-height:48px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-field:not(:has(textarea))>label{top:24px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:5px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-field textarea{height:80px;min-height:80px}
-html#we-site body #we-enquiry-main #weDedicatedEnquiry .we-dedicated-privacy{margin:10px 0 4px}
-@media(min-width:901px){html#we-site body #we-enquiry-main .we-dedicated-trust{position:sticky;top:110px}html#we-site body #we-enquiry-main .we-founder-enquiry-page{min-height:610px}}
-@media(max-width:900px){html#we-site body #we-enquiry-main .we-founder-enquiry-page{grid-template-columns:minmax(0,1fr);gap:24px}html#we-site body #we-enquiry-main .we-dedicated-trust{position:static}html#we-site body #we-enquiry-main .we-dedicated-trust>h2{max-width:none}}
-@media(max-width:640px){html#we-site body #we-enquiry-main #weDedicatedEnquiry{padding:20px 16px!important}html#we-site body #we-enquiry-main #weDedicatedEnquiry .field-grid{gap:8px!important}html#we-site body #we-enquiry-main .we-dedicated-trust .we-founder-note{padding:18px}html#we-site body #we-enquiry-main .we-quick-chat{padding:0}}
-@media(prefers-reduced-motion:reduce){html#we-site body #we-enquiry-main .we-dedicated-whatsapp,html#we-site body #we-enquiry-main .we-dedicated-whatsapp>svg,html#we-site body #we-enquiry-main .we-dedicated-whatsapp::before{transition:none;animation:none}}
+/* Keep the common card frame and checklist on all landing pages. */
+html#we-site body #we-city-main #find-fit .we-brochure-wrap{width:100%;max-width:none}
+html#we-site body #we-city-main #find-fit .we-brochure-action{justify-self:stretch}

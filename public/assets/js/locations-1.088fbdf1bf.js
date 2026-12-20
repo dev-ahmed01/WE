@@ -20,7 +20,7 @@
           if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or contact our team.';return;}
           var payload=Object.assign({source:'locations-consultation',location:document.getElementById('directoryLocation').selectedOptions[0]?.textContent||''},Object.fromEntries(new FormData(form)));payload.name=payload.name.trim();
           sending=true;submit.disabled=true;
-          EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I am looking for a workspace in a different location.'),payload,status).then(function(result){
+          EmlenLead.deliver(EmlenLead.format(payload,'Hello Workspace by Emlen, I'd like a managed office built in a new location.'),payload,status).then(function(result){
             if(dialog!==current||closing)return;
             if(pdf){pdf.hidden=false;pdf.click();}
             if(result.mode==='api'){form.reset();status.textContent=pdf?'Thank you. Your brochure is ready to download.':'Thank you. Our team will be in touch shortly.';}
