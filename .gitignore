@@ -14,3 +14,8 @@ node_modules/
 *.bak
 *.zip
 *.log
+
+# Local dependencies and Python bytecode
+node_modules/
+__pycache__/
+*.py[cod]

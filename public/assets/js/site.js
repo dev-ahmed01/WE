@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = window.EMLEN_CONFIG || {};
-  var LABELS = { name: 'Name', phone: 'Phone', email: 'Email', teamSize: 'Team size', workspaceType: 'Workspace type',
+  var LABELS = { name: 'Name', phone: 'WhatsApp number', email: 'Email', teamSize: 'Team size', workspaceType: 'Workspace type',
     requirements: 'Requirements', recommendation: 'Recommended', alternative: 'Alternative', location: 'Location',
     office: 'Office', timeline: 'Move-in', priority: 'Priority', moveIn: 'Move-in', interest: 'Interested in', detail: 'Selected option' };
 
@@ -55,6 +55,14 @@
     return Promise.resolve({ mode: 'whatsapp' });
   }
 
+  // Legacy forms use novalidate for their own field feedback. Enforce required email
+  // before those submit handlers run, without changing their API field names.
+  document.addEventListener('submit', function(e) {
+    var f=e.target, email=f.querySelector('input[type="email"][required]');
+    if(email && !email.checkValidity()){
+      e.preventDefault();e.stopImmediatePropagation();email.reportValidity();
+    }
+  },true);
   window.EmlenLead = {
     deliver: deliver,
     submit: function (payload, opts) { return deliver(format(payload, opts && opts.intro), payload, null); },

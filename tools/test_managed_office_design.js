@@ -9,7 +9,7 @@ const SHOTS = process.env.EMLEN_NAV_SCREENSHOTS || '/tmp/we-navigation-screensho
 fs.mkdirSync(SHOTS, {recursive:true});
 
 (async () => {
- const browser = await chromium.launch({headless:true});
+ const browser = await chromium.launch({ executablePath: process.env.EMLEN_CHROMIUM_PATH || undefined,headless:true});
  try {
   for(const viewport of [{width:1440,height:900},{width:1535,height:795},{width:390,height:844}]) {
    const mobile=viewport.width<760;

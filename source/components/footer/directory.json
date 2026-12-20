@@ -1,0 +1,104 @@
+[
+  [
+    "Office space",
+    [
+      [
+        "Managed office",
+        "/managed-office/south-bangalore/"
+      ],
+      [
+        "Private office",
+        "/managed-office/south-bangalore/#offices"
+      ],
+      [
+        "One-person office",
+        "/managed-office/one-person-office/"
+      ],
+      [
+        "Small team office",
+        "/managed-office/south-bangalore/#small-team-office"
+      ],
+      [
+        "Large team office",
+        "/managed-office/south-bangalore/#large-team-office"
+      ],
+      [
+        "Full-floor office",
+        "/managed-office/south-bangalore/#full-floor-office"
+      ]
+    ]
+  ],
+  [
+    "Coworking",
+    [
+      [
+        "Dedicated desk",
+        "/workspaces/?solution=Coworking&product=Dedicated%20Desk#solutions"
+      ],
+      [
+        "Coworking access plans",
+        "/workspaces/?solution=Coworking&product=Coworking%20Access%20Plans#solutions"
+      ],
+      [
+        "Day pass",
+        "/workspaces/?solution=Coworking&product=Day%20Pass#solutions"
+      ]
+    ]
+  ],
+  [
+    "Meeting & event spaces",
+    [
+      [
+        "Meeting rooms",
+        "/workspaces/?solution=Meeting%20Rooms&product=Meeting%20Rooms#solutions"
+      ],
+      [
+        "Training rooms",
+        "/workspaces/?solution=Meeting%20Rooms&product=Training%20Rooms#solutions"
+      ],
+      [
+        "Event space",
+        "/workspaces/?solution=Additional&product=Event%20Space#solutions"
+      ]
+    ]
+  ],
+  [
+    "Virtual office",
+    [
+      [
+        "Virtual office",
+        "/workspaces/?solution=Additional&product=Virtual%20Office#solutions"
+      ]
+    ]
+  ],
+  [
+    "On-demand workspace",
+    [
+      [
+        "Day office",
+        "/workspaces/?solution=Additional&product=Day%20Office#solutions"
+      ],
+      [
+        "Day coworking",
+        "/workspaces/?solution=Coworking&product=Day%20Pass#solutions"
+      ],
+      [
+        "Hourly meetings",
+        "/workspaces/?solution=Meeting%20Rooms#solutions"
+      ]
+    ]
+  ],
+  [
+    "Enterprise & GCC",
+    [
+      [
+        "Enterprise & GCC solutions",
+        "/managed-office/south-bangalore/#enterprise-gcc-solutions"
+      ],
+      [
+        "Full-floor office",
+        "/managed-office/south-bangalore/#full-floor-office"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,235 @@
+{
+  "directory_categories": [
+    [
+      "coworking-solutions",
+      "Coworking Solutions"
+    ],
+    [
+      "day-pass",
+      "Day Pass"
+    ],
+    [
+      "enterprise-solutions",
+      "Enterprise Solutions"
+    ],
+    [
+      "managed-office",
+      "Managed Office"
+    ],
+    [
+      "meeting-room",
+      "Meeting Room"
+    ],
+    [
+      "private-office",
+      "Private Office"
+    ],
+    [
+      "virtual-office",
+      "Virtual Office"
+    ]
+  ],
+  "home_solution_groups": [
+    [
+      "managed-office",
+      "Managed Office Solutions",
+      [
+        [
+          "One person offices",
+          "One-Person Office"
+        ],
+        [
+          "Small team offices",
+          "Small Team Office"
+        ],
+        [
+          "Large team offices",
+          "Large Team Office"
+        ],
+        [
+          "Access plans",
+          null,
+          "Coworking Access Plans"
+        ]
+      ]
+    ],
+    [
+      "coworking",
+      "Coworking Solutions",
+      [
+        [
+          "Dedicated desk",
+          "Dedicated Desk"
+        ],
+        [
+          "Meeting rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Day coworking",
+          "Day Pass"
+        ],
+        [
+          "Access plans",
+          "Coworking Access Plans"
+        ]
+      ]
+    ],
+    [
+      "meeting-events",
+      "Meeting & Event Spaces",
+      [
+        [
+          "Meeting rooms",
+          "Meeting Rooms"
+        ],
+        [
+          "Conference rooms",
+          null,
+          "Meeting Rooms"
+        ],
+        [
+          "Interview rooms",
+          null,
+          "Meeting Rooms"
+        ],
+        [
+          "Event spaces",
+          "Event Space"
+        ]
+      ]
+    ],
+    [
+      "virtual-office",
+      "Virtual Office Solutions",
+      [
+        [
+          "Business address",
+          "Virtual Office"
+        ],
+        [
+          "Company registration",
+          "Virtual Office"
+        ],
+        [
+          "Call answering",
+          null,
+          "Virtual Office"
+        ],
+        [
+          "VO pro plans",
+          null,
+          "Virtual Office"
+        ]
+      ]
+    ],
+    [
+      "on-demand",
+      "On Demand Workspace Access",
+      [
+        [
+          "Day offices",
+          "Day Office"
+        ],
+        [
+          "Day coworking",
+          "Day Pass"
+        ],
+        [
+          "Hourly meetings",
+          null,
+          "Meeting Rooms"
+        ],
+        [
+          "Part-time office",
+          null,
+          "Day Office"
+        ]
+      ]
+    ],
+    [
+      "enterprise",
+      "Enterprises & GCC Solutions",
+      [
+        [
+          "Full floor offices",
+          "Full Floor Office"
+        ],
+        [
+          "Entire building",
+          null,
+          "Enterprise & GCC"
+        ],
+        [
+          "Specialist office",
+          null,
+          "Managed Offices"
+        ],
+        [
+          "Emergency office",
+          null,
+          "Private Offices"
+        ]
+      ]
+    ]
+  ],
+  "catalogue_groups": [
+    [
+      "office-spaces",
+      "Office spaces",
+      "/managed-office/south-bangalore/#offices",
+      [
+        "One-Person Office",
+        "Small Team Office",
+        "Large Team Office",
+        "Full Floor Office"
+      ]
+    ],
+    [
+      "coworking-spaces",
+      "Coworking",
+      "/workspaces/?solution=Coworking#solutions",
+      [
+        "Dedicated Desk",
+        "Day Pass",
+        "Coworking Access Plans"
+      ]
+    ],
+    [
+      "flexible-offices",
+      "Flexible offices",
+      "/managed-office/south-bangalore/#offices",
+      [
+        "Private Offices",
+        "Day Office"
+      ]
+    ],
+    [
+      "additional-solutions",
+      "Virtual offices",
+      "/workspaces/?solution=Additional&product=Virtual%20Office#solutions",
+      [
+        "Virtual Office"
+      ]
+    ],
+    [
+      "meeting-events",
+      "Meeting rooms & events",
+      "/workspaces/?solution=Meeting%20Rooms#solutions",
+      [
+        "Meeting Rooms",
+        "Training Rooms",
+        "Event Space"
+      ]
+    ],
+    [
+      "managed-enterprise",
+      "Managed & enterprise offices",
+      "/managed-office/south-bangalore/",
+      [
+        "Managed Offices",
+        "Enterprise & GCC"
+      ]
+    ]
+  ]
+}

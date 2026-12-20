@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build and check all four pages
+    name: Build and check public website
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -29,7 +29,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install build dependency
-        run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+        run: python -m pip install --disable-pip-version-check -r requirements-build.txt
 
       - name: Build production website in an isolated directory
         env:
@@ -61,11 +61,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --check source/site-navigation.js
+          node --check source/components/navigation/navigation.js
           node --check tools/test_navigation.js
           node --check tools/test_workspaces_refinements.js
           node --check tools/test_managed_office_design.js
           node --check tools/test_oneperson_illustration.js
+          node --check tools/test_footer.js
           node tools/check_navigation.js "${{ runner.temp }}/we-site-generated"
 
       - name: Install Playwright browser
@@ -101,6 +102,7 @@ jobs:
           node tools/test_workspaces_refinements.js http://127.0.0.1:8802
           node tools/test_managed_office_design.js http://127.0.0.1:8802
           node tools/test_oneperson_illustration.js http://127.0.0.1:8802
+          node tools/test_footer.js http://127.0.0.1:8802
 
       - name: Upload navigation preview screenshots
         if: always()

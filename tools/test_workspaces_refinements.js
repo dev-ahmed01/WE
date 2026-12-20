@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const BASE = process.argv[2] || 'http://127.0.0.1:8802';
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ executablePath: process.env.EMLEN_CHROMIUM_PATH || undefined, headless: true });
   try {
     for (const width of [1440, 1264, 1024, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });

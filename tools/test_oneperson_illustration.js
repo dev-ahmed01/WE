@@ -8,7 +8,7 @@ const BASE=process.argv[2]||'http://127.0.0.1:8802';
 const SHOTS=process.env.EMLEN_NAV_SCREENSHOTS||'/tmp/we-navigation-screenshots';
 fs.mkdirSync(SHOTS,{recursive:true});
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({ executablePath: process.env.EMLEN_CHROMIUM_PATH || undefined,headless:true});
  try {
    for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
      const page=await browser.newPage({viewport,reducedMotion:'reduce'});

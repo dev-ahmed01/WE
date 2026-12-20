@@ -316,13 +316,24 @@ async function checkSharedFooter(page){
   assert.equal(s.space,s.width<=640?'47px':s.width<=760?'63px':'78px','consistent responsive footer clearance');
   assert.equal(s.bg,'rgb(255, 255, 255)');
   assert.equal(s.align,'left');
-  assert.equal(s.columns,s.width<=1100?2:5);
+  assert.equal(s.columns,s.width<=1100?2:4);
   assert.equal(s.bottom,'0px','no footer divider');
   assert.ok(!s.overflow,'footer fits viewport');
-  assert.deepEqual(await footer.locator('h4').allTextContents(),['Solutions','Workspaces','Contact','Legal']);
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Solutions','Workspaces','Legal','Contact']);
   const legalColumn=footer.locator('.we-footer-legal-column');
   assert.deepEqual(await legalColumn.locator('a').allTextContents(),['All policies','Privacy Policy','Terms and Conditions','Payment & Refund','House Rules']);
-  if(s.width>1100)assert.ok(await legalColumn.evaluate(e=>e.getBoundingClientRect().left>=e.closest('.we-footer-grid').querySelector('.we-footer-contact').getBoundingClientRect().right-1),'legal column right of Contact');
+  assert.ok(await footer.locator('.we-footer-right').evaluate(e=>{
+    const legal=e.querySelector('.we-footer-legal-column').getBoundingClientRect();
+    const contact=e.querySelector('.we-footer-contact').getBoundingClientRect();
+    const ai=e.querySelector('.we-footer-icon-group').getBoundingClientRect();
+    return contact.top>=legal.bottom+24&&ai.top>=contact.bottom+24&&Math.abs(legal.left-contact.left)<1&&Math.abs(contact.left-ai.left)<1;
+  }),'Legal, Contact and AI stack with clear gaps at every breakpoint');
+  assert.ok(await footer.locator('.we-footer-inner').evaluate(e=>Math.abs(e.getBoundingClientRect().left-(innerWidth-e.getBoundingClientRect().right))<2),'equal footer outer padding');
+  assert.ok(await footer.locator('.we-footer-solution-grid').evaluate(e=>{
+    const enterprise=e.children[2].querySelector('a').getBoundingClientRect();
+    const virtual=e.children[3].querySelector('a').getBoundingClientRect();
+    return Math.abs(enterprise.top-virtual.top)<2;
+  }),'Virtual Office aligned with Enterprise');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
   assert.equal(await footer.locator('.we-footer-solutions h5').filter({hasText:/virtual office/i}).count(),0,'virtual office is one link, not a repeated heading');
   assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
@@ -712,7 +723,7 @@ async function checkHomeDiscovery(page,mobile){
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ executablePath: process.env.EMLEN_CHROMIUM_PATH || undefined, headless: true });
   try {
     for (let i = 0; i < routes.length; i++) {
       const route = routes[i];

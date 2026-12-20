@@ -1,0 +1,26 @@
+[
+  {
+    "key": "home",
+    "src": "pages/home/master.html",
+    "out": "index.html",
+    "url": "/"
+  },
+  {
+    "key": "workspaces",
+    "src": "pages/workspaces/master.html",
+    "out": "workspaces/index.html",
+    "url": "/workspaces/"
+  },
+  {
+    "key": "category",
+    "src": "pages/managed-office/master.html",
+    "out": "managed-office/south-bangalore/index.html",
+    "url": "/managed-office/south-bangalore/"
+  },
+  {
+    "key": "one-person",
+    "src": "pages/one-person/master.html",
+    "out": "managed-office/one-person-office/index.html",
+    "url": "/managed-office/one-person-office/"
+  }
+]
