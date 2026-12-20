@@ -31,6 +31,10 @@ ROBOTS_POLICY = "noindex, nofollow, noarchive, nosnippet, noimageindex"
 SOLUTION_GROUPS = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
 CATALOGUE_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['catalogue_groups']
 HOME_SOLUTION_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['home_solution_groups']
+# The nav mega-menu lists every workspace category (so admin-pushed pages in any
+# of them have somewhere to appear), independently of which ones the homepage
+# tile matrix (home_photo_solutions, below) currently shows.
+NAV_CATEGORY_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['nav_category_groups']
 
 DIRECTORY_CATEGORIES = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['directory_categories']
 
@@ -39,14 +43,16 @@ def directory_solution_options():
     return '<option value="">All solutions</option>'+''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in DIRECTORY_CATEGORIES)
 
 def navigation_solution_groups():
-    """Keep the original six homepage categories; retain existing product pages in navigation."""
+    """Mega-menu category list: all six workspace categories, each a container
+    the client-side CMS feed (navigation.js) can inject admin-pushed pages
+    into, even before any page exists in that category."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
     # Existing dedicated destinations remain discoverable, without adding categories.
     extras = {}
     labels = {"One-Person Office": "One-Person Office", "Dedicated Desk": "Dedicated Desk",
               "Coworking Access Plans": "Access plans", "Day Pass": "Day coworking"}
     groups = []
-    for group_id, title, entries in HOME_SOLUTION_GROUPS:
+    for group_id, title, entries in NAV_CATEGORY_GROUPS:
         links = [{"name": name, "href": products[name]["href"]} for name in extras.get(group_id, [])]
         for entry in entries:
             name, key = entry[:2]

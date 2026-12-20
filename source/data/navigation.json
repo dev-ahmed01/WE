@@ -41,6 +41,43 @@
       ]
     ]
   ],
+  "nav_category_groups": [
+    [
+      "managed-office",
+      "Managed Office Solutions",
+      [
+        [
+          "One person offices",
+          "One-Person Office"
+        ]
+      ]
+    ],
+    [
+      "coworking",
+      "Coworking Solutions",
+      []
+    ],
+    [
+      "meeting-events",
+      "Meeting & Event Spaces",
+      []
+    ],
+    [
+      "virtual-office",
+      "Virtual Office Solutions",
+      []
+    ],
+    [
+      "on-demand",
+      "On Demand Workspace Access",
+      []
+    ],
+    [
+      "enterprise",
+      "Enterprises & GCC Solutions",
+      []
+    ]
+  ],
   "catalogue_groups": [
     [
       "office-spaces",

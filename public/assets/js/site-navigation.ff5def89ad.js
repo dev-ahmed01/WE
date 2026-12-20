@@ -36,7 +36,7 @@
   var chevron = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
   var arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
   var rightChevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
-  var solutionGroups = [{"id": "managed-office", "title": "Managed Office Solutions", "products": [{"name": "One-Person Office", "href": "/managed-office/one-person-office/"}]}];
+  var solutionGroups = [{"id": "managed-office", "title": "Managed Office Solutions", "products": [{"name": "One-Person Office", "href": "/managed-office/one-person-office/"}]}, {"id": "coworking", "title": "Coworking Solutions", "products": []}, {"id": "meeting-events", "title": "Meeting & Event Spaces", "products": []}, {"id": "virtual-office", "title": "Virtual Office Solutions", "products": []}, {"id": "on-demand", "title": "On Demand Workspace Access", "products": []}, {"id": "enterprise", "title": "Enterprises & GCC Solutions", "products": []}];
   var menus = [
     {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',href:'/locations/india/',products:[
