@@ -47,16 +47,17 @@ def navigation_solution_groups():
     the client-side CMS feed (navigation.js) can inject admin-pushed pages
     into, even before any page exists in that category."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
-    # Existing dedicated destinations remain discoverable, without adding categories.
-    extras = {}
-    labels = {"One-Person Office": "One-Person Office", "Dedicated Desk": "Dedicated Desk",
-              "Coworking Access Plans": "Access plans", "Day Pass": "Day coworking"}
     groups = []
     for group_id, title, entries in NAV_CATEGORY_GROUPS:
-        links = [{"name": name, "href": products[name]["href"]} for name in extras.get(group_id, [])]
+        links = []
         for entry in entries:
-            name, key = entry[:2]
-            links.append({"name": labels.get(key, name), "href": products[key]["href"] if key else "/#enquire"})
+            name, product = entry[:2]
+            if product not in products:
+                raise ValueError(f"Navigation sub-solution {name!r} has no real destination: {product!r}")
+            # Alias names such as Conference Rooms and Business Address share
+            # the canonical Meeting Rooms / Virtual Office detail page. They
+            # must never silently link to a generic enquiry anchor.
+            links.append({"name": name, "href": products[product]["href"]})
         groups.append({"id": group_id, "title": title, "products": links})
     return groups
 
