@@ -5,10 +5,115 @@
     "desc": "Private, ready-to-use and fully managed offices.",
     "products": [
       {
+        "name": "Managed Offices",
+        "desc": "Fully managed spaces for growing teams.",
+        "img": "/assets/img/bannerghatta-road-workspace-e85c27e2.webp",
+        "href": "/managed-office/south-bangalore/"
+      },
+      {
+        "name": "Private Offices",
+        "desc": "Dedicated offices, ready to move in.",
+        "img": "/assets/img/jp-nagar-workspace-7a871d3c.webp",
+        "href": "/managed-office/private-office/"
+      },
+      {
         "name": "One-Person Office",
         "desc": "A quiet, fully furnished private workspace.",
         "img": "/assets/img/one-person-office-dfb5956b.webp",
         "href": "/managed-office/one-person-office/"
+      },
+      {
+        "name": "Small Team Office",
+        "desc": "A dedicated base for your team.",
+        "img": "/assets/img/jp-nagar-workspace-7a871d3c.webp",
+        "href": "/managed-office/small-team-office/"
+      },
+      {
+        "name": "Large Team Office",
+        "desc": "Room for growing teams.",
+        "img": "/assets/img/bannerghatta-road-workspace-e85c27e2.webp",
+        "href": "/managed-office/large-team-office/"
+      },
+      {
+        "name": "Full Floor Office",
+        "desc": "A dedicated floor for larger teams.",
+        "img": "/assets/img/arekere-workspace-f3cbd409.webp",
+        "href": "/managed-office/full-floor-office/"
+      },
+      {
+        "name": "Day Office",
+        "desc": "A private office for the day.",
+        "img": "/assets/img/private-meeting-room-ca25c712.webp",
+        "href": "/managed-office/day-office/"
+      },
+      {
+        "name": "Enterprise & GCC",
+        "desc": "Tailored options for larger organisations.",
+        "img": "/assets/img/bannerghatta-road-workspace-e85c27e2.webp",
+        "href": "/managed-office/enterprise-gcc/"
+      }
+    ]
+  },
+  {
+    "id": "coworking-spaces",
+    "title": "Coworking spaces",
+    "desc": "Flexible shared spaces for the way you work.",
+    "products": [
+      {
+        "name": "Dedicated Desk",
+        "desc": "Your regular desk in a shared workspace.",
+        "img": "/assets/img/workstations-2d09a12b.jpg",
+        "href": "/coworking/dedicated-desk/"
+      },
+      {
+        "name": "Coworking Access Plans",
+        "desc": "Flexible access for changing schedules.",
+        "img": "/assets/img/bannerghatta-road-workspace-e85c27e2.webp",
+        "href": "/coworking/access-plans/"
+      },
+      {
+        "name": "Day Pass",
+        "desc": "A professional workspace for the day.",
+        "img": "/assets/img/welcome-area-712a74c1.webp",
+        "href": "/coworking/day-pass/"
+      }
+    ]
+  },
+  {
+    "id": "meeting-events",
+    "title": "Meeting rooms & events",
+    "desc": "Spaces for meetings, training and gatherings.",
+    "products": [
+      {
+        "name": "Meeting Rooms",
+        "desc": "A professional setting for conversations.",
+        "img": "/assets/img/jp-nagar-workspace-7a871d3c.webp",
+        "href": "/meeting-rooms/"
+      },
+      {
+        "name": "Training Rooms",
+        "desc": "Adaptable spaces for workshops.",
+        "img": "/assets/img/private-meeting-room-ca25c712.webp",
+        "href": "/meeting-rooms/training-rooms/"
+      },
+      {
+        "name": "Event Space",
+        "desc": "Flexible spaces for professional gatherings.",
+        "img": "/assets/img/arekere-workspace-f3cbd409.webp",
+        "href": "/meeting-rooms/event-space/"
+      }
+    ]
+  },
+  {
+    "id": "additional-solutions",
+    "title": "Additional solutions",
+    "desc": "Build your business presence with less overhead.",
+    "products": [
+      {
+        "name": "Virtual Office",
+        "desc": "A professional business presence.",
+        "img": "/assets/img/one-person-office-dfb5956b.webp",
+        "href": "/virtual-office/"
       }
     ]
   }

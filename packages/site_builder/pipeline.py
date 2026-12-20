@@ -47,16 +47,17 @@ def navigation_solution_groups():
     the client-side CMS feed (navigation.js) can inject admin-pushed pages
     into, even before any page exists in that category."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
-    # Existing dedicated destinations remain discoverable, without adding categories.
-    extras = {}
-    labels = {"One-Person Office": "One-Person Office", "Dedicated Desk": "Dedicated Desk",
-              "Coworking Access Plans": "Access plans", "Day Pass": "Day coworking"}
     groups = []
     for group_id, title, entries in NAV_CATEGORY_GROUPS:
-        links = [{"name": name, "href": products[name]["href"]} for name in extras.get(group_id, [])]
+        links = []
         for entry in entries:
-            name, key = entry[:2]
-            links.append({"name": labels.get(key, name), "href": products[key]["href"] if key else "/#enquire"})
+            name, product = entry[:2]
+            if product not in products:
+                raise ValueError(f"Navigation sub-solution {name!r} has no real destination: {product!r}")
+            # Alias names such as Conference Rooms and Business Address share
+            # the canonical Meeting Rooms / Virtual Office detail page. They
+            # must never silently link to a generic enquiry anchor.
+            links.append({"name": name, "href": products[product]["href"]})
         groups.append({"id": group_id, "title": title, "products": links})
     return groups
 
@@ -1500,11 +1501,12 @@ drawer.dataset.ready='true';
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
-    # Workspace solutions were pared back to a single dedicated page
-    # (One-Person Office); the other 13 solution-type pages are retired from
-    # the public site. Private Office is republished independently through
-    # the CMS admin's Push Live mechanism rather than generated here.
-    for data in ():
+    # Build all canonical solution pages from the existing reusable section
+    # composer: the approved hero, quadrant highlights, location cards,
+    # enquiry form and testimonials. The One-Person Office retains its
+    # independently approved bespoke master, while every other named
+    # solution gets a real stable URL rather than an anchor or broken link.
+    for data in SOLUTIONS:
         markup = compose_solution(data, products, location_cards, home_markup)
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
         body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["key"]+" layout")
