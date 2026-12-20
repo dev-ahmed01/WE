@@ -45,9 +45,13 @@ def footer_solution_links():
     names = [name for column in columns for _, entries in column for name in entries]
     if sorted(names) != sorted(products):
         raise SystemExit("Footer must list every workspace solution exactly once")
+    # Category roots that now have their own overview page get a linked
+    # heading; the rest stay plain labels over their listed solutions.
+    category_roots = {"Coworking": "/coworking/"}
     def group(label, entries):
         links = ''.join('<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries)
-        return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+links+'</ul></div>'
+        heading = ('<a href="'+escape(category_roots[label], quote=True)+'">'+escape(label)+'</a>') if label in category_roots else escape(label)
+        return '<div class="we-footer-link-group"><h5>'+heading+'</h5><ul>'+links+'</ul></div>'
     return '<div class="we-footer-solution-grid">' + ''.join(
         '<div class="we-footer-solution-column'+(' we-footer-secondary-solutions' if i else '')+'">' +
         ''.join(group(*entry) for entry in column) + '</div>'

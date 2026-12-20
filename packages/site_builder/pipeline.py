@@ -1518,6 +1518,24 @@ drawer.dataset.ready='true';
         head = make_head(dict(key="solution-"+data["key"], url=data["url"]), {"description": description},
                           solution_css_path, font_url, data["headline"]+" | Workspace by Emlen")
         write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+    # Category landing pages: an overview above a family of solution pages.
+    # Only Coworking needs a new route -- see packages/site_builder/pages/category.py.
+    from site_builder.pages.category import CATEGORIES, compose_category
+    category_css = city_css + "\n" + solution_locations_css.replace("#we-solution-main", "#we-city-main")
+    category_css_path = asset("css", "category", normalize_brand_red(category_css))
+    for data in CATEGORIES:
+        markup = compose_category(data, products, location_cards, home_markup,
+            enquiry_markup=enquiry_markup, values=dedicated_cards, metrics=dedicated_metrics, founder=founder_note())
+        body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" category content")
+        body = rep(body, 'class="legal-main"', 'id="we-city-main" class="legal-main we-category-page"', label=data["key"]+" category layout")
+        body = apply_shared_footer(body, "category")
+        body = standardise_contact_fields(body)
+        body = remove_faq_actions(body)
+        body = extract_scripts(body, "category-"+data["key"])
+        description = data["intro"][:155]
+        head = make_head(dict(key="category-"+data["key"], url=data["url"]), {"description": description},
+                          category_css_path, font_url, data["name"]+" Spaces | Workspace by Emlen")
+        write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Country -> city -> property hierarchy. Both countries use the same landing
     # section functions and the original compiled managed-office benefits.
     from site_builder.pages.country import COUNTRIES, compose_country, benefit_styles
