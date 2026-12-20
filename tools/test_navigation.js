@@ -844,9 +844,9 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await mega.locator('.em-mega__talk').getAttribute('href'),'/enquiry/');
         if(label==='solutions'){
           assert.equal(await mega.locator('.em-mega__all-products').getAttribute('href'),'/solutions/');
-          assert.equal(await mega.locator('.em-mega__category').count(),1);
+          assert.equal(await mega.locator('.em-mega__category').count(),6,'every nav category is a push-live target, not just Managed Office');
           assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category subheadings');
-          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions"]);
+          assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
           await mega.locator('[data-solution-group="managed-office"]').click();
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),1);
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
