@@ -159,7 +159,7 @@
           if (!item || typeof item.group !== 'string' ||
               typeof item.name !== 'string' || item.name.length > 200 ||
               typeof item.path !== 'string' ||
-              !/^\\/[a-z0-9-]+(?:\\/[a-z0-9-]+)*\\/$/.test(item.path)) return;
+              !/^[/][a-z0-9-]+(?:[/][a-z0-9-]+)*[/]$/.test(item.path)) return;
           var index = menu.groups.findIndex(function(group){return group.id === item.group;});
           if (index < 0) return;
           var group = menu.groups[index];
