@@ -194,6 +194,10 @@
         [
           "Call Answering",
           "Virtual Office"
+        ],
+        [
+          "Virtual Office Plans",
+          "Virtual Office"
         ]
       ]
     ],
@@ -232,11 +236,15 @@
           "Full Floor Office"
         ],
         [
-          "Managed Offices",
+          "Entire Building",
+          "Enterprise & GCC"
+        ],
+        [
+          "Specialist Office",
           "Managed Offices"
         ],
         [
-          "Private Offices",
+          "Emergency Office",
           "Private Offices"
         ]
       ]
