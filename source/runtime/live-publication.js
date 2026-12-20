@@ -4,6 +4,19 @@
   const routes = Object.freeze({
     '/managed-office/south-bangalore/': 'managed-office',
     '/managed-office/one-person-office/': 'one-person-office',
+    '/managed-office/private-office/': 'private-office',
+    '/managed-office/small-team-office/': 'small-team-office',
+    '/managed-office/large-team-office/': 'large-team-office',
+    '/managed-office/full-floor-office/': 'full-floor-office',
+    '/managed-office/day-office/': 'day-office',
+    '/managed-office/enterprise-gcc/': 'enterprise-gcc',
+    '/coworking/dedicated-desk/': 'dedicated-desk',
+    '/coworking/access-plans/': 'coworking-access-plans',
+    '/coworking/day-pass/': 'day-pass',
+    '/meeting-rooms/': 'meeting-rooms',
+    '/meeting-rooms/training-rooms/': 'training-rooms',
+    '/meeting-rooms/event-space/': 'event-space',
+    '/virtual-office/': 'virtual-office',
     '/workspaces/': 'we-1001-jayanagar'
   });
   const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';

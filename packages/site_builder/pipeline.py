@@ -1422,6 +1422,29 @@ drawer.dataset.ready='true';
     city_css_path = asset("css", "city-bangalore", city_css)
     city_head = make_head(dict(key="city-bangalore",url="/locations/bangalore/"), {"description":"Explore managed offices, private offices, coworking and meeting rooms in Bangalore. Find Workspace by Emlen locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere."}, city_css_path, font_url, "Office Space & Coworking in Bangalore | Workspace by Emlen")
     write("locations/bangalore/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+city_head+'</head><body>'+city_body+'</body></html>')
+    # Dedicated solution landing pages. Each reuses the exact approved
+    # property-detail hero, quadrant highlights, enquiry value cards, the real
+    # location directory and the homepage testimonials -- no new illustrations,
+    # no invented claims. See packages/site_builder/pages/solution.py.
+    from site_builder.pages.solution import SOLUTIONS, compose_solution
+    solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
+            "components/forms/forms.css", "components/cards/quadrant-highlights.css",
+            "pages/city/city-page.css", "pages/enquiry/enquiry-page.css",
+            "pages/locations/locations-directory.css"))
+        + "\n" + city_stories_css)
+    solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
+    for data in SOLUTIONS:
+        markup = compose_solution(data, products, location_cards, home_markup)
+        body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
+        body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["key"]+" layout")
+        body = apply_shared_footer(body, "solution")
+        body = standardise_contact_fields(body)
+        body = remove_faq_actions(body)
+        body = extract_scripts(body, "solution-"+data["key"])
+        description = data["intro"][:155]
+        head = make_head(dict(key="solution-"+data["key"], url=data["url"]), {"description": description},
+                          solution_css_path, font_url, data["headline"]+" | Workspace by Emlen")
+        write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Country -> city -> property hierarchy. Both countries use the same landing
     # section functions and the original compiled managed-office benefits.
     from site_builder.pages.country import COUNTRIES, compose_country, benefit_styles
