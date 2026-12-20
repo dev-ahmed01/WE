@@ -30,7 +30,17 @@ def footer_solution_links():
     catalogue = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
     products = {p["name"]: p["href"] for group in catalogue for p in group["products"]}
     columns = [
-        [("Offices", ["One-Person Office"])],
+        [
+            ("Office spaces", ["Managed Offices", "Private Offices", "One-Person Office",
+                               "Small Team Office", "Large Team Office", "Full Floor Office"]),
+            ("On-demand", ["Day Office"]),
+        ],
+        [
+            ("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass"]),
+            ("Meeting & events", ["Meeting Rooms", "Training Rooms", "Event Space"]),
+            ("Virtual office", ["Virtual Office"]),
+            ("Enterprise & GCC", ["Enterprise & GCC"]),
+        ],
     ]
     names = [name for column in columns for _, entries in column for name in entries]
     if sorted(names) != sorted(products):
@@ -38,8 +48,11 @@ def footer_solution_links():
     def group(label, entries):
         links = ''.join('<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries)
         return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+links+'</ul></div>'
-    (offices,) = columns[0]
-    return '<div class="we-footer-solution-grid">'+group(*offices)+'</div>'
+    return '<div class="we-footer-solution-grid">' + ''.join(
+        '<div class="we-footer-solution-column'+(' we-footer-secondary-solutions' if i else '')+'">' +
+        ''.join(group(*entry) for entry in column) + '</div>'
+        for i,column in enumerate(columns)
+    ) + '</div>'
 
 
 def apply_shared_footer(body,key):
