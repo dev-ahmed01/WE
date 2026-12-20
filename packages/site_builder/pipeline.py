@@ -262,6 +262,7 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
     parts.append('<script src="'+asset("js", "we-cms-live", (SRC / "runtime/live-publication.js").read_text(encoding="utf-8"))+'" defer></script>')
+    parts.append('<script src="'+asset("js", "we-cms-shared-modules", (SRC / "runtime/live-shared-modules.js").read_text(encoding="utf-8"))+'" defer></script>')
     parts.append(f'<script src="/assets/js/site-navigation.{sha(normalize_brand_red(NAV_SCRIPT))}.js" defer></script>')
     return "\n".join(parts)
 
@@ -355,11 +356,16 @@ LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspace
 VALUE_PLUS = '<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><line class="we-q-horizontal" x1="3" y1="24" x2="45" y2="24"/><line class="we-q-vertical" x1="24" y1="3" x2="24" y2="45"/></svg>'
 
 def founder_values():
+    """(title, copy, shared-module key prefix) for each trust value-prop card.
+
+    The key prefix lets every page that renders these cards mark them
+    data-we-shared, so an edit in the admin's Shared Content panel reaches
+    every one of them on the live site without a rebuild."""
     values = [
-        ("No Deception in Dealing", "Straightforward conversations and honest dealings."),
-        ("No Unnecessary Constraints", "Flexible workspace options built around your business."),
-        ("No Compromise on Quality", "A workplace designed for a dependable everyday experience."),
-        ("No Hidden Terms & Charges", "Clear pricing and transparent terms, so you know what to expect before committing."),
+        ("No Deception in Dealing", "Straightforward conversations and honest dealings.", "module_experience_value1"),
+        ("No Unnecessary Constraints", "Flexible workspace options built around your business.", "module_experience_value2"),
+        ("No Compromise on Quality", "A workplace designed for a dependable everyday experience.", "module_experience_value3"),
+        ("No Hidden Terms & Charges", "Clear pricing and transparent terms, so you know what to expect before committing.", "module_experience_value4"),
     ]
     return values
 
@@ -393,11 +399,12 @@ def founder_enquiry(body, key):
             ("Flexible &amp; scalable", "Choose a space for today, with room to adapt as your business grows."),
             ("A team that supports you", "From setup to everyday workspace needs, our team is here to help."),
         ]
-        for (old_title, old_copy), (title, copy) in zip(originals, values):
+        for (old_title, old_copy), (title, copy, _) in zip(originals, values):
             section = rep(section, "<h3>"+old_title+"</h3>", VALUE_PLUS+"<h3>"+title+"</h3>", label="enquiry value title "+key)
             section = rep(section, old_copy, copy, label="enquiry value copy "+key)
-        title, copy = values[-1]
-        card_body = VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p>'
+        title, copy, value_key = values[-1]
+        card_body = (VALUE_PLUS+'<h3 data-we-shared="'+value_key+'_title">'+html.escape(title)
+                     +'</h3><p data-we-shared="'+value_key+'_copy">'+html.escape(copy)+'</p>')
         if key == "home":
             marker = '<div class="eq-c eq-s">'
             section = section.replace(marker, '<div class="eq-c">'+card_body+'</div>'+marker, 1)
@@ -405,8 +412,9 @@ def founder_enquiry(body, key):
             section = rep(section, '</article>\n</div>\n<div class="stats-grid">', '</article><article class="benefit-card glass">'+card_body+'</article>\n</div>\n<div class="stats-grid">', label="fourth enquiry value")
     else:
         cards = '<div class="we-enquiry-values">'+''.join(
-            '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
-            for title, copy in values)+'</div>'
+            '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3 data-we-shared="'+value_key+'_title">'+html.escape(title)
+            +'</h3><p data-we-shared="'+value_key+'_copy">'+html.escape(copy)+'</p></article>'
+            for title, copy, value_key in values)+'</div>'
         marker = '<div class="metrics">' if key=="category" else '<div class="stat-grid">'
         section = rep(section, marker, cards+marker, label="enquiry values "+key)
     section, n = re.subn(r'4\.9(?:\s*<span class="star">[\s\S]*?</span>)?', '500+', section, count=1)
@@ -869,6 +877,10 @@ DEDICATED_ENQUIRY_FORM = (SRC / "components/forms/enquiry.html").read_text(encod
 def brochure_component(property_guide=False):
     """One brochure layout and enquiry dialog, with the appropriate PDF per page."""
     brochure_form = DEDICATED_ENQUIRY_FORM.replace("weDedicatedEnquiry", "weBrochureEnquiry").replace("dedicated", "brochure").replace("Let's talk", "Free workspace guide").replace("Enquire about an office", "Download your brochure").replace("Tell us what you need and our team will get in touch shortly.", "Complete the form to download your brochure.").replace("Request a callback", "Download brochure")
+    # The brochure flow deliberately overrides this copy, so it must never be
+    # patched back to the generic enquiry text by the live shared-modules feed.
+    for key in ("module_form_kicker", "module_form_heading", "module_form_intro", "module_form_cta"):
+        brochure_form = brochure_form.replace(' data-we-shared="'+key+'"', '')
     # A guide request needs only three contact fields; don't collect office preferences twice.
     brochure_form = re.sub(r'<div class="field-grid">[\s\S]*?</div><p class="we-brochure-privacy">', '''<div class="field-grid we-short-lead-fields">
     <div class="we-field field full"><label for="brochureFirst">Full name</label><input id="brochureFirst" name="name" autocomplete="name" placeholder=" " required maxlength="120"></div>
@@ -1275,9 +1287,16 @@ drawer.dataset.ready='true';
     <aside><h2>Let's find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside></section>
     <script>(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';if(['Bangalore','Birmingham'].includes(query.get('city')))f.elements.location.value=query.get('city');var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'dedicated-enquiry'},Object.fromEntries(new FormData(f)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();</script>"""
     dedicated_cards = '<div class="we-enquiry-values">'+''.join(
-        '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3>'+html.escape(title)+'</h3><p>'+html.escape(copy)+'</p></article>'
-        for title, copy in founder_values())+'</div>'
-    dedicated_metrics = '<div class="we-dedicated-metrics"><div><strong>500+</strong><span>Seats</span></div><div><strong>2+</strong><span>Years of Experience</span></div><div><strong>109+</strong><span>Companies Assisted</span></div></div>'
+        '<article class="we-enquiry-value">'+VALUE_PLUS+'<h3 data-we-shared="'+value_key+'_title">'+html.escape(title)
+        +'</h3><p data-we-shared="'+value_key+'_copy">'+html.escape(copy)+'</p></article>'
+        for title, copy, value_key in founder_values())+'</div>'
+    dedicated_metrics = ('<div class="we-dedicated-metrics">'
+        '<div><strong data-we-shared="module_experience_stat_seats_value">500+</strong>'
+        '<span data-we-shared="module_experience_stat_seats_label">Seats</span></div>'
+        '<div><strong data-we-shared="module_experience_stat_years_value">2+</strong>'
+        '<span data-we-shared="module_experience_stat_years_label">Years of Experience</span></div>'
+        '<div><strong data-we-shared="module_experience_stat_companies_value">109+</strong>'
+        '<span data-we-shared="module_experience_stat_companies_label">Companies Assisted</span></div></div>')
     enquiry_markup = rep(enquiry_markup, '<section class="we-enquiry-page">', '<section id="enquiry-form" class="we-enquiry-page we-founder-enquiry-page" aria-label="Workspace enquiry">', label="dedicated enquiry layout")
     enquiry_markup = rep(enquiry_markup, '<aside><h2>Let\'s find the right workspace for your business</h2><p>Discuss your location, team size and workspace requirements with us.</p><a href="tel:+919814953954">Call +91 98149 53954</a></aside>', '<div class="we-dedicated-trust"><h2>A workspace partner for <span class="red">your business growth.</span></h2>'+founder_note()+'<div class="we-quick-chat"><a class="we-dedicated-whatsapp" href="https://wa.me/919814953954" target="_blank" rel="noopener noreferrer" aria-label="Prefer a quick chat? Open WhatsApp in a new tab"><span>Prefer a quick chat?</span>'+"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.6a9 9 0 0 1-13.3 7.9L3 21l1.5-4.7A9 9 0 1 1 21 11.6Z\"/><path d=\"M8 7c-2 3 3 8 6 8l2-2-3-1-1 1-2-2 1-1-1-3Z\"/></svg>"+'</a></div></div>', label="founder beside form")
     # Product catalogue: use the exact same inventory as the interactive mega menu.
