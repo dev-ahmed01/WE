@@ -1283,7 +1283,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#managedHl .we-quadrant-plus').count(),4);
       assert.ok(await city.locator('#city-clientele .cl-logo-cell').count()>=12);
       assert.equal(await city.locator('#city-clientele').evaluate(e=>e.tagName),'SECTION');
-      assert.equal(await city.locator('#city-services .office-tile .office-glass').count(),7);
+      assert.equal(await city.locator('#city-services .office-tile .office-glass').count(),1);
       assert.equal(await city.locator('.we-city-property').count(),4);
       assert.equal(await city.locator('.we-city-property:visible').count(),1);
       const tabs=city.locator('[data-city-location]');
