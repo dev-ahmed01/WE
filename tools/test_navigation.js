@@ -335,7 +335,7 @@ async function checkSharedFooter(page){
     return Math.abs(enterprise.top-virtual.top)<2;
   }),'Virtual Office aligned with Enterprise');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
-  assert.equal(await footer.locator('.we-footer-solutions h5').filter({hasText:/virtual office/i}).count(),0,'virtual office is one link, not a repeated heading');
+  assert.equal(await footer.locator('.we-footer-solutions h5').filter({hasText:/^virtual office$/i}).count(),1,'virtual office has its own heading, like every other solution group');
   assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
   assert.equal(await footer.locator('.we-footer-properties a').count(),6);
   assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
