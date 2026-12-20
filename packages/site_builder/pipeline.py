@@ -1500,11 +1500,12 @@ drawer.dataset.ready='true';
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
-    # Workspace solutions were pared back to a single dedicated page
-    # (One-Person Office); the other 13 solution-type pages are retired from
-    # the public site. Private Office is republished independently through
-    # the CMS admin's Push Live mechanism rather than generated here.
-    for data in ():
+    # Build all canonical solution pages from the existing reusable section
+    # composer: the approved hero, quadrant highlights, location cards,
+    # enquiry form and testimonials. The One-Person Office retains its
+    # independently approved bespoke master, while every other named
+    # solution gets a real stable URL rather than an anchor or broken link.
+    for data in SOLUTIONS:
         markup = compose_solution(data, products, location_cards, home_markup)
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
         body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["key"]+" layout")
