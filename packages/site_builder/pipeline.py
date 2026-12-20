@@ -1497,7 +1497,8 @@ drawer.dataset.ready='true';
             "pages/city/city-page.css"))
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
-        + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8"))
+        + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8")
+        + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
     # Build all canonical solution pages from the existing reusable section
     # composer: the approved hero, quadrant highlights, location cards,
@@ -1505,7 +1506,8 @@ drawer.dataset.ready='true';
     # independently approved bespoke master, while every other named
     # solution gets a real stable URL rather than an anchor or broken link.
     for data in SOLUTIONS:
-        markup = compose_solution(data, products, location_cards, home_markup)
+        markup = compose_solution(data, products, location_cards, home_markup,
+            enquiry_markup=enquiry_markup, values=dedicated_cards, metrics=dedicated_metrics, founder=founder_note())
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
         body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["key"]+" layout")
         body = apply_shared_footer(body, "solution")
