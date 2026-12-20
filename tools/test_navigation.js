@@ -1140,7 +1140,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
-      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
       assert.equal(await locations.locator('.we-location-country h2').count(),0,'no visible city group headings');
       assert.deepEqual(await locations.locator('.we-location-country').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label'))),['Bangalore, India','Birmingham, United Kingdom']);
       assert.equal(await locations.locator('.we-country-links').count(),0,'no duplicate country shortcuts in directory');
