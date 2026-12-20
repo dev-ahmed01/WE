@@ -1127,7 +1127,7 @@ async function checkHomeDiscovery(page,mobile){
         await locations.locator('.em-nav__cta').waitFor();
         assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
       }
-      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere','Birmingham']);
       assert.equal(await locations.locator('.we-location-help').count(),1);
       assert.ok(await locations.locator('.we-location-grid .lk').first().evaluate(e=>{const a=e.querySelector('img').getBoundingClientRect(),b=e.querySelector('.lk-g').getBoundingClientRect();return innerWidth<=600?a.bottom<=b.top+1:a.right<=b.left+1;}),'individual horizontal desktop listing cards');
       await locations.locator('.we-location-help-cta').click();
@@ -1140,12 +1140,23 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
-      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('Explore this workspace'));
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
       assert.equal(await locations.locator('.we-location-country h2').count(),0,'no visible city group headings');
       assert.deepEqual(await locations.locator('.we-location-country').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label'))),['Bangalore, India','Birmingham, United Kingdom']);
       assert.equal(await locations.locator('.we-country-links').count(),0,'no duplicate country shortcuts in directory');
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
-      await locations.waitForFunction(()=>document.getElementById('directoryLocation').value==='uk');
+      await locations.waitForFunction(()=>document.getElementById('directoryLocation')?.value==='uk',null,{timeout:10000})
+        .catch(async error=>{
+          const state=await locations.evaluate(()=>({
+            url:location.href,
+            country:document.getElementById('directoryCountry')?.value,
+            city:document.getElementById('directoryLocation')?.value,
+            countryOptions:[...document.getElementById('directoryCountry')?.options||[]].map(o=>o.value),
+            cityOptions:[...document.getElementById('directoryLocation')?.options||[]].map(o=>o.value),
+            scripts:[...document.scripts].map(s=>s.src).filter(Boolean),
+          }));
+          throw new Error('Birmingham deep-link filter initialization failed: '+JSON.stringify(state),{cause:error});
+        });
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.equal(await locations.locator('#directoryCount').count(),0);
       assert.ok(await locations.evaluate(()=>scrollY<10),'direct city filter does not jump to section');
