@@ -1321,31 +1321,12 @@ drawer.dataset.ready='true';
     # Product catalogue: use the exact same inventory as the interactive mega menu.
     catalogue_css = legal_css + "\n" + (SRC / "pages/solutions/solutions-catalogue.css").read_text(encoding="utf-8")
     catalogue_path = asset("css", "solutions", normalize_brand_red(catalogue_css))
-    # Clarity-first catalogue: the same verified inventory, with a readable
-    # description per solution and six direct category shortcuts.
-    # Names, destinations and images elsewhere remain owned by source data.
-    group_descriptions = {
-        "office-spaces": "Private workspaces for individuals, growing teams and whole floors.",
-        "coworking-spaces": "A regular desk or flexible access whenever you need it.",
-        "flexible-offices": "A private office for a day or a longer-term business base.",
-        "additional-solutions": "A professional business presence without a full-time office.",
-        "meeting-events": "Professional spaces for meetings, training and gatherings.",
-        "managed-enterprise": "Managed solutions for businesses ready to scale.",
-    }
-    group_shortcuts = ''.join(
-        '<a href="#'+html.escape(group_id, quote=True)+'"><span>'+html.escape(group_title)+'</span>'
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></a>'
-        for group_id, group_title, _, _ in CATALOGUE_GROUPS
-    )
+    # Minimal catalogue: full product taxonomy and all canonical destinations,
+    # presented in the established Emlen gradient/glass category-card language.
     parts = ['<div class="legal-intro we-catalogue-intro">'
-             '<span class="we-catalogue-eyebrow">EXPLORE YOUR OPTIONS</span>'
              '<h1>Workspace <span class="red">solutions.</span></h1>'
-             '<p>From a desk for the day to a fully managed office, find a space that fits your business.</p>'
-             '<div class="we-catalogue-intro-actions"><a class="we-catalogue-primary" href="/locations/">Find a workspace '
-             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>'
-             '<a class="we-catalogue-secondary" href="/enquiry/">Need help choosing? <span aria-hidden="true">↗</span></a></div>'
-             '</div><nav class="we-catalogue-jump" aria-label="Jump to a workspace category">'+group_shortcuts+'</nav>'
-             '<div class="catalogue-groups">']
+             '<p>Find the right space for the way you work.</p>'
+             '</div><div class="catalogue-groups">']
     products = {p["name"]: p for g in SOLUTION_GROUPS for p in g["products"]}
     # Use the existing first-party icon language, not image assets or external icons.
     icon_shapes = {
@@ -1368,21 +1349,18 @@ drawer.dataset.ready='true';
     used = []
     for group_id, group_title, group_href, names in CATALOGUE_GROUPS:
         parts.append('<section class="catalogue-category" id="'+html.escape(group_id,quote=True)+'" aria-labelledby="title-'+group_id+'">'
-                     '<div class="catalogue-category-top"><span>WORKSPACE OPTIONS</span><span>'+str(len(names))+' '
-                     +('solution' if len(names)==1 else 'solutions')+'</span></div><div class="catalogue-cards">')
+                     '<div class="catalogue-cards">')
         for name in names:
             product = products[name]
             used.append(name)
             icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[name]+'</svg>'
-            # Marketing descriptions already live in the canonical source catalogue.
-            desc = html.escape(product.get("desc", "Explore this workspace option."))
             parts.append('<a class="catalogue-tile" href="'+html.escape(product["href"],quote=True)+'">'+icon
                          +'<span class="catalogue-tile-content"><span class="catalogue-tile-name">'+html.escape(name)
-                         +'</span><span class="catalogue-tile-desc">'+desc+'</span></span></a>')
+                         +'</span></span></a>')
         parts.append('</div><div class="catalogue-category-footer"><h2 id="title-'+group_id
                      +'"><a class="catalogue-group-link" href="'+html.escape(group_href,quote=True)
                      +'"><span>'+html.escape(group_title)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>'
-                     +'<p>'+html.escape(group_descriptions[group_id])+'</p></div></section>')
+                     +'</div></section>')
     if sorted(used) != sorted(products):
         raise SystemExit("Catalogue groups must cover each existing product exactly once")
     parts.append('</div><div class="we-catalogue-bottom"><div><span>NOT SURE WHICH SPACE FITS?</span>'
