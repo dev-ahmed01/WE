@@ -56,7 +56,8 @@
       // CMS-created pages use the same existing master source, but their
       // path did not exist at build time. Detect the source header safely.
       (document.querySelector('header.site-nav') ? byPage['/managed-office/one-person-office/'] :
-        document.querySelector('nav.nav') ? byPage['/managed-office/south-bangalore/'] : null);
+        document.querySelector('nav.nav') ? byPage['/managed-office/south-bangalore/'] :
+          document.querySelector('header.legal-original') ? byPage['/legal/'] : null);
     if (!config) return;
 
     var original = document.querySelector(config.original);
