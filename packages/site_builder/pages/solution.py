@@ -202,12 +202,12 @@ SOLUTIONS = [
              ["Custom layout options for workstations and teams", "Dedicated meeting rooms within the floor", "Breakout and collaboration space", "Discussed and planned with our team"]),
             ("We handle the everyday running of the floor.", "Office upkeep and facilities for the entire floor are managed by our team.",
              ["Facilities and maintenance covered", "Cleaning and upkeep for the whole floor", "On-site support when you need it", "Less time spent on office admin"]),
-            ("Terms shaped around your organisation.", "Flexible configuration and commitments discussed directly with our team.",
+            ("Terms shaped around your organisation.", "Flexible configuration and commitments discussed directly with our team, so the floor fits how your organisation actually works.",
              ["Flexible configuration options", "Terms structured around your organisation", "A dedicated point of contact for planning", "Available across our managed office properties"]),
         ],
         "steps": [
-            ("Tell us your requirement", "Share your organisation's size, preferred location and timeline."),
-            ("We get you the best offer", "We confirm availability and recommend a suitable floor configuration."),
+            ("Tell us your requirement", "Share your organisation's size, preferred location and move-in timeline."),
+            ("We get you the best offer", "We confirm availability and recommend a suitable floor configuration for your team."),
             ("Move into your office space", "Finalise the layout and settle your organisation into the floor."),
         ],
         "faqs": [
