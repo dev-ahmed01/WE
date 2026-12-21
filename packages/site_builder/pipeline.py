@@ -474,27 +474,22 @@ def home_photo_solutions(body):
         "on-demand": icon_shapes["Day Office"],
         "enterprise": icon_shapes["Enterprise & GCC"],
     }
-    # Preserve the six approved groups, but compose two independent columns.
-    # A single equal-height CSS-grid row previously stretched the 1- and
-    # 3-product panels to match the 6-product Managed Office panel.
-    rendered_groups = {}
+    # Match the approved 20 December layout: six categories and four tiles
+    # per category. Each 2x2 panel remains an independent card.
     for group_id, title, entries in groups:
-        cards = []
+        if len(entries) != 4:
+            raise SystemExit("Homepage categories must contain exactly four tiles: " + group_id)
+        parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">')
         for entry in entries:
             name, key = entry[:2]
             icon_key = key or entry[2]
-            href = products[key]["href"] if key else "/#enquire"
+            # Historical enquiry-only concepts have no dedicated product URL.
+            # Send them to the enquiry page, never to a missing product route.
+            href = products[key]["href"] if key else "/enquiry/"
             icon = '<svg class="home-solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[icon_key]+'</svg>'
             label = ' aria-label="'+html.escape(name+' — enquire about availability',quote=True)+'"' if not key else ''
-            cards.append('<a class="home-solution-tile" href="'+html.escape(href,quote=True)+'"'+label+'>'+icon+'<h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
-        rendered_groups[group_id] = ('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">'+''.join(cards)
-            +'</div><h3 id="home-title-'+group_id+'"><a class="home-solution-category-link" href="'+html.escape(category_destinations[group_id],quote=True)+'"><span>'+html.escape(title)+'</span>'
-            +'<svg class="home-solution-category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+category_icons[group_id]+'</svg></a></h3></section>')
-    # Balanced desktop stacks: 8 solutions left / 7 right.
-    # The responsive layout returns to one column without over-stretching tiles.
-    for column_groups in (("managed-office", "virtual-office", "on-demand"),
-                          ("coworking", "meeting-events", "enterprise")):
-        parts.append('<div class="home-solutions-column">'+''.join(rendered_groups[key] for key in column_groups)+'</div>')
+            parts.append('<a class="home-solution-tile" href="'+html.escape(href,quote=True)+'"'+label+'>'+icon+'<h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
+        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-category-link" href="'+html.escape(category_destinations[group_id],quote=True)+'"><span>'+html.escape(title)+'</span><svg class="home-solution-category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+category_icons[group_id]+'</svg></a></h3></section>')
     parts.append('</div></div></section>')
     pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
