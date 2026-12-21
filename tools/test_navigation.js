@@ -638,7 +638,8 @@ async function checkHomePhotoSolutions(page,mobile){
     '/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events',
     '/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise'
   ]);
-  assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
+  assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().bottom<=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().top+1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations above product cards');
+  assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.querySelector('svg path')?.getAttribute('d')==='m9 5 7 7-7 7')),'original right-chevron category arrows are restored');
   assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),[
     "Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces",
     "Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"
