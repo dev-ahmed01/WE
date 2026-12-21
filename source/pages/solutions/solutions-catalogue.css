@@ -1,203 +1,161 @@
-/* Workspace solutions directory — Emlen editorial design.
-   The shared catalogue and source URLs are unchanged; only presentation evolves. */
-html#we-site body #workspace-solutions-catalogue{--catalogue-red:#ED2024;--catalogue-ink:#161616}
-html#we-site body #workspace-solutions-catalogue .legal-intro.we-catalogue-intro{
-  position:relative;margin:0 0 24px;padding:5px 0 0;
+/* Workspace Solutions — reusable Emlen gradient category system.
+   One category card + individual frosted tiles. Keep the destination URLs
+   and product definitions in pipeline.py; this stylesheet owns presentation. */
+html#we-site body #workspace-solutions-catalogue{
+  --sc-red:#ED2024;--sc-ink:#161616;--sc-white:#fff;
 }
-html#we-site body #workspace-solutions-catalogue .we-catalogue-eyebrow{
-  display:block;margin:0 0 14px;color:#c91e23;
-  font:700 11px/1.4 var(--we-type-body);letter-spacing:.085em;
+html#we-site body #workspace-solutions-catalogue .we-catalogue-intro{
+  padding:4px 0 0;margin:0 0 35px;
 }
 html#we-site body #workspace-solutions-catalogue .we-catalogue-intro h1{
-  max-width:800px;margin:0 0 16px;letter-spacing:-.047em;
+  margin:0 0 11px;letter-spacing:-.045em;
 }
-html#we-site body #workspace-solutions-catalogue .we-catalogue-intro>p{
-  max-width:660px;margin:0;color:#555;
-  font:400 var(--we-type-copy)/1.65 var(--we-type-body)!important;
+html#we-site body #workspace-solutions-catalogue .we-catalogue-intro p{
+  max-width:590px;margin:0;color:#5e5b59;
+  font:400 15px/1.55 var(--we-type-body)!important;
 }
-.we-catalogue-intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:22px}
-html#we-site body #workspace-solutions-catalogue .we-catalogue-primary{
-  display:inline-flex;align-items:center;justify-content:center;gap:18px;
-  min-height:46px;padding:11px 17px;border-radius:12px;box-sizing:border-box;
-  color:#fff;background:#ED2024;text-decoration:none;
-  font:600 13px/1.4 var(--we-type-body);
-  transition:background .18s,transform .18s;
-}
-.we-catalogue-primary svg{width:17px;height:17px;flex:none}
-.we-catalogue-primary:hover{background:#ca181d;transform:translateY(-1px)}
-html#we-site body #workspace-solutions-catalogue .we-catalogue-secondary{
-  color:#161616;text-decoration:none;font:600 13px/1.5 var(--we-type-body);
-  padding:10px 7px;display:inline-flex;align-items:center;gap:12px;
-}
-.we-catalogue-secondary:hover{text-decoration:underline;text-underline-offset:4px}
-.we-catalogue-jump{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  padding:0 0 24px;margin:0 0 26px;border-bottom:1px solid #e9e7e6;
-}
-.we-catalogue-jump a{
-  display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 13px;min-height:40px;border:1px solid #e6e2df;
-  border-radius:999px;background:#fff;color:#393536;
-  box-sizing:border-box;text-decoration:none;font:500 12px/1.3 var(--we-type-body);
-  transition:border-color .2s,background .2s;
-}
-.we-catalogue-jump a:hover{background:#fff2f1;border-color:#ed202466;color:#c8191d}
-.we-catalogue-jump svg{width:14px;height:14px;flex:none}
-.we-catalogue .catalogue-groups{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:stretch;gap:22px;
+html#we-site body #workspace-solutions-catalogue .catalogue-groups{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  column-gap:24px;row-gap:24px;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-category{
-  display:flex;flex-direction:column;gap:0;min-width:0;
-  margin:0;padding:22px;box-sizing:border-box;scroll-margin-top:124px;
-  background:linear-gradient(135deg,#fff 0%,#fdfbfa 100%);
-  border:1px solid #eae5e2;border-radius:24px;
-  box-shadow:0 4px 15px rgba(22,22,22,.035);
-  position:relative;overflow:hidden;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;
+  border:0;border-radius:29px;padding:23px 23px 20px;margin:0;
+  background:linear-gradient(142deg,#fa3a3e 0%,#ED2024 45%,#db141b 100%);
+  color:#fff;box-shadow:0 11px 25px rgba(174,17,24,.11);
+  scroll-margin-top:124px;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-category:before{
-  content:"";position:absolute;top:0;left:22px;right:22px;height:3px;
-  background:#ED2024;border-radius:0 0 4px 4px;
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:320px;height:320px;top:-210px;right:-110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 70%);
 }
-.we-catalogue .catalogue-category-top{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin:0 0 16px;min-height:18px;
-}
-.we-catalogue .catalogue-category-top span:first-child{
-  color:#ac2426;font:700 10px/1.4 var(--we-type-body);letter-spacing:.095em;
-}
-.we-catalogue .catalogue-category-top span:last-child{
-  color:#8b8582;font:500 11px/1.4 var(--we-type-body);
-}
-.we-catalogue .catalogue-cards{
+html#we-site body #workspace-solutions-catalogue .catalogue-cards{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-rows:minmax(112px,1fr);gap:10px;flex:1;min-width:0;
+  grid-auto-rows:minmax(145px,auto);align-content:start;gap:12px;
+  min-width:0;flex:0 0 auto;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-tile{
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
-  gap:14px;position:relative;min-width:0;min-height:112px;
-  padding:15px 40px 15px 16px;box-sizing:border-box;
-  border:1px solid #eee8e5;border-radius:15px;
-  background:#f8f7f6;color:#161616;text-decoration:none;
+  position:relative;display:flex;flex-direction:column;
+  justify-content:space-between;align-items:flex-start;gap:15px;
+  box-sizing:border-box;min-width:0;min-height:145px;
+  padding:17px 45px 20px 18px;border:1px solid rgba(255,255,255,.86);
+  border-radius:21px;background:linear-gradient(140deg,rgba(255,255,255,.98),rgba(255,255,255,.91));
+  -webkit-backdrop-filter:blur(12px) saturate(130%);
+  backdrop-filter:blur(12px) saturate(130%);
+  box-shadow:0 3px 8px rgba(107,0,8,.045);
+  color:var(--sc-ink);text-decoration:none;
   font:500 14px/1.45 var(--we-type-body)!important;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:none;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
 }
-.we-catalogue .catalogue-tile>svg{
-  width:22px;height:22px;box-sizing:content-box;
-  flex:0 0 auto;padding:7px;border-radius:10px;color:#ED2024;background:#fff;
-  border:1px solid #f3dfde;transition:background .2s,color .2s;
+html#we-site body #workspace-solutions-catalogue .catalogue-tile>svg{
+  display:block;flex:0 0 23px;width:23px;height:23px;
+  padding:9px;box-sizing:content-box;
+  border:0;border-radius:12px;color:var(--sc-red);
+  background:rgba(237,32,36,.075);
 }
-.we-catalogue .catalogue-tile-content{display:flex;flex-direction:column;gap:5px;min-width:0}
-.we-catalogue .catalogue-tile-name{
-  display:block;color:#161616;font:600 15px/1.3 var(--we-type-heading);
+html#we-site body #workspace-solutions-catalogue .catalogue-tile-content{
+  display:block;min-width:0;
+}
+html#we-site body #workspace-solutions-catalogue .catalogue-tile-name{
+  display:block;max-width:100%;color:#161616;
+  font:650 clamp(16px,1.4vw,20px)/1.23 var(--we-type-heading);
   letter-spacing:-.025em;overflow-wrap:break-word;
 }
-.we-catalogue .catalogue-tile-desc{
-  display:block;color:#77706d;font:400 12px/1.45 var(--we-type-body);
-  overflow-wrap:break-word;
-}
-.we-catalogue .catalogue-tile:after{
-  content:"→";position:absolute;right:13px;top:15px;display:grid;
-  place-items:center;width:25px;height:25px;border-radius:50%;
-  box-sizing:border-box;border:1px solid #e4dfdc;background:#fff;
-  color:#c82026;font:400 15px/1 Arial,sans-serif;
-  transition:background .2s,color .2s,transform .2s;
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:after{
+  content:"›";position:absolute;top:17px;right:16px;
+  display:grid;place-items:center;width:30px;height:30px;
+  border-radius:50%;background:#f7f6f5;border:0;
+  color:#161616;font:400 26px/1 Georgia,serif;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible){
-  border-color:#ec9fa1;background:#fff;box-shadow:0 6px 14px #1616160b;
-  transform:translateY(-2px);
+  transform:translateY(-3px);background:#fff;
+  border-color:#fff;box-shadow:0 10px 19px rgba(86,0,10,.13);
 }
-.we-catalogue .catalogue-tile:is(:hover,:focus-visible):after{
-  background:#ED2024;color:#fff;transform:translateX(2px);border-color:#ED2024;
+html#we-site body #workspace-solutions-catalogue .catalogue-tile:is(:hover,:focus-visible):after{
+  background:var(--sc-red);color:#fff;transform:translateX(2px);
 }
-.we-catalogue .catalogue-tile:is(:hover,:focus-visible)>svg{background:#fff2f1}
-.we-catalogue .catalogue-category-footer{
-  padding:19px 2px 2px;margin-top:auto;
+html#we-site body #workspace-solutions-catalogue .catalogue-category-footer{
+  margin-top:auto;padding:22px 4px 1px;min-width:0;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-category h2{
-  margin:0 0 7px;padding:0;
-  font-size:21px!important;font-weight:600!important;line-height:1.25!important;
-  letter-spacing:-.025em!important;
+  padding:0;margin:0;font:600 21px/1.3 var(--we-type-heading)!important;
+  letter-spacing:-.025em;
 }
 html#we-site body #workspace-solutions-catalogue .catalogue-group-link{
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-  color:#161616;text-decoration:none;
-  font:600 21px/1.25 var(--we-type-heading)!important;letter-spacing:-.025em;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font:600 21px/1.3 var(--we-type-heading)!important;
+  letter-spacing:-.025em;color:#fff!important;text-decoration:none;
 }
-.we-catalogue .catalogue-group-link>span{min-width:0}
-.we-catalogue .catalogue-group-link svg{
-  width:20px;height:20px;flex:0 0 20px;padding:5px;
-  box-sizing:content-box;border-radius:50%;
-  border:1px solid #f1d4d4;color:#ED2024;
-  transition:background .2s,color .2s,transform .2s;
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link>span{min-width:0}
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link svg{
+  width:25px;height:25px;flex:none;color:#fff;
+  transition:transform .2s ease;
 }
-.we-catalogue .catalogue-group-link:hover{color:#ED2024!important}
-.we-catalogue .catalogue-group-link:hover svg{
-  background:#ED2024;color:#fff;transform:translate(1px,-1px);
+html#we-site body #workspace-solutions-catalogue .catalogue-group-link:hover svg{
+  transform:translate(3px,-3px);
 }
-.we-catalogue .catalogue-category-footer p{
-  margin:0;max-width:42ch;color:#706b68;font:400 12px/1.55 var(--we-type-body);
+html#we-site body #workspace-solutions-catalogue #coworking-spaces .catalogue-tile:last-child,
+html#we-site body #workspace-solutions-catalogue #meeting-events .catalogue-tile:last-child{
+  grid-column:1/-1;min-height:124px;
 }
-/* Purposefully consistent tile dimensions: no oversized novelty cards. */
-.we-catalogue #additional-solutions .catalogue-cards,
-.we-catalogue #flexible-offices .catalogue-cards,
-.we-catalogue #managed-enterprise .catalogue-cards{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+html#we-site body #workspace-solutions-catalogue #additional-solutions .catalogue-cards,
+html#we-site body #workspace-solutions-catalogue #managed-enterprise .catalogue-cards{
+  grid-template-columns:minmax(0,1fr);
 }
-.we-catalogue #additional-solutions .catalogue-cards{grid-template-columns:minmax(0,1fr)}
-.we-catalogue #additional-solutions .catalogue-tile{flex-direction:row;align-items:center;min-height:114px}
-.we-catalogue #additional-solutions .catalogue-tile-content{flex:1}
-.we-catalogue #meeting-events .catalogue-tile:last-child{grid-column:1/-1}
-.we-catalogue #coworking-spaces .catalogue-tile:last-child{grid-column:1/-1}
-.we-catalogue .we-catalogue-bottom{margin-top:28px}
+html#we-site body #workspace-solutions-catalogue #additional-solutions .catalogue-tile,
+html#we-site body #workspace-solutions-catalogue #managed-enterprise .catalogue-tile{
+  min-height:150px;
+}
 html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom{
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  margin-top:28px;padding:27px 31px;border:1px solid #e6e0dd;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+  margin-top:29px;padding:26px 30px;border:1px solid #e9e5e2;
   border-radius:22px;background:#fff;
 }
-.we-catalogue-bottom>div>span{
-  color:#cf2025;letter-spacing:.08em;font:700 10px/1.4 var(--we-type-body);
+html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom>div>span{
+  color:#bb1c22;letter-spacing:.09em;font:700 10px/1.4 var(--we-type-body);
 }
 html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom h2{
-  margin:7px 0;font:600 25px/1.2 var(--we-type-heading)!important;letter-spacing:-.035em;
+  margin:6px 0!important;color:#161616;
+  font:650 23px/1.25 var(--we-type-heading)!important;
 }
-.we-catalogue-bottom p{margin:0;color:#65605c;font:400 13px/1.55 var(--we-type-body)}
+html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom p{
+  margin:0;color:#77716e;font:400 13px/1.5 var(--we-type-body);
+}
 html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom>a{
-  display:inline-flex;justify-content:space-between;align-items:center;gap:28px;
-  min-width:168px;padding:15px 18px;border-radius:12px;background:#ED2024;
-  box-sizing:border-box;color:#fff;text-decoration:none;
-  font:600 13px/1.4 var(--we-type-body);
+  display:inline-flex;align-items:center;justify-content:space-between;
+  gap:20px;min-width:170px;box-sizing:border-box;padding:13px 16px;
+  border-radius:12px;background:#ED2024;color:#fff;
+  text-decoration:none;font:650 13px/1.4 var(--we-type-body);
 }
-.we-catalogue-bottom>a svg{width:18px;height:18px;flex:none}
-.we-catalogue :is(a,button):focus-visible{outline:2px solid #161616;outline-offset:3px}
+html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom>a svg{width:18px;height:18px;flex:none}
+html#we-site body #workspace-solutions-catalogue a:focus-visible{outline:2px solid #161616;outline-offset:3px}
 @media(max-width:950px){
- .we-catalogue .catalogue-groups{grid-template-columns:1fr;gap:16px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-groups{grid-template-columns:1fr;gap:18px}
 }
 @media(max-width:600px){
- html#we-site body #workspace-solutions-catalogue .legal-intro.we-catalogue-intro{margin-bottom:22px}
- .we-catalogue-intro-actions{gap:5px}
- .we-catalogue-jump{gap:7px;margin-bottom:20px;padding-bottom:20px}
- .we-catalogue-jump a{min-height:38px;padding:8px 11px;font-size:11px}
- html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:16px;border-radius:20px}
- .we-catalogue .catalogue-category-top{margin-bottom:12px}
- .we-catalogue .catalogue-cards{gap:8px;grid-auto-rows:minmax(120px,1fr)}
- html#we-site body #workspace-solutions-catalogue .catalogue-tile{min-height:120px;padding:12px 30px 12px 12px;gap:11px;border-radius:12px}
- .we-catalogue .catalogue-tile>svg{width:19px;height:19px;padding:6px}
- .we-catalogue .catalogue-tile-name{font-size:14px;line-height:1.25}
- .we-catalogue .catalogue-tile-desc{font-size:11px}
- .we-catalogue .catalogue-tile:after{right:7px;top:10px;width:22px;height:22px;font-size:13px}
- .we-catalogue .catalogue-category-footer{padding:15px 2px 2px}
- html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom{padding:22px;flex-direction:column;align-items:stretch}
- .we-catalogue-bottom>a{width:100%}
+  html#we-site body #workspace-solutions-catalogue .we-catalogue-intro{margin-bottom:23px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-category{padding:15px 15px 17px;border-radius:23px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-cards{gap:9px;grid-auto-rows:minmax(120px,auto)}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile{min-height:120px;padding:14px 32px 15px 13px;border-radius:16px;gap:12px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile>svg{width:20px;height:20px;flex-basis:20px;padding:7px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile-name{font-size:15px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile:after{top:11px;right:9px;width:25px;height:25px;font-size:22px}
+  html#we-site body #workspace-solutions-catalogue .catalogue-category-footer{padding:18px 4px 1px}
+  html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom{flex-direction:column;align-items:stretch;padding:22px;gap:18px}
+  html#we-site body #workspace-solutions-catalogue .we-catalogue-bottom>a{width:100%}
 }
-@media(max-width:390px){
- .we-catalogue .catalogue-cards{grid-template-columns:minmax(0,1fr)!important}
- .we-catalogue .catalogue-tile{min-height:102px}
+@media(max-width:370px){
+  html#we-site body #workspace-solutions-catalogue .catalogue-cards{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
- .we-catalogue :is(.catalogue-tile,.catalogue-group-link svg,.we-catalogue-primary){transition:none!important;transform:none!important}
+  html#we-site body #workspace-solutions-catalogue :is(.catalogue-tile,.catalogue-tile:after,.catalogue-group-link svg){
+    transition:none!important;transform:none!important;
+  }
 }
 @media(forced-colors:active){
- .we-catalogue .catalogue-category,.we-catalogue .catalogue-tile{border:1px solid CanvasText}
+  html#we-site body #workspace-solutions-catalogue .catalogue-category,
+  html#we-site body #workspace-solutions-catalogue .catalogue-tile{border:1px solid CanvasText}
 }
