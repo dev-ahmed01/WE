@@ -142,7 +142,7 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     rows = []
     for index, key in enumerate(city["locations"]):
         card = location_cards[key]
-        code = html.unescape(require(r'<h3>(.*?)</h3>', card, key+" name").group(1))
+        code = html.unescape(require(r'<h3(?:\\s[^>]*)?>(.*?)</h3>', card, key+" name").group(1))
         title = next((n for n in data if "location-"+n.lower().replace(" ", "-") == key), None)
         if title is None:
             raise SystemExit("City page: no matching location data for "+key)
