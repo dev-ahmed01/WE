@@ -335,7 +335,7 @@ html#we-site body #why .home-solution-category-link{
   color:#fff;text-decoration:none;
 }
 html#we-site body #why .home-solution-group>h3{
-  margin:0;padding:1px 3px;font:600 22px/1.35 var(--we-type-heading)!important;
+  margin:0;padding:1px 3px;font:600 21px/1.35 var(--we-type-heading)!important;
 }
 html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){
   background:#fff;border-color:#fff;box-shadow:0 7px 17px rgba(77,0,6,.13);
