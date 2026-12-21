@@ -1545,6 +1545,7 @@ drawer.dataset.ready='true';
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8")
+        + "\n" + (SRC / "pages/solution/design-tokens.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
@@ -1570,6 +1571,7 @@ drawer.dataset.ready='true';
     # Only Coworking needs a new route -- see packages/site_builder/pages/category.py.
     from site_builder.pages.category import CATEGORIES, compose_category
     category_css = (city_css + "\n" + solution_locations_css.replace("#we-solution-main", "#we-city-main")
+        + "\n" + (SRC / "pages/solution/design-tokens.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     category_css_path = asset("css", "category", normalize_brand_red(category_css))
