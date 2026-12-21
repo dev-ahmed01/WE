@@ -1165,6 +1165,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('.we-location-grid img').count(),4);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
+       assert.ok(await locations.locator('.we-location-grid .lk').evaluateAll(cards=>cards.every(card=>card.querySelectorAll('.lk-tags li').length===6)),'six solution options displayed consistently');
+       assert.ok(await locations.locator('#location-jayanagar .lk-tags').evaluate(el=>!el.textContent.includes('Enterprise Solutions')&&el.querySelector('li').textContent==='Virtual Office'),'Enterprise removed, Virtual Office first');
+       assert.equal(await locations.locator('#location-jp-nagar .lk-tags-context').count(),1,'unconfirmed options qualified');
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
@@ -1228,7 +1231,9 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(await locations.locator('.we-location-filters').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return Math.abs(a.width-b.width)<=2&&getComputedStyle(e).borderTopWidth==='0px'&&[...e.querySelectorAll('.we-filter-trigger')].every(x=>x.getBoundingClientRect().height>=58); }),'full-width bar and larger filter targets');
       await options.getByRole('option',{name:'Coworking Solutions',exact:true}).click();
       assert.equal(await services.inputValue(),'coworking-solutions');
-       for(const value of ['day-pass','enterprise-solutions','managed-office','meeting-room','private-office','virtual-office']){await services.selectOption(value);assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1,'verified inventory for '+value);assert.ok(await locations.locator('#location-jayanagar').isVisible());}
+       for(const value of ['day-pass','managed-office','meeting-room','private-office','virtual-office']){await services.selectOption(value);assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1,'verified inventory for '+value);assert.ok(await locations.locator('#location-jayanagar').isVisible());}
+       await services.selectOption('enterprise-solutions');
+       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),0,'Enterprise no longer confirmed on location listings');
        await services.selectOption('coworking-solutions');
       assert.equal(await locations.locator('.we-location-grid .lk:visible').count(),1);
       assert.ok(await locations.locator('#location-jayanagar').isVisible());
