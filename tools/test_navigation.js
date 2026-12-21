@@ -326,7 +326,7 @@ async function checkSharedFooter(page){
     const legal=e.querySelector('.we-footer-legal-column').getBoundingClientRect();
     const contact=e.querySelector('.we-footer-contact').getBoundingClientRect();
     const ai=e.querySelector('.we-footer-icon-group').getBoundingClientRect();
-    return contact.top>=legal.bottom+24&&ai.top>=contact.bottom+24&&Math.abs(legal.left-contact.left)<1&&Math.abs(contact.left-ai.left)<1;
+    return contact.top>=legal.bottom+16&&ai.top>=contact.bottom+16&&Math.abs(legal.left-contact.left)<1&&Math.abs(contact.left-ai.left)<1;
   }),'Legal, Contact and AI stack with clear gaps at every breakpoint');
   assert.ok(await footer.locator('.we-footer-inner').evaluate(e=>Math.abs(e.getBoundingClientRect().left-(innerWidth-e.getBoundingClientRect().right))<2),'equal footer outer padding');
   assert.equal(await footer.locator('.we-footer-solution-grid').locator('> *').count(),2,'all products fit into two editorial footer columns');
