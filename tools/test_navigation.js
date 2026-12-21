@@ -1420,8 +1420,8 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('#city-faq details.faq-item').count(),6);
         assert.deepEqual(await country.locator('#we-city-main > section,#we-city-main > #city-guide').evaluateAll(els=>els.map(e=>e.id)),['city-hero','city-services','city-locations','city-guide','benefits','city-clientele','city-enquiry','stories','city-faq']);
         if(slug==='united-kingdom'){
-          assert.equal(await country.locator('#city-locations .lk-image-frame--illustrative img').count(),1);
-          assert.equal(await country.locator('#city-locations .lk-image-caption').innerText(),'Illustrative image');
+          assert.equal(await country.locator('#city-locations .office-tile img').count(),1);
+          assert.equal(await country.locator('#city-locations .office-illustrative-label').innerText(),'Illustrative image');
           assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>els.every(e=>e.getAttribute('href').startsWith('/enquiry/?city=Birmingham'))));
         }
         assert.ok(await country.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'country has no horizontal overflow');
