@@ -35,28 +35,21 @@
       "Managed Office Solutions",
       [
         [
-          "Managed offices",
-          "Managed Offices"
-        ],
-        [
-          "Private offices",
-          "Private Offices"
-        ],
-        [
           "One person offices",
           "One-Person Office"
         ],
         [
-          "Small team office",
+          "Small team offices",
           "Small Team Office"
         ],
         [
-          "Large team office",
+          "Large team offices",
           "Large Team Office"
         ],
         [
-          "Full floor office",
-          "Full Floor Office"
+          "Access plans",
+          null,
+          "Coworking Access Plans"
         ]
       ]
     ],
@@ -69,12 +62,16 @@
           "Dedicated Desk"
         ],
         [
-          "Coworking access plans",
-          "Coworking Access Plans"
+          "Meeting rooms",
+          "Meeting Rooms"
         ],
         [
-          "Day pass",
+          "Day coworking",
           "Day Pass"
+        ],
+        [
+          "Access plans",
+          "Coworking Access Plans"
         ]
       ]
     ],
@@ -87,11 +84,17 @@
           "Meeting Rooms"
         ],
         [
-          "Training rooms",
-          "Training Rooms"
+          "Conference rooms",
+          null,
+          "Meeting Rooms"
         ],
         [
-          "Event space",
+          "Interview rooms",
+          null,
+          "Meeting Rooms"
+        ],
+        [
+          "Event spaces",
           "Event Space"
         ]
       ]
@@ -101,7 +104,21 @@
       "Virtual Office Solutions",
       [
         [
-          "Virtual office",
+          "Business address",
+          "Virtual Office"
+        ],
+        [
+          "Company registration",
+          "Virtual Office"
+        ],
+        [
+          "Call answering",
+          null,
+          "Virtual Office"
+        ],
+        [
+          "VO pro plans",
+          null,
           "Virtual Office"
         ]
       ]
@@ -111,7 +128,21 @@
       "On Demand Workspace Access",
       [
         [
-          "Day office",
+          "Day offices",
+          "Day Office"
+        ],
+        [
+          "Day coworking",
+          "Day Pass"
+        ],
+        [
+          "Hourly meetings",
+          null,
+          "Meeting Rooms"
+        ],
+        [
+          "Part-time office",
+          null,
           "Day Office"
         ]
       ]
@@ -121,8 +152,23 @@
       "Enterprises & GCC Solutions",
       [
         [
-          "Enterprise & GCC",
+          "Full floor offices",
+          "Full Floor Office"
+        ],
+        [
+          "Entire building",
+          null,
           "Enterprise & GCC"
+        ],
+        [
+          "Specialist office",
+          null,
+          "Managed Offices"
+        ],
+        [
+          "Emergency office",
+          null,
+          "Private Offices"
         ]
       ]
     ]
