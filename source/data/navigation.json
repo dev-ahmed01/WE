@@ -47,16 +47,8 @@
           "One-Person Office"
         ],
         [
-          "Small team office",
+          "Small team offices",
           "Small Team Office"
-        ],
-        [
-          "Large team office",
-          "Large Team Office"
-        ],
-        [
-          "Full floor office",
-          "Full Floor Office"
         ]
       ]
     ],
@@ -97,6 +89,10 @@
         [
           "Event space",
           "Event Space"
+        ],
+        [
+          "Conference rooms",
+          "Meeting Rooms"
         ]
       ]
     ],
@@ -111,6 +107,14 @@
         [
           "Enterprise & GCC",
           "Enterprise & GCC"
+        ],
+        [
+          "Full floor offices",
+          "Full Floor Office"
+        ],
+        [
+          "Large team offices",
+          "Large Team Office"
         ]
       ]
     ]
