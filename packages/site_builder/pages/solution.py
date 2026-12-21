@@ -562,27 +562,38 @@ SOLUTIONS = [
 ]
 
 
+# Solution types billed per booking/day/hour (or, for Virtual Office, with no
+# physical space at all) rather than as a monthly rent -- "1 month rent free"
+# would misdescribe the product, so these pages keep the rest of the approved
+# hero but omit the rent-free offer ticket.
+NO_RENT_OFFER = {"day-office", "day-pass", "meeting-rooms", "training-rooms", "event-space", "virtual-office"}
+
+
 def solution_hero(data, product):
     """Hero matching One-Person Office's approved format: full-bleed photo,
     headline, intro, a 3-item checklist drawn from this page's own already-
-    approved highlights, and the same company-wide "1 month rent free"
-    offer ticket used on One-Person Office."""
+    approved highlights, and -- for solutions actually billed as monthly
+    rent -- the same company-wide "1 month rent free" offer ticket used on
+    One-Person Office."""
     img = product["img"]
     name = data["headline"]
     checklist = [title for title, _desc in data["highlights"][:3]]
+    offer = ''
+    if data.get("key") not in NO_RENT_OFFER:
+        offer = ('<div aria-label="Special offer: get one month rent free on selected plans" class="hero-ticket" role="group">'
+                '<span aria-hidden="true" class="ticket-shade"></span><div class="ticket-body">'
+                '<div class="ticket-offer-copy"><div class="ticket-meta"><span class="ticket-kicker">Special offer</span>'
+                '<span class="ticket-small">Selected plans, T&amp;Cs apply</span></div>'
+                '<div class="ticket-title">Get <strong>1 month rent free</strong></div></div>'
+                '<span aria-hidden="true" class="ticket-perf"></span>'
+                '<div class="ticket-stub"><button aria-haspopup="dialog" class="ticket-unlock" id="unlock-offer" type="button">Unlock offer</button></div>'
+                '<span aria-hidden="true" class="ticket-sheen"></span></div></div>')
     return ('<section aria-labelledby="heroTitle" class="hero-section" id="home"><div class="hero">'
             '<div class="hero-photo"><img alt="' + esc(name) + ' workspace" decoding="async" fetchpriority="high" loading="eager" src="' + esc(img) + '"/></div>'
             '<div class="hero-panel"><h1 id="heroTitle">' + esc(name) + '</h1>'
             '<p class="hero-intro">' + esc(data["intro"]) + '</p>'
             '<ul class="highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in checklist) + '</ul></div>'
-            '<div aria-label="Special offer: get one month rent free on selected plans" class="hero-ticket" role="group">'
-            '<span aria-hidden="true" class="ticket-shade"></span><div class="ticket-body">'
-            '<div class="ticket-offer-copy"><div class="ticket-meta"><span class="ticket-kicker">Special offer</span>'
-            '<span class="ticket-small">Selected plans, T&amp;Cs apply</span></div>'
-            '<div class="ticket-title">Get <strong>1 month rent free</strong></div></div>'
-            '<span aria-hidden="true" class="ticket-perf"></span>'
-            '<div class="ticket-stub"><button aria-haspopup="dialog" class="ticket-unlock" id="unlock-offer" type="button">Unlock offer</button></div>'
-            '<span aria-hidden="true" class="ticket-sheen"></span></div></div></div></section>')
+            + offer + '</div></section>')
 
 
 def solution_values(data):
