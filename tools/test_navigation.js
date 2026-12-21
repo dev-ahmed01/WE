@@ -625,7 +625,7 @@ async function checkHomeHero(page,mobile){
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
-  const groupTileCounts=[6,3,3,1,1,1];
+  const groupTileCounts=[6,1,1,3,3,1];
   const totalTiles=groupTileCounts.reduce((a,b)=>a+b,0);
   assert.equal(await section.locator('.home-solution-group').count(),groupTileCounts.length,'every nav category has its own homepage tile group');
   assert.equal(await section.locator('.home-solution-tile').count(),totalTiles,'every named solution has its own homepage tile');
@@ -635,16 +635,28 @@ async function checkHomePhotoSolutions(page,mobile){
   const categoryLinks=section.locator('.home-solution-category-link');
   assert.equal(await categoryLinks.count(),groupTileCounts.length);
   assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
-    '/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events',
-    '/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise'
+    '/managed-office/south-bangalore/','/solutions/#additional-solutions','/solutions/#flexible-offices',
+    '/solutions/#coworking-spaces','/solutions/#meeting-events','/solutions/#managed-enterprise'
   ]);
   assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
   assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),[
-    "Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces",
-    "Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"
+    "Managed Office Solutions","Virtual Office Solutions","On Demand Workspace Access",
+    "Coworking Solutions","Meeting & Event Spaces","Enterprises & GCC Solutions"
   ]);
   const groups=await section.locator('.home-solution-group').all();
   for(let i=0;i<groups.length;i++)assert.equal(await groups[i].locator('.home-solution-tile').count(),groupTileCounts[i]);
+  // Independent category stacks keep short product groups compact.
+  const cardGeometry=await section.locator('.home-solution-group').evaluateAll(groups=>groups.map(g=>({
+    id:g.querySelector('h3[id]')?.id,
+    height:g.getBoundingClientRect().height,
+    tiles:[...g.querySelectorAll('.home-solution-tile')].map(t=>t.getBoundingClientRect().height)
+  })));
+  assert.ok(cardGeometry.every(g=>g.tiles.every(h=>h>=110&&h<=220)),
+    'no oversized, stretched homepage solution tiles '+JSON.stringify(cardGeometry));
+  assert.ok(cardGeometry.filter(g=>g.tiles.length===1).every(g=>g.height<300),
+    'single-product categories stay compact '+JSON.stringify(cardGeometry));
+  assert.equal(await section.locator('.home-solutions-column').count(),2,
+    'independent category stacks preserve product card sizing');
   const styles=await section.evaluate(e=>({columns:getComputedStyle(e.querySelector('.home-solutions-groups')).gridTemplateColumns.split(' ').length,links:[...e.querySelectorAll('.home-solution-tile')].every(a=>a.getAttribute('href').startsWith('/')),glass:getComputedStyle(e.querySelector('.home-solution-tile')).backdropFilter,overflow:e.scrollWidth>e.clientWidth+2}));
   assert.equal(styles.columns,mobile?1:2);assert.ok(styles.links&&styles.glass.includes('blur(')&&!styles.overflow);
   assert.equal(await section.locator('.home-solution-tile:visible').count(),totalTiles,'every solution tile stays visible without filters or carousels');
