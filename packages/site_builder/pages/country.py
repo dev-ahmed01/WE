@@ -80,10 +80,12 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
     property_card=location_cards[country["property"]]
     photo=re.search(r'<img\b[^>]*\bsrc="([^"]+)"',property_card)
     image=photo.group(1) if photo else ""
-    if image:
+    if 'lk-image-frame--illustrative' in property_card and image:
+        city_media=('<img src="'+esc(image)+'" alt="Illustrative office interior, not the confirmed Birmingham property" loading="lazy">'
+                    '<span class="office-illustrative-label">Illustrative image</span>')
+    elif image:
         city_media='<img src="'+esc(image)+'" alt="'+esc(city)+' workspace" loading="lazy">'
     else:
-        # Birmingham does not yet have an approved property photograph.
         city_media=require(r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',property_card,"country photo placeholder").group(0)
     hero=landing_hero(country)
     # Link UK enquiries locally rather than sending them to India-specific product pages.
