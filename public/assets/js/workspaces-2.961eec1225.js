@@ -247,8 +247,26 @@ renderLocations();locListState();document.fonts&&document.fonts.ready.then(locLi
   const go=d=>{const r=locList.querySelector('.we-lc__row');if(r)locList.scrollBy({left:d*(r.offsetWidth+14)*2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});};
   pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));window.locNav();})();
 const solutionData={
- 'One-Person Office':[
- {name:'One Person Office',img:'/assets/img/one-person-office-dfb5956b.webp',desc:'A quiet, private workspace to focus on what matters.',chips:['Private workspace','Move-in ready']}
+ 'Private Office':[
+ {name:'One Person Office',img:'/assets/img/one-person-office-dfb5956b.webp',desc:'A quiet, private workspace to focus on what matters.',chips:['Private workspace','Move-in ready']},
+ {name:'Small Team Office',img:'/assets/img/jp-nagar-workspace-7a871d3c.webp',desc:'A comfortable team base without the setup overhead.',chips:['Team-ready','Managed support']},
+ {name:'Large Team Office',img:'/assets/img/bannerghatta-road-workspace-e85c27e2.webp',desc:'More space to collaborate, plan and keep growing.',chips:['Room to grow','Flexible setup']},
+ {name:'Full Floor Office',img:'/assets/img/arekere-workspace-f3cbd409.webp',desc:'A dedicated workspace for larger teams and operations.',chips:['Dedicated floor','Tailored options']}
+ ],
+ 'Coworking':[
+ {name:'Dedicated Desk',img:'/assets/img/workstations-2d09a12b.jpg',desc:'Keep a familiar desk in a shared professional environment.',chips:['Regular workspace','Community']},
+ {name:'Coworking Access Plans',img:'/assets/img/bannerghatta-road-workspace-e85c27e2.webp',desc:'Flexible access for hybrid work and changing schedules.',chips:['Flexible access','Work-ready']},
+ {name:'Day Pass',img:'/assets/img/welcome-area-712a74c1.webp',desc:'Get a professional place to work whenever you need one.',chips:['Day access','Convenient setup']}
+ ],
+ 'Meeting Rooms':[
+ {name:'Meeting Rooms',img:'/assets/img/jp-nagar-workspace-7a871d3c.webp',desc:'A dedicated setting for team and client conversations.',chips:['Professional setting','Flexible booking']},
+ {name:'Training Rooms',img:'/assets/img/private-meeting-room-ca25c712.webp',desc:'A comfortable space for workshops and group sessions.',chips:['Group sessions','Adaptable seating']}
+ ],
+ 'Additional':[
+ {name:'Virtual Office',img:'/assets/img/one-person-office-dfb5956b.webp',desc:'Build a professional business presence with a lighter footprint.',chips:['Business presence','Flexible option']},
+ {name:'Day Office',img:'/assets/img/private-meeting-room-ca25c712.webp',desc:'Use a private workspace for the day when you need extra focus.',chips:['Private space','Day access']},
+ {name:'Event Space',img:'/assets/img/arekere-workspace-f3cbd409.webp',desc:'A flexible environment for hosting professional gatherings.',chips:['Events','Flexible formats']},
+ {name:'Enterprise & GCC',img:'/assets/img/bannerghatta-road-workspace-e85c27e2.webp',desc:'Discuss tailored workspace needs for larger organisations.',chips:['Custom plans','Larger teams']}
  ]
 };
 (()=>{
@@ -259,12 +277,18 @@ const solutionData={
   const tick=symbol('<path d="m5 12 4 4L19 6"/>');
   const arrow='<svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const privateHighlights=[
-    ['For one person','Private workspace','Move-in ready']
+    ['For one person','Private workspace','Move-in ready'],
+    ['For small teams','Dedicated office','Managed support'],
+    ['For growing teams','Flexible setup','Room to grow'],
+    ['For larger teams','Dedicated floor','Tailored options']
   ];
-  // Sample daily equivalent from the existing placeholder monthly price (30 days, rounded).
-  // Do not treat this as an approved rate.
+  // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
+  // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'One-Person Office':['₹270 / day']
+    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
+    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
+    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
+    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
   };
   let active=0;
   function render(index){
@@ -272,8 +296,9 @@ const solutionData={
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
     panel.setAttribute('aria-labelledby',tabs[index].id);
     panel.innerHTML=solutionData[category].map((item,i)=>{
-      const features=category==='One-Person Office'?privateHighlights[i]:item.chips;
-      const rateLabel='Sample daily equivalent';
+      const features=category==='Private Office'?privateHighlights[i]:item.chips;
+      const dailyEquivalent=category==='Private Office'||(category==='Coworking'&&i<2)||(category==='Additional'&&(i===0||i===3));
+      const rateLabel=dailyEquivalent?'Sample daily equivalent':'Sample rate';
       return '<article class="we-solution-row" style="--row-index:'+i+'"><div class="we-solution-image"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'" loading="lazy" width="480" height="320"></div><div class="we-solution-content"><header class="we-solution-heading"><h3>'+esc(item.name)+'</h3><p class="we-solution-desc">'+esc(item.desc)+'</p></header><div class="we-solution-highlights">'+features.map(label=>'<span><i>'+tick+'</i>'+esc(label)+'</span>').join('')+'</div><div class="we-solution-bottom"><div class="we-solution-rate-copy"><p class="we-solution-pricing">'+rateLabel+' <span>'+esc(examplePrices[category][i])+'</span></p><p class="we-solution-hook">Talk with us for a better offer.</p></div><button type="button" class="lx-btn we-solution-cta" aria-haspopup="dialog" aria-controls="weOfferDialog" data-solution="'+i+'">Unlock offer '+arrow+'</button></div></div></article>';
     }).join('');
   }

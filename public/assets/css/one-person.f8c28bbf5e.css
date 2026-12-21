@@ -2200,6 +2200,10 @@ html body #why-us .form-shell{width:100%;position:relative;display:flex;flex-dir
 @media(max-width:520px){html body #why-us .why-layout{width:calc(100% - 30px)}html body #why-us .form-shell{padding:24px 18px;border-radius:25px}#why-us .glass-area{border-radius:25px}#why-us .form-shell .field-grid{grid-template-columns:1fr;gap:12px}#why-us .form-shell h3{font-size:27px}#why-us .form-shell .section-note{font-size:13px}#why-us .field :is(input,select,textarea){font-size:16px}}
 @media(prefers-reduced-motion:reduce){#why-us .glass-area *{transition:none!important}}
 
+/* Bring the four highlight cards into the hero's visual rhythm without overlap. */
+@media(min-width:901px){html#we-site body section#values.values-section{padding-top:18px!important}}
+@media(max-width:900px){html#we-site body section#values.values-section{padding-top:24px!important}}
+
 /* Unified white page background */
 /* One site-wide background token. Component surfaces remain independently styled. */
 :root { --site-page-background: #FFFFFF; }

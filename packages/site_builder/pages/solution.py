@@ -566,7 +566,7 @@ SOLUTIONS = [
 # physical space at all) rather than as a monthly rent -- "1 month rent free"
 # would misdescribe the product, so these pages keep the rest of the approved
 # hero but omit the rent-free offer ticket.
-NO_RENT_OFFER = {"day-office", "day-pass", "meeting-rooms", "training-rooms", "event-space", "virtual-office"}
+NO_RENT_OFFER = {"day-office", "day-pass", "meeting-rooms", "training-rooms", "event-space", "virtual-office", "coworking"}
 
 
 def solution_hero(data, product):
@@ -577,7 +577,7 @@ def solution_hero(data, product):
     One-Person Office."""
     img = product["img"]
     name = data["headline"]
-    checklist = [title for title, _desc in data["highlights"][:3]]
+    checklist = [item[0] for item in data["highlights"][:3]]
     offer = ''
     if data.get("key") not in NO_RENT_OFFER:
         offer = ('<div aria-label="Special offer: get one month rent free on selected plans" class="hero-ticket" role="group">'

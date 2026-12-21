@@ -16,8 +16,10 @@ Managed Offices keeps its existing, independently bespoke category page at
 """
 import re
 
-from .city import esc, landing_hero, landing_highlights, landing_stories
-from .solution import VALUE_PLUS, solution_locations, solution_enquiry, solution_faq
+from ..paths import SRC
+from .city import esc, landing_highlights, landing_stories
+from .solution import (VALUE_PLUS, solution_hero, solution_consultation, solution_benefits_detail,
+                        solution_steps, solution_locations, solution_enquiry, solution_faq)
 from .managed_office import ARROW as OFFICE_ARROW
 
 CATEGORIES = [
@@ -37,6 +39,21 @@ CATEGORIES = [
             ("A professional environment", "Work alongside other professionals in a managed, well-maintained space."),
             ("Everyday amenities included", "Internet, common areas and facilities are included with every plan."),
             ("An upgrade path when you need it", "Move to a private or team office at the same locations as your business grows."),
+        ],
+        "detail_benefits": [
+            ("Pick the pace that fits your work.", "Choose a dedicated desk, a flexible access plan or a day pass depending on how often you need a workspace.",
+             ["A dedicated desk for regular use", "A flexible access plan for changing schedules", "A day pass for occasional, single-day use", "Switch between options as your needs change"]),
+            ("Work alongside other professionals.", "Shared amenities and a managed, well-maintained space are included wherever you work from.",
+             ["Internet and common areas included", "A professional, managed environment", "Everyday facilities included with every plan", "Consistent experience across locations"]),
+            ("No long-term lock-in.", "Plans and passes are structured around how often you actually need a workspace, not a fixed lease.",
+             ["No fixed long-term lease required", "Plans matched to your actual usage", "Flexibility to adjust as you grow", "Straightforward terms, no hidden lock-in"]),
+            ("Room to grow when you need it.", "Move to a private or team office at our managed locations as your business grows.",
+             ["Upgrade path to a private office", "Same locations as you scale", "Move to a team office when needed", "A managed transition handled by our team"]),
+        ],
+        "steps": [
+            ("Tell us your requirement", "Share how often you need a workspace and your preferred location."),
+            ("We get you the best offer", "We recommend the dedicated desk, access plan or day pass that fits how you work."),
+            ("Move into your coworking space", "Finalise the details and start using your coworking space."),
         ],
         "faqs": [
             ("What's the difference between a dedicated desk, an access plan and a day pass?", "A dedicated desk is your own regular desk, an access plan is flexible recurring access structured around your schedule, and a day pass is for occasional, single-day use. Tell us how you work and we will recommend the right fit."),
@@ -68,16 +85,28 @@ def category_values(data):
 
 
 def compose_category(data, products, location_cards, home_markup, enquiry_markup=None, values="", metrics="", founder=""):
-    city = {"name": "spaces", "headline": data["name"], "intro": data["intro"], "highlights": data["highlights"]}
-    hero = landing_hero(city, explore_href="#city-services").replace('href="#city-enquiry"', 'href="#solution-enquiry"', 1)
+    """Mirrors One-Person Office's section order, same as the solution
+    pages: rich hero (with offer ticket) -> why-it-works highlights ->
+    the category's own service options -> consultation -> benefits rows
+    (scroll-reveal) -> how-it-works steps -> locations -> enquiry ->
+    testimonials -> FAQ. category_values (the separate "Why choose X" card
+    grid) duplicated the highlights section and is dropped, matching the
+    solution pages."""
+    page = dict(data, key=data["key"], headline=data["name"], url=data["url"])
+    hero_product = products[data["services"][0][1]]
     parts = [
-        hero,
+        solution_hero(page, hero_product),
+        landing_highlights({"highlights": [(t, d, None) for t, d, _icon in data["highlights"]]}),
         category_services(data, products),
-        category_values(data),
+        solution_consultation(page),
+        solution_benefits_detail(page),
+        solution_steps(page),
         solution_locations(location_cards),
     ]
     if enquiry_markup:
         parts.append(solution_enquiry({"headline": data["name"]}, enquiry_markup, values, metrics, founder))
     parts.append(landing_stories(home_markup))
     parts.append(solution_faq({"headline": data["name"], "faqs": data["faqs"]}))
+    parts.append('<script>' + (SRC / "pages/solution/rich-hero.js").read_text(encoding="utf-8") + '</script>')
+    parts.append('<script>' + (SRC / "pages/solution/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
     return "".join(parts)

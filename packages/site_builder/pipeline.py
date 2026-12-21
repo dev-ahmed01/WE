@@ -1591,7 +1591,9 @@ drawer.dataset.ready='true';
     # Category landing pages: an overview above a family of solution pages.
     # Only Coworking needs a new route -- see packages/site_builder/pages/category.py.
     from site_builder.pages.category import CATEGORIES, compose_category
-    category_css = city_css + "\n" + solution_locations_css.replace("#we-solution-main", "#we-city-main")
+    category_css = (city_css + "\n" + solution_locations_css.replace("#we-solution-main", "#we-city-main")
+        + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
+        + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     category_css_path = asset("css", "category", normalize_brand_red(category_css))
     for data in CATEGORIES:
         markup = compose_category(data, products, location_cards, home_markup,
