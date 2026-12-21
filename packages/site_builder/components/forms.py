@@ -1,8 +1,8 @@
 """Shared form presentation only. Retain field IDs, values, validators and handlers."""
 import re
 
-MAIN_IDS = {"home":"eqForm","workspaces":"enquiryForm","category":"enquiry-form","one-person":"officeEnquiry"}
-PANEL_CLASSES = {"home":"fm","workspaces":"form-card","category":"enquiry-panel","one-person":"form-shell"}
+MAIN_IDS = {"home":"eqForm","workspaces":"enquiryForm","category":"enquiry-form","one-person":"officeEnquiry","private-office":"officeEnquiry"}
+PANEL_CLASSES = {"home":"fm","workspaces":"form-card","category":"enquiry-panel","one-person":"form-shell","private-office":"form-shell"}
 
 def add_class(tag, value):
     m = re.search(r'\bclass="([^"]*)"', tag)
@@ -78,7 +78,7 @@ WORKSPACE_OPTIONS = ["Coworking", "One Person Office", "Private Office", "Team O
 
 def align_enquiry_fields(body, key):
     fid = MAIN_IDS[key]
-    team, workspace, requirements = {"home":("eqT","eqW","eqR"),"workspaces":("team","type","message"),"category":("team","interest","categoryRequirements"),"one-person":("timeline","officeSelect","requirements")}[key]
+    team, workspace, requirements = {"home":("eqT","eqW","eqR"),"workspaces":("team","type","message"),"category":("team","interest","categoryRequirements"),"one-person":("timeline","officeSelect","requirements"),"private-office":("timeline","officeSelect","requirements")}[key]
     pattern = r'<form\b[^>]*\bid="'+fid+r'"[^>]*>[\s\S]*?</form>'
     def patch(m):
         form = m[0]
@@ -97,7 +97,7 @@ def align_enquiry_fields(body, key):
         options(workspace,"Workspace type",WORKSPACE_OPTIONS)
         if key == "category":
             form = form.replace('<input id="interest-detail"', '<div class="field full we-field"><label for="categoryRequirements">Any specific requirements? (optional)</label><textarea id="categoryRequirements" name="requirements" placeholder=" "></textarea></div><input id="interest-detail"',1)
-        if key == "one-person":
+        if key in ("one-person", "private-office"):
             # The selected property remains available to the enquiry handler but
             # is not an additional visible field on this embedded form.
             form = re.sub(r'(<div class="[^"]*we-field[^"]*")(?=>\s*<label for="locationSelect">)',r'\1 hidden',form,count=1)

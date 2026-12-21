@@ -25,7 +25,8 @@ def optional_field(field_id, text, kind, autocomplete, name):
 def patch_form(body, key):
     ids = {"home":("eqForm","eqN","eqP","eqLast","eqEmail"),
            "workspaces":("enquiryForm","name","phone","wsLast","wsEmail"),
-           "one-person":("officeEnquiry","fullName","phone","opLast","email")}
+           "one-person":("officeEnquiry","fullName","phone","opLast","email"),
+           "private-office":("officeEnquiry","fullName","phone","opLast","email")}
     fid, first, phone, last, email = ids[key]
     regex = r'<form\b[^>]*\bid="'+fid+r'"[^>]*>[\s\S]*?</form>'
     match = re.search(regex,body)
@@ -36,7 +37,7 @@ def patch_form(body, key):
     form, n = re.subn(r'(<input\b(?=[^>]*\bid="'+first+r'")[^>]*\bautocomplete=")name(")',r'\1given-name\2',form,count=1)
     if n != 1: raise SystemExit("Cross-page polish: autocomplete")
     form = insert_after_field(form, first, optional_field(last,"Last name (optional)","text","family-name","lastName"))
-    if key != "one-person":
+    if key not in ("one-person", "private-office"):
         form = insert_after_field(form, phone, optional_field(email,"Work email (optional)","email","email","email"))
     body = body[:match.start()]+form+body[match.end():]
     if key == "home":
@@ -61,7 +62,7 @@ def apply_site_polish(body, key):
         if key == "home":
             body = re.sub(r'(4\.9)<em>★</em>',r'\1',body)
             body = re.sub(r'(<div class="eq-c eq-s"><b>4\.9)<svg\b[\s\S]*?</svg>',r'\1',body,count=1)
-        if key == "one-person":
+        if key in ("one-person", "private-office"):
             # Keep the reflection layers separate from the moving shine.
             for cls in ("sol-glass", "location-label"):
                 body, count = re.subn(r'(<(?:div|span) class="'+cls+r'">)(?=\s*<h3\b[^>]*>[^<\s])', r'\1<span class="we-office-shine" aria-hidden="true"></span>',body)
@@ -77,6 +78,6 @@ def apply_site_polish(body, key):
             body,n = re.subn(r'<a class="lm-cta"[^>]*>[\s\S]*?</a>',
                 '<button class="lm-cta" id="open-speak" type="button" aria-haspopup="dialog">Talk with us</button>',body,count=1)
             if n!=1: raise SystemExit("Cross-page polish: consultation CTA changed")
-            body += '\n'+DIALOG+'\n<script>'+SCRIPT.replace("category-consultation","one-person-consultation")+'</script>\n'
+            body += '\n'+DIALOG+'\n<script>'+SCRIPT.replace("category-consultation",key+"-consultation")+'</script>\n'
     body += '\n<script>\n'+(SRC/"styles/site-polish.js").read_text(encoding="utf-8")+'\n</script>\n'
     return body

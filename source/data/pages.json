@@ -22,5 +22,11 @@
     "src": "pages/one-person/master.html",
     "out": "managed-office/one-person-office/index.html",
     "url": "/managed-office/one-person-office/"
+  },
+  {
+    "key": "private-office",
+    "src": "pages/managed-office/private-office/master.html",
+    "out": "managed-office/private-office/index.html",
+    "url": "/managed-office/private-office/"
   }
 ]

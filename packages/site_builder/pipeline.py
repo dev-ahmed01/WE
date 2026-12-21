@@ -65,6 +65,11 @@ NAV_SCRIPT = (SRC / "components/navigation/navigation.js").read_text(encoding="u
 NAV_STYLE = (SRC / "components/navigation/navigation.css").read_text(encoding="utf-8")
 
 PAGES = json.loads((SRC / "data/pages.json").read_text(encoding="utf-8"))
+# Pages built from a byte-for-byte duplicate of One-Person Office's bespoke
+# master.html (same structure, CSS classes, JS behaviour and CTAs), differing
+# only in the page-specific text/images substituted into it at source. Every
+# generic one-person-only hook below must also run for these pages.
+ONE_PERSON_STYLE_KEYS = ("one-person", "private-office")
 HOME_DESCRIPTION = ("Flexible, fully managed workspaces in South Bengaluru: private offices, coworking and team "
                     "offices in Jayanagar, JP Nagar, Bannerghatta Road and Arekere.")
 
@@ -274,7 +279,10 @@ def json_ld(page):
               "category": [("Home", "/"), ("Managed offices in South Bangalore", page["url"])],
               "one-person": [("Home", "/"), ("Managed offices in South Bangalore",
                                              "/managed-office/south-bangalore/"),
-                             ("One Person Office", page["url"])]}[page["key"]]
+                             ("One Person Office", page["url"])],
+              "private-office": [("Home", "/"), ("Managed offices in South Bangalore",
+                                             "/managed-office/south-bangalore/"),
+                             ("Private Offices", page["url"])]}[page["key"]]
     graph = []
     if page["key"] == "home":
         graph.append({
@@ -384,7 +392,7 @@ def founder_enquiry(body, key):
     """Keep original page-specific forms and unify trust content beside them."""
     values = founder_values()
     note = founder_note()
-    section_id = {"home":"enquire","workspaces":"enquiry","category":"why-us","one-person":"why-us"}[key]
+    section_id = {"home":"enquire","workspaces":"enquiry","category":"why-us","one-person":"why-us","private-office":"why-us"}[key]
     pattern = r'<section\b(?=[^>]*\bid="'+section_id+r'")[^>]*>[\s\S]*?</section>'
     match = re.search(pattern, body)
     if not match:
@@ -428,7 +436,7 @@ def founder_enquiry(body, key):
     section, n = re.subn(r'(?:Businesses Trust Us|Companies Trust Us)(</(?:p|span)>\s*</div>\s*</div>)', lambda m:"Companies Assisted"+m.group(1)+note, section, count=1)
     if n != 1:
         raise SystemExit("Founder note placement marker missing: "+key)
-    if key in ("category","one-person"):
+    if key in ("category",) + ONE_PERSON_STYLE_KEYS:
         # Keep existing review markup/JS intact for rollback and preserve its
         # content, but present the founder introduction beside the form instead.
         section = section.replace('class="testimonial"', 'class="testimonial we-retired-enquiry-review"')
@@ -882,8 +890,29 @@ def patch_one_person(b):
             '<div class="footer-links"><a href="/">Home</a><a href="/workspaces/">Workspaces</a><a href="/managed-office/south-bangalore/">All managed offices</a><a href="#options">Office options</a>', label="sol footer")
     return b
 
+def patch_private_office(b):
+    # Offer hierarchy: headline before the terms, with the label first.
+    offer_order = r'(<div class="ticket-meta">\s*<span class="ticket-kicker">Special offer</span>)\s*(<span class="ticket-small">[^<]+</span>)\s*</div>\s*(<div class="ticket-title">[\s\S]*?</div>)'
+    b, offer_count = re.subn(offer_order, r'\1</div>\n      \3\n      \2', b, count=1)
+    if offer_count != 1:
+        raise SystemExit("Private Office hero offer marker changed")
+    b = rep(b, '<h1 id="heroTitle">Private Offices</h1>', '<h1 id="heroTitle"><span class="red">Private</span> Offices</h1>', label="private office hero accent")
+    b = rep(b, '<a aria-label="Workspace by Emlen home" class="brand" href="#home">', '<a aria-label="Workspace by Emlen home" class="brand" href="/">', label="sol brand")
+    nav_old = '<a href="#locations">Locations</a><a href="#options">Workspaces</a><a href="#benefits">Benefits</a><a href="#why-us">Why us</a><a href="#faqs">FAQs</a>'
+    nav_new = '<a class="nav-extra" href="/managed-office/south-bangalore/">All offices</a>' + nav_old
+    b = rep(b, nav_old, nav_new, count=2, label="sol nav")
+    b = rep(b, 'where=locationField.value;error.textContent=\'\';if(!name){', 'where=locationField.value;error.style.color=\'\';error.textContent=\'\';if(!name){', label="sol err reset")
+    b = rep(b, r"const url='https://wa.me/919814953954?text='+encodeURIComponent(fields.join('\n'));window.open(url,'_blank','noopener,noreferrer');});",
+            r"EmlenLead.deliver(fields.join('\n'),{source:'private-office',name:name,phone:phone,email:email,location:where,office:office.value,timeline:document.getElementById('timeline').value,requirements:other.value.trim()},null)"
+            r".then(function(r){if(r.mode==='api'){error.style.color='#0a7a3b';error.textContent='Thanks, we have your request. Our team will call you shortly.'}})"
+            r".catch(function(){error.style.color='';error.textContent='We could not send your request. Please try again or call +91 98149 53954.'});});", label="sol deliver")
+    b = rep(b, '<div class="footer-links"><a href="#options">Office options</a>',
+            '<div class="footer-links"><a href="/">Home</a><a href="/workspaces/">Workspaces</a><a href="/managed-office/south-bangalore/">All managed offices</a><a href="#options">Office options</a>', label="sol footer")
+    return b
+
 PATCHES = dict(home=patch_home, workspaces=patch_workspaces, category=patch_category)
 PATCHES["one-person"] = patch_one_person
+PATCHES["private-office"] = patch_private_office
 
 # ----------------------------------------------------------------------------------------------- main
 
@@ -1114,8 +1143,10 @@ def main():
         if page["key"] == "category":
             # Build-scoped, editable styles for the approved Managed Offices visuals.
             css += "\n/* Approved Managed Offices refinements */\n" + (SRC / "pages/managed-office/approved-refinements.css").read_text(encoding="utf-8")
-        if page["key"] == "one-person":
-            # Keep opacity styling scoped to the Section 7 illustration.
+        if page["key"] in ONE_PERSON_STYLE_KEYS:
+            # Keep opacity styling scoped to the Section 7 illustration. Scoped
+            # by #how-it-works/#values ids, not page-specific -- shared verbatim
+            # by every page built from the same duplicated master.html.
             css += "\n/* One-Person Office illustration refinement */\n" + (SRC / "pages/one-person/illustration-opacity.css").read_text(encoding="utf-8")
             css += "\n/* Approved One-Person Office sections */\n" + (SRC / "pages/one-person/approved-sections.css").read_text(encoding="utf-8")
         if not font_url:
@@ -1156,7 +1187,7 @@ def main():
             category_benefits_css = css
         css_path = asset("css", page["key"], css)
         body = PATCHES[page["key"]](body)
-        if page["key"] == "one-person":
+        if page["key"] in ONE_PERSON_STYLE_KEYS:
             body = apply_approved_sections(body)
         if page["key"] == "category":
             # Replace the single full-width blueprint with two complete SVG scenes.
@@ -1181,7 +1212,7 @@ def main():
             hover = (SRC / "pages/managed-office/highlight-cards.js").read_text(encoding="utf-8")
             body += "\n<script>\n" + hover + "\n</script>\n"
         # The old dark-footer logo is white. Reuse the exact colour header logo on white.
-        if page["key"] in ("category", "one-person"):
+        if page["key"] in ("category",) + ONE_PERSON_STYLE_KEYS:
             logo_tag = re.search(r'<img\b[^>]*\bclass="brand-logo"[^>]*>', body)
             if not logo_tag:
                 raise SystemExit("missing brand logo for white footer")
@@ -1213,7 +1244,7 @@ def main():
         # Preserve selected workspace details when the existing quote and guided-finder buttons open the enquiry.
         if page["key"] == "workspaces":
             body = rep(body, "const e=$('#enquiry');if(e)e.scrollIntoView({behavior:motion()});setTimeout(()=>{const n=$('#name');if(n)n.focus({preventScroll:true});},650);", "const q=new URLSearchParams({city:'Bangalore',property:l.name,interest:name});location.assign('/enquiry/?'+q);", label="property quote destination")
-        if page["key"] == "one-person":
+        if page["key"] in ONE_PERSON_STYLE_KEYS:
             body = rep(body, "function goForm(){formArea.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}", "function goForm(){const q=new URLSearchParams({city:'Bangalore',solution:'managed-office'});if(office.value)q.set('interest',office.value);if(locationField.value)q.set('property',locationField.value);window.location.assign('/enquiry/?'+q);}", label="location enquiry destination")
             body = rep(body, "t&&t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});", "window.location.assign('/enquiry/?'+new URLSearchParams({city:'Bangalore',solution:'managed-office',interest:msg}));", label="custom setup enquiry destination")
         # Enquiry CTAs use the central route; keep real section navigation and form submissions.
@@ -1224,14 +1255,14 @@ def main():
             if 'id="dpCta"' in tag:
                 href = "https://hub.workspacebyemlen.com/book"
                 external = True
-            elif page["key"] in ("category", "one-person"):
+            elif page["key"] in ("category",) + ONE_PERSON_STYLE_KEYS:
                 href += "?solution=managed-office"
             tag = re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
             if external and 'target=' not in tag:
                 tag = re.sub(r'^<a\b', '<a target="_blank" rel="noopener noreferrer"', tag, count=1)
             return tag
         body = re.sub(r'<a\b[^>]*href="#(?:enquire|enquiry)"[^>]*>', enquiry_link, body)
-        if page["key"] == "one-person":
+        if page["key"] in ONE_PERSON_STYLE_KEYS:
             # Move the existing consultation, retaining its CTA and offer ticket.
             consultation = re.search(r'<section\b(?=[^>]*\bid="consultation")[^>]*>[\s\S]*?</section>', body)
             calculator = re.search(r'<section\b(?=[^>]*\bid="customise")[^>]*>[\s\S]*?</section>', body)
@@ -1540,6 +1571,12 @@ drawer.dataset.ready='true';
     # independently approved bespoke master, while every other named
     # solution gets a real stable URL rather than an anchor or broken link.
     for data in SOLUTIONS:
+        if data["key"] == "private-office":
+            # Private Offices now ships from its own dedicated master.html
+            # (see source/data/pages.json), mirroring One-Person Office's
+            # bespoke build. Its SOLUTIONS entry stays only as the shared
+            # data source for cross-sell tiles and the CMS catalogue key.
+            continue
         markup = compose_solution(data, products, location_cards, home_markup,
             enquiry_markup=enquiry_markup, values=dedicated_cards, metrics=dedicated_metrics, founder=founder_note())
         body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["key"]+" content")
