@@ -19,7 +19,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.equal(await hero.locator('.hp-left .hp-sub').innerText(),'Flexible, Ready to Use Spaces for Teams of Any Size.');
       assert.equal(await hero.locator('.hp-eyebrow').count(),0,'removed hero eyebrow');
       assert.equal(await page.locator('.eyebrow-line').count(),0,'all decorative heading bars removed');
-      assert.equal(await hero.locator('h1').innerText(),'Workspace for Every Business');
+      assert.equal(await hero.locator('h1').innerText(),'Workspace by Emlen Jayanagar');
       await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#top.hp-b').dataset.visibleNavGap)-80)<=1);
       const heading=await hero.locator('h1').evaluate(h=>{const r=h.getBoundingClientRect(),s=getComputedStyle(h),range=document.createRange();range.selectNodeContents(h);const rects=[...range.getClientRects()];return {height:r.height,line:parseFloat(s.lineHeight),font:s.fontFamily,weight:s.fontWeight,size:parseFloat(s.fontSize),fits:rects.every(x=>x.left>=r.left-1&&x.right<=r.right+1),accent:getComputedStyle(h.querySelector('em')).color,display:getComputedStyle(h.querySelector('em')).display};});
       assert.ok(heading.fits,'hero heading stays within its column '+JSON.stringify(heading));
