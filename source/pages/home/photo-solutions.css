@@ -342,9 +342,10 @@ html#we-site body #why .home-solution-tile:is(:hover,:focus-visible){
 }
 @media(max-width:900px){
   html#we-site body #why .home-solutions-groups{
-    display:flex;flex-direction:column;gap:18px;
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:18px;
   }
-  html#we-site body #why .home-solutions-column{display:contents}
+  html#we-site body #why .home-solutions-column{display:contents!important}
   html#we-site body #why .home-solution-group{width:100%;box-sizing:border-box}
   html#we-site body #why .home-solution-group:has(#home-title-managed-office){order:1}
   html#we-site body #why .home-solution-group:has(#home-title-coworking){order:2}
