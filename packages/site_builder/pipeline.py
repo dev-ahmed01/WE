@@ -612,7 +612,10 @@ def patch_workspaces(b):
   <h2 class="section-title" id="weSolutionsTitle">Explore our <span class="accent">workspace solutions.</span></h2>
   <p class="we-solutions-intro">Find the right space for the way you work, from a private office to a space for your entire team.</p>
   <div class="we-solutions-tabs" role="tablist" aria-label="Workspace solutions">
-    <button type="button" class="we-solution-tab" id="we-sol-tab-0" role="tab" aria-selected="true" aria-controls="we-sol-panel" data-category="One-Person Office">One-Person Office</button>
+    <button type="button" class="we-solution-tab" id="we-sol-tab-0" role="tab" aria-selected="true" aria-controls="we-sol-panel" data-category="Private Office">Private Office</button>
+    <button type="button" class="we-solution-tab" id="we-sol-tab-1" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Coworking">Coworking</button>
+    <button type="button" class="we-solution-tab" id="we-sol-tab-2" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Meeting Rooms">Meeting Rooms</button>
+    <button type="button" class="we-solution-tab" id="we-sol-tab-3" role="tab" aria-selected="false" aria-controls="we-sol-panel" tabindex="-1" data-category="Additional">Additional</button>
   </div>
   <div class="we-solutions-list" id="we-sol-panel" role="tabpanel" aria-labelledby="we-sol-tab-0" tabindex="0"></div>
 </div>
@@ -753,12 +756,18 @@ document.addEventListener('we:hero-gallery',e=>{
   const tick=symbol('<path d="m5 12 4 4L19 6"/>');
   const arrow='<svg class="we-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   const privateHighlights=[
-    ['For one person','Private workspace','Move-in ready']
+    ['For one person','Private workspace','Move-in ready'],
+    ['For small teams','Dedicated office','Managed support'],
+    ['For growing teams','Flexible setup','Room to grow'],
+    ['For larger teams','Dedicated floor','Tailored options']
   ];
-  // Sample daily equivalent from the existing placeholder monthly price (30 days, rounded).
-  // Do not treat this as an approved rate.
+  // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
+  // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'One-Person Office':['₹270 / day']
+    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
+    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
+    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
+    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
   };
   let active=0;
   function render(index){
