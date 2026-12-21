@@ -29,15 +29,15 @@ const shots = process.env.EMLEN_NAV_SCREENSHOTS || '/tmp/we-navigation-screensho
         return {
           overflow: e.scrollWidth > e.clientWidth + 1,
           balanced: Math.abs(inner.left - (innerWidth - inner.right)) < 2,
-          ordered: contact.top >= legal.bottom + 16 && ai.top >= contact.bottom + 16,
-          aligned: Math.abs(legal.left - contact.left) < 1 && Math.abs(contact.left - ai.left) < 1,
+          ordered: contact.top >= rect('.we-footer-properties ul').bottom + 16 && ai.top >= legal.bottom + 14,
+          aligned: Math.abs(rect('.we-footer-properties ul').left - contact.left) < 2 && Math.abs(legal.left - ai.left) < 2,
           gap: parseFloat(grid.columnGap), solutionGap: workspaces.left - solutions.right,
           labelWidths,
         };
       });
       assert.ok(!geometry.overflow, width + ': footer fits viewport');
       assert.ok(geometry.balanced, width + ': equal outer padding');
-      assert.ok(geometry.ordered && geometry.aligned, width + ': Legal, Contact and AI stack');
+      assert.ok(geometry.ordered && geometry.aligned, width + ': Contact below Workspaces and AI below Legal');
       assert.ok(geometry.labelWidths.every(l => l.width <= l.available + 1), width + ': link labels stay within their columns');
       if (width > 1100) assert.ok(geometry.gap >= 32 && geometry.solutionGap >= 32, width + ': categories have breathing room');
       await footer.screenshot({ path: path.join(shots, 'footer-' + width + '.png') });
@@ -47,7 +47,8 @@ const shots = process.env.EMLEN_NAV_SCREENSHOTS || '/tmp/we-navigation-screensho
       await page.goto(base + route, { waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('footer.we-universal-footer').count(), 1, route);
       assert.equal(await page.locator('link[href*="site-footer."]').count(), 1, route + ': shared stylesheet');
-      assert.equal(await page.locator('.we-footer-right .we-footer-contact').count(), 1, route + ': shared utilities');
+      assert.equal(await page.locator('.we-footer-properties .we-footer-contact').count(), 1, route + ': contact under Workspaces');
+      assert.equal(await page.locator('.we-footer-right .we-footer-icon-group').count(), 1, route + ': AI under Legal');
       console.log('SHARED FOOTER OK: ' + route);
     }
   } finally {
