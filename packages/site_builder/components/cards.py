@@ -50,7 +50,7 @@ QUADRANTS = ("M24 3 V24 H45", "M45 24 H24 V45", "M24 45 V24 H3", "M3 24 H24 V3")
 
 def quadrant_highlights(body, key):
     """Reference v3: four quadrant markers, original semantic headings and copy."""
-    grid = {"home":"homeHighlights","category":"managedHl","workspaces":"weHl","one-person":"weHl","private-office":"weHl"}[key]
+    grid = {"home":"homeHighlights","category":"managedHl"}.get(key, "weHl")
     body, count = re.subn(r'(<div\b[^>]*\bid="'+grid+r'"[^>]*\bdata-card-variant=")text-heading(")',r'\1quadrant\2',body,count=1)
     if count != 1:
         raise SystemExit("Missing quadrant grid: "+key)

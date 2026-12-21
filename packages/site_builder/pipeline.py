@@ -69,7 +69,19 @@ PAGES = json.loads((SRC / "data/pages.json").read_text(encoding="utf-8"))
 # master.html (same structure, CSS classes, JS behaviour and CTAs), differing
 # only in the page-specific text/images substituted into it at source. Every
 # generic one-person-only hook below must also run for these pages.
-ONE_PERSON_STYLE_KEYS = ("one-person", "private-office")
+ONE_PERSON_STYLE_KEYS = ("one-person", "private-office", "small-team-office", "large-team-office", "full-floor-office")
+
+def duplicated_page_solution_param(url):
+    """Mirrors solution.py's _enquiry_href: the enquiry route's solution
+    param depends on which family a duplicated page belongs to, not just
+    its page key."""
+    if url.startswith("/virtual-office/"):
+        return "virtual-office"
+    if url.startswith("/coworking/"):
+        return "coworking"
+    if url.startswith("/meeting-rooms/"):
+        return "meeting"
+    return "managed-office"
 HOME_DESCRIPTION = ("Flexible, fully managed workspaces in South Bengaluru: private offices, coworking and team "
                     "offices in Jayanagar, JP Nagar, Bannerghatta Road and Arekere.")
 
@@ -282,7 +294,16 @@ def json_ld(page):
                              ("One Person Office", page["url"])],
               "private-office": [("Home", "/"), ("Managed offices in South Bangalore",
                                              "/managed-office/south-bangalore/"),
-                             ("Private Offices", page["url"])]}[page["key"]]
+                             ("Private Offices", page["url"])],
+              "small-team-office": [("Home", "/"), ("Managed offices in South Bangalore",
+                                             "/managed-office/south-bangalore/"),
+                             ("Small Team Office", page["url"])],
+              "large-team-office": [("Home", "/"), ("Managed offices in South Bangalore",
+                                             "/managed-office/south-bangalore/"),
+                             ("Large Team Office", page["url"])],
+              "full-floor-office": [("Home", "/"), ("Managed offices in South Bangalore",
+                                             "/managed-office/south-bangalore/"),
+                             ("Full Floor Office", page["url"])]}[page["key"]]
     graph = []
     if page["key"] == "home":
         graph.append({
@@ -392,7 +413,9 @@ def founder_enquiry(body, key):
     """Keep original page-specific forms and unify trust content beside them."""
     values = founder_values()
     note = founder_note()
-    section_id = {"home":"enquire","workspaces":"enquiry","category":"why-us","one-person":"why-us","private-office":"why-us"}[key]
+    section_id = {"home":"enquire","workspaces":"enquiry","category":"why-us"}.get(key) or ("why-us" if key in ONE_PERSON_STYLE_KEYS else None)
+    if section_id is None:
+        raise SystemExit("founder_enquiry: unknown page key " + key)
     pattern = r'<section\b(?=[^>]*\bid="'+section_id+r'")[^>]*>[\s\S]*?</section>'
     match = re.search(pattern, body)
     if not match:
@@ -890,29 +913,54 @@ def patch_one_person(b):
             '<div class="footer-links"><a href="/">Home</a><a href="/workspaces/">Workspaces</a><a href="/managed-office/south-bangalore/">All managed offices</a><a href="#options">Office options</a>', label="sol footer")
     return b
 
-def patch_private_office(b):
-    # Offer hierarchy: headline before the terms, with the label first.
-    offer_order = r'(<div class="ticket-meta">\s*<span class="ticket-kicker">Special offer</span>)\s*(<span class="ticket-small">[^<]+</span>)\s*</div>\s*(<div class="ticket-title">[\s\S]*?</div>)'
-    b, offer_count = re.subn(offer_order, r'\1</div>\n      \3\n      \2', b, count=1)
-    if offer_count != 1:
-        raise SystemExit("Private Office hero offer marker changed")
-    b = rep(b, '<h1 id="heroTitle">Private Offices</h1>', '<h1 id="heroTitle"><span class="red">Private</span> Offices</h1>', label="private office hero accent")
+def patch_duplicated_page(b, key, hero_accent, has_offer=True):
+    """Shared patch for every page built by duplicating One-Person Office's
+    own master.html (see ONE_PERSON_STYLE_KEYS). Mirrors patch_one_person's
+    structural fixups exactly -- nav, footer, brand link, error reset and
+    the lead-source tag -- parameterized only by this page's own key and
+    its hero h1 accent markup, since the rest of the markup is byte-
+    identical to One-Person Office by construction."""
+    if has_offer:
+        # Offer hierarchy: headline before the terms, with the label first.
+        offer_order = r'(<div class="ticket-meta">\s*<span class="ticket-kicker">Special offer</span>)\s*(<span class="ticket-small">[^<]+</span>)\s*</div>\s*(<div class="ticket-title">[\s\S]*?</div>)'
+        b, offer_count = re.subn(offer_order, r'\1</div>\n      \3\n      \2', b, count=1)
+        if offer_count != 1:
+            raise SystemExit(key + " hero offer marker changed")
+    b = rep(b, hero_accent[0], hero_accent[1], label=key + " hero accent")
     b = rep(b, '<a aria-label="Workspace by Emlen home" class="brand" href="#home">', '<a aria-label="Workspace by Emlen home" class="brand" href="/">', label="sol brand")
     nav_old = '<a href="#locations">Locations</a><a href="#options">Workspaces</a><a href="#benefits">Benefits</a><a href="#why-us">Why us</a><a href="#faqs">FAQs</a>'
     nav_new = '<a class="nav-extra" href="/managed-office/south-bangalore/">All offices</a>' + nav_old
     b = rep(b, nav_old, nav_new, count=2, label="sol nav")
     b = rep(b, 'where=locationField.value;error.textContent=\'\';if(!name){', 'where=locationField.value;error.style.color=\'\';error.textContent=\'\';if(!name){', label="sol err reset")
     b = rep(b, r"const url='https://wa.me/919814953954?text='+encodeURIComponent(fields.join('\n'));window.open(url,'_blank','noopener,noreferrer');});",
-            r"EmlenLead.deliver(fields.join('\n'),{source:'private-office',name:name,phone:phone,email:email,location:where,office:office.value,timeline:document.getElementById('timeline').value,requirements:other.value.trim()},null)"
+            r"EmlenLead.deliver(fields.join('\n'),{source:'" + key + r"',name:name,phone:phone,email:email,location:where,office:office.value,timeline:document.getElementById('timeline').value,requirements:other.value.trim()},null)"
             r".then(function(r){if(r.mode==='api'){error.style.color='#0a7a3b';error.textContent='Thanks, we have your request. Our team will call you shortly.'}})"
             r".catch(function(){error.style.color='';error.textContent='We could not send your request. Please try again or call +91 98149 53954.'});});", label="sol deliver")
     b = rep(b, '<div class="footer-links"><a href="#options">Office options</a>',
             '<div class="footer-links"><a href="/">Home</a><a href="/workspaces/">Workspaces</a><a href="/managed-office/south-bangalore/">All managed offices</a><a href="#options">Office options</a>', label="sol footer")
     return b
 
+def patch_private_office(b):
+    return patch_duplicated_page(b, "private-office",
+        ('<h1 id="heroTitle">Private Offices</h1>', '<h1 id="heroTitle"><span class="red">Private</span> Offices</h1>'))
+
+def make_duplicated_page_patch(key, headline, has_offer=True):
+    """Build a PATCHES[key] function for a page duplicated from One-Person
+    Office's master.html, reddening all but the headline's last word (the
+    same split used on One-Person Office and Private Office)."""
+    words = headline.split()
+    red = " ".join(words[:-1]) if len(words) > 1 else words[0]
+    black = words[-1] if len(words) > 1 else ""
+    old = '<h1 id="heroTitle">' + headline + '</h1>'
+    new = '<h1 id="heroTitle"><span class="red">' + red + '</span>' + (' ' + black if black else '') + '</h1>'
+    return lambda b: patch_duplicated_page(b, key, (old, new), has_offer=has_offer)
+
 PATCHES = dict(home=patch_home, workspaces=patch_workspaces, category=patch_category)
 PATCHES["one-person"] = patch_one_person
 PATCHES["private-office"] = patch_private_office
+PATCHES["small-team-office"] = make_duplicated_page_patch("small-team-office", "Small Team Office")
+PATCHES["large-team-office"] = make_duplicated_page_patch("large-team-office", "Large Team Office")
+PATCHES["full-floor-office"] = make_duplicated_page_patch("full-floor-office", "Full Floor Office")
 
 # ----------------------------------------------------------------------------------------------- main
 
@@ -1245,8 +1293,9 @@ def main():
         if page["key"] == "workspaces":
             body = rep(body, "const e=$('#enquiry');if(e)e.scrollIntoView({behavior:motion()});setTimeout(()=>{const n=$('#name');if(n)n.focus({preventScroll:true});},650);", "const q=new URLSearchParams({city:'Bangalore',property:l.name,interest:name});location.assign('/enquiry/?'+q);", label="property quote destination")
         if page["key"] in ONE_PERSON_STYLE_KEYS:
-            body = rep(body, "function goForm(){formArea.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}", "function goForm(){const q=new URLSearchParams({city:'Bangalore',solution:'managed-office'});if(office.value)q.set('interest',office.value);if(locationField.value)q.set('property',locationField.value);window.location.assign('/enquiry/?'+q);}", label="location enquiry destination")
-            body = rep(body, "t&&t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});", "window.location.assign('/enquiry/?'+new URLSearchParams({city:'Bangalore',solution:'managed-office',interest:msg}));", label="custom setup enquiry destination")
+            _sol = duplicated_page_solution_param(page["url"])
+            body = rep(body, "function goForm(){formArea.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}", "function goForm(){const q=new URLSearchParams({city:'Bangalore',solution:'"+_sol+"'});if(office.value)q.set('interest',office.value);if(locationField.value)q.set('property',locationField.value);window.location.assign('/enquiry/?'+q);}", label="location enquiry destination")
+            body = rep(body, "t&&t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});", "window.location.assign('/enquiry/?'+new URLSearchParams({city:'Bangalore',solution:'"+_sol+"',interest:msg}));", label="custom setup enquiry destination")
         # Enquiry CTAs use the central route; keep real section navigation and form submissions.
         def enquiry_link(match):
             tag = match.group(0)
@@ -1255,8 +1304,10 @@ def main():
             if 'id="dpCta"' in tag:
                 href = "https://hub.workspacebyemlen.com/book"
                 external = True
-            elif page["key"] in ("category",) + ONE_PERSON_STYLE_KEYS:
+            elif page["key"] == "category":
                 href += "?solution=managed-office"
+            elif page["key"] in ONE_PERSON_STYLE_KEYS:
+                href += "?solution=" + duplicated_page_solution_param(page["url"])
             tag = re.sub(r'href="#(?:enquire|enquiry)"', lambda _: 'href="'+href+'"', tag, count=1)
             if external and 'target=' not in tag:
                 tag = re.sub(r'^<a\b', '<a target="_blank" rel="noopener noreferrer"', tag, count=1)
@@ -1571,8 +1622,8 @@ drawer.dataset.ready='true';
     # independently approved bespoke master, while every other named
     # solution gets a real stable URL rather than an anchor or broken link.
     for data in SOLUTIONS:
-        if data["key"] == "private-office":
-            # Private Offices now ships from its own dedicated master.html
+        if data["key"] in ONE_PERSON_STYLE_KEYS:
+            # This solution now ships from its own dedicated master.html
             # (see source/data/pages.json), mirroring One-Person Office's
             # bespoke build. Its SOLUTIONS entry stays only as the shared
             # data source for cross-sell tiles and the CMS catalogue key.
