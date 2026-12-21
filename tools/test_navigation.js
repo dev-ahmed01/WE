@@ -405,7 +405,7 @@ async function checkFinalConsistency(page,route,mobile){
     assert.equal(await page.locator('#dpCta').count(),1,'Day Pass CTA retained');
     assert.equal(await page.locator('#dpCta').getAttribute('href'),'https://hub.workspacebyemlen.com/book','Day Pass uses Hub booking');
   }
-  assert.equal(state.footerLinks.length,15,route+': complete workspace solution directory');
+  assert.equal(state.footerLinks.length,14,route+': selected workspace solution links without Enterprise & GCC');
   assert.ok(state.footerLinks.includes('/managed-office/one-person-office/'));
   assert.equal(state.marker.length,route==='/'?0:4,route+': correct quadrant marker count');
   for(const m of state.marker){assert.equal(m.bg,'none',route+': legacy plus removed');}
