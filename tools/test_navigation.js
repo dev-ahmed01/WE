@@ -1171,8 +1171,8 @@ async function checkHomeDiscovery(page,mobile){
         await locations.locator('.em-nav__cta').waitFor();
         assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
       }
-      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['Workspace by Emlen — Jayanagar','Workspace by Emlen — JP Nagar','Workspace by Emlen — Bannerghatta Road','Workspace by Emlen — Arekere','Workspace by Emlen — Birmingham']);
-      assert.deepEqual(await locations.locator('.we-location-grid .lk-code').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk-property-name').allTextContents(),['Jayanagar','JP Nagar','Bannerghatta Road','Arekere','Birmingham']);
       assert.equal(await locations.locator('.we-location-help').count(),1);
       assert.ok(await locations.locator('.we-location-grid .lk').first().evaluate(e=>{const a=e.querySelector('img').getBoundingClientRect(),b=e.querySelector('.lk-g').getBoundingClientRect();return innerWidth<=600?a.bottom<=b.top+1:a.right<=b.left+1;}),'individual horizontal desktop listing cards');
       await locations.locator('.we-location-help-cta').click();
@@ -1180,12 +1180,13 @@ async function checkHomeDiscovery(page,mobile){
       assert.deepEqual(await locations.locator('#weBrochureDialog input').evaluateAll(els=>els.map(el=>el.name)),['name','phone','email']);
       await locations.locator('#weBrochureDialog .we-brochure-close').click();
       await locations.locator('#weBrochureDialog').waitFor({state:'detached'});
-      assert.equal(await locations.locator('.we-location-grid img').count(),4);
-      assert.equal(await locations.locator('.lc-photo-placeholder').count(),1);
+      assert.equal(await locations.locator('.we-location-grid img').count(),5);
+      assert.equal(await locations.locator('.lc-photo-placeholder').count(),0);
+       assert.equal(await locations.locator('#location-birmingham .lk-image-caption').innerText(),'Illustrative image');
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
        assert.ok(await locations.locator('.we-location-grid .lk').evaluateAll(cards=>cards.every(card=>card.querySelectorAll('.lk-tags li').length===6)),'six solution options displayed consistently');
        assert.ok(await locations.locator('#location-jayanagar .lk-tags').evaluate(el=>!el.textContent.includes('Enterprise Solutions')&&el.querySelector('li').textContent==='Virtual Office'),'Enterprise removed, Virtual Office first');
-       assert.equal(await locations.locator('#location-jp-nagar .lk-tags-context').count(),1,'unconfirmed options qualified');
+       assert.equal(await locations.locator('.we-location-grid .lk-tags-context').count(),0,'repetitive availability descriptions removed');
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
