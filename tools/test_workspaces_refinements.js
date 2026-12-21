@@ -178,8 +178,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         const expectedLabels=Array.from({length:count},(_,i)=>category==='Private Office'||(category==='Coworking'&&i<2)||(category==='Additional'&&(i===0||i===3))?'Sample daily equivalent':'Sample rate');
         assert.deepEqual(rateLabels,expectedLabels,'unapproved rates and daily equivalents remain accurately labelled inline');
         const rates=await catalogue.locator('.we-solution-pricing span').allInnerTexts();
-        for(const price of rates)assert.match(price,/^₹[\d,]+ \/ (day|hour|booking)$/);
-        if(category==='Private Office')assert.deepEqual(rates,['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day']);
+        for(const price of rates)assert.match(price,/^£[\d,]+ \/ (day|hour|booking)$/);
+        if(category==='Private Office')assert.deepEqual(rates,['£270 / day','£600 / day','£1,500 / day','£3,330 / day']);
       }
       assert.equal(await catalogue.locator('.we-solution-row img').count(),4);
       assert.equal(await page.locator('#property-about p').count(),1,'compact property description follows gallery');

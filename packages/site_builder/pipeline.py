@@ -728,7 +728,7 @@ document.addEventListener('we:hero-gallery',e=>{
     b = rep(b, "  setTimeout(()=>{const e=$('#enquiry');if(e)e.scrollIntoView(", "  if(['Private Office','Coworking','Meeting Rooms'].includes(label)){document.dispatchEvent(new CustomEvent('we:hero-gallery',{detail:{label,trigger:btn}}));return;}\n  setTimeout(()=>{const e=$('#enquiry');if(e)e.scrollIntoView(", label="hero category opens lightbox")
 
     b = rep(b, 'Choose your <span class="accent">ideal location.</span>',
-            'Explore our <span class="accent">Jayanagar workspace.</span>', label="location heading")
+            'Explore our <span class="accent">We 1001 workspace.</span>', label="location heading")
     b, removed = re.subn(r'<p\b[^>]*class="we-lc__copy"[^>]*>[\s\S]*?</p>', '', b, count=1)
     if removed != 1:
         raise SystemExit("Workspaces location description marker changed")
@@ -793,10 +793,10 @@ document.addEventListener('we:hero-gallery',e=>{
   // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
   // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
-    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
-    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
-    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
+    'Private Office':['£270 / day','£600 / day','£1,500 / day','£3,330 / day'],
+    'Coworking':['£200 / day','£100 / day','£500 / day'],
+    'Meeting Rooms':['£800 / hour','£1,500 / hour'],
+    'Additional':['£35 / day','£1,500 / day','£5,000 / booking','£2,500 / day']
   };
   let active=0;
   function render(index){
@@ -1020,12 +1020,12 @@ def brochure_component(property_guide=False):
     })();</script>"""
     if property_guide:
         content = content.replace('class="we-brochure-section" id="find-fit"', 'class="section we-brochure-section" id="property-brochure"', 1)
-        content = content.replace('Before signing up for an office, <em>check these first.</em>', 'Get to know <em>WE 1001, Jayanagar.</em>')
+        content = content.replace('Before signing up for an office, <em>check these first.</em>', 'Get to know <em>WE1001<br>Jayanagar.</em>')
         for before, after in (
-            ("Avoid unexpected deposits and setup costs", "Private offices and furnished workspaces"),
-            ("Plan your move-in and save setup time", "Coworking and day access options"),
-            ("Understand what your monthly rent includes", "Meeting room facilities"),
-            ("Choose flexible terms that suit your team", "Property location and contact details"),
+            ("Avoid unexpected deposits and setup costs", "Private offices and furnished workspaces at WE 1001"),
+            ("Plan your move-in and save setup time", "Coworking and day access at WE 1001, Jayanagar"),
+            ("Understand what your monthly rent includes", "Meeting room facilities on site at WE 1001"),
+            ("Choose flexible terms that suit your team", "WE 1001's exact location and contact details"),
         ):
             content = content.replace(before, after)
         content = content.replace('/assets/files/workspace-by-emlen-brochure.pdf', '/assets/files/we-1001-jayanagar.pdf').replace('Workspace-by-Emlen-Brochure.pdf', 'WE-1001-Jayanagar.pdf').replace("source:'home-brochure'", "source:'property-brochure',property:'WE 1001 - Jayanagar',location:'Bangalore'")

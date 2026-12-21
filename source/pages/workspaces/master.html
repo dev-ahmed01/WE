@@ -2193,7 +2193,7 @@ html body #locations .we-lc__note{margin:auto 0 0;padding-top:10px;font-size:12.
 <div class="hp-deco" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="hp-wrap">
 <div class="hp-grid">
-<div class="hp-left"><p class="hp-eyebrow">FLEXIBLE WORKSPACE SOLUTIONS</p><h1 id="hp-title">Workspace by Emlen <em>Jayanagar</em></h1><p class="hp-sub">Flexible, professional and fully equipped spaces designed to help your business grow.</p></div>
+<div class="hp-left"><p class="hp-eyebrow">FLEXIBLE WORKSPACE SOLUTIONS</p><h1 id="hp-title">Workspace by Emlen <em>WE 1001</em></h1><p class="hp-sub">Flexible, professional and fully equipped spaces designed to help your business grow.</p></div>
 <div class="hp-right"><div class="hp-desc"><p>Premium, flexible workspaces that combine privacy, collaboration and business support, so you can work, meet, and grow in the right environment.</p></div></div>
 </div>
 <div class="we-pills" role="group" aria-label="Workspace categories"><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:0"><span>Private Office</span><span class="we-pill__fill" aria-hidden="true"></span></button><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:1"><span>Coworking</span><span class="we-pill__fill" aria-hidden="true"></span></button><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:2"><span>Meeting Rooms</span><span class="we-pill__fill" aria-hidden="true"></span></button><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:3"><span>Event Space</span><span class="we-pill__fill" aria-hidden="true"></span></button><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:4"><span>Day Pass</span><span class="we-pill__fill" aria-hidden="true"></span></button><button type="button" class="cat-pill we-pill" aria-pressed="false" style="--i:5"><span>Virtual Office</span><span class="we-pill__fill" aria-hidden="true"></span></button></div>
@@ -2644,13 +2644,15 @@ locPhotos.innerHTML=locations.map((l,i)=>`<img src="${l.img}" alt="" loading="la
 const locDist={'Jayanagar':{'Jayanagar Metro':'8 min walk','South End Circle':'7 min walk'}};
 const locQuery=l=>l.map||(l.name+', Bengaluru, Karnataka, India');
 const locUrl=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locQuery(l));
+const locDisplay={'Jayanagar':'We 1001'};
+const locName=l=>locDisplay[l.name]||l.name;
 function placeLocThumb(){const b=locList.querySelector('[aria-selected="true"]');if(!b||getComputedStyle(locList.querySelector('.we-lc__thumb')).display==='none')return;
   locList.style.setProperty('--th',b.offsetHeight+'px');locList.style.setProperty('--ty',b.offsetTop+'px');requestAnimationFrame(()=>requestAnimationFrame(()=>locList.classList.add('is-ready')));}
 function renderLocations(){
   const l=locations[locationIdx];
   $$('.we-lc__row',locList).forEach((b,i)=>{const on=i===locationIdx;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
   $$('img',locPhotos).forEach((im,i)=>im.classList.toggle('is-on',i===locationIdx));
-  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(l.name)}</h3><p class="we-lc__addr" style="--k:2">${esc(l.address)}</p>
+  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(locName(l))}</h3><p class="we-lc__addr" style="--k:2">${esc(l.address)}</p>
 <a class="we-lc__cta" style="--k:3" href="${locUrl(l)}" target="_blank" rel="noopener noreferrer"><span>Get directions</span><i>${LOC_OUT}</i></a>`;
   const dd=locDist[l.name]||{};
   locNear.innerHTML=`<h4 style="--k:0">Nearby landmarks</h4><ul class="we-lc__lm" aria-label="Nearby landmarks">${l.landmarks.map((x,k)=>{const d=dd[x];
@@ -2658,7 +2660,7 @@ function renderLocations(){
     return `<li style="--k:${k+1}"><b>${esc(x)}</b>${tail}</li>`;}).join('')}</ul><p class="we-lc__note" style="--k:4">Approximate walking times from this centre.</p>`;
   const u='https://maps.google.com/maps?q='+encodeURIComponent(locQuery(l))+'&t=&z=14&ie=UTF8&iwloc=&output=embed';
   if(locFrame.dataset.src!==u){locFrame.dataset.src=u;locFrame.src=u;}
-  locFrame.title='Map showing '+l.name+', Bengaluru';
+  locFrame.title='Map showing '+locName(l)+', Bengaluru';
   $('#mapAreaLabel').textContent=l.name;$('#mapExternalLink').href=locUrl(l);
   placeLocThumb();
   const r=locList.querySelector('[aria-selected="true"]');

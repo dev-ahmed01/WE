@@ -209,13 +209,15 @@ locPhotos.innerHTML=locations.map((l,i)=>`<img src="${l.img}" alt="" loading="la
 const locDist={'Jayanagar':{'Jayanagar Metro':'8 min walk','South End Circle':'7 min walk'}};
 const locQuery=l=>l.map||(l.name+', Bengaluru, Karnataka, India');
 const locUrl=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locQuery(l));
+const locDisplay={'Jayanagar':'We 1001'};
+const locName=l=>locDisplay[l.name]||l.name;
 function placeLocThumb(){const b=locList.querySelector('[aria-selected="true"]');if(!b||getComputedStyle(locList.querySelector('.we-lc__thumb')).display==='none')return;
   locList.style.setProperty('--th',b.offsetHeight+'px');locList.style.setProperty('--ty',b.offsetTop+'px');requestAnimationFrame(()=>requestAnimationFrame(()=>locList.classList.add('is-ready')));}
 function renderLocations(){
   const l=locations[locationIdx];
   $$('.we-lc__row',locList).forEach((b,i)=>{const on=i===locationIdx;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
   $$('img',locPhotos).forEach((im,i)=>im.classList.toggle('is-on',i===locationIdx));
-  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(l.name)}</h3>
+  locCard.innerHTML=`<span class="we-lc__eb" style="--k:0">Explore this workspace</span><h3 style="--k:1">${esc(locName(l))}</h3>
 <a class="we-lc__cta" style="--k:3" href="${locUrl(l)}" target="_blank" rel="noopener noreferrer"><span>Get directions</span><i>${LOC_OUT}</i></a>`;
   const dd=locDist[l.name]||{};
   locNear.innerHTML=`<h4 style="--k:0">Nearby landmarks</h4><ul class="we-lc__lm" aria-label="Nearby landmarks">${l.landmarks.map((x,k)=>{const d=dd[x];
@@ -223,7 +225,7 @@ function renderLocations(){
     return `<li style="--k:${k+1}"><b>${esc(x)}</b>${tail}</li>`;}).join('')}</ul><p class="we-lc__note" style="--k:4">Approximate walking times from this centre.</p>`;
   const u='https://maps.google.com/maps?q='+encodeURIComponent(locQuery(l))+'&t=&z=14&ie=UTF8&iwloc=&output=embed';
   if(locFrame.dataset.src!==u){locFrame.dataset.src=u;locFrame.src=u;}
-  locFrame.title='Map showing '+l.name+', Bengaluru';
+  locFrame.title='Map showing '+locName(l)+', Bengaluru';
   
   placeLocThumb();
   const r=locList.querySelector('[aria-selected="true"]');
@@ -285,10 +287,10 @@ const solutionData={
   // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
   // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['₹270 / day','₹600 / day','₹1,500 / day','₹3,330 / day'],
-    'Coworking':['₹200 / day','₹100 / day','₹500 / day'],
-    'Meeting Rooms':['₹800 / hour','₹1,500 / hour'],
-    'Additional':['₹35 / day','₹1,500 / day','₹5,000 / booking','₹2,500 / day']
+    'Private Office':['£270 / day','£600 / day','£1,500 / day','£3,330 / day'],
+    'Coworking':['£200 / day','£100 / day','£500 / day'],
+    'Meeting Rooms':['£800 / hour','£1,500 / hour'],
+    'Additional':['£35 / day','£1,500 / day','£5,000 / booking','£2,500 / day']
   };
   let active=0;
   function render(index){
