@@ -19,7 +19,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.equal(await hero.locator('.hp-left .hp-sub').innerText(),'Flexible, Ready to Use Spaces for Teams of Any Size.');
       assert.equal(await hero.locator('.hp-eyebrow').count(),0,'removed hero eyebrow');
       assert.equal(await page.locator('.eyebrow-line').count(),0,'all decorative heading bars removed');
-      assert.equal(await hero.locator('h1').innerText(),'Workspace by Emlen Jayanagar');
+      assert.equal(await hero.locator('h1').innerText(),'Workspace by Emlen WE 1001');
       await page.waitForFunction(()=>Math.abs(Number(document.querySelector('#top.hp-b').dataset.visibleNavGap)-80)<=1);
       const heading=await hero.locator('h1').evaluate(h=>{const r=h.getBoundingClientRect(),s=getComputedStyle(h),range=document.createRange();range.selectNodeContents(h);const rects=[...range.getClientRects()];return {height:r.height,line:parseFloat(s.lineHeight),font:s.fontFamily,weight:s.fontWeight,size:parseFloat(s.fontSize),fits:rects.every(x=>x.left>=r.left-1&&x.right<=r.right+1),accent:getComputedStyle(h.querySelector('em')).color,display:getComputedStyle(h.querySelector('em')).display};});
       assert.ok(heading.fits,'hero heading stays within its column '+JSON.stringify(heading));
@@ -94,7 +94,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       await page.keyboard.press('Escape');
       await page.locator('#lightbox').waitFor({state:'hidden'});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow');
-      assert.match(await page.locator('#locations h2').innerText(), /Jayanagar workspace/);
+      assert.match(await page.locator('#locations h2').innerText(), /We 1001 workspace/);
       assert.equal(await page.locator('#locations .we-lc__bar').isVisible(), false,
         'locations carousel not visible');
       assert.equal(await page.locator('#locationMap').count(), 1, 'neighbourhood map retained');
@@ -105,7 +105,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       assert.ok((await page.locator('#weLcCard .we-lc__cta').getAttribute('href')),'directions action retained');
       assert.equal(await page.locator('#weLc .we-lc__maptop,#weLc .we-lc__mapbot,#weLcCard .we-lc__addr').count(),0,'no redundant map labels, external map link or address');
       await page.waitForFunction(()=>document.querySelector('#locationMap').src.includes('maps.google.com/maps'));
-      assert.match(await page.locator('#locationMap').getAttribute('title'),/Jayanagar/);
+      assert.match(await page.locator('#locationMap').getAttribute('title'),/We 1001/);
       const mapGeometry=await page.locator('#weLc .we-lc__mapcard').evaluate(e=>{
         const r=e.getBoundingClientRect(),f=e.querySelector('.we-lc__mapframe').getBoundingClientRect();
         return {width:r.width,height:r.height,mapWidth:f.width,mapHeight:f.height,gridWidth:document.querySelector('#weLc').getBoundingClientRect().width};
