@@ -1186,7 +1186,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await locations.locator('a.lk-c[href="/workspaces/"]').count(),1);
       assert.equal(await locations.locator('a.lk-c[href^="/properties/"]').count(),4);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
-      assert.ok(await locations.locator('.we-location-grid .lk-c').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().left<=b.closest('.lk-g').getBoundingClientRect().left+4)),'View details left aligned');
+      assert.ok(await locations.locator('.we-location-grid .lk-c').evaluateAll(buttons=>buttons.every(b=>Math.abs(b.getBoundingClientRect().left-(b.closest('.lk-g').getBoundingClientRect().left+parseFloat(getComputedStyle(b.closest('.lk-g')).paddingLeft)))<=4)),'View details left aligned');
       assert.ok(await locations.locator('.we-location-grid .lk>img').evaluateAll(imgs=>imgs.every(img=>{const i=img.getBoundingClientRect(),c=img.closest('.lk').getBoundingClientRect();return i.left>=c.left-1&&i.right<=c.right+1&&i.top>=c.top-1&&i.bottom<=c.bottom+1&&getComputedStyle(img).objectFit==='cover'})),'property image fits within each card');
       assert.equal(await locations.locator('.we-location-country h2').count(),0,'no visible city group headings');
       assert.deepEqual(await locations.locator('.we-location-country').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label'))),['Bangalore, India','Birmingham, United Kingdom']);
