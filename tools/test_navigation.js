@@ -335,7 +335,7 @@ async function checkSharedFooter(page){
   assert.equal(await footer.locator('.we-footer-solution-grid').locator('> *').count(),2,'all products fit into two editorial footer columns');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),14);
   assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
-  assert.equal(await footer.locator('.we-footer-properties a').count(),6);
+  assert.equal(await footer.locator('.we-footer-properties > ul a').count(),6);
   assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
   assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),14,'no duplicate selected products in footer');
   const directory=footer.locator('.we-footer-directory');
