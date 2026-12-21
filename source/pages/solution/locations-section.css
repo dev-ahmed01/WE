@@ -1,0 +1,61 @@
+/* One-Person Office's real, live-built simple locations section (photo +
+   frosted-glass name pill + dark chevron arrow, no code/address/chips/
+   button), ported to the solution/Coworking category/property pages.
+   Pill glass, shine sweep and arrow colour/size all come from the
+   shared #locations .location-card.choose-location rules already loaded
+   on every page (site-polish.css, consistency.css, cards.css,
+   matched-card-corners.css) -- this file supplies only the base grid/card
+   layout and the "other location" CTA card, neither of which exists in
+   any shared file (both live only in One-Person Office's own markup). */
+html#we-site body #locations.locations-section{padding:45px 0}
+html#we-site body #locations.locations-section .location-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;
+}
+html#we-site body #locations.locations-section .location-card{
+  position:relative;display:block;overflow:hidden;height:334px;
+  box-shadow:0 10px 28px rgba(22,22,22,.067),0 2px 6px rgba(22,22,22,.024);
+  border:1px solid rgba(255,255,255,.55);
+}
+html#we-site body #locations.locations-section .location-card>:is(img,.lc-photo-placeholder){
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+}
+/* The Birmingham "photos coming soon" placeholder's own content styling
+   (not just its box) lives only under the homepage carousel's #locations.lc
+   scope -- ported here verbatim since this section uses a different id/class. */
+html#we-site body #locations.locations-section .lc-photo-placeholder{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;
+  padding:24px;box-sizing:border-box;background:linear-gradient(145deg,#fff9ed,#f2efea);color:#161616;
+}
+html#we-site body #locations.locations-section .lc-photo-placeholder>span{font:500 12px/1.4 Poppins,sans-serif;color:#ED2024}
+html#we-site body #locations.locations-section .lc-photo-placeholder>strong{font:700 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+html#we-site body #locations.locations-section .lc-photo-placeholder>small{font:400 12px/1.4 Poppins,sans-serif;color:#645f5b}
+html#we-site body #locations.locations-section .location-label{
+  position:absolute;z-index:1;bottom:12px;left:12px;right:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+@media(max-width:1100px){
+  html#we-site body #locations.locations-section .location-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+}
+@media(max-width:600px){
+  html#we-site body #locations.locations-section .location-grid{gap:8px}
+  html#we-site body #locations.locations-section .location-card{height:220px}
+  html#we-site body #locations.locations-section .location-label{bottom:8px;left:8px;right:8px}
+}
+/* "Looking for a different location?" CTA card -- ported from One-Person
+   Office's own embedded styles (not in any shared stylesheet). */
+html#we-site body #locations.locations-section .other-location{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin-top:20px;padding:23px 28px;border-radius:24px;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 44px rgba(90,40,30,.12),inset 0 1px 0 rgba(255,255,255,.9);
+  background:var(--we-nav-material);backdrop-filter:var(--we-nav-backdrop);-webkit-backdrop-filter:var(--we-nav-backdrop);
+}
+html#we-site body #locations.locations-section .other-location h3{margin:0 0 6px}
+html#we-site body #locations.locations-section .other-location p{margin:0}
+html#we-site body #locations.locations-section .other-location .btn{margin-top:0;flex:none}
+@media(max-width:600px){
+  html#we-site body #locations.locations-section .other-location{
+    display:block;padding:22px;border-radius:22px;
+  }
+  html#we-site body #locations.locations-section .other-location .btn{margin-top:18px}
+}

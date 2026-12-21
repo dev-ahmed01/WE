@@ -679,11 +679,47 @@ def solution_steps(data):
             '<div class="hs-stage">' + illustration + '</div></section>')
 
 
+LOCATION_CHEVRON = ('<svg class="we-action-chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" '
+                     'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'
+                     '<path d="M9 5l7 7-7 7"/></svg>')
+
+
+def _simple_location_card(card_html):
+    """Mirror One-Person Office's real (live-built) simple locations card:
+    a plain photo with a frosted-glass name pill and a dark chevron arrow --
+    no WE-code badge, address line, category chips or "View details" button,
+    unlike the richer homepage/Enquiry-page location-directory card this was
+    built from. Birmingham has no photo yet, so its existing "coming soon"
+    placeholder box is kept verbatim instead of an <img>."""
+    name_match = re.search(r'<h3>([^<]*)</h3>', card_html)
+    img_match = re.search(r'<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]*)"', card_html)
+    placeholder_match = re.search(r'<div class="lc-photo-placeholder"[\s\S]*?</div>', card_html)
+    href_match = re.search(r'<a class="lk-c" href="([^"]+)"', card_html)
+    name = name_match.group(1) if name_match else ""
+    href = href_match.group(1) if href_match else "/properties/"
+    if img_match:
+        photo = '<img src="' + esc(img_match.group(1)) + '" alt="' + esc(img_match.group(2)) + '" loading="lazy" decoding="async">'
+    elif placeholder_match:
+        photo = placeholder_match.group(0)
+    else:
+        photo = ''
+    return ('<a class="location-card choose-location" href="' + esc(href) + '">' + photo +
+            '<span class="location-label"><span class="we-office-shine" aria-hidden="true"></span>'
+            '<h3>' + esc(name) + '</h3>'
+            '<span aria-hidden="true" class="round-arrow">' + LOCATION_CHEVRON + '</span>'
+            '</span></a>')
+
+
 def solution_locations(location_cards):
-    return ('<section id="solution-locations" class="lc we-enquiry-block" aria-labelledby="solution-locations-title">'
+    cards = ''.join(_simple_location_card(card) for card in location_cards.values())
+    return ('<section id="locations" class="locations-section we-enquiry-block" aria-labelledby="solution-locations-title">'
             '<h2 id="solution-locations-title">Available across our <span class="red">locations.</span></h2>'
             '<p>Explore our South Bangalore locations and find the workspace that fits your business.</p>'
-            '<div class="we-location-grid">' + ''.join(location_cards.values()) + '</div></section>')
+            '<div class="location-grid">' + cards + '</div>'
+            '<div class="other-location"><div><h3>Looking for a different location?</h3>'
+            '<p>Tell us your preferred area and we will help you find the right office space.</p></div>'
+            '<a class="btn btn-red" href="/enquiry/">Enquire Now <span aria-hidden="true">&rarr;</span></a></div>'
+            '</section>')
 
 
 def solution_enquiry(data, enquiry_markup, values, metrics, founder):

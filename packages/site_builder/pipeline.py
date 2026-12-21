@@ -1524,27 +1524,14 @@ drawer.dataset.ready='true';
     # location directory and the homepage testimonials -- no new illustrations,
     # no invented claims. See packages/site_builder/pages/solution.py.
     from site_builder.pages.solution import SOLUTIONS, compose_solution
-    # The enquiry page's and the location directory's rich location-card rules
-    # are scoped to their own page wrappers (#we-enquiry-main, #workspace-
-    # locations-directory #locations.lc). Solution pages embed the exact same
-    # cards under a different section id (#solution-locations), so without
-    # this rescoping the cards rendered with no code pill, no tags, no fixed
-    # image/card sizing at all -- a bare, broken-looking list.
-    solution_locations_css = ((SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
-        + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
-    ).replace("#workspace-locations-directory", "#we-solution-main").replace("#we-enquiry-main", "#we-solution-main").replace("#locations.lc", "#solution-locations.lc")
-    solution_locations_css += "\n" + embedded_location_card_fix("#we-solution-main #solution-locations.lc")
-    # The Birmingham "photos coming soon" placeholder's own box styling (the
-    # cream gradient card, not just its text) lives in the homepage's
-    # location-discovery.css, scoped to #locations.lc -- never pulled into
-    # the reused location-card bundle above, so it rendered as plain
-    # unstyled text wherever these cards are reused (solution/category/
-    # property pages). Pull in just those rules, rescoped the same way.
-    from site_builder.pages.country import component_styles
-    solution_locations_css += "\n" + component_styles(
-        (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8"),
-        r'\.lc-photo-placeholder'
-    ).replace("#locations.lc", "#we-solution-main #solution-locations.lc")
+    # The locations section now reuses One-Person Office's own real card
+    # markup/id (#locations .location-card.choose-location), so it already
+    # gets its pill glass, shine sweep and arrow styling for free from the
+    # shared site-polish/consistency/cards/matched-card-corners rules loaded
+    # in legal_css above. Only the base grid/card layout and the "other
+    # location" CTA card need new CSS -- neither exists in any shared file,
+    # both live only in One-Person Office's own embedded styles.
+    solution_locations_css = (SRC / "pages/solution/locations-section.css").read_text(encoding="utf-8")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
             "components/forms/forms.css", "components/cards/quadrant-highlights.css",
             "pages/city/city-page.css"))
@@ -1576,7 +1563,7 @@ drawer.dataset.ready='true';
     # Category landing pages: an overview above a family of solution pages.
     # Only Coworking needs a new route -- see packages/site_builder/pages/category.py.
     from site_builder.pages.category import CATEGORIES, compose_category
-    category_css = (city_css + "\n" + solution_locations_css.replace("#we-solution-main", "#we-city-main")
+    category_css = (city_css + "\n" + solution_locations_css
         + "\n" + (SRC / "pages/solution/design-tokens.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
