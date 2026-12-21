@@ -1458,7 +1458,7 @@ drawer.dataset.ready='true';
     location_cards = {}
     property_pages_data = []
     property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
-    property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
+    property_names = {"location-jayanagar": "Workspace by Emlen — Jayanagar", "location-jp-nagar": "Workspace by Emlen — JP Nagar", "location-bannerghatta-road": "Workspace by Emlen — Bannerghatta Road", "location-arekere": "Workspace by Emlen — Arekere", "location-birmingham": "Workspace by Emlen — Birmingham"}
     category_labels = dict(DIRECTORY_CATEGORIES)
     # Directory listing chips: canonical service order without Enterprise & GCC.
     # Only Jayanagar's categories are confirmed. Other cards show enquiry options,
