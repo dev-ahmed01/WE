@@ -3134,6 +3134,13 @@ html#we-site body #we-city-main #solution-locations.lc .lc-photo-placeholder{dis
 html#we-site body #we-city-main #solution-locations.lc .lc-photo-placeholder>span{font:500 12px/1.4 Poppins,sans-serif;color:#ED2024}
 html#we-site body #we-city-main #solution-locations.lc .lc-photo-placeholder>strong{font:700 30px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
 html#we-site body #we-city-main #solution-locations.lc .lc-photo-placeholder>small{font:400 12px/1.4 Poppins,sans-serif;color:#645f5b}
+/* Design tokens from One-Person Office's master template (source/pages/one-person/master.html).
+   rich-hero.css and rich-sections.css were ported from that file and reference these custom
+   properties (var(--red), var(--ink), var(--sp-*), etc.); without this block they resolve to
+   nothing, silently invalidating any shorthand that uses them (e.g. the hero highlight
+   checkmark's background shorthand collapses to background:none). */
+:root{--red:#ED2024;--yellow:#FFB900;--ink:#161616;--muted:#67636a;--surface:#fffaf7;--line:#efe6e3;--head:'Bricolage Grotesque',Arial,sans-serif;--body:'Poppins','Segoe UI',Arial,sans-serif;--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--sp-12:96px}
+
 /* Rich solution-page sections (benefits detail rows, consultation banner,
    how-it-started steps illustration, cross-sell option cards) reused
    verbatim from the approved One-Person Office page design -- same markup
