@@ -461,9 +461,19 @@ def home_photo_solutions(body):
         "managed-office": "/managed-office/south-bangalore/",
         "coworking": "/solutions/#coworking-spaces",
         "meeting-events": "/solutions/#meeting-events",
-        "virtual-enterprise": "/solutions/#additional-solutions",
+        "virtual-office": "/solutions/#additional-solutions",
+        "on-demand": "/solutions/#flexible-offices",
+        "enterprise": "/solutions/#managed-enterprise",
     }
-    category_arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
+    # A small category-specific Emlen line-art emblem replaces the generic corner arrow.
+    category_icons = {
+        "managed-office": icon_shapes["Managed Offices"],
+        "coworking": icon_shapes["Dedicated Desk"],
+        "meeting-events": icon_shapes["Meeting Rooms"],
+        "virtual-office": icon_shapes["Virtual Office"],
+        "on-demand": icon_shapes["Day Office"],
+        "enterprise": icon_shapes["Enterprise & GCC"],
+    }
     for group_id, title, entries in groups:
         parts.append('<section class="home-solution-group" aria-labelledby="home-title-'+group_id+'"><div class="home-solution-tiles">')
         for entry in entries:
@@ -473,7 +483,7 @@ def home_photo_solutions(body):
             icon = '<svg class="home-solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[icon_key]+'</svg>'
             label = ' aria-label="'+html.escape(name+' — enquire about availability',quote=True)+'"' if not key else ''
             parts.append('<a class="home-solution-tile" href="'+html.escape(href,quote=True)+'"'+label+'>'+icon+'<h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
-        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-category-link" href="'+html.escape(category_destinations[group_id],quote=True)+'"><span>'+html.escape(title)+'</span>'+category_arrow+'</a></h3></section>')
+        parts.append('</div><h3 id="home-title-'+group_id+'"><a class="home-solution-category-link" href="'+html.escape(category_destinations[group_id],quote=True)+'"><span>'+html.escape(title)+'</span>'+'<svg class="home-solution-category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+category_icons[group_id]+'</svg></a></h3></section>')
     parts.append('</div></div></section>')
     pattern = r'<section\b(?=[^>]*\bid="why")[^>]*>[\s\S]*?</section>'
     body, count = re.subn(pattern, lambda _: "".join(parts), body, count=1)
