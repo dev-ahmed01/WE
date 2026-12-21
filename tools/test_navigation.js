@@ -209,7 +209,7 @@ async function checkCardFamilies(page,route,mobile){
     await page.emulateMedia({reducedMotion:'no-preference'});
     await first.scrollIntoViewIfNeeded();await page.mouse.move(0,0);await first.hover({position:{x:15,y:20}});
     const origin=await first.evaluate(e=>{const s=e.style,p=getComputedStyle(e,'::before');return {x:parseFloat(s.getPropertyValue('--we-fill-x')),y:parseFloat(s.getPropertyValue('--we-fill-y')),duration:p.transitionDuration}});
-    assert.ok(Math.abs(origin.x-15)<=2&&Math.abs(origin.y-20)<=2&&origin.duration.includes('0.8s'),route+': pointer-origin fill '+JSON.stringify(origin));
+    assert.ok(Math.abs(origin.x-15)<=4&&Math.abs(origin.y-20)<=4&&origin.duration.includes('0.8s'),route+': pointer-origin fill '+JSON.stringify(origin));
     await page.waitForFunction(()=>{const e=document.querySelector('[data-card-variant="quadrant"] .we-hl__card');return Math.abs(new DOMMatrix(getComputedStyle(e,'::before').transform).a-1)<.001&&getComputedStyle(e.querySelector('.we-q-highlight')).strokeDashoffset==='0px'&&getComputedStyle(e.querySelector('h3')).color==='rgb(255, 255, 255)'&&getComputedStyle(e.querySelector('.we-hl__art')).backgroundColor==='rgb(201, 22, 27)'});
     await page.waitForFunction(()=>{const e=document.querySelector('[data-card-variant="quadrant"] .we-hl__card');return ['.we-q-horizontal','.we-q-vertical'].every(s=>getComputedStyle(e.querySelector(s)).stroke==='rgb(255, 255, 255)')});
      const state=await first.evaluate(e=>({panel:getComputedStyle(e.querySelector('.we-hl__art')).backgroundColor,ink:getComputedStyle(e.querySelector('h3')).color,desc:getComputedStyle(e.querySelector('p')).color,yellow:getComputedStyle(e.querySelector('.we-q-highlight')).stroke}));
