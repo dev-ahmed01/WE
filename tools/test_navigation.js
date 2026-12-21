@@ -330,11 +330,11 @@ async function checkSharedFooter(page){
   }),'Legal, Contact and AI stack with clear gaps at every breakpoint');
   assert.ok(await footer.locator('.we-footer-inner').evaluate(e=>Math.abs(e.getBoundingClientRect().left-(innerWidth-e.getBoundingClientRect().right))<2),'equal footer outer padding');
   assert.equal(await footer.locator('.we-footer-solution-grid').locator('> *').count(),2,'all products fit into two editorial footer columns');
-  assert.equal(await footer.locator('.we-footer-solutions a').count(),15);
+  assert.equal(await footer.locator('.we-footer-solutions a').count(),14);
   assert.ok(await footer.locator('.we-footer-solutions h5').evaluateAll(els=>els.every(e=>Number(getComputedStyle(e).fontWeight)>=700)),'solution group headings are bold');
   assert.equal(await footer.locator('.we-footer-properties a').count(),6);
   assert.equal(await footer.locator('.we-footer-properties a').first().innerText(),'All workspaces');
-  assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),15,'no duplicate canonical products in footer');
+  assert.equal(await footer.locator('.we-footer-solutions a').evaluateAll(els=>new Set(els.map(e=>e.textContent)).size),14,'no duplicate selected products in footer');
   const directory=footer.locator('.we-footer-directory');
   assert.ok(await directory.evaluate(e=>e.nextElementSibling?.classList.contains('we-footer-bottom')&&e.nextElementSibling===e.parentElement.lastElementChild),'location explorer above closing copyright');
   assert.equal(await directory.count(),1);
@@ -353,9 +353,9 @@ async function checkSharedFooter(page){
   await clickSummary();
   const categories=directory.getByRole('tab');
   const layout=await directory.locator('.we-footer-categories').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,width:innerWidth,top:getComputedStyle(e.parentElement).borderTopWidth,categoryTop:getComputedStyle(e.firstElementChild).borderTopWidth}));
-  assert.equal(layout.columns,layout.width<=640?2:layout.width<=1100?3:6,'responsive category tabs');
+  assert.equal(layout.columns,layout.width<=640?2:layout.width<=1100?3:5,'responsive category tabs');
   assert.equal(layout.top,'0px');assert.equal(layout.categoryTop,'0px');
-  assert.deepEqual(await categories.allTextContents(),['Office space','Coworking','Meeting & event spaces','Virtual office','On-demand workspace','Enterprise & GCC']);
+  assert.deepEqual(await categories.allTextContents(),['Office space','Coworking','Meeting & event spaces','Virtual office','On-demand workspace']);
   const office=directory.getByRole('tabpanel',{name:'Office space',exact:true});
   assert.ok(await office.getByRole('link',{name:'Managed office in Bangalore',exact:true}).isVisible());
   assert.ok(await office.getByRole('link',{name:'Managed office in Birmingham',exact:true}).isVisible());
