@@ -509,7 +509,7 @@ def home_photo_solutions(body):
             # Historical enquiry-only concepts have no dedicated product URL.
             # Send them to the enquiry page, never to a missing product route.
             href = products[key]["href"] if key else "/enquiry/"
-            icon = '<svg class="home-solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon_shapes[icon_key]+'</svg>'
+            icon = ''  # Restore the earlier text-first card design; category arrow remains visible.
             label = ' aria-label="'+html.escape(name+' — enquire about availability',quote=True)+'"' if not key else ''
             parts.append('<a class="home-solution-tile" href="'+html.escape(href,quote=True)+'"'+label+'>'+icon+'<h3><span>'+html.escape(name)+'</span>'+arrow+'</h3></a>')
         parts.append('</div></section>')
