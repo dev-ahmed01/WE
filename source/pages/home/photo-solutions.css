@@ -338,3 +338,18 @@ html#we-site body #why .home-solution-category-link:hover span{text-decoration:n
  html#we-site body #why .home-solution-category-link{min-height:30px;padding:0!important}
  html#we-site body #why .home-solution-category-link svg{width:22px;height:22px;flex-basis:22px}
 }
+
+/* Restore the earlier text-first solution tiles: no product pictograms. */
+html#we-site body #why .home-solution-tile{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+  min-height:112px;padding:16px 17px;
+}
+html#we-site body #why .home-solution-icon{display:none!important}
+html#we-site body #why .home-solution-tile h3{
+  margin:0!important;padding-right:28px!important;
+  font-size:21px!important;line-height:1.24!important;
+}
+@media(max-width:480px){
+ html#we-site body #why .home-solution-tile{padding:13px 12px}
+ html#we-site body #why .home-solution-tile h3{font-size:18px!important;padding-right:22px!important}
+}
