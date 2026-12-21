@@ -33,10 +33,9 @@ def footer_solution_links():
         [
             ("Office spaces", ["Managed Offices", "Private Offices", "One-Person Office",
                                "Small Team Office", "Large Team Office", "Full Floor Office"]),
-            ("On-demand", ["Day Office"]),
         ],
         [
-            ("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass"]),
+            ("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass", "Day Office"]),
             ("Meeting & events", ["Meeting Rooms", "Training Rooms", "Event Space"]),
             ("Virtual office", ["Virtual Office"]),
             ("Enterprise & GCC", ["Enterprise & GCC"]),
