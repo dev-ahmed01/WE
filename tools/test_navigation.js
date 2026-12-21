@@ -625,7 +625,7 @@ async function checkHomeHero(page,mobile){
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
-  const groupTileCounts=[6,4,3,2];
+  const groupTileCounts=[4,4,4,4];
   const totalTiles=groupTileCounts.reduce((a,b)=>a+b,0);
   assert.equal(await section.locator('.home-solution-group').count(),groupTileCounts.length,'every nav category has its own homepage tile group');
   assert.equal(await section.locator('.home-solution-tile').count(),totalTiles,'every named solution has its own homepage tile');
