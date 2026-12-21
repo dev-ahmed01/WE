@@ -1520,7 +1520,8 @@ drawer.dataset.ready='true';
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8")
-        + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8"))
+        + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
+        + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
     # Build all canonical solution pages from the existing reusable section
     # composer: the approved hero, quadrant highlights, location cards,

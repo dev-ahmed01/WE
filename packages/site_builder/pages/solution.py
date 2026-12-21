@@ -563,15 +563,26 @@ SOLUTIONS = [
 
 
 def solution_hero(data, product):
+    """Hero matching One-Person Office's approved format: full-bleed photo,
+    headline, intro, a 3-item checklist drawn from this page's own already-
+    approved highlights, and the same company-wide "1 month rent free"
+    offer ticket used on One-Person Office."""
     img = product["img"]
     name = data["headline"]
-    enquiry_href = _enquiry_href(data)
-    return ('<div class="legal-intro"><h1>' + esc(name) + '<span class="red">.</span></h1><p>' + esc(data["intro"])
-            + '</p></div><section class="we-enquiry-page we-property-detail"><div><img src="' + esc(img)
-            + '" alt="' + esc(name) + ' workspace" loading="lazy" decoding="async"><h2>Explore this workspace solution</h2>'
-            + '<p>Discuss your business requirements with our team to confirm options, availability and a suitable visit.</p></div>'
-            + '<aside><h2>Talk with us</h2><p>Tell us your requirements for ' + esc(name) + '.</p>'
-            + '<a class="we-property-download-link" href="' + enquiry_href + '">Enquire about ' + esc(name) + '</a></aside></section>')
+    checklist = [title for title, _desc in data["highlights"][:3]]
+    return ('<section aria-labelledby="heroTitle" class="hero-section" id="home"><div class="hero">'
+            '<div class="hero-photo"><img alt="' + esc(name) + ' workspace" decoding="async" fetchpriority="high" loading="eager" src="' + esc(img) + '"/></div>'
+            '<div class="hero-panel"><h1 id="heroTitle">' + esc(name) + '</h1>'
+            '<p class="hero-intro">' + esc(data["intro"]) + '</p>'
+            '<ul class="highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in checklist) + '</ul></div>'
+            '<div aria-label="Special offer: get one month rent free on selected plans" class="hero-ticket" role="group">'
+            '<span aria-hidden="true" class="ticket-shade"></span><div class="ticket-body">'
+            '<div class="ticket-offer-copy"><div class="ticket-meta"><span class="ticket-kicker">Special offer</span>'
+            '<span class="ticket-small">Selected plans, T&amp;Cs apply</span></div>'
+            '<div class="ticket-title">Get <strong>1 month rent free</strong></div></div>'
+            '<span aria-hidden="true" class="ticket-perf"></span>'
+            '<div class="ticket-stub"><button aria-haspopup="dialog" class="ticket-unlock" id="unlock-offer" type="button">Unlock offer</button></div>'
+            '<span aria-hidden="true" class="ticket-sheen"></span></div></div></div></section>')
 
 
 def solution_values(data):
@@ -702,6 +713,12 @@ def solution_faq(data):
 
 
 def compose_solution(data, products, location_cards, home_markup, enquiry_markup=None, values="", metrics="", founder=""):
+    """Mirrors One-Person Office's exact section order: rich hero (with
+    offer ticket) -> why-it-works highlights -> cross-sell -> consultation
+    -> benefits rows (scroll-reveal) -> how-it-works steps -> locations ->
+    enquiry -> testimonials -> FAQ. The separate "Why choose X" card grid
+    (solution_values) duplicated the highlights section and has no
+    equivalent on One-Person Office, so it is dropped rather than reused."""
     product = products[data["name"]]
     parts = [
         solution_hero(data, product),
@@ -710,11 +727,12 @@ def compose_solution(data, products, location_cards, home_markup, enquiry_markup
         solution_consultation(data),
         solution_benefits_detail(data),
         solution_steps(data),
-        solution_values(data),
         solution_locations(location_cards),
     ]
     if enquiry_markup:
         parts.append(solution_enquiry(data, enquiry_markup, values, metrics, founder))
     parts.append(landing_stories(home_markup))
     parts.append(solution_faq(data))
+    parts.append('<script>' + (SRC / "pages/solution/rich-hero.js").read_text(encoding="utf-8") + '</script>')
+    parts.append('<script>' + (SRC / "pages/solution/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
     return "".join(parts)
