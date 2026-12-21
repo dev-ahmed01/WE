@@ -47,8 +47,16 @@
           "One-Person Office"
         ],
         [
-          "Small team offices",
+          "Small team office",
           "Small Team Office"
+        ],
+        [
+          "Large team office",
+          "Large Team Office"
+        ],
+        [
+          "Full floor office",
+          "Full Floor Office"
         ]
       ]
     ],
@@ -67,10 +75,6 @@
         [
           "Day pass",
           "Day Pass"
-        ],
-        [
-          "Day office",
-          "Day Office"
         ]
       ]
     ],
@@ -89,32 +93,36 @@
         [
           "Event space",
           "Event Space"
-        ],
-        [
-          "Conference rooms",
-          "Meeting Rooms"
         ]
       ]
     ],
     [
-      "virtual-enterprise",
-      "Virtual Office & Enterprise Solutions",
+      "virtual-office",
+      "Virtual Office Solutions",
       [
         [
           "Virtual office",
           "Virtual Office"
-        ],
+        ]
+      ]
+    ],
+    [
+      "on-demand",
+      "On Demand Workspace Access",
+      [
+        [
+          "Day office",
+          "Day Office"
+        ]
+      ]
+    ],
+    [
+      "enterprise",
+      "Enterprises & GCC Solutions",
+      [
         [
           "Enterprise & GCC",
           "Enterprise & GCC"
-        ],
-        [
-          "Full floor offices",
-          "Full Floor Office"
-        ],
-        [
-          "Large team offices",
-          "Large Team Office"
         ]
       ]
     ]
