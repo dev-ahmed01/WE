@@ -1359,16 +1359,20 @@ drawer.dataset.ready='true';
     property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
     property_names = {"location-jayanagar": "Jayanagar", "location-jp-nagar": "JP Nagar", "location-bannerghatta-road": "Bannerghatta Road", "location-arekere": "Arekere", "location-birmingham": "Birmingham"}
     category_labels = dict(DIRECTORY_CATEGORIES)
-    def enrich_location_card(card, code, locality, categories):
-        """Give the plain homepage card a property-code eyebrow, the real
-        locality as its heading and -- only where confirmed -- its solution
-        badges, for the full /locations/ directory and the enquiry page's
-        location grid. Never invent badges for a property we have no
-        confirmed catalogue for."""
+    # Directory listing chips: canonical service order without Enterprise & GCC.
+    # Only Jayanagar's categories are confirmed. Other cards show enquiry options,
+    # not a promise of onsite availability, and remain excluded from solution-filter matches.
+    listing_options = ("virtual-office", "coworking-solutions", "day-pass",
+                       "managed-office", "meeting-room", "private-office")
+    def enrich_location_card(card, code, locality, categories, is_confirmed):
+        """Use the same image, code, title, service-chip and CTA layout on every
+        property while distinguishing confirmed Jayanagar offerings from
+        general options that require availability confirmation elsewhere."""
         card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<p class="lk-code">'+html.escape(code)+'</p><h3>'+html.escape(locality)+'</h3>', card, count=1)
-        if categories:
-            chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
-            card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)', lambda m: m.group(1)+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
+        chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
+        lead = '' if is_confirmed else '<p class="lk-tags-context">Explore options — confirm availability with our team</p>'
+        card = re.sub(r'(<p class="lk-a">[\\s\\S]*?</p>)',
+                      lambda m: m.group(1)+lead+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
         return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
     property_codes = {"location-jayanagar": "WE 1001", "location-jp-nagar": "WE 1002", "location-bannerghatta-road": "WE 1003", "location-arekere": "WE 1004", "location-birmingham": "WE - 1111"}
     for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
@@ -1380,12 +1384,12 @@ drawer.dataset.ready='true';
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
-        confirmed = ()
-        if location_id == "location-jayanagar":
-            # Existing Jayanagar property catalogue explicitly lists these services.
-            confirmed = tuple(sorted(key for key, _ in DIRECTORY_CATEGORIES))
+        is_confirmed = location_id == "location-jayanagar"
+        confirmed = listing_options if is_confirmed else ()
+        if is_confirmed:
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(confirmed)+'"', 1)
-        card = enrich_location_card(card, property_codes[location_id], property_names[location_id], confirmed)
+        card = enrich_location_card(card, property_codes[location_id],
+                                    property_names[location_id], listing_options, is_confirmed)
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
