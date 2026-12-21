@@ -8,6 +8,8 @@ is brand-level copy already approved and reused site-wide.
 """
 import html
 
+from ..paths import SRC
+
 
 def esc(value):
     return html.escape(value, quote=True)
@@ -29,38 +31,73 @@ PROPERTY_FAQS = [
 ]
 
 
+# Generic, property-agnostic copy only -- no specific amenity, timeline or
+# service claims for properties without a confirmed catalogue (see the FAQ
+# content above and pipeline.py's "Never invent badges for a property we
+# have no confirmed catalogue for"). These rows describe the enquiry
+# process and the shared network, which hold true at every location.
+PROPERTY_DETAIL_BENEFITS = [
+    ("Confirm what's available, before you commit.", "Tell us what you need and our team will confirm current workspace options and availability at this location.",
+     ["No commitment to send an enquiry", "A real person confirms availability", "Options matched to your requirements", "A suitable visit arranged if you'd like one"]),
+    ("Part of the same trusted network.", "Every Workspace by Emlen location is run as part of the same network, with the same standards and support.",
+     ["One network across every location", "Consistent standards wherever you work from", "Move across locations as your business needs change", "The same team behind every workspace"]),
+    ("A straightforward, guided process.", "Our team guides you from enquiry to move-in, so you always know what happens next.",
+     ["A clear enquiry-to-move-in process", "A direct point of contact throughout", "No pressure to decide before you're ready", "Questions answered as they come up"]),
+    ("Flexible as your needs change.", "Workspace options and plans can be adjusted as your team or business changes.",
+     ["Options to suit different team sizes", "Room to change plans as you grow", "Upgrade or move locations when needed", "Terms discussed directly with our team"]),
+]
+PROPERTY_STEPS = [
+    ("Tell us your requirement", "Share your workspace needs and preferred timeline for this location."),
+    ("We get you the best offer", "Our team confirms availability and recommends the right option for you."),
+    ("Move into your workspace", "Finalise the details and settle into your workspace at this location."),
+]
+
+
 def property_hero(data):
-    """The approved property-detail split: a real photo (or an honest
-    placeholder where we don't have one yet), the property code and
-    address, and a direct link into this page's own enquiry form."""
+    """Hero matching One-Person Office's approved format: full-bleed photo
+    (or an honest placeholder where we don't have one yet), headline, the
+    property code and address as the intro line, and a generic 3-item
+    checklist -- no invented amenities for properties without a confirmed
+    catalogue. No rent-free offer ticket: we don't hold a confirmed plan
+    catalogue for these properties, so we don't promise an offer against it."""
     name = esc(data["name"])
     if data.get("image"):
-        media = ('<img src="' + esc(data["image"]) + '" alt="' + name
-                 + ' workspace" loading="lazy" decoding="async">')
+        media = ('<img alt="' + name + ' workspace" decoding="async" fetchpriority="high" loading="eager" src="'
+                  + esc(data["image"]) + '"/>')
     else:
-        media = ('<div class="we-property-photo-placeholder" role="img" '
-                  'aria-label="' + name + ' workspace photo coming soon">'
-                  '<span>Workspace by Emlen</span><strong>' + name + '</strong>'
-                  '<small>Photos coming soon</small></div>')
-    return ('<div class="legal-intro"><a class="legal-back" href="/locations/">All properties</a>'
-            '<h1>' + name + ' <span class="red">workspace.</span></h1>'
-            '<p>' + esc(data["code"]) + ' &middot; ' + esc(data["address"]) + '</p></div>'
-            '<section class="we-enquiry-page we-property-detail">'
-            '<div>' + media + '<h2>Explore this workspace</h2>'
-            '<p>Discuss your business requirements with our team to confirm workspace options, availability and a suitable visit.</p></div>'
-            '<aside><h2>Talk with us</h2><p>Tell us your requirements for ' + name + '.</p>'
-            '<a class="we-property-download-link" href="#solution-enquiry">Enquire about this property</a></aside></section>')
+        media = ('<div aria-label="' + name + ' workspace photo coming soon" class="we-property-photo-placeholder" role="img">'
+                  '<span>Workspace by Emlen</span><strong>' + name + '</strong><small>Photos coming soon</small></div>')
+    checklist = ["Part of our managed network", "Flexible plans available", "Talk to our team to confirm options"]
+    return ('<section aria-labelledby="heroTitle" class="hero-section" id="home"><div class="hero">'
+            '<div class="hero-photo">' + media + '</div>'
+            '<div class="hero-panel"><h1 id="heroTitle">' + name + '</h1>'
+            '<p class="hero-intro">' + esc(data["code"]) + ' &middot; ' + esc(data["address"]) + '</p>'
+            '<ul class="highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in checklist) + '</ul></div>'
+            '</div></section>')
 
 
 def compose_property(data, location_cards, home_markup, enquiry_markup=None, values="", metrics="", founder=""):
-    from .solution import solution_locations, solution_enquiry, solution_faq
+    """Mirrors One-Person Office's section order as closely as the existing
+    "never invent a property-specific claim" policy allows: rich hero ->
+    consultation -> benefits rows (scroll-reveal, generic/process-level
+    copy only) -> how-it-works steps -> other locations -> enquiry ->
+    testimonials -> FAQ."""
+    from .solution import solution_consultation, solution_benefits_detail, solution_steps, solution_locations, solution_enquiry, solution_faq
     from .city import landing_stories
+    page = {"key": "property-" + data["location_id"], "headline": data["name"], "url": data["url"],
+            "query_interest": data["name"], "detail_benefits": PROPERTY_DETAIL_BENEFITS, "steps": PROPERTY_STEPS}
     other_locations = {key: card for key, card in location_cards.items() if key != data["location_id"]}
-    parts = [property_hero(data)]
+    parts = [
+        property_hero(data),
+        solution_consultation(page),
+        solution_benefits_detail(page),
+        solution_steps(page),
+    ]
     if other_locations:
         parts.append(solution_locations(other_locations))
     if enquiry_markup:
         parts.append(solution_enquiry({"headline": data["name"]}, enquiry_markup, values, metrics, founder))
     parts.append(landing_stories(home_markup))
     parts.append(solution_faq({"headline": data["name"], "faqs": PROPERTY_FAQS}))
+    parts.append('<script>' + (SRC / "pages/solution/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
     return "".join(parts)
