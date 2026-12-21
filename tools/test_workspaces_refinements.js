@@ -216,12 +216,12 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       await propertyDrawer.waitFor({state:'hidden'});
       assert.equal(await catalogue.locator('.we-category-price').count(),0,'redundant pricing button removed');
       assert.equal(await catalogue.locator('.we-solution-desc a').count(),0,'solution descriptions have no Learn more link');
-      assert.equal(await catalogue.locator('.we-solution-cta').count(),1);
+      assert.equal(await catalogue.locator('.we-solution-cta').count(),4);
       assert.equal(await catalogue.locator('.we-solutions-intro').count(),1);
-      assert.equal(await catalogue.locator('.we-solution-highlights span').count(),3);
-      assert.equal(await catalogue.locator('.we-solution-hook').count(),1,'one hook per card');
-      assert.deepEqual(await catalogue.locator('.we-solution-cta').allInnerTexts(),Array(1).fill('Unlock offer'));
-      assert.deepEqual(await catalogue.locator('.we-solution-highlights svg path').evaluateAll(els=>els.map(e=>e.getAttribute('d'))),Array(3).fill('m5 12 4 4L19 6'));
+      assert.equal(await catalogue.locator('.we-solution-highlights span').count(),12);
+      assert.equal(await catalogue.locator('.we-solution-hook').count(),4,'one hook per card');
+      assert.deepEqual(await catalogue.locator('.we-solution-cta').allInnerTexts(),Array(4).fill('Unlock offer'));
+      assert.deepEqual(await catalogue.locator('.we-solution-highlights svg path').evaluateAll(els=>els.map(e=>e.getAttribute('d'))),Array(12).fill('m5 12 4 4L19 6'));
       assert.equal(await catalogue.locator('.section-title').evaluate(e=>getComputedStyle(e).marginBottom),'30px');
       const solutionLayout=await catalogue.locator('.we-solution-row').first().evaluate(e=>{
         const box=s=>e.querySelector(s).getBoundingClientRect();
