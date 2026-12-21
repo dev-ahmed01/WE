@@ -1283,7 +1283,7 @@ h2 { font-size:clamp(29px,2.65vw,38px); line-height:1.16; letter-spacing:-.038em
  -webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);
  box-shadow:0 16px 40px rgba(49,34,27,.09),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4);
 }
-#home .hero h1{font-size:clamp(44px,4.2vw,60px);line-height:1.08;letter-spacing:-.055em;margin:0 0 var(--sp-2);white-space:normal}
+#home .hero h1{font-size:clamp(44px,4.2vw,60px);line-height:1.08;letter-spacing:0em;margin:0 0 var(--sp-2);white-space:normal}
 #home .hero-intro{font-size:16px;line-height:1.6;max-width:34em;margin:0 0 var(--sp-3);font-weight:400;color:#4a4648}
 #home .highlights{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin:0;font-size:13.5px}
 #home .highlights li{font-size:13.5px;font-weight:600;padding-left:0;white-space:nowrap}
