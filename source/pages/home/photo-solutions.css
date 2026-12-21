@@ -321,3 +321,20 @@ html#we-site body #why .home-solution-group>h3{font-size:21px!important}
 @media(max-width:900px){html#we-site body #why .home-solutions-groups{grid-template-columns:minmax(0,1fr)!important;gap:18px}}
 @media(max-width:480px){html#we-site body #why .home-solution-tile h3{font-size:18px!important}html#we-site body #why .home-solution-group>h3{font-size:21px!important}html#we-site body #why .home-solution-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(122px,1fr))}}
 @media(max-width:350px){html#we-site body #why .home-solution-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Category-first order and the original white chevron from the approved CTA. */
+html#we-site body #why .home-solution-group>h3{order:0;margin:0!important;padding:0 2px!important}
+html#we-site body #why .home-solution-group>.home-solution-tiles{order:1}
+html#we-site body #why .home-solution-category-link{
+  min-height:34px;padding:0!important;align-items:center;
+  color:#fff!important;text-decoration:none!important;
+}
+html#we-site body #why .home-solution-category-link svg{
+  width:24px;height:24px;flex:0 0 24px;
+  stroke:#fff;stroke-width:2;
+}
+html#we-site body #why .home-solution-category-link:hover span{text-decoration:none!important}
+@media(max-width:480px){
+ html#we-site body #why .home-solution-category-link{min-height:30px;padding:0!important}
+ html#we-site body #why .home-solution-category-link svg{width:22px;height:22px;flex-basis:22px}
+}
