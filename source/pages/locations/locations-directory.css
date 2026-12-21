@@ -243,3 +243,10 @@ html#we-site body #workspace-locations-directory .we-location-help.we-location-h
 @media(prefers-reduced-motion:reduce){
   html#we-site body #workspace-locations-directory .we-location-help.we-location-help--gradient .we-location-help-cta{transition:none!important}
 }
+
+/* Listing categories: consistent layout while clearly qualifying enquiry-only options. */
+html#we-site body #workspace-locations-directory .lk-tags-context{
+  margin:4px 0 7px;color:#6b6866;
+  font:500 11px/1.4 var(--we-type-body);
+}
+html#we-site body #workspace-locations-directory .lk-tags-context + .lk-tags{margin-top:0}
