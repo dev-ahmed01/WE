@@ -33,17 +33,19 @@ def footer_solution_links():
         [
             ("Office spaces", ["Managed Offices", "Private Offices", "One-Person Office",
                                "Small Team Office", "Large Team Office", "Full Floor Office"]),
-            ("Enterprise & GCC", ["Enterprise & GCC"]),
+            ("Virtual office", ["Virtual Office"]),
         ],
         [
             ("Coworking", ["Dedicated Desk", "Coworking Access Plans", "Day Pass", "Day Office"]),
             ("Meeting & events", ["Meeting Rooms", "Training Rooms", "Event Space"]),
-            ("Virtual office", ["Virtual Office"]),
         ],
     ]
     names = [name for column in columns for _, entries in column for name in entries]
-    if sorted(names) != sorted(products):
-        raise SystemExit("Footer must list every workspace solution exactly once")
+    # Enterprise & GCC retains its standalone page and taxonomy position,
+    # but is intentionally excluded from the simplified footer navigation.
+    footer_products = {name for name in products if name != "Enterprise & GCC"}
+    if sorted(names) != sorted(footer_products):
+        raise SystemExit("Footer must list every selected workspace solution exactly once")
     def group(label, entries):
         links = ''.join('<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries)
         return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+links+'</ul></div>'
