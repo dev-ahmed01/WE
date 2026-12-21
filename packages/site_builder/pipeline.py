@@ -1469,9 +1469,11 @@ drawer.dataset.ready='true';
         """Use the same image, code, title, service-chip and CTA layout on every
         property while distinguishing confirmed Jayanagar offerings from
         general options that require availability confirmation elsewhere."""
-        card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<p class="lk-code">'+html.escape(code)+'</p><h3>'+html.escape(locality)+'</h3>', card, count=1)
+        # Property ID is the primary listing heading; locality is the supporting label.
+        card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<h3 class="lk-property-id">'+html.escape(code)+'</h3><p class="lk-property-name">'+html.escape(locality.replace("Workspace by Emlen — ", ""))+'</p>', card, count=1)
         chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
-        lead = '' if is_confirmed else '<p class="lk-tags-context">Explore options — confirm availability with our team</p>'
+        # Avoid repeated explanatory text on every card; service chips remain.
+        lead = ''
         card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)',
                       lambda m: m.group(1)+lead+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
         return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
@@ -1491,6 +1493,14 @@ drawer.dataset.ready='true';
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(confirmed)+'"', 1)
         card = enrich_location_card(card, property_codes[location_id],
                                     property_names[location_id], listing_options, is_confirmed)
+        if location_id == "location-birmingham":
+            # Use an explicitly illustrative office interior only on listing cards.
+            # Do not represent this asset as a verified Birmingham property photo.
+            card = re.sub(
+                r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',
+                '<div class="lk-image-frame lk-image-frame--illustrative"><img src="/assets/img/illustrative-bright-private-office-interior-for--290e236b.jpg" alt="Illustrative furnished office interior, not a photograph of the Birmingham property" loading="lazy"><span class="lk-image-caption">Illustrative image</span></div>',
+                card, count=1
+            )
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
@@ -1502,7 +1512,7 @@ drawer.dataset.ready='true';
             property_pages_data.append({
                 "location_id": location_id, "name": title, "code": property_codes[location_id],
                 "address": (address.group(1) if address else html.escape(city)),
-                "image": (media.group(1) if media else None), "url": property_routes[location_id],
+                "image": (None if location_id == "location-birmingham" else media.group(1) if media else None), "url": property_routes[location_id],
             })
     write("index.html", home_markup)
     # Compose the enquiry page from the existing home clientele, trust cards,
