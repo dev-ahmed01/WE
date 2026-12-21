@@ -1404,7 +1404,7 @@ drawer.dataset.ready='true';
         card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<p class="lk-code">'+html.escape(code)+'</p><h3>'+html.escape(locality)+'</h3>', card, count=1)
         chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
         lead = '' if is_confirmed else '<p class="lk-tags-context">Explore options — confirm availability with our team</p>'
-        card = re.sub(r'(<p class="lk-a">[\\s\\S]*?</p>)',
+        card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)',
                       lambda m: m.group(1)+lead+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
         return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
     property_codes = {"location-jayanagar": "WE 1001", "location-jp-nagar": "WE 1002", "location-bannerghatta-road": "WE 1003", "location-arekere": "WE 1004", "location-birmingham": "WE - 1111"}
