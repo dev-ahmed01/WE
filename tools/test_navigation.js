@@ -625,7 +625,7 @@ async function checkHomeHero(page,mobile){
 }
 async function checkHomePhotoSolutions(page,mobile){
   const section=page.locator('#why.home-photo-solutions');
-  const groupTileCounts=[4,4,4,4];
+  const groupTileCounts=[6,3,3,1,1,1];
   const totalTiles=groupTileCounts.reduce((a,b)=>a+b,0);
   assert.equal(await section.locator('.home-solution-group').count(),groupTileCounts.length,'every nav category has its own homepage tile group');
   assert.equal(await section.locator('.home-solution-tile').count(),totalTiles,'every named solution has its own homepage tile');
@@ -636,12 +636,12 @@ async function checkHomePhotoSolutions(page,mobile){
   assert.equal(await categoryLinks.count(),groupTileCounts.length);
   assert.deepEqual(await categoryLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
     '/managed-office/south-bangalore/','/solutions/#coworking-spaces','/solutions/#meeting-events',
-    '/solutions/#additional-solutions'
+    '/solutions/#additional-solutions','/solutions/#flexible-offices','/solutions/#managed-enterprise'
   ]);
   assert.ok(await categoryLinks.evaluateAll(links=>links.every(a=>a.getBoundingClientRect().top>=a.closest('.home-solution-group').querySelector('.home-solution-tiles').getBoundingClientRect().bottom-1&&a.querySelector('svg')&&getComputedStyle(a).color==='rgb(255, 255, 255)')),'visible category destinations below product cards');
   assert.deepEqual(await section.locator('.home-solution-group > h3').allTextContents(),[
     "Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces",
-    "Virtual Office & Enterprise Solutions"
+    "Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"
   ]);
   const groups=await section.locator('.home-solution-group').all();
   for(let i=0;i<groups.length;i++)assert.equal(await groups[i].locator('.home-solution-tile').count(),groupTileCounts[i]);
