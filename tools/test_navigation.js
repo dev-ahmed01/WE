@@ -319,15 +319,18 @@ async function checkSharedFooter(page){
   assert.equal(s.columns,s.width<=1100?2:4);
   assert.equal(s.bottom,'0px','no footer divider');
   assert.ok(!s.overflow,'footer fits viewport');
-  assert.deepEqual(await footer.locator('h4').allTextContents(),['Solutions','Workspaces','Legal','Contact']);
+  assert.deepEqual(await footer.locator('h4').allTextContents(),['Solutions','Workspaces','Contact','Legal']);
   const legalColumn=footer.locator('.we-footer-legal-column');
   assert.deepEqual(await legalColumn.locator('a').allTextContents(),['All policies','Privacy Policy','Terms and Conditions','Payment & Refund','House Rules']);
-  assert.ok(await footer.locator('.we-footer-right').evaluate(e=>{
+  assert.ok(await footer.evaluate(e=>{
+    const workspace=e.querySelector('.we-footer-properties');
+    const links=workspace.querySelector('ul').getBoundingClientRect();
+    const contact=workspace.querySelector('.we-footer-contact').getBoundingClientRect();
     const legal=e.querySelector('.we-footer-legal-column').getBoundingClientRect();
-    const contact=e.querySelector('.we-footer-contact').getBoundingClientRect();
     const ai=e.querySelector('.we-footer-icon-group').getBoundingClientRect();
-    return contact.top>=legal.bottom+16&&ai.top>=contact.bottom+16&&Math.abs(legal.left-contact.left)<1&&Math.abs(contact.left-ai.left)<1;
-  }),'Legal, Contact and AI stack with clear gaps at every breakpoint');
+    return contact.top>=links.bottom+16&&ai.top>=legal.bottom+14
+      &&Math.abs(contact.left-links.left)<2&&Math.abs(ai.left-legal.left)<2;
+  }),'Contact below Workspaces and AI directly below Legal');
   assert.ok(await footer.locator('.we-footer-inner').evaluate(e=>Math.abs(e.getBoundingClientRect().left-(innerWidth-e.getBoundingClientRect().right))<2),'equal footer outer padding');
   assert.equal(await footer.locator('.we-footer-solution-grid').locator('> *').count(),2,'all products fit into two editorial footer columns');
   assert.equal(await footer.locator('.we-footer-solutions a').count(),14);
