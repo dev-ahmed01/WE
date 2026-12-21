@@ -258,3 +258,23 @@ html#we-site body #find-fit .we-brochure-download:focus{outline:2px solid #16161
 /* Keep the download area white and compact; avoid a nested tinted card. */
 @media(max-width:900px){html#we-site body #find-fit .we-brochure-action{border-left:0;border-top:1px solid #e8e3df;padding:16px 0 0}}
 @media(max-width:640px){html#we-site body #find-fit .we-brochure-wrap{padding:18px;gap:16px}html#we-site body #find-fit .we-brochure-action{padding:14px 0 0;gap:8px}html#we-site body #find-fit .we-brochure-benefits{margin-top:16px}}
+
+/* Restore the six distinct Emlen homepage category families (December 18 layout).
+   Compact bespoke category line-art takes the place of generic corner arrows. */
+html#we-site body #why .home-solution-category-icon{
+  display:block;flex:0 0 30px;width:30px;height:30px;
+  box-sizing:border-box;padding:3px;color:#fff;
+  stroke:currentColor;transition:transform .2s ease;
+}
+html#we-site body #why .home-solution-category-link:is(:hover,:focus-visible) .home-solution-category-icon{
+  transform:translateY(-2px);
+}
+html#we-site body #why .home-solution-group:has(.home-solution-tile:only-child) .home-solution-tiles{
+  grid-template-columns:1fr;
+}
+@media(max-width:480px){
+  html#we-site body #why .home-solution-category-icon{width:26px;height:26px;flex-basis:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html#we-site body #why .home-solution-category-icon{transition:none!important;transform:none!important}
+}
