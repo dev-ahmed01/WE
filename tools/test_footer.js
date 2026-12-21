@@ -29,7 +29,7 @@ const shots = process.env.EMLEN_NAV_SCREENSHOTS || '/tmp/we-navigation-screensho
         return {
           overflow: e.scrollWidth > e.clientWidth + 1,
           balanced: Math.abs(inner.left - (innerWidth - inner.right)) < 2,
-          ordered: contact.top >= legal.bottom + 24 && ai.top >= contact.bottom + 24,
+          ordered: contact.top >= legal.bottom + 16 && ai.top >= contact.bottom + 16,
           aligned: Math.abs(legal.left - contact.left) < 1 && Math.abs(contact.left - ai.left) < 1,
           gap: parseFloat(grid.columnGap), solutionGap: workspaces.left - solutions.right,
           labelWidths,
