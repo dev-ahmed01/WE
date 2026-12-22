@@ -5,7 +5,7 @@ Values are unchanged byte-for-byte; only their location moved.
 """
 import os
 
-SITE_URL = os.environ.get("EMLEN_SITE_URL", "https://workspacebyemlen.co.in")
+SITE_URL = os.environ.get("EMLEN_SITE_URL", "https://workspacebyemlen.co.uk")
 PHONE_TEL = "+919814953954"
 PHONE_PRETTY = "+91 98149 53954"
 BRAND_RED = "#ED2024"
