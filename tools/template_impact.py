@@ -7,7 +7,7 @@ Usage:
   python3 tools/template_impact.py --family MT-S    -> everything one template family depends on
 
 Walks the static -> dynamic -> template -> page dependency chain using
-master.spec.json as the single source of truth (per AGENTS.md: WE owns
+master.spec.json as the single source of truth (per CONTRIBUTING.md: WE owns
 the renderer, masters, section markup and versioned contracts). Does not
 duplicate master.spec.json's data -- reads it directly, so this report
 can never drift from the registry it reports on.

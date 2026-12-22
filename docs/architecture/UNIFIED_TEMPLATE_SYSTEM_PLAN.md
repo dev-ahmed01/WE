@@ -18,7 +18,7 @@ and what's actually wired up — not a rewrite of what already works.
 | Your ask | What's already there |
 | --- | --- |
 | One master specification file listing all master templates | `master.spec.json` — `template_families` (MT-S Solution, MT-C Category, MT-P Property, plus Home/City/Country/Legal/Enquiry/directory families), each with `ordered_section_ids`, `canonical_template_source`, `content_contract` |
-| One-Person Office / Managed Office / WE1001 Jayanagar as the three master templates | `AGENTS.md`: *"The approved references are One Person Office, Managed Office South Bangalore and WE 1001 Jayanagar."* These are exactly `MT-S`, `MT-C`, `MT-P`. `master/solution/`, `master/category/`, `master/property/` manifests already exist, mirroring `master.spec.json`. |
+| One-Person Office / Managed Office / WE1001 Jayanagar as the three master templates | `CONTRIBUTING.md`: *"The approved references are One Person Office, Managed Office South Bangalore and WE 1001 Jayanagar."* These are exactly `MT-S`, `MT-C`, `MT-P`. `master/solution/`, `master/category/`, `master/property/` manifests already exist, mirroring `master.spec.json`. |
 | New solution page = template + content only, no template changes | Built and verified for MT-S only: `master/solution/overrides/*.json` (difflib patches against the canonical `one-person/master.html`) + `master/site_builder/mt_s_pages.py::materialize()`, replayed at build time. Verified byte-identical via full rebuild diff. |
 | `master/static` for buttons/forms etc. that never change | Done and documented: `master/static/{buttons,forms,cards,navigation,footer,dialogs,sections}`, migrated byte-for-byte, consumed by `master/site_builder/pipeline.py`. See `master/static/README.md`. |
 | `master/dynamic` with named, reusable sections (e.g. `//HSLM//`) called from templates without redesigning | **The naming convention already exists** in `master.spec.json`'s `ordered_section_ids` — `HSLM` (Home Section Lead Magnet), `CSLM` (Category Section Lead Magnet), `PSLM` (Property Section Lead Magnet), `GSEQ`/`GSFQ` (Global Section Enquiry/FAQ, shared across all three masters) are registered today. `master/dynamic/README.md` documents the target shape (`master/dynamic/<family>/<SECTION_ID>/{section.html,styles.css,behaviour.js,schema.json,defaults.json}`) but the directory is **empty** — deliberately, because populating it requires real content-modeling (next section), not a mechanical copy. |
@@ -161,14 +161,14 @@ same data-list (`CATEGORIES`) scaling. That's now written down in
 risk, committed `d3c314a`). What's still genuinely unbuilt: Managed
 Office's *own* bespoke master (`/managed-office/south-bangalore/`) has
 no scaling mechanism at all. Giving it one means a real per-section
-content/template split on an `AGENTS.md`-protected approved reference
+content/template split on an `CONTRIBUTING.md`-protected approved reference
 page, unverifiable here without visual-regression tooling (same
 constraint `master/templates-manifests.md` already names for MT-C/MT-P). Left
 as open, flagged work rather than attempted blind.
 
 ## Phase 3 (WE repo) — Same content-modeling for MT-S (Solution)
 
-**Already satisfied before this session** — the opcode-override
+**Already satisfied** — the opcode-override
 mechanism (`master/solution/overrides/*.json`, `mt_s_pages.py::
 materialize()`) is the data-driven scaling path for the 4 non-canonical
 instances, already verified in an earlier stage. No further action
@@ -214,8 +214,8 @@ full `pytest` runs + frontend build on the Dashboard-WE side) rather
 than deferred to the end, so a mistake in an earlier phase couldn't
 compound into a later one. What's *not* done: an actual manual
 click-through of the live admin UI creating a location page end-to-end
-against a real running stack (6.3) — this sandbox has no running
-Postgres/MinIO/deployed-WE-site stack to click through against; the
+against a real running stack (6.3) -- that needs a deployed
+Postgres/MinIO/WE-site stack to click through against; the
 automated test added in Phase 4 covers the same path at the API level,
 which is what's actually checkable here.
 

@@ -36,7 +36,7 @@ is unchanged — but the full-page source markup was duplicated 5 ways).
 ### Resolution
 
 `one-person/master.html` remains exactly as it was — it's the approved
-reference page (see `AGENTS.md`) and `master.spec.json`'s
+reference page (see `CONTRIBUTING.md`) and `master.spec.json`'s
 `canonical_template_source` for MT-S, and this change does not touch it.
 
 The other 4 page files were replaced with
@@ -52,7 +52,7 @@ This does not attempt the larger "options section has a different
 structure, not just different text" unification that would be needed to
 truly merge all 5 pages' *markup* into one (that's still a real
 structural-divergence job, and still needs visual-regression tooling
-this sandbox doesn't have — see `MIGRATION_MAP.md`). What it does
+that would need a real browser environment to run -- see `MIGRATION_MAP.md`). What it does
 remove is the duplicate *source files*: there are no longer 5 separately
 hand-maintained ~2,600-line copies to keep in sync, and the safety
 margin is as strong as a check gets — verified before deletion:
