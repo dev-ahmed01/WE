@@ -51,6 +51,44 @@ const shots = process.env.EMLEN_NAV_SCREENSHOTS || '/tmp/we-navigation-screensho
       assert.equal(await page.locator('.we-footer-right .we-footer-icon-group').count(), 1, route + ': AI under Legal');
       console.log('SHARED FOOTER OK: ' + route);
     }
+
+    // CMS registry -> footer: a published Solution lands under its real
+    // category column, an unmapped category falls back to the generic
+    // "More" list (unhidden), a Property lands under Workspaces, the page
+    // never links to itself, and duplicate/malformed entries are ignored.
+    const here = '/managed-office/one-person-office/';
+    await page.route('**/_we_live/pages', route => route.fulfill({
+      status: 200, contentType: 'application/json', body: JSON.stringify([
+        { group: 'coworking', name: 'Flexible Suite Test', kind: 'Solution', path: '/coworking/flexible-suite-test/' },
+        { group: 'enterprise', name: 'GCC Hub Test', kind: 'Solution', path: '/enterprise/gcc-hub-test/' },
+        { group: 'locations', name: 'Koramangala Hub Test', kind: 'Property', path: '/spaces/koramangala-hub-test/' },
+        { group: 'managed-office', name: 'Self Link', kind: 'Solution', path: here },
+        { group: 'managed-office', name: 'Already Linked', kind: 'Solution', path: '/managed-office/one-person-office/#already' },
+        { group: 'coworking', name: 'Bad Path', kind: 'Solution', path: 'not-a-path' },
+      ]),
+    }));
+    await page.goto(base + here, { waitUntil: 'networkidle' });
+    const cmsFooter = page.locator('footer.we-universal-footer');
+    assert.equal(await cmsFooter.locator('ul[data-we-footer-group="coworking"] a[href="/coworking/flexible-suite-test/"]').count(), 1,
+      'CMS Solution routes into its real footer category');
+    assert.equal(await cmsFooter.locator('#we-footer-cms-solutions a[href="/enterprise/gcc-hub-test/"]').count(), 1,
+      'ungrouped category falls back to the generic More list');
+    await cmsFooter.locator('#we-footer-cms-solutions').evaluate(el => {
+      if (el.hasAttribute('hidden')) throw new Error('fallback list should be revealed once populated');
+    });
+    assert.equal(await cmsFooter.locator('#we-footer-properties-list a[href="/spaces/koramangala-hub-test/"]').count(), 1,
+      'CMS Property routes under Workspaces');
+    // Self-exclusion is a script-level concern (never *add* a self-link),
+    // not a rule against a pre-existing hand-authored link to this same
+    // page (the "Offices" column already has one, since this is itself
+    // the real One-Person Office page) -- so the count must stay at
+    // exactly that one hand-authored link, never two.
+    assert.equal(await cmsFooter.locator(`ul[data-we-footer-group="managed-office"] a[href="${here}"]`).count(), 1,
+      'script never adds a duplicate/self link to its own category list');
+    assert.equal(await cmsFooter.locator(`#we-footer-cms-solutions a[href="${here}"]`).count(), 0,
+      'script never adds a self-link to the fallback list either');
+    assert.equal(await cmsFooter.locator('a[href="not-a-path"]').count(), 0, 'malformed path is ignored');
+    console.log('FOOTER CMS REGISTRY OK');
   } finally {
     await browser.close();
   }

@@ -30,15 +30,28 @@
 })();
 
 // Add only activated CMS links, mirroring the same read-only, same-origin
-// feed the shared navigation script consumes (see navigation.js). Footer
-// has no per-category containers the way the mega-menu does: Solution
-// pages land in a single "More" group appended to the Solutions column,
-// Property pages are appended to the existing Workspaces list. Both are
-// additive -- the hand-authored static links are never touched or removed.
+// feed the shared navigation script consumes (see navigation.js and
+// Dashboard-WE's dynamic_pages.py::dynamic_navigation, the single registry
+// both read from). A published Solution page is sorted into its own
+// category column -- the same "Offices" / "Coworking" / "Meeting & events" /
+// "Virtual office" lists the hand-authored links already live in, found via
+// each list's data-we-footer-group attribute -- so it shows up exactly
+// where a visitor would expect it, not in an undifferentiated pile. Only a
+// category with no footer column of its own (Enterprise, On Demand,
+// Other Locations) falls back to the generic #we-footer-cms-solutions
+// "More" group, so nothing is ever silently dropped. Property pages are
+// appended to the existing Workspaces list. Everything here is additive --
+// the hand-authored static links are never touched or removed -- and a page
+// never links to itself in its own footer.
 (function(){
   var solutionsMore=document.getElementById('we-footer-cms-solutions');
   var propertiesList=document.getElementById('we-footer-properties-list');
-  if(!solutionsMore&&!propertiesList)return;
+  var categoryLists={};
+  document.querySelectorAll('[data-we-footer-group]').forEach(function(ul){
+    categoryLists[ul.getAttribute('data-we-footer-group')]=ul;
+  });
+  if(!solutionsMore&&!propertiesList&&!Object.keys(categoryLists).length)return;
+  var here=location.pathname;
   fetch('/_we_live/pages',{cache:'no-store',credentials:'omit'})
     .then(function(response){return response.ok?response.json():[];})
     .then(function(items){
@@ -49,7 +62,9 @@
         if(!item||typeof item.name!=='string'||item.name.length>200||
            typeof item.path!=='string'||
            !/^[/][a-z0-9-]+(?:[/][a-z0-9-]+)*[/]$/.test(item.path))return;
-        var target=(item.kind==='Solution'||item.kind==='Solution Category')?solutionsUl:
+        if(item.path===here)return; // never link a page to itself
+        var isSolution=item.kind==='Solution'||item.kind==='Solution Category';
+        var target=isSolution?(categoryLists[item.group]||solutionsUl):
           item.kind==='Property'?propertiesList:null;
         if(!target)return;
         if(Array.from(target.querySelectorAll('a[href]')).some(
