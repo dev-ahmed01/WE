@@ -237,7 +237,7 @@ def patch_home(b):
     if count != 1:
         raise SystemExit("Day Pass app download marker changed")
     # The hero illustration ("the overhead, dismantling" / "steady & simple") now lives
-    # directly in source/pages/home/master.html as the .ill-l/.ill-r composition, so it
+    # directly in pages/home/master.html as the .ill-l/.ill-r composition, so it
     # is authored and reviewed in one place rather than injected here at build time.
     b = rep(b, '<a class="brand" href="#"><img', '<a class="brand" href="/" aria-label="Workspace by Emlen home"><img', label="home brand")
     b = rep(b, '<a href="#why">Solutions</a><a href="#locations">Locations</a><a href="#">Resources</a><a href="#">About Us</a>',
@@ -286,7 +286,7 @@ def patch_home(b):
     b = rep(b, '<div class="tm-hd rv"><span class="bar"></span>', '<div class="tm-hd rv">', label="remove yellow testimonials marker")
     b = rep(b, '<div class="eq-l rv"><span class="bar"></span>', '<div class="eq-l rv">', label="remove yellow homepage enquiry marker")
     old_rail = r"<script>\(function\(\)\{var t=document.getElementById\('lcTr'\),bar=document.getElementById\('lcBar'\);[\s\S]*?</script>"
-    rail = (SRC / "pages/home/location-discovery.js").read_text(encoding="utf-8")
+    rail = (ROOT / "pages/home/location-discovery.js").read_text(encoding="utf-8")
     b, count = re.subn(old_rail, lambda _: '<script>'+rail+'</script>', b)
     if count != 1:
         raise SystemExit("Location carousel script marker changed")
@@ -869,7 +869,12 @@ def main():
             # to the file that used to be here.
             raw = materialize_mt_s_page(page["key"])
         else:
-            raw = (SRC / page["src"]).read_text(encoding="utf-8")
+            # The "home" page lives in the standalone pages/ folder (static,
+            # rarely-changing pages), not under source/pages/, since it is a
+            # one-off hand-built page rather than a member of a template
+            # family; every other PAGES entry still resolves relative to SRC.
+            page_src_root = ROOT if page["key"] == "home" else SRC
+            raw = (page_src_root / page["src"]).read_text(encoding="utf-8")
         raw = extract_data_uris(raw)
         head, body_tag, body = split_head_body(raw)
         metas = collect_meta(head)
@@ -904,7 +909,7 @@ def main():
         if page["key"] == "workspaces":
             css += "\n/* Approved plain property hero */\n" + (SRC / "pages/workspaces/property-hero.css").read_text(encoding="utf-8")
             # Reuse the homepage guide component without loading unrelated homepage styles.
-            guide_css = (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").split("/* Compact editorial download banner:", 1)[1]
+            guide_css = (ROOT / "pages/home/photo-solutions.css").read_text(encoding="utf-8").split("/* Compact editorial download banner:", 1)[1]
             css += "\n/* Shared brochure component */\n/* Compact editorial download banner:" + guide_css.replace("#find-fit", "#property-brochure")
             css += "\nhtml#we-site body #property-brochure .we-brochure-wrap{width:var(--container);max-width:none}\n"
         if page["key"] == "category":
@@ -912,8 +917,8 @@ def main():
         css += "\n/* Cross-page client refinements */\n" + (SRC / "styles/site-polish.css").read_text(encoding="utf-8")
         css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (ROOT / "master/static/cards/quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
-            css += "\n/* Homepage location discovery rail */\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8")
-            css += "\n/* Homepage photographic solution groups */\n" + (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8")
+            css += "\n/* Homepage location discovery rail */\n" + (ROOT / "pages/home/location-discovery.css").read_text(encoding="utf-8")
+            css += "\n/* Homepage photographic solution groups */\n" + (ROOT / "pages/home/photo-solutions.css").read_text(encoding="utf-8")
         if page["key"] in ("home", "workspaces"):
             css += "\n/* Shared brochure enquiry dialog */\n" + (ROOT / "master/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
@@ -1253,11 +1258,11 @@ drawer.dataset.ready='true';
             "html#we-site body "+scope+" .lk-g{padding:14px 10px 10px}"
             "html#we-site body "+scope.rsplit(' ', 1)[0]+" .we-location-grid{align-items:start}"
         )
-    enquiry_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8").replace("#workspace-locations-directory", "#we-enquiry-main")
+    enquiry_css = legal_css + "\n" + (ROOT / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8").replace("#workspace-locations-directory", "#we-enquiry-main")
     enquiry_css += "\n" + embedded_location_card_fix("#we-enquiry-main #locations.lc")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
-    enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    enquiry_css += "\n" + (ROOT / "master/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
+    enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (ROOT / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
+    enquiry_css += "\n" + (ROOT / "master/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
     enquiry_path = asset("css", "enquiry", normalize_brand_red(enquiry_css))
     enquiry_head = make_head(dict(key="enquiry",url="/enquiry/"), {"description":"Enquire about Workspace by Emlen offices, coworking and meeting rooms in Bangalore and Birmingham."}, enquiry_path, font_url, "Talk with us | Workspace by Emlen")
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
@@ -1276,7 +1281,7 @@ drawer.dataset.ready='true';
     location_body = rep(location_body, 'class="legal-main"', 'id="workspace-locations-directory" class="legal-main"', label="location directory layout")
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
-    location_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
+    location_css = legal_css + "\n" + (ROOT / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
     location_css += "\n" + (ROOT / "master/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "master/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
@@ -1291,9 +1296,9 @@ drawer.dataset.ready='true';
     city_body = rep(city_body, 'class="legal-main"', 'id="we-city-main" class="legal-main"', label="city page layout")
     city_body = standardise_contact_fields(apply_shared_footer(city_body, "legal"))
     city_body = extract_scripts(remove_faq_actions(city_body) + brochure_dialog("city-brochure"), "city-bangalore")
-    brochure_styles = (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
+    brochure_styles = (ROOT / "pages/home/photo-solutions.css").read_text(encoding="utf-8").split("/* Homepage brochure:", 1)[1].split("/* Compact editorial download banner:", 1)[0]
     # Apply the actual approved shared component CSS, not city-only lookalikes.
-    city_clientele_css = "\n".join(line.replace(".hero .cl-logo", "#city-clientele .cl-logo") for line in (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
+    city_clientele_css = "\n".join(line.replace(".hero .cl-logo", "#city-clientele .cl-logo") for line in (ROOT / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
     from site_builder.pages.country import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')

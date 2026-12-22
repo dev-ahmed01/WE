@@ -12,7 +12,7 @@
       "family": "MT-H",
       "approved_reference_page": "/",
       "template_version": "1.0.0",
-      "canonical_template_source": "source/pages/home/master.html",
+      "canonical_template_source": "pages/home/master.html",
       "build_entrypoint": "master/site_builder/pipeline.py",
       "ordered_section_ids": [
         "HSHR",
@@ -41,7 +41,7 @@
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "source/pages/home/master.html",
+      "default_content_ref": "pages/home/master.html",
       "supported_route_patterns": [
         "/"
       ],
@@ -578,7 +578,7 @@
     {
       "id": "HSHR",
       "name": "Home hero",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -590,7 +590,7 @@
     {
       "id": "HSCL",
       "name": "Clientele",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -602,7 +602,7 @@
     {
       "id": "HSSO",
       "name": "Solutions",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -614,7 +614,7 @@
     {
       "id": "HSLM",
       "name": "Lead magnet",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -626,7 +626,7 @@
     {
       "id": "HSLO",
       "name": "Locations",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -638,7 +638,7 @@
     {
       "id": "HSTE",
       "name": "Testimonials",
-      "source": "source/pages/home/master.html",
+      "source": "pages/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
