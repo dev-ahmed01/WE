@@ -1206,7 +1206,7 @@ def main():
         css += "\n/* Shared enquiry forms */\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8")
         if page["key"] == "category":
             css += "\n/* Approved sharper illustration cards */\n" + (SRC / "pages/managed-office/highlight-cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared button and pill system */\n" + (SRC / "components/buttons/buttons.css").read_text(encoding="utf-8")
+        css += "\n/* Shared button and pill system */\n" + (ROOT / "packages/static/buttons/buttons.css").read_text(encoding="utf-8")
         css += "\n/* Shared card families */\n" + (SRC / "components/cards/cards.css").read_text(encoding="utf-8")
         css += "\n/* Shared section families */\n" + (SRC / "components/sections/sections.css").read_text(encoding="utf-8")
         css += "\n/* Final design consistency */\n" + (SRC / "styles/consistency.css").read_text(encoding="utf-8")
@@ -1368,7 +1368,7 @@ drawer.dataset.ready='true';
 
     # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
-        ("styles/typography.css","components/buttons/buttons.css","components/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
+        ("styles/typography.css",ROOT / "packages/static/buttons/buttons.css","components/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
     legal_template = (SRC / "pages/legal/master.html").read_text(encoding="utf-8")
     legal_policies = [["privacy-policy","Privacy Policy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms-of-use","Terms of Use","https://workspacebyemlen.com/legal/terms-of-use/"],["payment-policy","Payment & Refund Policy","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","House Rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity-statement","Equal Opportunity Statement","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","Meeting & Conference Room Policy","https://workspacebyemlen.com/meeting-policy"],["internet-access-tos","Data Connection & Internet Access - ToS","https://workspacebyemlen.com/legal/internet-access-tos/"]]

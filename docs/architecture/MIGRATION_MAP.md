@@ -15,3 +15,20 @@
 **Conflict:** Admin currently owns copied HTML masters, violating desired ownership. Maintain compatibility until a pinned WE renderer can interpret old publications. Do not delete those copies or rewrite existing rows. **Conflict:** Section IDs are declared but not yet emitted on all routes; annotate in a tested runtime stage. **Conflict:** No dedicated generated `/search/`; leave current filter URL unchanged. **Unknown:** Production-created dynamic URLs and historical rows require a read-only export before claiming complete production URL coverage.
 
 Rollback Stage 1: revert only the new registry, contracts, validator, docs and AGENTS commit; generated site and database remain untouched. Later stages must preserve old renderer and publication snapshots for rollback.
+
+## Stage 2 migration log (packages/)
+
+One component/section migrated at a time; each row's build output was
+diffed byte-for-byte against the pre-migration baseline (PDF outputs
+compared after stripping embedded `CreationDate`/`ModDate`, per the known
+non-determinism already documented in `docs/project-structure.md`).
+
+| Component | From | To | Consumers updated | Verified |
+| --- | --- | --- | --- | --- |
+| Buttons | `source/components/buttons/buttons.css` | `packages/static/buttons/buttons.css` | `packages/site_builder/pipeline.py` (2 call sites: main page CSS bundle, legal-page CSS bundle) | Build output byte-identical (PDFs identical after date-strip); `tools/check_links.py`, `tools/check_noindex.py`, `tools/check_navigation.js`, `tools/validate_master_spec.py` all pass unchanged |
+
+Remaining `packages/static/` targets (Inputs, Forms, Cards, Icons,
+Navigation, Footer, Dialogs, Badges, Tabs, Accordions, loading/error
+states) are tracked for subsequent, individually-verified commits —
+intentionally not batched, so any regression is attributable to one
+component.
