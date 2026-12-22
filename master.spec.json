@@ -53,7 +53,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -117,7 +116,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -174,7 +172,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -238,7 +235,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -290,7 +286,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -342,7 +337,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -393,7 +387,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -439,7 +432,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -485,7 +477,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -529,7 +520,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [
@@ -575,7 +565,6 @@
       },
       "asset_dependencies": [
         "source/styles",
-        "source/components",
         "source/pages"
       ],
       "behaviour_dependencies": [

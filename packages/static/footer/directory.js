@@ -28,3 +28,41 @@
     directory.classList.add('we-footer-ready');
   });
 })();
+
+// Add only activated CMS links, mirroring the same read-only, same-origin
+// feed the shared navigation script consumes (see navigation.js). Footer
+// has no per-category containers the way the mega-menu does: Solution
+// pages land in a single "More" group appended to the Solutions column,
+// Property pages are appended to the existing Workspaces list. Both are
+// additive -- the hand-authored static links are never touched or removed.
+(function(){
+  var solutionsMore=document.getElementById('we-footer-cms-solutions');
+  var propertiesList=document.getElementById('we-footer-properties-list');
+  if(!solutionsMore&&!propertiesList)return;
+  fetch('/_we_live/pages',{cache:'no-store',credentials:'omit'})
+    .then(function(response){return response.ok?response.json():[];})
+    .then(function(items){
+      if(!Array.isArray(items)||items.length>500)return;
+      var solutionsUl=solutionsMore&&solutionsMore.querySelector('ul');
+      var addedSolutions=false;
+      items.forEach(function(item){
+        if(!item||typeof item.name!=='string'||item.name.length>200||
+           typeof item.path!=='string'||
+           !/^[/][a-z0-9-]+(?:[/][a-z0-9-]+)*[/]$/.test(item.path))return;
+        var target=(item.kind==='Solution'||item.kind==='Solution Category')?solutionsUl:
+          item.kind==='Property'?propertiesList:null;
+        if(!target)return;
+        if(Array.from(target.querySelectorAll('a[href]')).some(
+          function(link){return link.getAttribute('href')===item.path;}))return;
+        var li=document.createElement('li');
+        var a=document.createElement('a');
+        a.href=item.path;
+        a.textContent=item.name;
+        li.appendChild(a);
+        target.appendChild(li);
+        if(target===solutionsUl)addedSolutions=true;
+      });
+      if(addedSolutions&&solutionsMore)solutionsMore.hidden=false;
+    })
+    .catch(function(){/* The bundled static footer remains fully usable. */});
+})();
