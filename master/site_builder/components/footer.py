@@ -56,6 +56,23 @@ FOOTER_GROUP_KEYS = {
 }
 
 
+# Maps each hand-authored footer column to the matching CMS publication
+# category. Keys must match Dashboard-WE's dynamic_pages.py::NAV_GROUPS
+# exactly -- that's the vocabulary a published page is tagged with when an
+# admin picks its category, and it's what the shared registry feed (see
+# directory.js) reports in each entry's "group" field. A group with no
+# column here (e.g. "enterprise", "on-demand", "locations") has nowhere to
+# sort a newly published page by category, so directory.js falls back to
+# appending it to the generic #we-footer-cms-solutions "More" list instead
+# of silently dropping it.
+FOOTER_GROUP_KEYS = {
+    "Office spaces": "managed-office",
+    "Virtual office": "virtual-office",
+    "Coworking": "coworking",
+    "Meeting & events": "meeting-events",
+}
+
+
 def footer_solution_links():
     """List every canonical product once, grouped into two balanced columns."""
     catalogue = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
