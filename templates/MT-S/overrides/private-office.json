@@ -1,0 +1,116 @@
+[
+ {
+  "op": "equal",
+  "i1": 0,
+  "i2": 7
+ },
+ {
+  "op": "replace",
+  "i1": 7,
+  "i2": 9,
+  "replacement": [
+   "<title>Private Offices | Workspace by Emlen</title>\n",
+   "<meta content=\"Dedicated offices, ready to move in. A private office gives your team a defined, lockable space within our managed office locations, with furniture and shared amenities included.\" name=\"description\"/>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 9,
+  "i2": 10
+ },
+ {
+  "op": "replace",
+  "i1": 10,
+  "i2": 11,
+  "replacement": [
+   "<meta content=\"website\" property=\"og:type\"/><meta content=\"Private Offices | Workspace by Emlen\" property=\"og:title\"/><meta content=\"Dedicated offices, ready to move in. A private office gives your team a defined, lockable space within our managed office locations, with furniture and shared amenities included.\" property=\"og:description\"/>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 11,
+  "i2": 19
+ },
+ {
+  "op": "replace",
+  "i1": 19,
+  "i2": 20,
+  "replacement": [
+   ".hero-section{position:relative;padding:132px 0 40px;background:radial-gradient(ellipse 60% 55% at 0 23%,rgba(255,185,0,.06),transparent 75%),radial-gradient(ellipse 48% 70% at 100% 35%,rgba(237,32,36,.07),transparent 72%),#fffaf7}.hero{position:relative;height:735px;max-width:1440px;margin:auto}.hero-photo{position:absolute;right:0;top:18px;width:66%;height:682px;border-radius:44px;overflow:hidden;background:#e4d9cd;box-shadow:0 16px 28px rgba(47,35,29,.07)}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center center}.hero-panel{position:absolute;z-index:2;left:0;top:116px;width:59%;min-height:510px;border-radius:47px;padding:68px 52px 60px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.79) 65%,rgba(255,251,248,.83));border:1px solid rgba(255,255,255,.96);backdrop-filter:blur(18px) saturate(1.12);box-shadow:0 15px 48px rgba(56,42,37,.07),inset 0 1px 1px #fff}.hero h1{font:800 clamp(48px,5.45vw,82px)/1.16 var(--head);letter-spacing:0em;margin:0 0 26px;white-space:normal;font-variant-ligatures:none;font-feature-settings:'liga' 0,'dlig' 0,'clig' 0,'hlig' 0,'calt' 0;font-optical-sizing:none}.hero-intro{font-size:clamp(16px,1.65vw,22px);line-height:1.6;max-width:695px;color:#52525c;font-weight:500;margin-bottom:31px}.highlights{display:flex;flex-wrap:wrap;gap:13px 20px;align-items:center;margin:0 0 38px;padding:0;list-style:none;font-size:13px;font-weight:600}.highlights li{display:flex;align-items:center;gap:8px;white-space:nowrap}.highlights li:before{content:'';width:18px;height:18px;border-radius:50%;background:var(--red) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E\") center/11px no-repeat;flex:none}.highlights li+li{border-left:1px solid #ddd3d2;padding-left:19px}.hero .btn-red{padding:19px 31px;font-size:16px;border-radius:20px}.hero-ticket{position:absolute;z-index:4;bottom:39px;left:39%;width:min(445px,38%);transform:rotate(-3deg);background:linear-gradient(125deg,rgba(255,244,199,.98),#ffcf4f 95%);border:2px solid #fff7d6;border-radius:30px;box-shadow:0 14px 33px rgba(92,64,17,.19),inset 0 1px 1px white;padding:24px 32px}.hero-ticket:after{content:\"\";position:absolute;right:-10px;top:42%;width:23px;height:34px;border-radius:18px 0 0 18px;background:#fffaf7}.ticket-kicker{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:var(--yellow);font-size:11px;font-weight:700;margin-bottom:9px;letter-spacing:.02em}.ticket-title{font:800 clamp(19px,2vw,30px)/1.14 var(--head);letter-spacing:-.045em}.ticket-small{font-size:12px;color:#494138;margin-top:6px}\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 20,
+  "i2": 2121
+ },
+ {
+  "op": "replace",
+  "i1": 2121,
+  "i2": 2123,
+  "replacement": [
+   "<div class=\"hero\"><div class=\"hero-photo\"><img alt=\"Private Offices workspace\" fetchpriority=\"high\" width=\"657\" height=\"743\" decoding=\"async\" src=\"/assets/img/jp-nagar-workspace-7a871d3c.webp\"/></div>\n",
+   "<div class=\"hero-panel\"><h1 id=\"heroTitle\">Private Offices</h1><p class=\"hero-intro\">Dedicated offices, ready to move in. A private office gives your team a defined, lockable space within our managed office locations, with furniture and shared amenities included.</p><ul class=\"highlights\"><li>Ready to move in</li><li>Your own space</li><li>Managed for you</li></ul></div>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 2123,
+  "i2": 2248
+ },
+ {
+  "op": "replace",
+  "i1": 2248,
+  "i2": 2249,
+  "replacement": [
+   "<section aria-labelledby=\"benefits-title\" class=\"bn-section\" id=\"benefits\"><div class=\"container\"><header class=\"bn-head\"><div class=\"eyebrow\">BENEFITS</div><h2 id=\"benefits-title\" class=\"bn-heading\"><span class=\"bn-heading-line\">A workspace that</span><span class=\"bn-heading-line bn-heading-line--accent\">works around you.</span></h2><p class=\"section-intro\">Everything designed to make it easier to choose, move in and settle into your Private Offices.</p></header><div class=\"bn-rows\"><article class=\"bn-row\" data-side=\"left\" data-accent=\"red\"><div class=\"bn-row-num\" aria-hidden=\"true\"><span>01</span></div><div class=\"bn-row-text\"><h3 class=\"bn-row-heading\">Move in without the setup work.</h3><p class=\"bn-row-desc\">Skip the hassle of fitting out an office. Step into a fully furnished private office and get your team working from day one.</p><ul class=\"bn-row-points\"><li>Furnished desks, seating and essential infrastructure</li><li>No furniture sourcing or fit-out hassles</li><li>Internet and utilities already arranged</li><li>Ready for your team from day one</li></ul></div><figure class=\"bn-row-photo\"><img alt=\"A warm, fully furnished private office with desk, laptop and chair\" decoding=\"async\" loading=\"lazy\" src=\"/assets/img/img-58b92861.jpg\"/></figure></article><article class=\"bn-row\" data-side=\"right\" data-accent=\"yellow\"><div class=\"bn-row-num\" aria-hidden=\"true\"><span>02</span></div><div class=\"bn-row-text\"><h3 class=\"bn-row-heading\">Your own space, separate from shared areas.</h3><p class=\"bn-row-desc\">A lockable, dedicated office that is yours alone, away from the shared coworking floor.</p><ul class=\"bn-row-points\"><li>A private, lockable office</li><li>Separate from shared coworking areas</li><li>A professional setting for client meetings and calls</li><li>Freedom to work the way your team prefers</li></ul></div><figure class=\"bn-row-photo\"><img alt=\"A quiet private office workspace with desk and glass partition\" decoding=\"async\" loading=\"lazy\" src=\"/assets/img/a-quiet-private-office-workspace-with-desk-and-g-07f0d268.jpg\"/></figure></article><article class=\"bn-row\" data-side=\"left\" data-accent=\"red\"><div class=\"bn-row-num\" aria-hidden=\"true\"><span>03</span></div><div class=\"bn-row-text\"><h3 class=\"bn-row-heading\">We take care of the everyday.</h3><p class=\"bn-row-desc\">Facilities, maintenance and day-to-day office management are handled by our team, so you can focus on your business.</p><ul class=\"bn-row-points\"><li>Facilities and maintenance covered</li><li>Cleaning and upkeep handled for you</li><li>On-site support when you need it</li><li>Less time spent on office admin</li></ul></div><figure class=\"bn-row-photo\"><img alt=\"A tidy serviced office interior with desk, chair and plant\" decoding=\"async\" loading=\"lazy\" src=\"/assets/img/a-tidy-serviced-office-interior-with-desk-chair--2d11a7d7.jpg\"/></figure></article><article class=\"bn-row\" data-side=\"right\" data-accent=\"yellow\"><div class=\"bn-row-num\" aria-hidden=\"true\"><span>04</span></div><div class=\"bn-row-text\"><h3 class=\"bn-row-heading\">Sized and scaled to how you grow.</h3><p class=\"bn-row-desc\">Choose an office sized for your team today, with the option to move to a larger space as you grow.</p><ul class=\"bn-row-points\"><li>Office sizes to suit a range of team sizes</li><li>Move to a larger office as your team expands</li><li>Flexible terms and commitments</li><li>Available across our South Bangalore locations</li></ul></div><figure class=\"bn-row-photo\"><img alt=\"A premium glass-enclosed office meeting area with modern furnishings\" decoding=\"async\" loading=\"lazy\" src=\"/assets/img/furnished-small-team-office-with-desk-and-chairs-32edef95.jpg\"/></figure></article></div></div></section><section aria-labelledby=\"consultTitle\" class=\"lm-section\" id=\"consultation\">\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 2249,
+  "i2": 2254
+ },
+ {
+  "op": "replace",
+  "i1": 2254,
+  "i2": 2255,
+  "replacement": [
+   "    <p class=\"lm-note\">A short call can help you compare options, locations and available plans for Private Offices.</p>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 2255,
+  "i2": 2275
+ },
+ {
+  "op": "replace",
+  "i1": 2275,
+  "i2": 2276,
+  "replacement": [
+   "<ol class=\"hs\"><li class=\"hs-step\" data-step=\"1\"><article class=\"hs-card\"><span class=\"hs-step-num\" aria-hidden=\"true\">01</span><h3>Tell us your requirement</h3><p>Share your team size, preferred location and move-in timeline.</p></article></li><li class=\"hs-step\" data-step=\"2\"><article class=\"hs-card\"><span class=\"hs-step-num\" aria-hidden=\"true\">02</span><h3>We get you the best offer</h3><p>We shortlist suitable private offices and recommend the most relevant plan for your needs.</p></article></li><li class=\"hs-step\" data-step=\"3\"><article class=\"hs-card\"><span class=\"hs-step-num\" aria-hidden=\"true\">03</span><h3>Move into your office space</h3><p>Finalise the details and settle into your private office.</p></article></li></ol></div>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 2276,
+  "i2": 2300
+ },
+ {
+  "op": "replace",
+  "i1": 2300,
+  "i2": 2304,
+  "replacement": [
+   "<article class=\"faq-item\"><button aria-expanded=\"false\" class=\"faq-toggle\" type=\"button\"><span>What is included in a private office?</span><span aria-hidden=\"true\" class=\"faq-sign\">+</span></button><div class=\"faq-answer\">A private office includes furniture and access to shared facilities at the property. Exact inclusions vary by location; ask our team for a detailed quote.</div></article>\n",
+   "<article class=\"faq-item\"><button aria-expanded=\"false\" class=\"faq-toggle\" type=\"button\"><span>Can I choose the size of my private office?</span><span aria-hidden=\"true\" class=\"faq-sign\">+</span></button><div class=\"faq-answer\">Yes. Private offices are available in a range of sizes. Tell us your team size and we will recommend a suitable option.</div></article>\n",
+   "<article class=\"faq-item\"><button aria-expanded=\"false\" class=\"faq-toggle\" type=\"button\"><span>Which locations offer private offices?</span><span aria-hidden=\"true\" class=\"faq-sign\">+</span></button><div class=\"faq-answer\">Private offices are available across our South Bangalore locations. Contact our team to confirm current availability.</div></article>\n",
+   "<article class=\"faq-item\"><button aria-expanded=\"false\" class=\"faq-toggle\" type=\"button\"><span>How do I enquire about a private office?</span><span aria-hidden=\"true\" class=\"faq-sign\">+</span></button><div class=\"faq-answer\">Use the enquiry form on this page or contact our team directly, and we will help you find a suitable private office.</div></article>\n"
+  ]
+ },
+ {
+  "op": "equal",
+  "i1": 2304,
+  "i2": 2665
+ }
+]

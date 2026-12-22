@@ -20,13 +20,24 @@ both by hand and risking drift.
   registry manifests: canonical source, approved reference page, ordered
   section IDs, the content contract they point at
   (`contracts/content.schema.json#/$defs/pageInstance`).
+- `MT-S/overrides/*.json` — the 4 non-canonical MT-S page instances
+  (private-office, small-team-office, large-team-office,
+  full-floor-office), each as a `difflib` patch against the canonical
+  `one-person/master.html` rather than a full duplicated file. See
+  `packages/site_builder/mt_s_pages.py` and
+  `docs/architecture/DUPLICATE_SECTIONS.md` for what this is and how it
+  was verified. This is **not** the `content.json` model below — it's a
+  narrower, mechanically-safe fix for the physical file duplication,
+  done first because it could be verified byte-identical; the patches
+  are still HTML fragments, not structured content.
 - **No `content.json` page instances yet.** Populating these — the
   actual page-specific values (title, hero copy, section content) that
-  would let a renderer reproduce a page from template + data — is real
-  content-modeling work, not a mechanical extraction, and for MT-S in
-  particular it is blocked on a content-divergence audit across 5 page
-  instances that differ structurally, not just in text (see
-  `docs/architecture/DUPLICATE_SECTIONS.md`). Not fabricated here.
+  would let a generic renderer reproduce a page from template + data —
+  is real content-modeling work, not a mechanical extraction, and for
+  MT-S in particular the *markup* still differs structurally between
+  instances (the "options" section layout, not just text) in a way that
+  would need visual-regression tooling (blocked in this sandbox) to
+  unify safely. Not fabricated here.
 - **No live rendering wired to these files.** `packages/site_builder/`
   (via `pipeline.py` and `pages/*.py`) remains the live, verified build
   path. See `packages/renderer/README.md` for the one piece of rendering

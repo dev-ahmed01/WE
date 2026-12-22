@@ -28,6 +28,7 @@ from .navigation import (SOLUTION_GROUPS, CATALOGUE_GROUPS, HOME_SOLUTION_GROUPS
                           NAV_SCRIPT, NAV_STYLE)
 from .media import make_icons, make_og
 from .seo import make_head, json_ld
+from .mt_s_pages import materialize as materialize_mt_s_page, DUPLICATE_KEYS as MT_S_DUPLICATE_KEYS
 
 TODAY = datetime.date.today().isoformat()
 
@@ -859,7 +860,16 @@ def main():
     write("404.html", NOT_FOUND)
 
     for page in PAGES:
-        raw = (SRC / page["src"]).read_text(encoding="utf-8")
+        if page["key"] in MT_S_DUPLICATE_KEYS:
+            # These four MT-S routes used to each keep their own full copy of
+            # source/pages/one-person/master.html (see
+            # docs/architecture/DUPLICATE_SECTIONS.md). They're now reconstituted
+            # from the canonical template + a small per-page patch at build time;
+            # see packages/site_builder/mt_s_pages.py. The result is byte-identical
+            # to the file that used to be here.
+            raw = materialize_mt_s_page(page["key"])
+        else:
+            raw = (SRC / page["src"]).read_text(encoding="utf-8")
         raw = extract_data_uris(raw)
         head, body_tag, body = split_head_body(raw)
         metas = collect_meta(head)

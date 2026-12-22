@@ -142,3 +142,51 @@ Verified: full rebuild byte-identical to the pre-Stage-3 build (same
 known PDF-timestamp exception), `validate_master_spec.py` passes,
 `template_impact.py` and `generate_migration_report.py` both run
 cleanly end to end.
+
+## Stage 3 follow-up: MT-S duplicate source files removed
+
+Continuing from "No page content was migrated onto a master template"
+above: the MT-S family's physical file duplication (5 separately
+maintained ~2,600-line `master.html` copies) has now been resolved,
+without attempting the larger structural unification that's still
+correctly deferred (see `DUPLICATE_SECTIONS.md`'s "Resolution" section
+for the full writeup).
+
+**What changed:**
+- `source/pages/one-person/master.html` is untouched — still the
+  canonical template `master.spec.json` names, still the approved
+  reference page per `AGENTS.md`.
+- `source/pages/managed-office/{private-office,small-team-office,
+  large-team-office,full-floor-office}/master.html` were deleted.
+- `templates/MT-S/overrides/<key>.json` (4 files) replace them: each is
+  a `difflib.SequenceMatcher` opcode list computed directly from the
+  original duplicate file against the canonical one — never
+  hand-transcribed, so there's no transcription-error risk.
+- `packages/site_builder/mt_s_pages.py` replays a page's opcodes against
+  the canonical file at build time to reconstitute its full HTML.
+- `packages/site_builder/pipeline.py`'s `PAGES` loop now calls that for
+  these 4 keys instead of reading a file; everything downstream (CSS
+  assembly, asset extraction, SEO, etc.) is unchanged.
+
+**How this was verified before the duplicate files were deleted** (the
+reverse order would have meant trusting the patches without a fallback):
+1. Replayed each of the 4 patches and diffed the result against that
+   page's *original* file on disk — byte-identical, all 4.
+2. Ran a full `tools/build.py` rebuild with the new code active but the
+   old duplicate files still present (so either code path could have
+   been exercised) and diffed against a freshly-built baseline from the
+   pre-change commit — byte-identical except the 2 PDFs' known
+   timestamp non-determinism.
+3. Only then deleted the 4 duplicate files, rebuilt again, and diffed
+   again against the same fresh baseline — still byte-identical.
+4. Ran `check_links.py`, `check_noindex.py`, `check_navigation.js`,
+   `validate_master_spec.py` ("Validated 11 templates, 52 sections, 44
+   routes"), `tools/template_impact.py --family MT-S`, and
+   `tools/generate_migration_report.py` — all clean.
+
+**What this is not:** the Stage-3 `content.json`/generic-renderer
+model. The per-page patches are still HTML fragments, not structured
+content, and MT-S's deeper issue — the Options section's *structure*,
+not just its text, differs across instances — is unchanged and still
+needs the visual-regression-backed structural audit described above
+before any further unification is safe to attempt in this sandbox.

@@ -15,12 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 # for the full rationale behind each status.
 FAMILY_STATUS = {
     "MT-H": "Not migrated this stage (home page; single instance, not a Stage 3 target family)",
-    "MT-S": "Registry + templates/ manifest only. Content-separation NOT done: the 5 page instances "
-            "(one-person, private-office, small-team-office, large-team-office, full-floor-office) are "
-            "still 5 separately-maintained master.html files -- see docs/architecture/DUPLICATE_SECTIONS.md. "
-            "Safe unification requires a structural content-divergence audit (the 'options' section layout "
-            "differs between instances, not just text) that visual-regression tooling (blocked in this "
-            "sandbox) is needed to verify; not attempted without it.",
+    "MT-S": "Duplicate source files removed. The 5 page instances (one-person, private-office, "
+            "small-team-office, large-team-office, full-floor-office) no longer keep 5 separately-maintained "
+            "master.html files: one-person/master.html remains the single canonical template, and the other "
+            "4 are reconstituted at build time from that template plus a small per-page patch "
+            "(templates/MT-S/overrides/*.json, packages/site_builder/mt_s_pages.py). Verified byte-identical: "
+            "the 4 patches were computed directly from the original duplicate files via difflib (never "
+            "hand-transcribed), and a full site rebuild diffed byte-identical against the pre-change baseline "
+            "before the duplicate files were deleted -- see docs/architecture/DUPLICATE_SECTIONS.md and "
+            "MIGRATION_MAP.md for the verification trail. This removes the physical duplication; it is still "
+            "not the Stage-3 content.json/generic-renderer model -- the patches are HTML fragments, not a "
+            "content schema, and no content.json instance exists for this family yet.",
     "MT-C": "Registry + templates/ manifest only. Single page instance (south-bangalore); content-separation "
             "data model defined (contracts/content.schema.json) but no content.json instance extracted yet.",
     "MT-P": "Registry + templates/ manifest only. Single page instance (Jayanagar); same status as MT-C.",
