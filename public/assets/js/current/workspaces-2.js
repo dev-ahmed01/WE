@@ -287,7 +287,7 @@ const solutionData={
   // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
   // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['£270 / day','£600 / day','£1,500 / day','£3,330 / day'],
+    'Private Office':['£10 / day','£15 / day','£20 / day','£25 / day'],
     'Coworking':['£200 / day','£100 / day','£500 / day'],
     'Meeting Rooms':['£800 / hour','£1,500 / hour'],
     'Additional':['£35 / day','£1,500 / day','£5,000 / booking','£2,500 / day']
@@ -873,7 +873,9 @@ cards.forEach(card=>{
       layout.classList.add('we-enquiry-layout');
       layout.closest('section')?.classList.add('we-enquiry-section');
       const workspaces=!!hero,onePerson=!!document.querySelector('#officeEnquiry');
-      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101);
+      // The WE 1001 workspaces page enquiry form stays in normal flow with no
+      // internal scroll area, per client request; other pages keep their sticky panel.
+      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101&&!workspaces);
       sticky.style.setProperty('--we-enquiry-panel-height',panel.getBoundingClientRect().height+'px');
       // Preserve a small sticky travel distance even when the optional enquiry
       // fields are taller than the left-side business cards.

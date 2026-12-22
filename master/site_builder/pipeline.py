@@ -352,8 +352,8 @@ def patch_workspaces(b):
         raise SystemExit("Workspaces location/testimonials markers changed")
     insert_at = b.index(after_location)
     b = b[:insert_at] + solutions + b[insert_at:]
-    b = rep(b, '<p class="hp-sub">Flexible, professional and fully equipped spaces designed to help your business grow.</p>',
-            '<p class="hp-sub">Flexible, Ready to Use Spaces for Teams of Any Size.</p>', label="approved workspaces hero subtitle")
+    b = rep(b, '<h1 id="hp-title">Workspace by Emlen <em>WE 1001</em></h1><p class="hp-sub">Flexible, professional and fully equipped spaces designed to help your business grow.</p>',
+            '<h1 id="hp-title"><em>WE 1001</em></h1><p class="hp-sub">Your WE 1001 workspace in Jayanagar, ready to move into.</p>', label="approved workspaces hero heading and subtitle")
     # Remove decorative section rules and the superseded hero eyebrow, not
     # meaningful dividers, category icons, links or copy punctuation.
     b = rep(b, '<p class="hp-eyebrow">FLEXIBLE WORKSPACE SOLUTIONS</p>', '', label="remove Workspaces hero eyebrow")
@@ -475,7 +475,7 @@ document.addEventListener('we:hero-gallery',e=>{
   // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
   // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['£270 / day','£600 / day','£1,500 / day','£3,330 / day'],
+    'Private Office':['£10 / day','£15 / day','£20 / day','£25 / day'],
     'Coworking':['£200 / day','£100 / day','£500 / day'],
     'Meeting Rooms':['£800 / hour','£1,500 / hour'],
     'Additional':['£35 / day','£1,500 / day','£5,000 / booking','£2,500 / day']
@@ -1176,8 +1176,9 @@ drawer.dataset.ready='true';
         """Use the same image, code, title, service-chip and CTA layout on every
         property while distinguishing confirmed Jayanagar offerings from
         general options that require availability confirmation elsewhere."""
-        # Property ID is the primary listing heading; locality is the supporting label.
-        card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<h3 class="lk-property-id">'+html.escape(code)+'</h3><p class="lk-property-name">'+html.escape(locality.replace("Workspace by Emlen — ", ""))+'</p>', card, count=1)
+        # The property code is the single, highlighted listing heading; the
+        # address line underneath (added further below) is the supporting label.
+        card = re.sub(r'<h3>[^<]*</h3>', lambda _: '<h3 class="lk-property-name">'+html.escape(code)+'</h3>', card, count=1)
         chips = ''.join('<li>'+html.escape(category_labels[key])+'</li>' for key in categories)
         # Avoid repeated explanatory text on every card; service chips remain.
         lead = ''
