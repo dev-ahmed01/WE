@@ -61,8 +61,8 @@ def navigation_solution_groups():
         groups.append({"id": group_id, "title": title, "products": links})
     return groups
 
-NAV_SCRIPT = (SRC / "components/navigation/navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
-NAV_STYLE = (SRC / "components/navigation/navigation.css").read_text(encoding="utf-8")
+NAV_SCRIPT = (ROOT / "packages/static/navigation/navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
+NAV_STYLE = (ROOT / "packages/static/navigation/navigation.css").read_text(encoding="utf-8")
 
 PAGES = json.loads((SRC / "data/pages.json").read_text(encoding="utf-8"))
 # Pages built from a byte-for-byte duplicate of One-Person Office's bespoke
@@ -273,7 +273,7 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
         parts.append(f'<link rel="stylesheet" href="{html.escape(font_url, quote=True)}">')
     parts.append(f'<link rel="stylesheet" href="{css_path}">')
     parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
-    footer_css = (SRC / "components/footer/footer.css").read_text(encoding="utf-8") + (SRC / "components/footer/icons.css").read_text(encoding="utf-8")
+    footer_css = (ROOT / "packages/static/footer/footer.css").read_text(encoding="utf-8") + (ROOT / "packages/static/footer/icons.css").read_text(encoding="utf-8")
     parts.append('<link rel="stylesheet" href="'+asset("css", "site-footer", footer_css)+'">')
     parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(ROOT / "packages/static/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')

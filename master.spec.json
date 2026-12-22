@@ -36,8 +36,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -96,8 +96,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -157,8 +157,8 @@
         "CSOT"
       ],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -220,8 +220,8 @@
         "PSAB"
       ],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -273,8 +273,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -325,8 +325,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -376,8 +376,8 @@
         "ESLO"
       ],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -421,8 +421,8 @@
         "LSBD"
       ],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -468,8 +468,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -512,8 +512,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
@@ -558,8 +558,8 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "source/components/navigation/navigation.js",
-        "source/components/footer/template.html",
+        "packages/static/navigation/navigation.js",
+        "packages/static/footer/template.html",
         "source/runtime/site.js"
       ],
       "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
