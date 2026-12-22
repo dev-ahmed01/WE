@@ -11,7 +11,7 @@ Source of truth: `master.spec.json.sections`. IDs are permanent ASCII four-lette
 | HSLO | Locations | MT-H | `source/pages/home/master.html` |
 | HSTE | Testimonials | MT-H | `source/pages/home/master.html` |
 | GSEQ | Enquiry | MT-H, MT-S, MT-C, MT-P, MT-CT, MT-CN, MT-E | `source/components/forms/enquiry.html` |
-| GSFQ | FAQs | MT-H, MT-S, MT-C, MT-P, MT-CT, MT-CN, MT-E | `packages/site_builder/pipeline.py` |
+| GSFQ | FAQs | MT-H, MT-S, MT-C, MT-P, MT-CT, MT-CN, MT-E | `master/site_builder/pipeline.py` |
 | SSHR | Solution hero | MT-S | `source/pages/one-person/master.html` |
 | SSVL | Value highlights | MT-S | `source/pages/one-person/master.html` |
 | SSOP | Options | MT-S | `source/pages/one-person/master.html` |
@@ -19,7 +19,7 @@ Source of truth: `master.spec.json.sections`. IDs are permanent ASCII four-lette
 | SSBN | Benefits | MT-S | `source/pages/one-person/master.html` |
 | SSST | Steps | MT-S | `source/pages/one-person/master.html` |
 | SSLO | Locations | MT-S | `source/pages/one-person/master.html` |
-| SSTE | Testimonials | MT-S | `packages/site_builder/pages/solution.py` |
+| SSTE | Testimonials | MT-S | `master/site_builder/pages/solution.py` |
 | CSHR | Category hero | MT-C | `source/pages/managed-office/master.html` |
 | CSHL | Highlights | MT-C | `source/pages/managed-office/highlight-cards.html` |
 | CSSL | Solutions | MT-C | `source/pages/managed-office/master.html` |
@@ -28,31 +28,31 @@ Source of truth: `master.spec.json.sections`. IDs are permanent ASCII four-lette
 | CSBN | Benefits | MT-C | `source/pages/managed-office/master.html` |
 | PSHR | Property hero | MT-P | `source/pages/workspaces/master.html` |
 | PSGL | Gallery | MT-P | `source/pages/workspaces/master.html` |
-| PSAB | Property about | MT-P | `packages/site_builder/pipeline.py` |
+| PSAB | Property about | MT-P | `master/site_builder/pipeline.py` |
 | PSHL | Highlights | MT-P | `source/pages/workspaces/master.html` |
 | PSAM | Amenities | MT-P | `source/pages/workspaces/master.html` |
 | PSLO | Location details | MT-P | `source/pages/workspaces/master.html` |
-| PSSO | Solutions | MT-P | `packages/site_builder/pipeline.py` |
-| PSLM | Lead magnet | MT-P | `packages/site_builder/pipeline.py` |
+| PSSO | Solutions | MT-P | `master/site_builder/pipeline.py` |
+| PSLM | Lead magnet | MT-P | `master/site_builder/pipeline.py` |
 | PSTE | Testimonials | MT-P | `source/pages/workspaces/master.html` |
-| CTHR | City hero | MT-CT | `packages/site_builder/pages/city.py` |
-| CTHL | Highlights | MT-CT | `packages/site_builder/pages/city.py` |
-| CTSO | Solutions | MT-CT | `packages/site_builder/pages/city.py` |
-| CTLO | Locations | MT-CT | `packages/site_builder/pages/city.py` |
-| CNHR | Country hero | MT-CN | `packages/site_builder/pages/country.py` |
-| CNPR | Presence | MT-CN | `packages/site_builder/pages/country.py` |
-| CNSO | Solutions | MT-CN | `packages/site_builder/pages/country.py` |
-| CNLO | Locations | MT-CN | `packages/site_builder/pages/country.py` |
-| ESHR | Enquiry introduction | MT-E | `packages/site_builder/pipeline.py` |
-| ESCL | Clientele | MT-E | `packages/site_builder/pipeline.py` |
-| ESLO | Locations | MT-E | `packages/site_builder/pipeline.py` |
+| CTHR | City hero | MT-CT | `master/site_builder/pages/city.py` |
+| CTHL | Highlights | MT-CT | `master/site_builder/pages/city.py` |
+| CTSO | Solutions | MT-CT | `master/site_builder/pages/city.py` |
+| CTLO | Locations | MT-CT | `master/site_builder/pages/city.py` |
+| CNHR | Country hero | MT-CN | `master/site_builder/pages/country.py` |
+| CNPR | Presence | MT-CN | `master/site_builder/pages/country.py` |
+| CNSO | Solutions | MT-CN | `master/site_builder/pages/country.py` |
+| CNLO | Locations | MT-CN | `master/site_builder/pages/country.py` |
+| ESHR | Enquiry introduction | MT-E | `master/site_builder/pipeline.py` |
+| ESCL | Clientele | MT-E | `master/site_builder/pipeline.py` |
+| ESLO | Locations | MT-E | `master/site_builder/pipeline.py` |
 | LSHR | Legal introduction | MT-L | `source/pages/legal/master.html` |
 | LSBD | Legal body | MT-L | `source/pages/legal/legal-terms-of-use.html` |
-| DLHR | Locations introduction | MT-DL | `packages/site_builder/pipeline.py` |
+| DLHR | Locations introduction | MT-DL | `master/site_builder/pipeline.py` |
 | DLFI | Locations filters | MT-DL | `source/pages/locations/locations-directory.js` |
-| DLRS | Locations results | MT-DL | `packages/site_builder/pipeline.py` |
-| DSHR | Solutions introduction | MT-DS | `packages/site_builder/pipeline.py` |
+| DLRS | Locations results | MT-DL | `master/site_builder/pipeline.py` |
+| DSHR | Solutions introduction | MT-DS | `master/site_builder/pipeline.py` |
 | DSGR | Solution groups | MT-DS | `source/data/solutions.json` |
-| DRHR | Search introduction | MT-DR | `packages/site_builder/pipeline.py` |
+| DRHR | Search introduction | MT-DR | `master/site_builder/pipeline.py` |
 | DRFI | Search filters | MT-DR | `source/pages/locations/locations-directory.js` |
-| DRRS | Search results | MT-DR | `packages/site_builder/pipeline.py` |
+| DRRS | Search results | MT-DR | `master/site_builder/pipeline.py` |

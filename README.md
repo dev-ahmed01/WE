@@ -11,9 +11,9 @@ Static public website for `workspacebyemlen.co.uk`. Existing page designs and le
 | `source/styles/` | Global typography, background, consistency and finishing styles |
 | `source/data/` | Page registry, solution catalogue and navigation groups |
 | `source/runtime/` | Browser configuration, shared lead delivery and base CSS |
-| `packages/site_builder/components/` | Reusable Python component renderers and transformations |
-| `packages/site_builder/pages/` | Page composition helpers for city, country, managed office and one-person office |
-| `packages/site_builder/pipeline.py` | Build orchestration, asset extraction, page wiring and output generation |
+| `master/site_builder/components/` | Reusable Python component renderers and transformations |
+| `master/site_builder/pages/` | Page composition helpers for city, country, managed office and one-person office |
+| `master/site_builder/pipeline.py` | Build orchestration, asset extraction, page wiring and output generation |
 | `tools/` | Stable build/serve commands, audits and browser regression checks |
 | `public/` | Generated deployable website; never edit directly |
 | `deploy/` | Contabo, web-server and deployment configuration |

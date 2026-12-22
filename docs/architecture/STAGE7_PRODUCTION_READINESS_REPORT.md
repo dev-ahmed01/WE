@@ -44,13 +44,13 @@ Verified against the existing `docs/architecture/` documentation set
   enquiry content) run in this session.
 - **Design-token adoption outside the solution-family pages is a known,
   already-documented, intentionally-deferred scope boundary**, not a
-  new gap: `MIGRATION_MAP.md` and `packages/design-system/README.md`
+  new gap: `MIGRATION_MAP.md` and `master/design-system/README.md`
   explicitly say broader adoption was deferred. Confirmed in this
   session that 4 hand-authored masters (`404.html`,
   `managed-office/master.html`, `home/master.html`,
   `one-person/master.html`) still inline their own `:root` custom
-  properties rather than importing `packages/design-system/tokens.css`
-  (which *is* correctly wired into `packages/site_builder/pipeline.py`
+  properties rather than importing `master/design-system/tokens.css`
+  (which *is* correctly wired into `master/site_builder/pipeline.py`
   for the shared-renderer/solution-family pages).
 - **`data-we-section` attribute coverage**: genuinely absent from all 5
   hand-authored master HTML files today (`grep -rc "data-we-section"
@@ -305,7 +305,7 @@ answered by the existing docs, cross-referenced here for discoverability:
 3. If it's one of the 5 hand-authored master pages without
    `data-we-section` yet (404, managed-office, home, one-person),
    follow `AGENTS.md`'s rule: edit `source/` or
-   `packages/site_builder/`, never generated `public/`, then
+   `master/site_builder/`, never generated `public/`, then
    `npm run build`.
 4. Run `python3 tools/validate_master_spec.py` and `npm run check`
    before committing, exactly as `validate.yml` does in CI.

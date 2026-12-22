@@ -2,8 +2,8 @@
 
 This plan responds to a direct request to restructure both repos around:
 one master specification covering all master templates; new pages scaling
-by content addition only, never template edits; a `packages/static` /
-`packages/dynamic` split for design consistency, with dynamic sections
+by content addition only, never template edits; a `master/static` /
+`master/dynamic` split for design consistency, with dynamic sections
 named and reused across templates; a database for lead-magnet/form
 submissions; and an admin "Add Page" flow that follows the same
 content-only pattern.
@@ -18,10 +18,10 @@ and what's actually wired up — not a rewrite of what already works.
 | Your ask | What's already there |
 | --- | --- |
 | One master specification file listing all master templates | `master.spec.json` — `template_families` (MT-S Solution, MT-C Category, MT-P Property, plus Home/City/Country/Legal/Enquiry/directory families), each with `ordered_section_ids`, `canonical_template_source`, `content_contract` |
-| One-Person Office / Managed Office / WE1001 Jayanagar as the three master templates | `AGENTS.md`: *"The approved references are One Person Office, Managed Office South Bangalore and WE 1001 Jayanagar."* These are exactly `MT-S`, `MT-C`, `MT-P`. `templates/MT-S/`, `templates/MT-C/`, `templates/MT-P/` manifests already exist, mirroring `master.spec.json`. |
-| New solution page = template + content only, no template changes | Built and verified for MT-S only: `templates/MT-S/overrides/*.json` (difflib patches against the canonical `one-person/master.html`) + `packages/site_builder/mt_s_pages.py::materialize()`, replayed at build time. Verified byte-identical via full rebuild diff. |
-| `packages/static` for buttons/forms etc. that never change | Done and documented: `packages/static/{buttons,forms,cards,navigation,footer,dialogs,sections}`, migrated byte-for-byte, consumed by `packages/site_builder/pipeline.py`. See `packages/static/README.md`. |
-| `packages/dynamic` with named, reusable sections (e.g. `//HSLM//`) called from templates without redesigning | **The naming convention already exists** in `master.spec.json`'s `ordered_section_ids` — `HSLM` (Home Section Lead Magnet), `CSLM` (Category Section Lead Magnet), `PSLM` (Property Section Lead Magnet), `GSEQ`/`GSFQ` (Global Section Enquiry/FAQ, shared across all three masters) are registered today. `packages/dynamic/README.md` documents the target shape (`packages/dynamic/<family>/<SECTION_ID>/{section.html,styles.css,behaviour.js,schema.json,defaults.json}`) but the directory is **empty** — deliberately, because populating it requires real content-modeling (next section), not a mechanical copy. |
+| One-Person Office / Managed Office / WE1001 Jayanagar as the three master templates | `AGENTS.md`: *"The approved references are One Person Office, Managed Office South Bangalore and WE 1001 Jayanagar."* These are exactly `MT-S`, `MT-C`, `MT-P`. `master/solution/`, `master/category/`, `master/property/` manifests already exist, mirroring `master.spec.json`. |
+| New solution page = template + content only, no template changes | Built and verified for MT-S only: `master/solution/overrides/*.json` (difflib patches against the canonical `one-person/master.html`) + `master/site_builder/mt_s_pages.py::materialize()`, replayed at build time. Verified byte-identical via full rebuild diff. |
+| `master/static` for buttons/forms etc. that never change | Done and documented: `master/static/{buttons,forms,cards,navigation,footer,dialogs,sections}`, migrated byte-for-byte, consumed by `master/site_builder/pipeline.py`. See `master/static/README.md`. |
+| `master/dynamic` with named, reusable sections (e.g. `//HSLM//`) called from templates without redesigning | **The naming convention already exists** in `master.spec.json`'s `ordered_section_ids` — `HSLM` (Home Section Lead Magnet), `CSLM` (Category Section Lead Magnet), `PSLM` (Property Section Lead Magnet), `GSEQ`/`GSFQ` (Global Section Enquiry/FAQ, shared across all three masters) are registered today. `master/dynamic/README.md` documents the target shape (`master/dynamic/<family>/<SECTION_ID>/{section.html,styles.css,behaviour.js,schema.json,defaults.json}`) but the directory is **empty** — deliberately, because populating it requires real content-modeling (next section), not a mechanical copy. |
 | Lead magnet / forms database | Not started. This is Stage 5 of the Dashboard-WE engagement, already briefed; folded into this plan as Phase 5 below since it's the same underlying need. |
 | Admin "Add Page" creates a page the same content-only way | Partially built: Dashboard-WE's `dynamic_pages.py` already publishes new routes from an approved master template, but **only recognizes two categories** — `"Solution Category"` (MT-C) and `"Solution"` (MT-S). Property/Location (MT-P) is not wired in. |
 
@@ -29,7 +29,7 @@ and what's actually wired up — not a rewrite of what already works.
 
 A first pass at this plan assumed MT-P (Property) had no scaling
 mechanism at all, like MT-C. That was wrong — inspection of
-`packages/site_builder/pipeline.py` and `pages/property.py` found **two
+`master/site_builder/pipeline.py` and `pages/property.py` found **two
 separate, disconnected location-page systems already live**:
 
 1. **Jayanagar** (`source/pages/workspaces/master.html`) — the one true,
@@ -38,7 +38,7 @@ separate, disconnected location-page systems already live**:
 2. **Four other live location pages** (JP Nagar "WE 1002", Bannerghatta
    Road "WE 1003", Arekere "WE 1004", Birmingham "WE-1111") at
    `/properties/<slug>/`, generated by `compose_property()` in
-   `packages/site_builder/pages/property.py`. These already scale by
+   `master/site_builder/pages/property.py`. These already scale by
    **data addition** — each is one entry in a `property_pages_data` list
    built in `pipeline.py` from the homepage's location cards, not a
    duplicated master file. But `compose_property()` doesn't use any of
@@ -65,13 +65,13 @@ So the real gaps are:
    all** — still one hardcoded page
    (`source/pages/managed-office/master.html`). No parallel system exists
    for it the way `compose_property()` exists for locations.
-3. **`packages/dynamic/` is empty for all three families.** Section IDs
+3. **`master/dynamic/` is empty for all three families.** Section IDs
    are named and registered in `master.spec.json`, but no section's
    markup has been separated from its per-page content and written there
    — not even for the 4 working `compose_property()` location pages,
    whose section-building functions already live in plain Python
    (`property.py`, reusing `solution.py`) rather than the
-   `packages/dynamic/<family>/<SECTION_ID>/` shape the spec describes.
+   `master/dynamic/<family>/<SECTION_ID>/` shape the spec describes.
 4. **Dashboard-WE can't publish or edit *any* property/location page.**
    `approved_master()` and `NAV_GROUPS` in `dynamic_pages.py` only
    recognize Managed Office and Solution. Right now, adding a 6th
@@ -95,7 +95,7 @@ for the architecture finding that reshaped 1–3, and (Dashboard-WE repo)
 ## Phase 1 (WE repo) — Reconcile the two location-page systems, then
 ## content-model MT-P properly
 
-**Done: 1.1–1.4, 1.6. Deferred: 1.5 (see below).** `templates/MT-P/
+**Done: 1.1–1.4, 1.6. Deferred: 1.5 (see below).** `master/property/
 content/locations.json` now holds the roster (commit `35a0927`);
 `pipeline.py` reads it instead of 3 hardcoded dicts + a tuple, with
 per-location flags (`confirmed`, `illustrative_image`, `city`)
@@ -107,7 +107,7 @@ timestamp-based PDFs), `validate_master_spec.py`, `check_links.py`,
 pages don't build their own MT-P sections at all — they reuse MT-S's
 *own* registered sections (SSCN/SSBN/SSST/SSLO/GSEQ/GSFQ) plus one
 genuinely new, unregistered section (`property_hero()`). Populating
-`packages/dynamic/property/` with MT-P's own section IDs would have
+`master/dynamic/property/` with MT-P's own section IDs would have
 been fiction; the real gap (a schema change for per-route section-set
 overrides, and modeling `property_hero()` as a real section) is sized
 but not done.
@@ -120,7 +120,7 @@ already work that way.
      before touching code (a judgment call, not mechanical): either
      (a) treat `compose_property()`'s section functions as the real
      working implementation of a *simplified* MT-P, and register them
-     properly in `master.spec.json`/`packages/dynamic/property/` as-is
+     properly in `master.spec.json`/`master/dynamic/property/` as-is
      (lowest risk — don't touch 4 already-working live pages); or
      (b) extend the simplified property pages toward Jayanagar's fuller
      9-section set over time. Default: (a) now, revisit (b) only if the
@@ -134,17 +134,17 @@ already work that way.
      is mostly formalizing data that's already correctly separated, not
      new modeling.
 1.3. Move `property_pages_data`'s hardcoded location list out of
-     `pipeline.py` into `templates/MT-P/content/<slug>.json` files (one
+     `pipeline.py` into `master/property/content/<slug>.json` files (one
      per location, including Jayanagar), so adding a location is "add a
      JSON file," not "edit pipeline.py."
-1.4. Wire the pipeline so every file under `templates/MT-P/content/*.json`
+1.4. Wire the pipeline so every file under `master/property/content/*.json`
      produces its own route automatically (no per-location code change)
      for the 4 simplified pages; Jayanagar's fuller page stays on its own
      richer composition path per 1.1's decision, with its content values
-     likewise extracted to `templates/MT-P/content/we1001-jayanagar.json`.
-1.5. Populate `packages/dynamic/property/<SECTION_ID>/` for the sections
+     likewise extracted to `master/property/content/we1001-jayanagar.json`.
+1.5. Populate `master/dynamic/property/<SECTION_ID>/` for the sections
      actually in use, completing that part of the deferred
-     `packages/dynamic/` work — reusing the already-separated functions
+     `master/dynamic/` work — reusing the already-separated functions
      in `property.py`/`solution.py` rather than re-deriving them.
 1.6. Verify: full rebuild, diff against the pre-change build (must be
      byte-identical for all 5 existing location pages — Jayanagar and
@@ -163,13 +163,13 @@ Office's *own* bespoke master (`/managed-office/south-bangalore/`) has
 no scaling mechanism at all. Giving it one means a real per-section
 content/template split on an `AGENTS.md`-protected approved reference
 page, unverifiable here without visual-regression tooling (same
-constraint `templates/README.md` already names for MT-C/MT-P). Left
+constraint `master/templates-manifests.md` already names for MT-C/MT-P). Left
 as open, flagged work rather than attempted blind.
 
 ## Phase 3 (WE repo) — Same content-modeling for MT-S (Solution)
 
 **Already satisfied before this session** — the opcode-override
-mechanism (`templates/MT-S/overrides/*.json`, `mt_s_pages.py::
+mechanism (`master/solution/overrides/*.json`, `mt_s_pages.py::
 materialize()`) is the data-driven scaling path for the 4 non-canonical
 instances, already verified in an earlier stage. No further action
 needed; 3.1 (full per-section schema modeling for all 10 sections)
