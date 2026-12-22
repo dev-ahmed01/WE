@@ -79,3 +79,17 @@ unchanged), so this was a zero-consumer-impact move. `python3 -c
 `pipeline.py` parse cleanly before attempting a build. Full rebuild:
 output byte-identical to the pre-refactor build (same known PDF-timestamp
 exception), full check suite + spec validator pass.
+
+## Dynamic section extraction: scoped, not fabricated
+
+`packages/dynamic/` stays unpopulated this stage — see
+`packages/dynamic/README.md` for why generating empty-content
+`schema.json`/`defaults.json` scaffolds now (ahead of the actual content
+modeling) would be hollow busywork rather than real progress, and why
+that modeling is Stage 3's job for the three approved masters. Stage 2
+point 4 (identify duplicate section implementations) is done instead and
+written up with verified diffs in
+`docs/architecture/DUPLICATE_SECTIONS.md`: the One-Person-Office page
+family is 5 separately-maintained ~2,600-line `master.html` files
+(confirmed by diff, not assumed), which is exactly what Stage 3's MT-S
+master template replaces.
