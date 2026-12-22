@@ -1,0 +1,47 @@
+[
+  {
+    "location_id": "location-jayanagar",
+    "name": "Workspace by Emlen — Jayanagar",
+    "code": "WE 1001",
+    "url": "/workspaces/",
+    "city": "Bangalore",
+    "confirmed": true,
+    "illustrative_image": false
+  },
+  {
+    "location_id": "location-jp-nagar",
+    "name": "Workspace by Emlen — JP Nagar",
+    "code": "WE 1002",
+    "url": "/properties/jp-nagar/",
+    "city": "Bangalore",
+    "confirmed": false,
+    "illustrative_image": false
+  },
+  {
+    "location_id": "location-bannerghatta-road",
+    "name": "Workspace by Emlen — Bannerghatta Road",
+    "code": "WE 1003",
+    "url": "/properties/bannerghatta-road/",
+    "city": "Bangalore",
+    "confirmed": false,
+    "illustrative_image": false
+  },
+  {
+    "location_id": "location-arekere",
+    "name": "Workspace by Emlen — Arekere",
+    "code": "WE 1004",
+    "url": "/properties/arekere/",
+    "city": "Bangalore",
+    "confirmed": false,
+    "illustrative_image": false
+  },
+  {
+    "location_id": "location-birmingham",
+    "name": "Workspace by Emlen — Birmingham",
+    "code": "WE - 1111",
+    "url": "/properties/birmingham/",
+    "city": "Birmingham",
+    "confirmed": false,
+    "illustrative_image": true
+  }
+]

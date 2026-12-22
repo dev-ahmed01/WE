@@ -21,13 +21,13 @@ The four original hand-off HTML files are retained intact as `master.html` in th
 
 | Change | Edit |
 | --- | --- |
-| Footer layout/content | `source/components/footer/template.html` |
-| Footer spacing, typography, responsive layout | `source/components/footer/footer.css` |
-| Footer icon appearance / SVG marks | `source/components/footer/icons.css`, `icons.json` |
-| Footer location tabs | `source/components/footer/directory.js`, `directory.json` |
+| Footer layout/content | `packages/static/footer/template.html` |
+| Footer spacing, typography, responsive layout | `packages/static/footer/footer.css` |
+| Footer icon appearance / SVG marks | `packages/static/footer/icons.css`, `icons.json` |
+| Footer location tabs | `packages/static/footer/directory.js`, `directory.json` |
 | Footer rendering / solution grouping | `packages/site_builder/components/footer.py` |
-| Navigation menus | `source/components/navigation/` |
-| Buttons, cards, sections, forms | Matching folder under `source/components/` |
+| Navigation menus | `packages/static/navigation/` |
+| Buttons, cards, dialogs, sections, forms | Matching folder under `packages/static/` (see `docs/architecture/MIGRATION_MAP.md` for migration status if a component isn't there yet) |
 | Form DOM transformations / lead field alignment | `packages/site_builder/components/forms.py` |
 | Shared browser lead submission | `source/runtime/site.js` |
 | Lead endpoint and app-store links | `source/runtime/config.js` |
@@ -40,7 +40,7 @@ Each generated page uses the same fingerprinted footer stylesheet. Footer rules 
 
 - Edit canonical source, then rebuild. Do not patch generated assets by hand.
 - Keep public routes, field IDs, data attributes and submission payload contracts stable.
-- Put page-specific styles next to the relevant master; use `source/components/` for shared elements.
+- Put page-specific styles next to the relevant master; use `packages/static/` for shared, centralised components (see `docs/architecture/MIGRATION_MAP.md` for what's migrated so far).
 - Reuse a renderer in `packages/site_builder/components/` across page families instead of copying markup into new masters.
 - Keep `tools/build.py` as the stable command used by local development, GitHub Actions and Contabo. Python packages use explicit imports and share `paths.py`, including `EMLEN_SRC` handling.
 - Original external policy snapshots are in `source/pages/legal/reference/`; their published `/emlen-legal/` URLs remain unchanged.

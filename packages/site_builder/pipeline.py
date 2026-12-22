@@ -19,50 +19,18 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from .paths import ROOT, SRC
-OUT = Path(os.environ.get("EMLEN_OUT", ROOT / "public"))
-SITE_URL = os.environ.get("EMLEN_SITE_URL", "https://workspacebyemlen.co.in")
+from .config import SITE_URL, PHONE_TEL, PHONE_PRETTY, BRAND_RED, ROBOTS_POLICY, HOME_DESCRIPTION
+from .assets import (OUT, write, IMG_NAMES, EXT, DATA_RE, label_for, extract_data_uris,
+                      normalize_brand_red, sha, slug, rep, asset)
+from .html_parsing import STYLE_RE, SCRIPT_RE, FONT_RE, split_head_body, collect_meta, build_css, extract_scripts
+from .navigation import (SOLUTION_GROUPS, CATALOGUE_GROUPS, HOME_SOLUTION_GROUPS, NAV_CATEGORY_GROUPS,
+                          DIRECTORY_CATEGORIES, directory_solution_options, navigation_solution_groups,
+                          NAV_SCRIPT, NAV_STYLE)
+from .media import make_icons, make_og
+from .seo import make_head, json_ld
+from .mt_s_pages import materialize as materialize_mt_s_page, DUPLICATE_KEYS as MT_S_DUPLICATE_KEYS
+
 TODAY = datetime.date.today().isoformat()
-PHONE_TEL = "+919814953954"
-PHONE_PRETTY = "+91 98149 53954"
-BRAND_RED = "#ED2024"
-# The .co.uk preview is not intended for crawler visits. Deny crawling through
-# robots.txt and retain noindex/nofollow metadata if the pages are accessed.
-ROBOTS_POLICY = "noindex, nofollow, noarchive, nosnippet, noimageindex"
-SOLUTION_GROUPS = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
-CATALOGUE_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['catalogue_groups']
-HOME_SOLUTION_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['home_solution_groups']
-# The nav mega-menu lists every workspace category (so admin-pushed pages in any
-# of them have somewhere to appear), independently of which ones the homepage
-# tile matrix (home_photo_solutions, below) currently shows.
-NAV_CATEGORY_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['nav_category_groups']
-
-DIRECTORY_CATEGORIES = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['directory_categories']
-
-def directory_solution_options():
-    # Expose every supported category while retaining verified property inventory.
-    return '<option value="">All solutions</option>'+''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in DIRECTORY_CATEGORIES)
-
-def navigation_solution_groups():
-    """Mega-menu category list: all six workspace categories, each a container
-    the client-side CMS feed (navigation.js) can inject admin-pushed pages
-    into, even before any page exists in that category."""
-    products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
-    groups = []
-    for group_id, title, entries in NAV_CATEGORY_GROUPS:
-        links = []
-        for entry in entries:
-            name, product = entry[:2]
-            if product not in products:
-                raise ValueError(f"Navigation sub-solution {name!r} has no real destination: {product!r}")
-            # Alias names such as Conference Rooms and Business Address share
-            # the canonical Meeting Rooms / Virtual Office detail page. They
-            # must never silently link to a generic enquiry anchor.
-            links.append({"name": name, "href": products[product]["href"]})
-        groups.append({"id": group_id, "title": title, "products": links})
-    return groups
-
-NAV_SCRIPT = (SRC / "components/navigation/navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
-NAV_STYLE = (SRC / "components/navigation/navigation.css").read_text(encoding="utf-8")
 
 PAGES = json.loads((SRC / "data/pages.json").read_text(encoding="utf-8"))
 # Pages built from a byte-for-byte duplicate of One-Person Office's bespoke
@@ -82,245 +50,6 @@ def duplicated_page_solution_param(url):
     if url.startswith("/meeting-rooms/"):
         return "meeting"
     return "managed-office"
-HOME_DESCRIPTION = ("Flexible, fully managed workspaces in South Bengaluru: private offices, coworking and team "
-                    "offices in Jayanagar, JP Nagar, Bannerghatta Road and Arekere.")
-
-# ----------------------------------------------------------------------------------------------- helpers
-def rep(text, old, new, count=1, label=""):
-    n = text.count(old)
-    if n != count:
-        raise SystemExit(f"PATCH FAILED ({label or old[:60]!r}): expected {count} match(es), found {n}")
-    return text.replace(old, new)
-
-def sha(b):
-    return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()[:10]
-
-def slug(s):
-    s = re.sub(r"[^a-z0-9]+", "-", html.unescape(s).lower()).strip("-")
-    return s[:48] or "image"
-
-def write(path, data):
-    path = OUT / path
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if isinstance(data, str):
-        data = data.encode("utf-8")
-    path.write_bytes(data)
-
-# ----------------------------------------------------------------------------------------------- assets
-IMG_NAMES = {}   # hash -> public path
-EXT = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif",
-       "image/svg+xml": "svg", "application/pdf": "pdf"}
-DATA_RE = re.compile(r"data:([a-z]+/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]{300,})")
-
-def label_for(text, m):
-    """Best human label for a data URI from its surrounding markup (alt text / JS tuple label)."""
-    before = text[max(0, m.start() - 400):m.start()]
-    after = text[m.end():m.end() + 400]
-    tag = re.search(r"<img[^>]*$", before)
-    if tag:
-        a = re.search(r'alt="([^"]+)"', before[tag.start():] + after.split(">")[0])
-        if a:
-            return a.group(1)
-    j = re.match(r"['\"],\s*['\"]([^'\"]{3,40})['\"]", after)
-    if j:
-        return j.group(1)
-    n = re.search(r"name:\s*'([^']+)',\s*img:\s*['\"]$", before)
-    if n:
-        return n.group(1)
-    if "application/pdf" in m.group(1):
-        return "office-decision-checklist"
-    return ""
-
-def extract_data_uris(text):
-    def sub(m):
-        mime, b64 = m.group(1), m.group(2)
-        raw = base64.b64decode(b64)
-        h = sha(raw)
-        if h not in IMG_NAMES:
-            ext = EXT.get(mime, "bin")
-            folder = "files" if ext == "pdf" else "img"
-            name = f"{slug(label_for(text, m)) if label_for(text, m) else 'img'}-{h[:8]}.{ext}"
-            IMG_NAMES[h] = f"/assets/{folder}/{name}"
-            write(IMG_NAMES[h].lstrip("/"), raw)
-        return IMG_NAMES[h]
-    return DATA_RE.sub(sub, text)
-
-def normalize_brand_red(text):
-    """Normalize legacy brand aliases, retaining original alpha values."""
-    text = re.sub(r'(#|%23)(?:df2024|ed2024)\b', lambda m: m.group(1) + BRAND_RED[1:], text, flags=re.I)
-    return re.sub(r'\b223\s*,\s*32\s*,\s*36\b', '237,32,36', text)
-
-def asset(kind, stem, content):
-    """Write a fingerprinted css/js asset, return its public path."""
-    content = normalize_brand_red(content)
-    name = f"{stem}.{sha(content)}.{kind}"
-    folder = "css" if kind == "css" else "js"
-    path = f"/assets/{folder}/{name}"
-    write(path.lstrip("/"), content)
-    if kind == "js":
-        # CMS-rendered master pages need stable names across future WE builds.
-        # Never use immutable caching for these aliases (see nginx.conf).
-        write(f"assets/js/current/{stem}.js", content)
-    return path
-
-# ----------------------------------------------------------------------------------------------- html parsing
-STYLE_RE = re.compile(r"<style([^>]*)>(.*?)</style>", re.S)
-SCRIPT_RE = re.compile(r"<script([^>]*)>(.*?)</script>", re.S)
-FONT_RE = re.compile(r"https://fonts\.googleapis\.com/css2\?[^\"')\s]+")
-
-def split_head_body(text):
-    m = re.search(r"<body[^>]*>", text)
-    return text[:m.start()], m.group(0), text[m.end():].replace("</body>", "").replace("</html>", "").rstrip() + "\n"
-
-def collect_meta(head):
-    metas = {}
-    for m in re.finditer(r"<meta\b([^>]*?)/?>", head):
-        attrs = dict(re.findall(r'([\w:-]+)="([^"]*)"', m.group(1)))
-        key = attrs.get("name") or attrs.get("property")
-        if key and "content" in attrs:
-            metas[key] = html.unescape(attrs["content"])
-    return metas
-
-def build_css(head, key):
-    parts, font_url = [], None
-    for m in STYLE_RE.finditer(head):
-        css = m.group(2)
-        sid = re.search(r'id="([^"]+)"', m.group(1))
-        imp = re.search(r"@import\s+url\((['\"]?)(https://fonts\.googleapis\.com[^)'\"]+)\1\)\s*;?", css)
-        if imp:
-            font_url = html.unescape(imp.group(2))
-            css = css.replace(imp.group(0), "")
-        parts.append(f"/* ---- {sid.group(1) if sid else 'base'} ---- */\n{css.strip()}\n")
-    css = "\n".join(parts)
-    return css, font_url
-
-def extract_scripts(body, key):
-    """Replace every <script> in the body with deferred external references; returns new body."""
-    pos, out, n = 0, [], 0
-    pending = []        # consecutive inline scripts get merged into one file
-
-    def flush():
-        nonlocal n
-        if pending:
-            n += 1
-            out.append(f'<script src="{asset("js", f"{key}-{n}", chr(10).join(pending))}" defer></script>')
-            pending.clear()
-
-    for m in SCRIPT_RE.finditer(body):
-        between = body[pos:m.start()]
-        attrs, code = m.group(1), m.group(2)
-        if between.strip():
-            flush()
-        out.append(between if between.strip() else "")
-        pos = m.end()
-        if "src=" in attrs:
-            raise SystemExit("unexpected external script in source")
-        if "ld+json" in attrs:
-            flush(); out.append(m.group(0)); continue
-        vendor = re.match(r"\s*/\*!\s*\n\s*\*\s*(GSAP|ScrollTrigger)\s+([\d.]+)", code)
-        if vendor:
-            flush()
-            out.append(f'<script src="{asset("js", f"vendor/{vendor.group(1).lower()}-{vendor.group(2)}", code)}" defer></script>')
-            continue
-        # The lead dialog must initialise even if an unrelated legacy
-        # animation script throws. Give it an independent deferred asset.
-        if any(marker in code for marker in ("/* we-independent-consultation */",
-                                             "/* we-independent-property-drawer */",
-                                             "/* we-independent-location-directory */")):
-            flush()
-            suffix = ("property-drawer" if "/* we-independent-property-drawer */" in code else
-                      "location-directory" if "/* we-independent-location-directory */" in code else
-                      "consultation")
-            out.append(f'<script src="{asset("js", f"{key}-{suffix}", code.strip())}" defer></script>')
-            continue
-        pending.append(code.strip() + ";")
-    flush()
-    out.append(body[pos:])
-    return "".join(out)
-
-# ----------------------------------------------------------------------------------------------- head
-def make_head(page, metas, css_path, font_url, title, extra_css=()):
-    url = SITE_URL + page["url"]
-    desc = metas.get("description") or HOME_DESCRIPTION
-    og_title = metas.get("og:title") or title
-    og_desc = metas.get("og:description") or desc
-    parts = [
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-        f"<title>{html.escape(title)}</title>",
-        f'<meta name="description" content="{html.escape(desc, quote=True)}">',
-        f'<meta name="robots" content="{ROBOTS_POLICY}">',
-        f'<link rel="canonical" href="{url}">',
-        f'<meta name="theme-color" content="{metas.get("theme-color", "#ffffff")}">',
-        '<meta name="format-detection" content="telephone=no">',
-        '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="Workspace by Emlen">',
-        '<meta property="og:locale" content="en_IN">',
-        f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:title" content="{html.escape(og_title, quote=True)}">',
-        f'<meta property="og:description" content="{html.escape(og_desc, quote=True)}">',
-        f'<meta property="og:image" content="{SITE_URL}/assets/img/og-image.jpg">',
-        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-        '<meta name="twitter:card" content="summary_large_image">',
-        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
-        '<link rel="icon" href="/favicon.ico" sizes="32x32">',
-        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-        '<link rel="manifest" href="/site.webmanifest">',
-        '<link rel="preconnect" href="https://fonts.googleapis.com">',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-    ]
-    if font_url:
-        parts.append(f'<link rel="stylesheet" href="{html.escape(font_url, quote=True)}">')
-    parts.append(f'<link rel="stylesheet" href="{css_path}">')
-    parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
-    footer_css = (SRC / "components/footer/footer.css").read_text(encoding="utf-8") + (SRC / "components/footer/icons.css").read_text(encoding="utf-8")
-    parts.append('<link rel="stylesheet" href="'+asset("css", "site-footer", footer_css)+'">')
-    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(SRC / "components/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
-    parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
-    parts.append('<script src="/assets/js/config.js"></script>')
-    parts.append('<script src="/assets/js/site.js" defer></script>')
-    parts.append('<script src="'+asset("js", "we-cms-live", (SRC / "runtime/live-publication.js").read_text(encoding="utf-8"))+'" defer></script>')
-    parts.append('<script src="'+asset("js", "we-cms-shared-modules", (SRC / "runtime/live-shared-modules.js").read_text(encoding="utf-8"))+'" defer></script>')
-    parts.append(f'<script src="/assets/js/site-navigation.{sha(normalize_brand_red(NAV_SCRIPT))}.js" defer></script>')
-    return "\n".join(parts)
-
-def json_ld(page):
-    crumbs = {"home": [("Home", "/")],
-              "workspaces": [("Home", "/"), ("Workspaces", "/workspaces/")],
-              "legal": [("Home", "/"), ("Legal", "/legal/")],
-              "category": [("Home", "/"), ("Managed offices in South Bangalore", page["url"])],
-              "one-person": [("Home", "/"), ("Managed offices in South Bangalore",
-                                             "/managed-office/south-bangalore/"),
-                             ("One Person Office", page["url"])],
-              "private-office": [("Home", "/"), ("Managed offices in South Bangalore",
-                                             "/managed-office/south-bangalore/"),
-                             ("Private Offices", page["url"])],
-              "small-team-office": [("Home", "/"), ("Managed offices in South Bangalore",
-                                             "/managed-office/south-bangalore/"),
-                             ("Small Team Office", page["url"])],
-              "large-team-office": [("Home", "/"), ("Managed offices in South Bangalore",
-                                             "/managed-office/south-bangalore/"),
-                             ("Large Team Office", page["url"])],
-              "full-floor-office": [("Home", "/"), ("Managed offices in South Bangalore",
-                                             "/managed-office/south-bangalore/"),
-                             ("Full Floor Office", page["url"])]}[page["key"]]
-    graph = []
-    if page["key"] == "home":
-        graph.append({
-            "@type": "Organization", "@id": SITE_URL + "/#org", "name": "Workspace by Emlen", "url": SITE_URL + "/",
-            "logo": SITE_URL + "/assets/img/og-image.jpg", "telephone": PHONE_TEL,
-            "areaServed": ["Jayanagar", "JP Nagar", "Bannerghatta Road", "Arekere", "Bengaluru"],
-            "contactPoint": {"@type": "ContactPoint", "telephone": PHONE_TEL, "contactType": "sales",
-                             "areaServed": "IN", "availableLanguage": ["en"]}})
-    if len(crumbs) > 1:
-        graph.append({"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL + u}
-            for i, (n, u) in enumerate(crumbs)]})
-    if not graph:
-        return ""
-    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph},
-                                                             ensure_ascii=False) + "</script>"
-
 # ----------------------------------------------------------------------------------------------- shared files
 CONFIG_JS = (SRC / "runtime/config.js").read_text(encoding="utf-8")
 
@@ -329,53 +58,6 @@ SITE_JS = (SRC / "runtime/site.js").read_text(encoding="utf-8")
 SITE_CSS = (SRC / "runtime/site.css").read_text(encoding="utf-8")
 
 NOT_FOUND = (SRC / "pages/error/404.html").read_text(encoding="utf-8")
-
-# ----------------------------------------------------------------------------------------------- icons / og
-def _font(size):
-    from PIL import ImageFont
-    for f in ("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"):
-        if os.path.exists(f):
-            return ImageFont.truetype(f, size)
-    return ImageFont.load_default()
-
-def make_icons():
-    """Placeholder monogram (white 'w' on brand red). Swap favicon.svg / favicon.ico / icons for the real mark."""
-    size = 512
-    tile = Image.new("RGB", (size, size), BRAND_RED)
-    d = ImageDraw.Draw(tile)
-    f = _font(400)
-    l, t, r, b = d.textbbox((0, 0), "w", font=f)
-    d.text(((size - (r - l)) / 2 - l, (size - (b - t)) / 2 - t - 6), "w", font=f, fill="white")
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=112, fill=255)
-    rounded = Image.new("RGBA", (size, size), (0, 0, 0, 0)); rounded.paste(tile, (0, 0), mask)
-    write("apple-touch-icon.png", _png(tile.resize((180, 180), Image.LANCZOS)))
-    write("assets/icons/icon-192.png", _png(tile.resize((192, 192), Image.LANCZOS)))
-    write("assets/icons/icon-512.png", _png(tile))
-    buf = io.BytesIO(); rounded.resize((48, 48), Image.LANCZOS).save(buf, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
-    write("favicon.ico", buf.getvalue())
-    b64 = base64.b64encode(_png(rounded.resize((128, 128), Image.LANCZOS))).decode()
-    write("favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><image href="data:image/png;base64,{b64}" width="128" height="128"/></svg>')
-
-def _png(im):
-    b = io.BytesIO(); im.save(b, format="PNG", optimize=True); return b.getvalue()
-
-def make_og():
-    im = Image.open(next((OUT / "assets/img").glob("img-2444ee6e.jpg"))).convert("RGB")  # bright private-office photo
-    W, H = 1200, 630
-    r = max(W / im.width, H / im.height)
-    im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
-    l, t = (im.width - W) // 2, (im.height - H) // 2
-    im = im.crop((l, t, l + W, t + H))
-    # brand strip with the real wordmark
-    logo = next(p for p in (OUT / "assets/img").glob("workspace-by-emlen-*.png") if Image.open(p).size == (640, 85))
-    lg = Image.open(logo).convert("RGBA")
-    strip = Image.new("RGBA", (W, 150), (255, 255, 255, 235))
-    lg = lg.resize((int(lg.width * 0.78), int(lg.height * 0.78)), Image.LANCZOS)
-    strip.alpha_composite(lg, (56, (150 - lg.height) // 2))
-    base = im.convert("RGBA"); base.alpha_composite(strip, (0, H - 150))
-    b = io.BytesIO(); base.convert("RGB").save(b, format="JPEG", quality=84, optimize=True, progressive=True)
-    write("assets/img/og-image.jpg", b.getvalue())
 
 # ----------------------------------------------------------------------------------------------- per-page patches
 LINKS_HTML = ('<li><a href="/">Home</a></li><li><a href="/workspaces/">Workspaces</a></li>'
@@ -965,7 +647,7 @@ PATCHES["full-floor-office"] = make_duplicated_page_patch("full-floor-office", "
 # ----------------------------------------------------------------------------------------------- main
 
 
-DEDICATED_ENQUIRY_FORM = (SRC / "components/forms/enquiry.html").read_text(encoding="utf-8")
+DEDICATED_ENQUIRY_FORM = (ROOT / "packages/static/forms/enquiry.html").read_text(encoding="utf-8")
 
 
 def brochure_component(property_guide=False):
@@ -1178,7 +860,16 @@ def main():
     write("404.html", NOT_FOUND)
 
     for page in PAGES:
-        raw = (SRC / page["src"]).read_text(encoding="utf-8")
+        if page["key"] in MT_S_DUPLICATE_KEYS:
+            # These four MT-S routes used to each keep their own full copy of
+            # source/pages/one-person/master.html (see
+            # docs/architecture/DUPLICATE_SECTIONS.md). They're now reconstituted
+            # from the canonical template + a small per-page patch at build time;
+            # see packages/site_builder/mt_s_pages.py. The result is byte-identical
+            # to the file that used to be here.
+            raw = materialize_mt_s_page(page["key"])
+        else:
+            raw = (SRC / page["src"]).read_text(encoding="utf-8")
         raw = extract_data_uris(raw)
         head, body_tag, body = split_head_body(raw)
         metas = collect_meta(head)
@@ -1203,12 +894,12 @@ def main():
         # Apply the same plain page surface last at build time; fingerprint it with the page CSS.
         css += "\n/* Unified white page background */\n" + (SRC / "styles/background.css").read_text(encoding="utf-8")
         css += "\n/* WE Design System typography */\n" + (SRC / "styles/typography.css").read_text(encoding="utf-8")
-        css += "\n/* Shared enquiry forms */\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8")
+        css += "\n/* Shared enquiry forms */\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8")
         if page["key"] == "category":
             css += "\n/* Approved sharper illustration cards */\n" + (SRC / "pages/managed-office/highlight-cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared button and pill system */\n" + (SRC / "components/buttons/buttons.css").read_text(encoding="utf-8")
-        css += "\n/* Shared card families */\n" + (SRC / "components/cards/cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared section families */\n" + (SRC / "components/sections/sections.css").read_text(encoding="utf-8")
+        css += "\n/* Shared button and pill system */\n" + (ROOT / "packages/static/buttons/buttons.css").read_text(encoding="utf-8")
+        css += "\n/* Shared card families */\n" + (ROOT / "packages/static/cards/cards.css").read_text(encoding="utf-8")
+        css += "\n/* Shared section families */\n" + (ROOT / "packages/static/sections/sections.css").read_text(encoding="utf-8")
         css += "\n/* Final design consistency */\n" + (SRC / "styles/consistency.css").read_text(encoding="utf-8")
         if page["key"] == "workspaces":
             css += "\n/* Approved plain property hero */\n" + (SRC / "pages/workspaces/property-hero.css").read_text(encoding="utf-8")
@@ -1219,12 +910,12 @@ def main():
         if page["key"] == "category":
             css += "\n/* Client-approved Managed Offices review */\n" + (SRC / "pages/managed-office/managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (SRC / "styles/site-polish.css").read_text(encoding="utf-8")
-        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "components/cards/quadrant-highlights.css").read_text(encoding="utf-8")
+        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (ROOT / "packages/static/cards/quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8")
             css += "\n/* Homepage photographic solution groups */\n" + (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8")
         if page["key"] in ("home", "workspaces"):
-            css += "\n/* Shared brochure enquiry dialog */\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+            css += "\n/* Shared brochure enquiry dialog */\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -1368,7 +1059,7 @@ drawer.dataset.ready='true';
 
     # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
-        ("styles/typography.css","components/buttons/buttons.css","components/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
+        ("styles/typography.css",ROOT / "packages/static/buttons/buttons.css",ROOT / "packages/static/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
     legal_template = (SRC / "pages/legal/master.html").read_text(encoding="utf-8")
     legal_policies = [["privacy-policy","Privacy Policy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms-of-use","Terms of Use","https://workspacebyemlen.com/legal/terms-of-use/"],["payment-policy","Payment & Refund Policy","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","House Rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity-statement","Equal Opportunity Statement","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","Meeting & Conference Room Policy","https://workspacebyemlen.com/meeting-policy"],["internet-access-tos","Data Connection & Internet Access - ToS","https://workspacebyemlen.com/legal/internet-access-tos/"]]
@@ -1457,8 +1148,19 @@ drawer.dataset.ready='true';
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
     property_pages_data = []
-    property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
-    property_names = {"location-jayanagar": "Workspace by Emlen — Jayanagar", "location-jp-nagar": "Workspace by Emlen — JP Nagar", "location-bannerghatta-road": "Workspace by Emlen — Bannerghatta Road", "location-arekere": "Workspace by Emlen — Arekere", "location-birmingham": "Workspace by Emlen — Birmingham"}
+    # The registered location roster lives in templates/MT-P/content/locations.json
+    # (Phase 1 of docs/architecture/UNIFIED_TEMPLATE_SYSTEM_PLAN.md): adding a new
+    # location is a content-file addition here, not a pipeline.py edit. Only the
+    # derivation logic below (reading each location's existing homepage card,
+    # deriving its address/photo from that card) stays in code, since those values
+    # must stay in sync with the homepage's own content, not be duplicated here.
+    LOCATIONS = json.loads((ROOT / "templates/MT-P/content/locations.json").read_text(encoding="utf-8"))
+    property_routes = {loc["location_id"]: loc["url"] for loc in LOCATIONS}
+    property_names = {loc["location_id"]: loc["name"] for loc in LOCATIONS}
+    property_codes = {loc["location_id"]: loc["code"] for loc in LOCATIONS}
+    property_cities = {loc["location_id"]: loc["city"] for loc in LOCATIONS}
+    property_confirmed = {loc["location_id"]: loc["confirmed"] for loc in LOCATIONS}
+    property_illustrative = {loc["location_id"]: loc["illustrative_image"] for loc in LOCATIONS}
     category_labels = dict(DIRECTORY_CATEGORIES)
     # Directory listing chips: canonical service order without Enterprise & GCC.
     # Only Jayanagar's categories are confirmed. Other cards show enquiry options,
@@ -1477,8 +1179,7 @@ drawer.dataset.ready='true';
         card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)',
                       lambda m: m.group(1)+lead+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
         return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
-    property_codes = {"location-jayanagar": "WE 1001", "location-jp-nagar": "WE 1002", "location-bannerghatta-road": "WE 1003", "location-arekere": "WE 1004", "location-birmingham": "WE - 1111"}
-    for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
+    for location_id in property_routes:
         pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
         matches = re.findall(pattern, home_markup)
         if len(matches) != 1:
@@ -1487,15 +1188,15 @@ drawer.dataset.ready='true';
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
-        is_confirmed = location_id == "location-jayanagar"
+        is_confirmed = property_confirmed[location_id]
         confirmed = listing_options if is_confirmed else ()
         if is_confirmed:
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(confirmed)+'"', 1)
         card = enrich_location_card(card, property_codes[location_id],
                                     property_names[location_id], listing_options, is_confirmed)
-        if location_id == "location-birmingham":
+        if property_illustrative[location_id]:
             # Use an explicitly illustrative office interior only on listing cards.
-            # Do not represent this asset as a verified Birmingham property photo.
+            # Do not represent this asset as a verified photograph of the property.
             card = re.sub(
                 r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',
                 '<div class="lk-image-frame lk-image-frame--illustrative"><img src="/assets/img/illustrative-bright-private-office-interior-for--290e236b.jpg" alt="Illustrative furnished office interior, not a photograph of the Birmingham property" loading="lazy"><span class="lk-image-caption">Illustrative image</span></div>',
@@ -1504,15 +1205,15 @@ drawer.dataset.ready='true';
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
-        if location_id != "location-jayanagar":
+        if not is_confirmed:
             title = property_names[location_id]
-            city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
+            city = property_cities[location_id]
             address = re.search(r'<p class="lk-a">([\s\S]*?)</p>', card)
             media = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', card)
             property_pages_data.append({
                 "location_id": location_id, "name": title, "code": property_codes[location_id],
                 "address": (address.group(1) if address else html.escape(city)),
-                "image": (None if location_id == "location-birmingham" else media.group(1) if media else None), "url": property_routes[location_id],
+                "image": (None if property_illustrative[location_id] else media.group(1) if media else None), "url": property_routes[location_id],
             })
     write("index.html", home_markup)
     # Compose the enquiry page from the existing home clientele, trust cards,
@@ -1556,7 +1257,7 @@ drawer.dataset.ready='true';
     enquiry_css += "\n" + embedded_location_card_fix("#we-enquiry-main #locations.lc")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
     enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    enquiry_css += "\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
+    enquiry_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
     enquiry_path = asset("css", "enquiry", normalize_brand_red(enquiry_css))
     enquiry_head = make_head(dict(key="enquiry",url="/enquiry/"), {"description":"Enquire about Workspace by Emlen offices, coworking and meeting rooms in Bangalore and Birmingham."}, enquiry_path, font_url, "Talk with us | Workspace by Emlen")
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
@@ -1576,7 +1277,7 @@ drawer.dataset.ready='true';
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
     location_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
-    location_css += "\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    location_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
@@ -1596,7 +1297,7 @@ drawer.dataset.ready='true';
     from site_builder.pages.country import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("components/sections/sections.css","components/forms/forms.css","components/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (ROOT / "packages/static/sections/sections.css",ROOT / "packages/static/forms/forms.css",ROOT / "packages/static/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     shared_enquiry_css = (SRC / "styles/site-polish.css").read_text(encoding="utf-8").split("/* Shared home enquiry design", 1)[1]
     shared_enquiry_css = "/* Shared home enquiry design"+shared_enquiry_css
     city_css += "\n"+shared_enquiry_css
@@ -1617,12 +1318,12 @@ drawer.dataset.ready='true';
     # both live only in One-Person Office's own embedded styles.
     solution_locations_css = (SRC / "pages/solution/locations-section.css").read_text(encoding="utf-8")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
-            "components/forms/forms.css", "components/cards/quadrant-highlights.css",
+            ROOT / "packages/static/forms/forms.css", ROOT / "packages/static/cards/quadrant-highlights.css",
             "pages/city/city-page.css"))
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
         + "\n" + (SRC / "pages/solution/solution-page.css").read_text(encoding="utf-8")
-        + "\n" + (SRC / "pages/solution/design-tokens.css").read_text(encoding="utf-8")
+        + "\n" + (ROOT / "packages/design-system/tokens.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     solution_css_path = asset("css", "solution", normalize_brand_red(solution_css))
@@ -1654,7 +1355,7 @@ drawer.dataset.ready='true';
     # Only Coworking needs a new route -- see packages/site_builder/pages/category.py.
     from site_builder.pages.category import CATEGORIES, compose_category
     category_css = (city_css + "\n" + solution_locations_css
-        + "\n" + (SRC / "pages/solution/design-tokens.css").read_text(encoding="utf-8")
+        + "\n" + (ROOT / "packages/design-system/tokens.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-sections.css").read_text(encoding="utf-8")
         + "\n" + (SRC / "pages/solution/rich-hero.css").read_text(encoding="utf-8"))
     category_css_path = asset("css", "category", normalize_brand_red(category_css))

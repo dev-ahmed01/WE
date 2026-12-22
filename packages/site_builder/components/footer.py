@@ -2,13 +2,13 @@
 import re
 from html import escape
 from urllib.parse import urlencode
-from ..paths import SRC
+from ..paths import ROOT, SRC
 import json
 from string import Template
 # Only link to existing published destinations. Birmingham is a location enquiry,
 # not a claim of confirmed product inventory or a separate product landing page.
 BIRMINGHAM = "/locations/?location=birmingham#location-birmingham"
-GROUPS = json.loads((SRC / "components/footer/directory.json").read_text(encoding="utf-8"))
+GROUPS = json.loads((ROOT / "packages/static/footer/directory.json").read_text(encoding="utf-8"))
 
 def solution_directory():
     tabs, panels = [], []
@@ -20,10 +20,10 @@ def solution_directory():
         panels.append(f'<section class="we-footer-panel" id="{panel_id}" role="tabpanel" aria-labelledby="{tab_id}" tabindex="0"><h5 class="we-footer-panel-title">{escape(title)}</h5><div class="we-footer-city-grid"><div><h5>Bangalore, India</h5><ul>{local}</ul></div><div><h5>Birmingham, United Kingdom</h5><ul>{uk}</ul></div></div></section>')
     return ('<details class="we-footer-directory"><summary>Explore workspaces by location</summary><div class="we-footer-categories" role="tablist" aria-label="Workspace solutions">' + "".join(tabs) + '</div><div class="we-footer-panels">' + "".join(panels) + '</div></details>')
 
-DIRECTORY_SCRIPT = (SRC / "components/footer/directory.js").read_text(encoding="utf-8")
+DIRECTORY_SCRIPT = (ROOT / "packages/static/footer/directory.js").read_text(encoding="utf-8")
 
 # Local SVG brand marks: Lobe Icons (AI) and Simple Icons (social).
-FOOTER_ICONS = json.loads((SRC / "components/footer/icons.json").read_text(encoding="utf-8"))
+FOOTER_ICONS = json.loads((ROOT / "packages/static/footer/icons.json").read_text(encoding="utf-8"))
 
 def footer_solution_links():
     """List every canonical product once, grouped into two balanced columns."""
@@ -74,7 +74,7 @@ def apply_shared_footer(body,key):
         icon_link("linkedin", "https://in.linkedin.com/company/workspace-by-emlen", "Workspace by Emlen on LinkedIn"),
         icon_link("whatsapp", "https://wa.me/919814953954", "Message Workspace by Emlen on WhatsApp"),
     ])
-    footer = Template((SRC / "components/footer/template.html").read_text(encoding="utf-8")).substitute(
+    footer = Template((ROOT / "packages/static/footer/template.html").read_text(encoding="utf-8")).substitute(
         logo=logo, ai_icons=ai_icons, social_icons=social_icons,
         solution_links=footer_solution_links(), directory=solution_directory(),
     )
