@@ -117,25 +117,18 @@ html#we-site body #weAmPop .we-pop__tile h3{white-space:normal;overflow-wrap:nor
   html#we-site body #weAmPop #weAmAll{grid-template-columns:minmax(0,1fr)!important}
   html#we-site body #weAmPop .we-pop__category{min-height:0}
 }
-/* Keep the entire enquiry inside the visible desktop scroll area. Never hide
-   optional controls; unusually short screens can scroll the panel itself. */
+/* Keep the entire enquiry form in view with no internal scrollbar: the
+   panel flows with the page instead of scrolling within its own box. */
 html#we-site body:has(#top.hp-b) #enquiry .enquiry-grid{overflow:visible!important;align-items:start!important}
 html#we-site body:has(#top.hp-b) #enquiry .form-card.we-form-panel{
   padding:34px 32px 29px!important;
+  max-height:none!important;overflow:visible!important;
 }
 html#we-site body:has(#top.hp-b) #enquiry .we-form-kicker{margin-bottom:14px!important}
 html#we-site body:has(#top.hp-b) #enquiry .we-form-intro{margin-bottom:25px!important}
 html#we-site body:has(#top.hp-b) #enquiry #enquiryForm{gap:14px 15px!important}
 html#we-site body:has(#top.hp-b) #enquiry #message{height:108px!important;min-height:108px!important}
 html#we-site body:has(#top.hp-b) #enquiry #enquiryForm button[type=submit]{margin-top:8px!important}
-@media(min-width:1101px){
-  html#we-site body:has(#top.hp-b) #enquiry .form-card.we-form-panel{
-    position:sticky!important;top:var(--we-sticky-top,104px)!important;align-self:start!important;
-    max-height:calc(100dvh - var(--we-sticky-top,104px) - 16px);
-    overflow-y:auto;overscroll-behavior:contain;
-  }
-  html#we-site body:has(#top.hp-b) #enquiry .enquiry-grid{min-height:var(--we-enquiry-height,0px)}
-}
 @media(max-width:640px){
  html#we-site body:has(#top.hp-b) #enquiry .form-card.we-form-panel{padding:24px 18px!important}
  html#we-site body:has(#top.hp-b) #enquiry #enquiryForm{gap:14px!important}

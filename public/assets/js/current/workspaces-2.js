@@ -287,7 +287,7 @@ const solutionData={
   // Sample daily equivalents from the existing placeholder monthly prices (30 days, rounded).
   // Hourly/booking services retain their original units. Do not treat these as approved rates.
   const examplePrices={
-    'Private Office':['£270 / day','£600 / day','£1,500 / day','£3,330 / day'],
+    'Private Office':['£10 / day','£15 / day','£20 / day','£25 / day'],
     'Coworking':['£200 / day','£100 / day','£500 / day'],
     'Meeting Rooms':['£800 / hour','£1,500 / hour'],
     'Additional':['£35 / day','£1,500 / day','£5,000 / booking','£2,500 / day']

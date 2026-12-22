@@ -2281,6 +2281,18 @@ html#we-site body #we-enquiry-main #locations.lc .lk .lk-tags-context{display:no
  }
 }
 
+/* Client-requested refinement: let the property photo fill its card
+   completely, flush to the card's own edges, instead of sitting inset. */
+html#we-site body #we-enquiry-main #locations.lc .lk{padding:0;gap:0;overflow:hidden}
+html#we-site body #we-enquiry-main #locations.lc .lk>img,
+html#we-site body #we-enquiry-main #locations.lc .lk>.lc-photo-placeholder,
+html#we-site body #we-enquiry-main #locations.lc .lk>.lk-image-frame{border-radius:0}
+html#we-site body #we-enquiry-main #locations.lc .lk-g{padding:16px 18px 16px 18px}
+@media(max-width:600px){
+  html#we-site body #we-enquiry-main #locations.lc .lk-g{padding:14px 16px 16px}
+}
+html#we-site body #we-enquiry-main #locations.lc .lk .lk-g h3.lk-property-name{color:#b71c20!important}
+
 html#we-site body #we-enquiry-main #locations.lc .lk{display:flex;flex-direction:column;grid-template-columns:none}html#we-site body #we-enquiry-main #locations.lc .lk>img,html#we-site body #we-enquiry-main #locations.lc .lk>.lc-photo-placeholder{width:100%;height:auto;aspect-ratio:1.47;max-height:none;min-height:0}html#we-site body #we-enquiry-main #locations.lc .lk-g{padding:14px 10px 10px}html#we-site body #we-enquiry-main .we-location-grid{align-items:start}
 html#we-site body #enquiry-clientele .cl-logo-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px;width:min(1100px,calc(100% - 64px));margin:16px auto 0;padding:0}
 html#we-site body #enquiry-clientele .cl-logo-cell{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;max-width:150px;margin:0 auto}

@@ -2281,6 +2281,18 @@ html#we-site body #workspace-locations-directory #locations.lc .lk .lk-tags-cont
  }
 }
 
+/* Client-requested refinement: let the property photo fill its card
+   completely, flush to the card's own edges, instead of sitting inset. */
+html#we-site body #workspace-locations-directory #locations.lc .lk{padding:0;gap:0;overflow:hidden}
+html#we-site body #workspace-locations-directory #locations.lc .lk>img,
+html#we-site body #workspace-locations-directory #locations.lc .lk>.lc-photo-placeholder,
+html#we-site body #workspace-locations-directory #locations.lc .lk>.lk-image-frame{border-radius:0}
+html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:16px 18px 16px 18px}
+@media(max-width:600px){
+  html#we-site body #workspace-locations-directory #locations.lc .lk-g{padding:14px 16px 16px}
+}
+html#we-site body #workspace-locations-directory #locations.lc .lk .lk-g h3.lk-property-name{color:#b71c20!important}
+
 /* Universal enquiry component, based on the selected One Person Office glass form.
    Form presentation is reusable; individual business fields and bindings are not replaced. */
 html#we-site body .we-form-panel {
