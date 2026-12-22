@@ -1148,8 +1148,19 @@ drawer.dataset.ready='true';
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
     property_pages_data = []
-    property_routes = {"location-jayanagar": "/workspaces/", "location-jp-nagar": "/properties/jp-nagar/", "location-bannerghatta-road": "/properties/bannerghatta-road/", "location-arekere": "/properties/arekere/", "location-birmingham": "/properties/birmingham/"}
-    property_names = {"location-jayanagar": "Workspace by Emlen — Jayanagar", "location-jp-nagar": "Workspace by Emlen — JP Nagar", "location-bannerghatta-road": "Workspace by Emlen — Bannerghatta Road", "location-arekere": "Workspace by Emlen — Arekere", "location-birmingham": "Workspace by Emlen — Birmingham"}
+    # The registered location roster lives in templates/MT-P/content/locations.json
+    # (Phase 1 of docs/architecture/UNIFIED_TEMPLATE_SYSTEM_PLAN.md): adding a new
+    # location is a content-file addition here, not a pipeline.py edit. Only the
+    # derivation logic below (reading each location's existing homepage card,
+    # deriving its address/photo from that card) stays in code, since those values
+    # must stay in sync with the homepage's own content, not be duplicated here.
+    LOCATIONS = json.loads((ROOT / "templates/MT-P/content/locations.json").read_text(encoding="utf-8"))
+    property_routes = {loc["location_id"]: loc["url"] for loc in LOCATIONS}
+    property_names = {loc["location_id"]: loc["name"] for loc in LOCATIONS}
+    property_codes = {loc["location_id"]: loc["code"] for loc in LOCATIONS}
+    property_cities = {loc["location_id"]: loc["city"] for loc in LOCATIONS}
+    property_confirmed = {loc["location_id"]: loc["confirmed"] for loc in LOCATIONS}
+    property_illustrative = {loc["location_id"]: loc["illustrative_image"] for loc in LOCATIONS}
     category_labels = dict(DIRECTORY_CATEGORIES)
     # Directory listing chips: canonical service order without Enterprise & GCC.
     # Only Jayanagar's categories are confirmed. Other cards show enquiry options,
@@ -1168,8 +1179,7 @@ drawer.dataset.ready='true';
         card = re.sub(r'(<p class="lk-a">[\s\S]*?</p>)',
                       lambda m: m.group(1)+lead+'<ul class="lk-tags">'+chips+'</ul>', card, count=1)
         return card.replace('<span>Explore this workspace</span>', '<span>View details</span>', 1)
-    property_codes = {"location-jayanagar": "WE 1001", "location-jp-nagar": "WE 1002", "location-bannerghatta-road": "WE 1003", "location-arekere": "WE 1004", "location-birmingham": "WE - 1111"}
-    for location_id in ("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere","location-birmingham"):
+    for location_id in property_routes:
         pattern = r'<article\b(?=[^>]*\bid="' + location_id + r'")[^>]*>[\s\S]*?</article>'
         matches = re.findall(pattern, home_markup)
         if len(matches) != 1:
@@ -1178,15 +1188,15 @@ drawer.dataset.ready='true';
         # Temporary shared destination, per client request.
         if card.count('<a class="lk-c" href="/workspaces/">') != 1:
             raise SystemExit("Location action marker changed: " + location_id)
-        is_confirmed = location_id == "location-jayanagar"
+        is_confirmed = property_confirmed[location_id]
         confirmed = listing_options if is_confirmed else ()
         if is_confirmed:
             card = card.replace('<article class="lk"', '<article class="lk" data-solutions="'+' '.join(confirmed)+'"', 1)
         card = enrich_location_card(card, property_codes[location_id],
                                     property_names[location_id], listing_options, is_confirmed)
-        if location_id == "location-birmingham":
+        if property_illustrative[location_id]:
             # Use an explicitly illustrative office interior only on listing cards.
-            # Do not represent this asset as a verified Birmingham property photo.
+            # Do not represent this asset as a verified photograph of the property.
             card = re.sub(
                 r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',
                 '<div class="lk-image-frame lk-image-frame--illustrative"><img src="/assets/img/illustrative-bright-private-office-interior-for--290e236b.jpg" alt="Illustrative furnished office interior, not a photograph of the Birmingham property" loading="lazy"><span class="lk-image-caption">Illustrative image</span></div>',
@@ -1195,15 +1205,15 @@ drawer.dataset.ready='true';
         location_cards[location_id] = card.replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1)
         # Change the corresponding homepage card without touching its navigation or gallery.
         home_markup = home_markup.replace(matches[0], matches[0].replace('href="/workspaces/"', 'href="'+property_routes[location_id]+'"', 1), 1)
-        if location_id != "location-jayanagar":
+        if not is_confirmed:
             title = property_names[location_id]
-            city = "Birmingham" if location_id == "location-birmingham" else "Bangalore"
+            city = property_cities[location_id]
             address = re.search(r'<p class="lk-a">([\s\S]*?)</p>', card)
             media = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', card)
             property_pages_data.append({
                 "location_id": location_id, "name": title, "code": property_codes[location_id],
                 "address": (address.group(1) if address else html.escape(city)),
-                "image": (None if location_id == "location-birmingham" else media.group(1) if media else None), "url": property_routes[location_id],
+                "image": (None if property_illustrative[location_id] else media.group(1) if media else None), "url": property_routes[location_id],
             })
     write("index.html", home_markup)
     # Compose the enquiry page from the existing home clientele, trust cards,
