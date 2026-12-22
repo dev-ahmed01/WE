@@ -4,7 +4,8 @@
 
 | Page family | Canonical master / composer | Published route |
 | --- | --- | --- |
-| Home | `source/pages/home/master.html` | `/` |
+| Home | `pages/home/master.html` | `/` |
+| Enquiry | `pages/enquiry/enquiry-page.css` + `master/site_builder/pipeline.py` | `/enquiry/` |
 | Property / workspaces | `source/pages/workspaces/master.html` | `/workspaces/`, `/properties/*/` |
 | Managed office | `source/pages/managed-office/master.html` | `/managed-office/south-bangalore/` |
 | One-person office | `source/pages/one-person/master.html` | `/managed-office/one-person-office/` |
@@ -16,6 +17,8 @@
 The four original hand-off HTML files are retained intact as `master.html` in their page folders. Their embedded styles and scripts remain part of those designs. Build-time refinements live alongside them, or in shared components when used across pages. Future extraction should preserve transformation order and stable DOM IDs, which existing interactions depend on.
 
 `source/data/pages.json` registers the four master page outputs. Secondary routes are composed by the pipeline. This is a static HTML build, not a new JavaScript framework or workspace package installation.
+
+`pages/` (top-level, alongside `master/` and `source/`) holds the site's genuinely static, one-off pages — ones that are hand-built once and aren't expected to change the way the templated families do: `pages/home/` (the homepage's `master.html` plus its page-specific CSS/JS) and `pages/enquiry/` (the enquiry form page's CSS; its markup is composed directly in `pipeline.py`, so there's no `master.html` to edit for it). A handful of `pages/home/`'s CSS files are also reused by the enquiry, locations and city pages for shared visual treatments (the clientele logo strip, the location-discovery rail) — that reuse is read directly from `pages/home/` in those cases, not duplicated.
 
 ## Reusable components
 

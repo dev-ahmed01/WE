@@ -4,7 +4,7 @@ Authoritative machine manifest: `master.spec.json`; this table is explanatory. A
 
 | ID | Family | Approved reference | Source | Ordered sections |
 | --- | --- | --- | --- | --- |
-| MT-H | Home | `/` | `source/pages/home/master.html` | HSHR → HSCL → HSSO → HSLM → HSLO → HSTE → GSEQ → GSFQ |
+| MT-H | Home | `/` | `pages/home/master.html` | HSHR → HSCL → HSSO → HSLM → HSLO → HSTE → GSEQ → GSFQ |
 | MT-S | Solution | `/managed-office/one-person-office/` | `source/pages/one-person/master.html` | SSHR → SSVL → SSOP → SSCN → SSBN → SSST → SSLO → GSEQ → SSTE → GSFQ |
 | MT-C | Category | `/managed-office/south-bangalore/` | `source/pages/managed-office/master.html` | CSHR → CSHL → CSSL → CSOT → CSLM → CSBN → GSEQ → GSFQ |
 | MT-P | Property | `/workspaces/` | `source/pages/workspaces/master.html` | PSHR → PSGL → PSAB → PSHL → PSAM → PSLO → PSSO → PSLM → PSTE → GSEQ → GSFQ |

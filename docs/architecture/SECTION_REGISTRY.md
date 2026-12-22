@@ -4,12 +4,12 @@ Source of truth: `master.spec.json.sections`. IDs are permanent ASCII four-lette
 
 | ID | Section | Templates | Existing source |
 | --- | --- | --- | --- |
-| HSHR | Home hero | MT-H | `source/pages/home/master.html` |
-| HSCL | Clientele | MT-H | `source/pages/home/master.html` |
-| HSSO | Solutions | MT-H | `source/pages/home/master.html` |
-| HSLM | Lead magnet | MT-H | `source/pages/home/master.html` |
-| HSLO | Locations | MT-H | `source/pages/home/master.html` |
-| HSTE | Testimonials | MT-H | `source/pages/home/master.html` |
+| HSHR | Home hero | MT-H | `pages/home/master.html` |
+| HSCL | Clientele | MT-H | `pages/home/master.html` |
+| HSSO | Solutions | MT-H | `pages/home/master.html` |
+| HSLM | Lead magnet | MT-H | `pages/home/master.html` |
+| HSLO | Locations | MT-H | `pages/home/master.html` |
+| HSTE | Testimonials | MT-H | `pages/home/master.html` |
 | GSEQ | Enquiry | MT-H, MT-S, MT-C, MT-P, MT-CT, MT-CN, MT-E | `source/components/forms/enquiry.html` |
 | GSFQ | FAQs | MT-H, MT-S, MT-C, MT-P, MT-CT, MT-CN, MT-E | `master/site_builder/pipeline.py` |
 | SSHR | Solution hero | MT-S | `source/pages/one-person/master.html` |

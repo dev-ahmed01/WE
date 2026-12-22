@@ -25,7 +25,7 @@ def apply_shared_cards(body, key):
     body,n=re.subn(pattern,new_card,body,flags=re.S)
     if n!=4:
         raise SystemExit("Expected four Home highlight cards, found "+str(n))
-    return quadrant_highlights(compact_highlights(body, key), key)+'\n<script>\n'+(SRC/"pages/home/highlight-cards.js").read_text(encoding="utf-8")+'\n</script>\n'
+    return quadrant_highlights(compact_highlights(body, key), key)+'\n<script>\n'+(ROOT/"pages/home/highlight-cards.js").read_text(encoding="utf-8")+'\n</script>\n'
 
 def compact_highlights(body, key):
     """Move headings into the existing dotted frame; keep all original descriptions."""
