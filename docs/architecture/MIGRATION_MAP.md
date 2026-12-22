@@ -52,3 +52,30 @@ landed, not after:
    source file; it is not part of the build and would not have been
    caught by a build-output diff alone (caught on the Navigation
    migration).
+
+## Build pipeline refactor (`packages/site_builder/pipeline.py` modularization)
+
+`pipeline.py` (1,794 lines) split into focused modules by responsibility —
+see `packages/site-builder/README.md` for the full table and why the
+split lives in the existing underscore-named `packages/site_builder/`
+package rather than literally at `packages/site-builder/` (Python import
+paths can't contain a hyphen). In one pass, since every extracted
+function and constant moved with no logic change (pure relocation, same
+pattern as the component migrations above): `config.py` (site-wide
+constants), `assets.py` (asset processing), `html_parsing.py` (head/body
+splitting, CSS/JS generation), `navigation.py` (navigation generation),
+`media.py` (icon/OG generation), `seo.py` (SEO generation — `<head>` and
+JSON-LD). `pipeline.py` itself is now specifically the static-page-
+generation orchestrator (`main()` and the per-page build loop) and
+shrank to 1,475 lines. Template composition (`pages/*.py`) and section
+rendering for shared components (`components/*.py`) were already split
+out before this stage — this pass only needed to address the parts that
+were still inline in `pipeline.py`.
+
+Verification: confirmed via `grep` that no file outside `pipeline.py`
+imports from it (only `tools/build.py`, which imports `main` and is
+unchanged), so this was a zero-consumer-impact move. `python3 -c
+"import ast; ast.parse(...)"` confirmed every new file and the edited
+`pipeline.py` parse cleanly before attempting a build. Full rebuild:
+output byte-identical to the pre-refactor build (same known PDF-timestamp
+exception), full check suite + spec validator pass.
