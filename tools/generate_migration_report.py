@@ -19,16 +19,16 @@ FAMILY_STATUS = {
             "small-team-office, large-team-office, full-floor-office) no longer keep 5 separately-maintained "
             "master.html files: one-person/master.html remains the single canonical template, and the other "
             "4 are reconstituted at build time from that template plus a small per-page patch "
-            "(templates/MT-S/overrides/*.json, packages/site_builder/mt_s_pages.py). Verified byte-identical: "
+            "(master/solution/overrides/*.json, master/site_builder/mt_s_pages.py). Verified byte-identical: "
             "the 4 patches were computed directly from the original duplicate files via difflib (never "
             "hand-transcribed), and a full site rebuild diffed byte-identical against the pre-change baseline "
             "before the duplicate files were deleted -- see docs/architecture/DUPLICATE_SECTIONS.md and "
             "MIGRATION_MAP.md for the verification trail. This removes the physical duplication; it is still "
             "not the Stage-3 content.json/generic-renderer model -- the patches are HTML fragments, not a "
             "content schema, and no content.json instance exists for this family yet.",
-    "MT-C": "Registry + templates/ manifest only. Single page instance (south-bangalore); content-separation "
+    "MT-C": "Registry + master/category/ manifest only. Single page instance (south-bangalore); content-separation "
             "data model defined (contracts/content.schema.json) but no content.json instance extracted yet.",
-    "MT-P": "Registry + templates/ manifest only. Single page instance (Jayanagar); same status as MT-C.",
+    "MT-P": "Registry + master/property/ manifest only. Single page instance (Jayanagar); same status as MT-C.",
     "MT-CT": "Not migrated this stage (city pages; not a Stage 3 target family)",
     "MT-CN": "Not migrated this stage (country pages; not a Stage 3 target family)",
     "MT-E": "Not migrated this stage (enquiry pages; not a Stage 3 target family)",
@@ -83,8 +83,8 @@ def main():
         "",
         "A family is only marked as having a working renderer and content "
         "separation when both exist and were verified by a byte-identical "
-        "rebuild. A `templates/<id>/template.json` manifest existing is not "
-        "migration -- it is a registry mirror (see `templates/README.md`). "
+        "rebuild. A `master/<property|solution|category>/template.json` manifest existing is not "
+        "migration -- it is a registry mirror (see `master/templates-manifests.md`). "
         "No family in this report claims full migration; see "
         "`docs/architecture/MIGRATION_MAP.md` for exactly what was verified "
         "and what remains.",
