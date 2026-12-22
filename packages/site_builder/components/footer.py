@@ -21,9 +21,40 @@ def solution_directory():
     return ('<details class="we-footer-directory"><summary>Explore workspaces by location</summary><div class="we-footer-categories" role="tablist" aria-label="Workspace solutions">' + "".join(tabs) + '</div><div class="we-footer-panels">' + "".join(panels) + '</div></details>')
 
 DIRECTORY_SCRIPT = (ROOT / "packages/static/footer/directory.js").read_text(encoding="utf-8")
+# Kept as a plain inline block here: packages/site_builder/html_parsing.py's
+# extract_scripts() (run on every page right after apply_shared_footer(),
+# per pipeline.py) already turns every inline <script> in the body into a
+# fingerprinted external <script src="/assets/js/...") defer> file as part
+# of WE's normal build -- a hand-rolled external reference here would be
+# re-extracted and rejected ("unexpected external script in source").
+# This is also exactly why this script needs to stay reachable externally
+# at all: Dashboard-WE's CMS-page importer (public_ready_html() in
+# dynamic_pages.py) strips every inline <script> on import and re-adds only
+# the external <script src="/assets/js/...") tags it finds in its bundled
+# master snapshots (trusted_master_scripts()). WE's build already produces
+# that external tag; Dashboard-WE's bundled snapshots merely need
+# refreshing (see AGENTS.md / refresh_official_templates.py) to pick it up
+# -- see docs/architecture/FOOTER_CMS_REGISTRY.md.
 
 # Local SVG brand marks: Lobe Icons (AI) and Simple Icons (social).
 FOOTER_ICONS = json.loads((ROOT / "packages/static/footer/icons.json").read_text(encoding="utf-8"))
+
+# Maps each hand-authored footer column to the matching CMS publication
+# category. Keys must match Dashboard-WE's dynamic_pages.py::NAV_GROUPS
+# exactly -- that's the vocabulary a published page is tagged with when an
+# admin picks its category, and it's what the shared registry feed (see
+# directory.js) reports in each entry's "group" field. A group with no
+# column here (e.g. "enterprise", "on-demand", "locations") has nowhere to
+# sort a newly published page by category, so directory.js falls back to
+# appending it to the generic #we-footer-cms-solutions "More" list instead
+# of silently dropping it.
+FOOTER_GROUP_KEYS = {
+    "Office spaces": "managed-office",
+    "Virtual office": "virtual-office",
+    "Coworking": "coworking",
+    "Meeting & events": "meeting-events",
+}
+
 
 def footer_solution_links():
     """List every canonical product once, grouped into two balanced columns."""
@@ -48,7 +79,9 @@ def footer_solution_links():
         raise SystemExit("Footer must list every selected workspace solution exactly once")
     def group(label, entries):
         links = ''.join('<li><a href="'+escape(products[name], quote=True)+'">'+escape(name)+'</a></li>' for name in entries)
-        return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul>'+links+'</ul></div>'
+        group_key = FOOTER_GROUP_KEYS.get(label)
+        attr = ' data-we-footer-group="'+escape(group_key, quote=True)+'"' if group_key else ''
+        return '<div class="we-footer-link-group"><h5>'+escape(label)+'</h5><ul'+attr+'>'+links+'</ul></div>'
     return '<div class="we-footer-solution-grid">' + ''.join(
         '<div class="we-footer-solution-column'+(' we-footer-secondary-solutions' if i else '')+'">' +
         ''.join(group(*entry) for entry in column) + '</div>'
