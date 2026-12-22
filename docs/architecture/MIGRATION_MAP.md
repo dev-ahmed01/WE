@@ -29,12 +29,26 @@ non-determinism already documented in `docs/project-structure.md`).
 | Forms | `source/components/forms/{forms.css,enquiry.html}` | `packages/static/forms/{forms.css,enquiry.html}` | `packages/site_builder/pipeline.py` (5 call sites: main page bundle, enquiry page, locations page, city page, solution-family pages; `DEDICATED_ENQUIRY_FORM` constant). `master.spec.json`'s `GSEQ` (global Enquiry) section `source` field updated to match — this is the first component migration that also required a registry update, since GSEQ is a registered section | Build output byte-identical (PDFs identical after date-strip); full check suite + `tools/validate_master_spec.py` pass |
 | Cards, Dialogs, Sections | `source/components/{cards,enquiry-dialog,sections}/*` | `packages/static/{cards,dialogs,sections}/*` | `packages/site_builder/pipeline.py` (8 call sites) and `packages/site_builder/components/cards.py` (`quadrant_highlights()`) | Caught and fixed a real bug before commit: `cards.py` used `ROOT` without importing it, which crashed the build entirely (`NameError`) — this is exactly why the rebuild-and-diff step runs on every migration, not just a spot check. After the fix: build output byte-identical, full check suite + spec validator pass |
 | Navigation, Footer | `source/components/{navigation,footer}/*` | `packages/static/{navigation,footer}/*` | `packages/site_builder/pipeline.py`, `packages/site_builder/components/footer.py`; `master.spec.json` updated in 22 places (all 11 templates' `component_dependencies`, plus `GSEQ`-adjacent section/route `source`/`behaviour_dependencies` entries referencing `navigation.js`/`footer/template.html`); `tools/check_navigation.js` (a standalone audit script with its own hardcoded source path, not part of the build) updated; `docs/project-structure.md` editing guide updated | Caught a second real issue: `tools/check_navigation.js` read `source/components/navigation/navigation.js` directly and would have silently kept passing against a stale copy if `git mv` hadn't deleted the old path (it failed loudly with ENOENT instead, since the file no longer existed at all) — fixed. Build output byte-identical, full check suite + spec validator pass. Playwright browser suite (`npm run test:browser`) could not run in this sandbox (Chromium download blocked by network allowlist) — left for WE's own CI, which runs it on every push; not claimed as passed locally |
+| Design tokens | `source/pages/solution/design-tokens.css` | `packages/design-system/tokens.css` | `packages/site_builder/pipeline.py` (2 call sites, solution-family pages) | Build output byte-identical, full check suite + spec validator pass. See `packages/design-system/README.md` for why broader token *adoption* (rewiring other components to consume these vars) is intentionally deferred, not done as part of this move |
 
-Remaining `packages/static/` targets (Inputs, Cards, Icons,
-Navigation, Footer, Dialogs, Badges, Tabs, Accordions, loading/error
-states) are tracked for subsequent, individually-verified commits —
-intentionally not batched, so any regression is attributable to one
-component. **Lesson from the Forms migration:** before moving a file,
-grep `master.spec.json` for its path (not just `pipeline.py`) — a
-migrated file can be both a build-time include *and* a registered
-section's `source`.
+All static components that exist as distinct shared implementations in
+this codebase are now migrated (see `packages/static/README.md` for the
+full list, and for why Inputs/Icons/Badges/Tabs/Accordions/loading-error
+states were *not* fabricated as empty packages — they don't exist as
+separate implementations today). Three lessons carried forward from this
+pass, each caught by the rebuild-and-diff discipline before a bad commit
+landed, not after:
+
+1. **Grep `master.spec.json` for the path too, not just the Python
+   source** — a migrated file can be both a build-time include *and* a
+   registered section's `source` (caught on the Forms/`GSEQ` migration).
+2. **A missing `ROOT` import fails loudly, which is good, but only if
+   something actually runs the build** — `cards.py` crashed the whole
+   build with a `NameError` until fixed; a change that only touches
+   string literals without ever executing the code path would not have
+   caught it (caught on the Cards migration).
+3. **Grep `tools/` too, not just `packages/`** — `check_navigation.js` is
+   a standalone audit script with its own hardcoded path to the same
+   source file; it is not part of the build and would not have been
+   caught by a build-output diff alone (caught on the Navigation
+   migration).
