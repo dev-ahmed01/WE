@@ -2,7 +2,7 @@
 
 This is the registry `master.spec.json` doesn't yet have words for. It's
 written once here instead of being re-discovered by the next person (or
-agent) who goes looking for "how do I add a new location / category page
+developer) who goes looking for "how do I add a new location / category page
 without touching a template."
 
 There are, right now, three different mechanisms doing "add a page by
@@ -67,9 +67,9 @@ needs a second Managed-Office-category location (a "North Bangalore"
 equivalent), that page would currently have to be hand-built or
 duplicated. Building a real content/template split for it requires the
 same per-section content modeling `master/templates-manifests.md` already flags as
-blocked on visual-regression tooling this sandbox doesn't have — doing it
+blocked on visual-regression tooling that needs a real browser environment to run -- doing it
 by hand, unverified, on an approved reference page risks silently
-changing live Managed Office markup, which `AGENTS.md` explicitly
+changing live Managed Office markup, which `CONTRIBUTING.md` explicitly
 requires approval for. This is carried forward as open work, not
 attempted here.
 

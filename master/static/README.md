@@ -46,7 +46,7 @@ of these** in the current codebase:
   implemented ad hoc inline where they appear.
 
 Fabricating empty package directories for components that don't exist
-yet would misrepresent the codebase to future agents reading this file.
+yet would misrepresent the codebase to future developers reading this file.
 If one of these patterns is introduced later, it should get its own
 `master/static/<name>/` at that point, following the same pattern as
 the components above.

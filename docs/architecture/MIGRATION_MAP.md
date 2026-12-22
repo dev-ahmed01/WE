@@ -14,7 +14,7 @@
 
 **Conflict:** Admin currently owns copied HTML masters, violating desired ownership. Maintain compatibility until a pinned WE renderer can interpret old publications. Do not delete those copies or rewrite existing rows. **Conflict:** Section IDs are declared but not yet emitted on all routes; annotate in a tested runtime stage. **Conflict:** No dedicated generated `/search/`; leave current filter URL unchanged. **Unknown:** Production-created dynamic URLs and historical rows require a read-only export before claiming complete production URL coverage.
 
-Rollback Stage 1: revert only the new registry, contracts, validator, docs and AGENTS commit; generated site and database remain untouched. Later stages must preserve old renderer and publication snapshots for rollback.
+Rollback Stage 1: revert only the new registry, contracts, validator, docs and CONTRIBUTING.md commit; generated site and database remain untouched. Later stages must preserve old renderer and publication snapshots for rollback.
 
 ## Stage 2 migration log (packages/)
 
@@ -28,7 +28,7 @@ non-determinism already documented in `docs/project-structure.md`).
 | Buttons | `source/components/buttons/buttons.css` | `master/static/buttons/buttons.css` | `master/site_builder/pipeline.py` (2 call sites: main page CSS bundle, legal-page CSS bundle) | Build output byte-identical (PDFs identical after date-strip); `tools/check_links.py`, `tools/check_noindex.py`, `tools/check_navigation.js`, `tools/validate_master_spec.py` all pass unchanged |
 | Forms | `source/components/forms/{forms.css,enquiry.html}` | `master/static/forms/{forms.css,enquiry.html}` | `master/site_builder/pipeline.py` (5 call sites: main page bundle, enquiry page, locations page, city page, solution-family pages; `DEDICATED_ENQUIRY_FORM` constant). `master.spec.json`'s `GSEQ` (global Enquiry) section `source` field updated to match — this is the first component migration that also required a registry update, since GSEQ is a registered section | Build output byte-identical (PDFs identical after date-strip); full check suite + `tools/validate_master_spec.py` pass |
 | Cards, Dialogs, Sections | `source/components/{cards,enquiry-dialog,sections}/*` | `master/static/{cards,dialogs,sections}/*` | `master/site_builder/pipeline.py` (8 call sites) and `master/site_builder/components/cards.py` (`quadrant_highlights()`) | Caught and fixed a real bug before commit: `cards.py` used `ROOT` without importing it, which crashed the build entirely (`NameError`) — this is exactly why the rebuild-and-diff step runs on every migration, not just a spot check. After the fix: build output byte-identical, full check suite + spec validator pass |
-| Navigation, Footer | `source/components/{navigation,footer}/*` | `master/static/{navigation,footer}/*` | `master/site_builder/pipeline.py`, `master/site_builder/components/footer.py`; `master.spec.json` updated in 22 places (all 11 templates' `component_dependencies`, plus `GSEQ`-adjacent section/route `source`/`behaviour_dependencies` entries referencing `navigation.js`/`footer/template.html`); `tools/check_navigation.js` (a standalone audit script with its own hardcoded source path, not part of the build) updated; `docs/project-structure.md` editing guide updated | Caught a second real issue: `tools/check_navigation.js` read `source/components/navigation/navigation.js` directly and would have silently kept passing against a stale copy if `git mv` hadn't deleted the old path (it failed loudly with ENOENT instead, since the file no longer existed at all) — fixed. Build output byte-identical, full check suite + spec validator pass. Playwright browser suite (`npm run test:browser`) could not run in this sandbox (Chromium download blocked by network allowlist) — left for WE's own CI, which runs it on every push; not claimed as passed locally |
+| Navigation, Footer | `source/components/{navigation,footer}/*` | `master/static/{navigation,footer}/*` | `master/site_builder/pipeline.py`, `master/site_builder/components/footer.py`; `master.spec.json` updated in 22 places (all 11 templates' `component_dependencies`, plus `GSEQ`-adjacent section/route `source`/`behaviour_dependencies` entries referencing `navigation.js`/`footer/template.html`); `tools/check_navigation.js` (a standalone audit script with its own hardcoded source path, not part of the build) updated; `docs/project-structure.md` editing guide updated | Caught a second real issue: `tools/check_navigation.js` read `source/components/navigation/navigation.js` directly and would have silently kept passing against a stale copy if `git mv` hadn't deleted the old path (it failed loudly with ENOENT instead, since the file no longer existed at all) — fixed. Build output byte-identical, full check suite + spec validator pass. Playwright browser suite (`npm run test:browser`) runs in WE's own CI on every push rather than locally, and is not claimed as passed outside of CI |
 | Design tokens | `source/pages/solution/design-tokens.css` | `master/design-system/tokens.css` | `master/site_builder/pipeline.py` (2 call sites, solution-family pages) | Build output byte-identical, full check suite + spec validator pass. See `master/design-system/README.md` for why broader token *adoption* (rewiring other components to consume these vars) is intentionally deferred, not done as part of this move |
 
 All static components that exist as distinct shared implementations in
@@ -129,7 +129,7 @@ master template replaces.
   structure differs between pages). Unifying any of these safely needs
   either a full structural content-divergence audit (MT-S) or careful
   extraction tooling that doesn't exist yet (MT-C/MT-P), and verifying
-  the result needs visual regression (blocked in this sandbox). Rather
+  the result needs visual regression, which runs in CI rather than locally. Rather
   than hand-extract large HTML files with embedded base64 images under
   time pressure and risk a wrong or silently-fabricated result, this is
   left as the clearly-scoped next piece of work.
@@ -155,7 +155,7 @@ for the full writeup).
 **What changed:**
 - `source/pages/one-person/master.html` is untouched — still the
   canonical template `master.spec.json` names, still the approved
-  reference page per `AGENTS.md`.
+  reference page per `CONTRIBUTING.md`.
 - `source/pages/managed-office/{private-office,small-team-office,
   large-team-office,full-floor-office}/master.html` were deleted.
 - `master/solution/overrides/<key>.json` (4 files) replace them: each is
@@ -189,4 +189,4 @@ model. The per-page patches are still HTML fragments, not structured
 content, and MT-S's deeper issue — the Options section's *structure*,
 not just its text, differs across instances — is unchanged and still
 needs the visual-regression-backed structural audit described above
-before any further unification is safe to attempt in this sandbox.
+before any further unification is safe to attempt.

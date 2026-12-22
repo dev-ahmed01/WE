@@ -40,7 +40,7 @@ neither executed here without the infra decision being made explicitly:
    dependency. This needs someone to choose and provision a registry
    (GitHub Packages, a private PyPI, etc.) and wire WE's publish step —
    a deployment/ops decision, not a code change, and out of scope for an
-   agent to decide unilaterally.
+   developer to decide unilaterally.
 
 **This stage did not implement either integration inside Dashboard-WE.**
 Doing so means editing a second repository's dependency management and

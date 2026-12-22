@@ -33,7 +33,7 @@ DIRECTORY_SCRIPT = (ROOT / "master/static/footer/directory.js").read_text(encodi
 # the external <script src="/assets/js/...") tags it finds in its bundled
 # master snapshots (trusted_master_scripts()). WE's build already produces
 # that external tag; Dashboard-WE's bundled snapshots merely need
-# refreshing (see AGENTS.md / refresh_official_templates.py) to pick it up
+# refreshing (see CONTRIBUTING.md / refresh_official_templates.py) to pick it up
 # -- see docs/architecture/FOOTER_CMS_REGISTRY.md.
 
 # Local SVG brand marks: Lobe Icons (AI) and Simple Icons (social).

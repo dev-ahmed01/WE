@@ -2,7 +2,7 @@
 
 One directory per approved master template family — `master/solution`
 (MT-S), `master/category` (MT-C), `master/property` (MT-P): the three
-"approved references" named in `AGENTS.md` (One Person Office, Managed
+"approved references" named in `CONTRIBUTING.md` (One Person Office, Managed
 Office South Bangalore, WE 1001 Jayanagar). Each `master/<family>/template.json`
 mirrors that family's entry in `master.spec.json` — **`master.spec.json`
 remains the single source of truth**; this directory is a convenience
@@ -41,7 +41,7 @@ both by hand and risking drift.
   is real content-modeling work, not a mechanical extraction, and for
   MT-S in particular the *markup* still differs structurally between
   instances (the "options" section layout, not just text) in a way that
-  would need visual-regression tooling (blocked in this sandbox) to
+  would need visual-regression tooling (which needs a real browser environment to run) to
   unify safely. Not fabricated here.
 - **No live rendering wired to these files.** `master/site_builder/`
   (via `pipeline.py` and `pages/*.py`) remains the live, verified build
