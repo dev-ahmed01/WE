@@ -661,7 +661,7 @@
     {
       "id": "GSEQ",
       "name": "Enquiry",
-      "source": "source/components/forms/enquiry.html",
+      "source": "packages/static/forms/enquiry.html",
       "template_dependencies": [
         "MT-H",
         "MT-S",

@@ -965,7 +965,7 @@ PATCHES["full-floor-office"] = make_duplicated_page_patch("full-floor-office", "
 # ----------------------------------------------------------------------------------------------- main
 
 
-DEDICATED_ENQUIRY_FORM = (SRC / "components/forms/enquiry.html").read_text(encoding="utf-8")
+DEDICATED_ENQUIRY_FORM = (ROOT / "packages/static/forms/enquiry.html").read_text(encoding="utf-8")
 
 
 def brochure_component(property_guide=False):
@@ -1203,7 +1203,7 @@ def main():
         # Apply the same plain page surface last at build time; fingerprint it with the page CSS.
         css += "\n/* Unified white page background */\n" + (SRC / "styles/background.css").read_text(encoding="utf-8")
         css += "\n/* WE Design System typography */\n" + (SRC / "styles/typography.css").read_text(encoding="utf-8")
-        css += "\n/* Shared enquiry forms */\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8")
+        css += "\n/* Shared enquiry forms */\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8")
         if page["key"] == "category":
             css += "\n/* Approved sharper illustration cards */\n" + (SRC / "pages/managed-office/highlight-cards.css").read_text(encoding="utf-8")
         css += "\n/* Shared button and pill system */\n" + (ROOT / "packages/static/buttons/buttons.css").read_text(encoding="utf-8")
@@ -1556,7 +1556,7 @@ drawer.dataset.ready='true';
     enquiry_css += "\n" + embedded_location_card_fix("#we-enquiry-main #locations.lc")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
     enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    enquiry_css += "\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
+    enquiry_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/enquiry/enquiry-page.css").read_text(encoding="utf-8")
     enquiry_path = asset("css", "enquiry", normalize_brand_red(enquiry_css))
     enquiry_head = make_head(dict(key="enquiry",url="/enquiry/"), {"description":"Enquire about Workspace by Emlen offices, coworking and meeting rooms in Bangalore and Birmingham."}, enquiry_path, font_url, "Talk with us | Workspace by Emlen")
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
@@ -1576,7 +1576,7 @@ drawer.dataset.ready='true';
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
     location_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
-    location_css += "\n" + (SRC / "components/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    location_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
@@ -1596,7 +1596,7 @@ drawer.dataset.ready='true';
     from site_builder.pages.country import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("components/sections/sections.css","components/forms/forms.css","components/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("components/sections/sections.css",ROOT / "packages/static/forms/forms.css","components/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
     shared_enquiry_css = (SRC / "styles/site-polish.css").read_text(encoding="utf-8").split("/* Shared home enquiry design", 1)[1]
     shared_enquiry_css = "/* Shared home enquiry design"+shared_enquiry_css
     city_css += "\n"+shared_enquiry_css
@@ -1617,7 +1617,7 @@ drawer.dataset.ready='true';
     # both live only in One-Person Office's own embedded styles.
     solution_locations_css = (SRC / "pages/solution/locations-section.css").read_text(encoding="utf-8")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
-            "components/forms/forms.css", "components/cards/quadrant-highlights.css",
+            ROOT / "packages/static/forms/forms.css", "components/cards/quadrant-highlights.css",
             "pages/city/city-page.css"))
         + "\n" + solution_locations_css
         + "\n" + city_stories_css

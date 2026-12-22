@@ -26,9 +26,13 @@ non-determinism already documented in `docs/project-structure.md`).
 | Component | From | To | Consumers updated | Verified |
 | --- | --- | --- | --- | --- |
 | Buttons | `source/components/buttons/buttons.css` | `packages/static/buttons/buttons.css` | `packages/site_builder/pipeline.py` (2 call sites: main page CSS bundle, legal-page CSS bundle) | Build output byte-identical (PDFs identical after date-strip); `tools/check_links.py`, `tools/check_noindex.py`, `tools/check_navigation.js`, `tools/validate_master_spec.py` all pass unchanged |
+| Forms | `source/components/forms/{forms.css,enquiry.html}` | `packages/static/forms/{forms.css,enquiry.html}` | `packages/site_builder/pipeline.py` (5 call sites: main page bundle, enquiry page, locations page, city page, solution-family pages; `DEDICATED_ENQUIRY_FORM` constant). `master.spec.json`'s `GSEQ` (global Enquiry) section `source` field updated to match — this is the first component migration that also required a registry update, since GSEQ is a registered section | Build output byte-identical (PDFs identical after date-strip); full check suite + `tools/validate_master_spec.py` pass |
 
-Remaining `packages/static/` targets (Inputs, Forms, Cards, Icons,
+Remaining `packages/static/` targets (Inputs, Cards, Icons,
 Navigation, Footer, Dialogs, Badges, Tabs, Accordions, loading/error
 states) are tracked for subsequent, individually-verified commits —
 intentionally not batched, so any regression is attributable to one
-component.
+component. **Lesson from the Forms migration:** before moving a file,
+grep `master.spec.json` for its path (not just `pipeline.py`) — a
+migrated file can be both a build-time include *and* a registered
+section's `source`.
