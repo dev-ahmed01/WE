@@ -23,6 +23,9 @@ jobs:
       - name: Check out website source
         uses: actions/checkout@v4
 
+      - name: Validate master specification
+        run: python3 tools/validate_master_spec.py
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:

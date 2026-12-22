@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WE master specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "status",
+    "source_revision",
+    "renderer_repository",
+    "cms_repository",
+    "noindex_required",
+    "template_families",
+    "sections",
+    "routes"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "renderer_repository": {
+      "const": "dev-ahmed01/WE"
+    },
+    "cms_repository": {
+      "const": "dev-ahmed01/Dashboard-WE"
+    },
+    "noindex_required": {
+      "const": true
+    },
+    "template_families": {
+      "type": "array",
+      "minItems": 11,
+      "items": {
+        "$ref": "#/$defs/template"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    }
+  },
+  "$defs": {
+    "template": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "family",
+        "approved_reference_page",
+        "template_version",
+        "canonical_template_source",
+        "build_entrypoint",
+        "ordered_section_ids",
+        "required_section_ids",
+        "optional_section_ids",
+        "component_dependencies",
+        "editable_content_schema_ref",
+        "default_content_ref",
+        "supported_route_patterns",
+        "layout_locking_rules",
+        "asset_dependencies",
+        "behaviour_dependencies",
+        "migration_status"
+      ],
+      "properties": {
+        "id": {
+          "pattern": "^MT-[A-Z]+$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "approved_reference_page": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "template_version": {
+          "type": "string"
+        },
+        "canonical_template_source": {
+          "type": "string"
+        },
+        "build_entrypoint": {
+          "type": "string"
+        },
+        "ordered_section_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{4}$"
+          }
+        },
+        "required_section_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "optional_section_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "component_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "editable_content_schema_ref": {
+          "type": "string"
+        },
+        "default_content_ref": {
+          "type": "string"
+        },
+        "supported_route_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layout_locking_rules": {
+          "type": "object"
+        },
+        "asset_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "behaviour_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "migration_status": {
+          "type": "string"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "source",
+        "template_dependencies",
+        "content_schema",
+        "styling_owner",
+        "behaviour_dependencies",
+        "markup_attribute_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{4}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "template_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content_schema": {
+          "type": "string"
+        },
+        "styling_owner": {
+          "const": "WE"
+        },
+        "behaviour_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "markup_attribute_status": {
+          "type": "string"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "path",
+        "family",
+        "source"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "family": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "canonical_policy": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

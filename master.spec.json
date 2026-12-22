@@ -1,0 +1,1462 @@
+{
+  "spec_version": "1.0.0",
+  "status": "baseline-contract-not-runtime-enforced",
+  "source_revision": "d5865ca503f53ee3cc08589e2590fdba9f283b79",
+  "renderer_repository": "dev-ahmed01/WE",
+  "cms_repository": "dev-ahmed01/Dashboard-WE",
+  "noindex_required": true,
+  "template_families": [
+    {
+      "id": "MT-H",
+      "name": "Home",
+      "family": "MT-H",
+      "approved_reference_page": "/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "source/pages/home/master.html",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "HSHR",
+        "HSCL",
+        "HSSO",
+        "HSLM",
+        "HSLO",
+        "HSTE",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "HSHR",
+        "HSCL",
+        "HSSO",
+        "HSLM",
+        "HSLO",
+        "HSTE",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "source/pages/home/master.html",
+      "supported_route_patterns": [
+        "/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-S",
+      "name": "Solution",
+      "family": "MT-S",
+      "approved_reference_page": "/managed-office/one-person-office/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "source/pages/one-person/master.html",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "SSHR",
+        "SSVL",
+        "SSOP",
+        "SSCN",
+        "SSBN",
+        "SSST",
+        "SSLO",
+        "GSEQ",
+        "SSTE",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "SSHR",
+        "SSVL",
+        "SSOP",
+        "SSCN",
+        "SSBN",
+        "SSST",
+        "SSLO",
+        "GSEQ",
+        "SSTE",
+        "GSFQ"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "source/pages/one-person/master.html",
+      "supported_route_patterns": [
+        "/managed-office/{slug}/",
+        "/coworking/{slug}/",
+        "/meeting-rooms/{slug}/",
+        "/virtual-office/",
+        "/meeting-rooms/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-C",
+      "name": "Category",
+      "family": "MT-C",
+      "approved_reference_page": "/managed-office/south-bangalore/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "source/pages/managed-office/master.html",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "CSHR",
+        "CSHL",
+        "CSSL",
+        "CSOT",
+        "CSLM",
+        "CSBN",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "CSHR",
+        "CSHL",
+        "CSSL",
+        "CSLM",
+        "CSBN",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [
+        "CSOT"
+      ],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "source/pages/managed-office/master.html",
+      "supported_route_patterns": [
+        "/managed-office/south-bangalore/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-P",
+      "name": "Property",
+      "family": "MT-P",
+      "approved_reference_page": "/workspaces/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "source/pages/workspaces/master.html",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "PSHR",
+        "PSGL",
+        "PSAB",
+        "PSHL",
+        "PSAM",
+        "PSLO",
+        "PSSO",
+        "PSLM",
+        "PSTE",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "PSHR",
+        "PSGL",
+        "PSHL",
+        "PSAM",
+        "PSLO",
+        "PSSO",
+        "PSLM",
+        "PSTE",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [
+        "PSAB"
+      ],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "source/pages/workspaces/master.html",
+      "supported_route_patterns": [
+        "/workspaces/",
+        "/properties/{slug}/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-CT",
+      "name": "City",
+      "family": "MT-CT",
+      "approved_reference_page": "/locations/bangalore/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pages/city.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "CTHR",
+        "CTHL",
+        "CTSO",
+        "CTLO",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "CTHR",
+        "CTHL",
+        "CTSO",
+        "CTLO",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pages/city.py",
+      "supported_route_patterns": [
+        "/locations/bangalore/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-CN",
+      "name": "Country",
+      "family": "MT-CN",
+      "approved_reference_page": "/locations/india/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pages/country.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "CNHR",
+        "CNPR",
+        "CNSO",
+        "CNLO",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "CNHR",
+        "CNPR",
+        "CNSO",
+        "CNLO",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pages/country.py",
+      "supported_route_patterns": [
+        "/locations/india/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-E",
+      "name": "Enquiry",
+      "family": "MT-E",
+      "approved_reference_page": "/enquiry/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pipeline.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "ESHR",
+        "GSEQ",
+        "ESCL",
+        "ESLO",
+        "GSFQ"
+      ],
+      "required_section_ids": [
+        "ESHR",
+        "GSEQ",
+        "GSFQ"
+      ],
+      "optional_section_ids": [
+        "ESCL",
+        "ESLO"
+      ],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pipeline.py",
+      "supported_route_patterns": [
+        "/enquiry/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-L",
+      "name": "Legal",
+      "family": "MT-L",
+      "approved_reference_page": "/legal/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "source/pages/legal/master.html",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "LSHR",
+        "LSBD"
+      ],
+      "required_section_ids": [
+        "LSHR"
+      ],
+      "optional_section_ids": [
+        "LSBD"
+      ],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "source/pages/legal/master.html",
+      "supported_route_patterns": [
+        "/legal/{slug}/",
+        "/emlen-legal/{file}.html"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-DL",
+      "name": "Locations directory",
+      "family": "MT-DL",
+      "approved_reference_page": "/locations/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pipeline.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "DLHR",
+        "DLFI",
+        "DLRS"
+      ],
+      "required_section_ids": [
+        "DLHR",
+        "DLFI",
+        "DLRS"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pipeline.py",
+      "supported_route_patterns": [
+        "/locations/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-DS",
+      "name": "Solutions directory",
+      "family": "MT-DS",
+      "approved_reference_page": "/solutions/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pipeline.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "DSHR",
+        "DSGR"
+      ],
+      "required_section_ids": [
+        "DSHR",
+        "DSGR"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pipeline.py",
+      "supported_route_patterns": [
+        "/solutions/"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    },
+    {
+      "id": "MT-DR",
+      "name": "Search directory",
+      "family": "MT-DR",
+      "approved_reference_page": "/locations/",
+      "template_version": "1.0.0",
+      "canonical_template_source": "packages/site_builder/pipeline.py",
+      "build_entrypoint": "packages/site_builder/pipeline.py",
+      "ordered_section_ids": [
+        "DRHR",
+        "DRFI",
+        "DRRS"
+      ],
+      "required_section_ids": [
+        "DRHR",
+        "DRFI",
+        "DRRS"
+      ],
+      "optional_section_ids": [],
+      "component_dependencies": [
+        "source/components/navigation/navigation.js",
+        "source/components/footer/template.html",
+        "source/runtime/site.js"
+      ],
+      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "packages/site_builder/pipeline.py",
+      "supported_route_patterns": [
+        "/locations/?{filters}"
+      ],
+      "layout_locking_rules": {
+        "structure": "locked",
+        "section_order": "locked",
+        "style": "WE only",
+        "content": "CMS fields only"
+      },
+      "asset_dependencies": [
+        "source/styles",
+        "source/components",
+        "source/pages"
+      ],
+      "behaviour_dependencies": [
+        "source/runtime/site.js",
+        "source/runtime/live-publication.js"
+      ],
+      "migration_status": "baseline-only"
+    }
+  ],
+  "sections": [
+    {
+      "id": "HSHR",
+      "name": "Home hero",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "HSCL",
+      "name": "Clientele",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "HSSO",
+      "name": "Solutions",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "HSLM",
+      "name": "Lead magnet",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "HSLO",
+      "name": "Locations",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "HSTE",
+      "name": "Testimonials",
+      "source": "source/pages/home/master.html",
+      "template_dependencies": [
+        "MT-H"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "GSEQ",
+      "name": "Enquiry",
+      "source": "source/components/forms/enquiry.html",
+      "template_dependencies": [
+        "MT-H",
+        "MT-S",
+        "MT-C",
+        "MT-P",
+        "MT-CT",
+        "MT-CN",
+        "MT-E"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [
+        "source/runtime/site.js"
+      ],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "GSFQ",
+      "name": "FAQs",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-H",
+        "MT-S",
+        "MT-C",
+        "MT-P",
+        "MT-CT",
+        "MT-CN",
+        "MT-E"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSHR",
+      "name": "Solution hero",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSVL",
+      "name": "Value highlights",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSOP",
+      "name": "Options",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSCN",
+      "name": "Consultation",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSBN",
+      "name": "Benefits",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSST",
+      "name": "Steps",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSLO",
+      "name": "Locations",
+      "source": "source/pages/one-person/master.html",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "SSTE",
+      "name": "Testimonials",
+      "source": "packages/site_builder/pages/solution.py",
+      "template_dependencies": [
+        "MT-S"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSHR",
+      "name": "Category hero",
+      "source": "source/pages/managed-office/master.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSHL",
+      "name": "Highlights",
+      "source": "source/pages/managed-office/highlight-cards.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSSL",
+      "name": "Solutions",
+      "source": "source/pages/managed-office/master.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSOT",
+      "name": "Other solutions",
+      "source": "source/pages/managed-office/master.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSLM",
+      "name": "Consultation",
+      "source": "source/pages/managed-office/master.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CSBN",
+      "name": "Benefits",
+      "source": "source/pages/managed-office/master.html",
+      "template_dependencies": [
+        "MT-C"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSHR",
+      "name": "Property hero",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSGL",
+      "name": "Gallery",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSAB",
+      "name": "Property about",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSHL",
+      "name": "Highlights",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSAM",
+      "name": "Amenities",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSLO",
+      "name": "Location details",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSSO",
+      "name": "Solutions",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSLM",
+      "name": "Lead magnet",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "PSTE",
+      "name": "Testimonials",
+      "source": "source/pages/workspaces/master.html",
+      "template_dependencies": [
+        "MT-P"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CTHR",
+      "name": "City hero",
+      "source": "packages/site_builder/pages/city.py",
+      "template_dependencies": [
+        "MT-CT"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CTHL",
+      "name": "Highlights",
+      "source": "packages/site_builder/pages/city.py",
+      "template_dependencies": [
+        "MT-CT"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CTSO",
+      "name": "Solutions",
+      "source": "packages/site_builder/pages/city.py",
+      "template_dependencies": [
+        "MT-CT"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CTLO",
+      "name": "Locations",
+      "source": "packages/site_builder/pages/city.py",
+      "template_dependencies": [
+        "MT-CT"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CNHR",
+      "name": "Country hero",
+      "source": "packages/site_builder/pages/country.py",
+      "template_dependencies": [
+        "MT-CN"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CNPR",
+      "name": "Presence",
+      "source": "packages/site_builder/pages/country.py",
+      "template_dependencies": [
+        "MT-CN"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CNSO",
+      "name": "Solutions",
+      "source": "packages/site_builder/pages/country.py",
+      "template_dependencies": [
+        "MT-CN"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "CNLO",
+      "name": "Locations",
+      "source": "packages/site_builder/pages/country.py",
+      "template_dependencies": [
+        "MT-CN"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "ESHR",
+      "name": "Enquiry introduction",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-E"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "ESCL",
+      "name": "Clientele",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-E"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "ESLO",
+      "name": "Locations",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-E"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "LSHR",
+      "name": "Legal introduction",
+      "source": "source/pages/legal/master.html",
+      "template_dependencies": [
+        "MT-L"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "LSBD",
+      "name": "Legal body",
+      "source": "source/pages/legal/legal-terms-of-use.html",
+      "template_dependencies": [
+        "MT-L"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DLHR",
+      "name": "Locations introduction",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-DL"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DLFI",
+      "name": "Locations filters",
+      "source": "source/pages/locations/locations-directory.js",
+      "template_dependencies": [
+        "MT-DL"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [
+        "source/pages/locations/locations-directory.js"
+      ],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DLRS",
+      "name": "Locations results",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-DL"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DSHR",
+      "name": "Solutions introduction",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-DS"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DSGR",
+      "name": "Solution groups",
+      "source": "source/data/solutions.json",
+      "template_dependencies": [
+        "MT-DS"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DRHR",
+      "name": "Search introduction",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-DR"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DRFI",
+      "name": "Search filters",
+      "source": "source/pages/locations/locations-directory.js",
+      "template_dependencies": [
+        "MT-DR"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [
+        "source/pages/locations/locations-directory.js"
+      ],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    },
+    {
+      "id": "DRRS",
+      "name": "Search results",
+      "source": "packages/site_builder/pipeline.py",
+      "template_dependencies": [
+        "MT-DR"
+      ],
+      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "styling_owner": "WE",
+      "behaviour_dependencies": [],
+      "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "family": "MT-H",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/coworking/",
+      "family": "MT-C",
+      "source": "packages/site_builder/pages/category.py"
+    },
+    {
+      "path": "/coworking/access-plans/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/coworking/day-pass/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/coworking/dedicated-desk/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/emlen-legal/equal-opportunity-statement.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/equal-opportunity-statement.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/house-rules.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/house-rules.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/index.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/index.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/internet-access-tos.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/internet-access-tos.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/meeting-policy.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/meeting-policy.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/payment-policy.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/payment-policy.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/privacy-policy.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/privacy-policy.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/emlen-legal/terms-of-use.html",
+      "family": "MT-L",
+      "source": "source/pages/legal/reference/terms-of-use.html",
+      "canonical_policy": "legacy-standalone-legal-route"
+    },
+    {
+      "path": "/enquiry/",
+      "family": "MT-E",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/equal-opportunity-statement/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/house-rules/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/internet-access-tos/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/meeting-policy/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/payment-policy/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/privacy-policy/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/legal/terms-of-use/",
+      "family": "MT-L",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/locations/",
+      "family": "MT-DL",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/locations/bangalore/",
+      "family": "MT-CT",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/locations/india/",
+      "family": "MT-CN",
+      "source": "packages/site_builder/pages/country.py"
+    },
+    {
+      "path": "/locations/united-kingdom/",
+      "family": "MT-CN",
+      "source": "packages/site_builder/pages/country.py"
+    },
+    {
+      "path": "/managed-office/day-office/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/managed-office/enterprise-gcc/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/managed-office/full-floor-office/",
+      "family": "MT-S",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/managed-office/large-team-office/",
+      "family": "MT-S",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/managed-office/one-person-office/",
+      "family": "MT-S",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/managed-office/private-office/",
+      "family": "MT-S",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/managed-office/small-team-office/",
+      "family": "MT-S",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/managed-office/south-bangalore/",
+      "family": "MT-C",
+      "source": "source/data/pages.json"
+    },
+    {
+      "path": "/meeting-rooms/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/meeting-rooms/event-space/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/meeting-rooms/training-rooms/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/properties/arekere/",
+      "family": "MT-P",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/properties/bannerghatta-road/",
+      "family": "MT-P",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/properties/birmingham/",
+      "family": "MT-P",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/properties/jp-nagar/",
+      "family": "MT-P",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/solutions/",
+      "family": "MT-DS",
+      "source": "packages/site_builder/pipeline.py"
+    },
+    {
+      "path": "/virtual-office/",
+      "family": "MT-S",
+      "source": "packages/site_builder/pages/solution.py"
+    },
+    {
+      "path": "/workspaces/",
+      "family": "MT-P",
+      "source": "source/data/pages.json"
+    }
+  ]
+}
