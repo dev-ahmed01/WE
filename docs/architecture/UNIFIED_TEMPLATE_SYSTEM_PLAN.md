@@ -81,8 +81,36 @@ So the real gaps are:
    sections (`HSLM`/`CSLM`/`PSLM`) exist on the public site today but
    there's no central place their submissions land.
 
+## Status (post-execution update)
+
+All six phases below were executed in one pass. Short version: 1 and 5
+are fully done and verified; 4 is done for the part that's safely
+achievable without a cross-repo pipeline; 2 and 3 turned out to need
+less new work than planned once Phase 1's investigation generalized;
+6 ran continuously throughout rather than as one final pass. Detail is
+inline under each phase heading. See `CONTENT_ONLY_SCALING_PATTERNS.md`
+for the architecture finding that reshaped 1–3, and (Dashboard-WE repo)
+`docs/architecture/LEAD_FORMS_DATABASE.md` for Phase 5.
+
 ## Phase 1 (WE repo) — Reconcile the two location-page systems, then
 ## content-model MT-P properly
+
+**Done: 1.1–1.4, 1.6. Deferred: 1.5 (see below).** `templates/MT-P/
+content/locations.json` now holds the roster (commit `35a0927`);
+`pipeline.py` reads it instead of 3 hardcoded dicts + a tuple, with
+per-location flags (`confirmed`, `illustrative_image`, `city`)
+replacing hardcoded identity checks. Verified via full rebuild diff
+(byte-identical to pre-change output except two already-documented,
+timestamp-based PDFs), `validate_master_spec.py`, `check_links.py`,
+`check_navigation.js`. 1.5 is deferred: investigating it (see
+`CONTENT_ONLY_SCALING_PATTERNS.md`) found that the 4 non-Jayanagar
+pages don't build their own MT-P sections at all — they reuse MT-S's
+*own* registered sections (SSCN/SSBN/SSST/SSLO/GSEQ/GSFQ) plus one
+genuinely new, unregistered section (`property_hero()`). Populating
+`packages/dynamic/property/` with MT-P's own section IDs would have
+been fiction; the real gap (a schema change for per-route section-set
+overrides, and modeling `property_hero()` as a real section) is sized
+but not done.
 
 This is the foundational piece: it directly enables "add a new location
 page = content only" — across *all* locations, not just the 4 that
@@ -125,55 +153,71 @@ already work that way.
 
 ## Phase 2 (WE repo) — Same content-modeling for MT-C (Managed Office)
 
-2.1. Repeat 1.1–1.2 for MT-C's 6 unique sections (`CSHR`, `CSHL`, `CSSL`,
-     `CSOT`, `CSLM`, `CSBN`).
-2.2. Populate `packages/dynamic/category/<SECTION_ID>/`.
-2.3. Verify: rebuild diff, `validate_master_spec.py`.
+**Reframed, not executed as originally planned.** Investigating this
+phase found `compose_category()` (the `/coworking/` page) already does
+exactly what Phase 1 was building for MT-P — same reused MT-S sections,
+same data-list (`CATEGORIES`) scaling. That's now written down in
+`CONTENT_ONLY_SCALING_PATTERNS.md` §3 (pure documentation, no code
+risk, committed `d3c314a`). What's still genuinely unbuilt: Managed
+Office's *own* bespoke master (`/managed-office/south-bangalore/`) has
+no scaling mechanism at all. Giving it one means a real per-section
+content/template split on an `AGENTS.md`-protected approved reference
+page, unverifiable here without visual-regression tooling (same
+constraint `templates/README.md` already names for MT-C/MT-P). Left
+as open, flagged work rather than attempted blind.
 
 ## Phase 3 (WE repo) — Same content-modeling for MT-S (Solution)
 
-The harder case: the 5 existing instances already have small real markup
-differences (documented in `templates/README.md`), not just text. Plan:
-
-3.1. Model MT-S's 10 sections' real content schema.
-3.2. Keep the current, already-verified opcode-override mechanism for
-     the 4 existing non-canonical instances (re-deriving them risks a
-     visual regression this sandbox can't catch). Use the cleaner
-     data-driven approach (same as MT-P/MT-C) for any *new* solution
-     variant going forward.
-3.3. Populate `packages/dynamic/solution/<SECTION_ID>/`.
+**Already satisfied before this session** — the opcode-override
+mechanism (`templates/MT-S/overrides/*.json`, `mt_s_pages.py::
+materialize()`) is the data-driven scaling path for the 4 non-canonical
+instances, already verified in an earlier stage. No further action
+needed; 3.1 (full per-section schema modeling for all 10 sections)
+remains open for the same visual-regression-tooling reason as Phase 2's
+remaining gap, not attempted here.
 
 ## Phase 4 (Dashboard-WE) — Wire Property/Location into the Add-Page workflow
 
-4.1. Extend `dynamic_pages.py`'s `approved_master()` and `NAV_GROUPS`
-     (or a parallel `PROPERTY_GROUPS`) to recognize a Property/Location
-     category.
-4.2. Extend `official_templates.py`'s import/sync so MT-P's canonical
-     template and its (now real) content schema become editable
-     `Template.fields`.
-4.3. Extend `AddPageWorkspace.tsx` so "Location" is a creatable page type
-     alongside Managed Office and Solution.
-4.4. Verify: full pytest suite, an end-to-end create-location-page test,
-     confirm the existing Jayanagar page is unaffected.
+**Done for 4.1 and 4.3; 4.2 already existed; 4.4 verified.** Commit
+`8696aa8`. `approved_master()` now recognizes the already-imported
+Property template (`official_templates.py`'s `OFFICIAL_PAGES` already
+had full Property import/sync — 4.2 turned out to be pre-existing, not
+new work). New Property-sourced pages publish to a dedicated `spaces/`
+root via a new `NAV_GROUPS["locations"]` entry, deliberately *not*
+`/properties/` or `/locations/` — those are owned by the static
+pipeline's location family (Phase 1) which has live-derived
+address/photo behaviour this generic CMS-publish path can't replicate;
+reusing them risked a silent route collision between two unrelated
+systems. `AddPageWorkspace.tsx` and `App.tsx` extended to offer this.
+Verified: new test (`test_new_property_page_uses_jayanagar_master_at_a
+_non_colliding_root`) plus full pytest run, twice — 122 passed, 1
+skipped, both times; frontend build clean.
 
 ## Phase 5 (Dashboard-WE) — Lead-magnet / forms database
 
-5.1. Postgres schema for submissions: source page/section (aware of
-     `GSEQ`/`HSLM`/`CSLM`/`PSLM`), submitted fields, timestamp, status.
-5.2. A central lead-submission API endpoint, consumed by the public
-     site's enquiry form and any lead-magnet section.
-5.3. A lead-dashboard view in Dashboard-WE admin.
-5.4. Additive Alembic migration, verified against existing data per
-     `AGENTS.md`'s non-negotiable rules.
+**Done.** Commit `9c05b5d`. Additive migration `0004_lead_submissions`,
+`LeadSubmission` model, `/api/leads` (public create, staff list/filter/
+paginate, staff status update). See `docs/architecture/
+LEAD_FORMS_DATABASE.md` for the submission contract and what's
+deliberately deferred (WE-side forms don't yet call this endpoint —
+needs a real deployed origin to wire and test against; rate-limiting
+belongs at the ops layer, not here). Verified: pyflakes clean, migration
+applies cleanly against a fresh db, full pytest run twice — 121 passed
+(118 prior + 3 new), 1 skipped, both times; frontend build clean.
 
 ## Phase 6 — Full regression pass
 
-6.1. WE: full rebuild diff across every page, full check suite.
-6.2. Dashboard-WE: full pytest suite (both known baseline signatures),
-     frontend build.
-6.3. Manual click-through: create a new location page end-to-end via the
-     dashboard; confirm it's live with correct content and the master
-     template file is untouched.
+**Done continuously, not as one final pass** — each phase above was
+verified immediately (rebuild diffs, `validate_master_spec.py`, link/
+noindex/navigation checks on the WE side; `pyflakes` + two consecutive
+full `pytest` runs + frontend build on the Dashboard-WE side) rather
+than deferred to the end, so a mistake in an earlier phase couldn't
+compound into a later one. What's *not* done: an actual manual
+click-through of the live admin UI creating a location page end-to-end
+against a real running stack (6.3) — this sandbox has no running
+Postgres/MinIO/deployed-WE-site stack to click through against; the
+automated test added in Phase 4 covers the same path at the API level,
+which is what's actually checkable here.
 
 ## Sequencing note
 
