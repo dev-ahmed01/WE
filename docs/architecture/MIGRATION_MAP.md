@@ -93,3 +93,52 @@ written up with verified diffs in
 family is 5 separately-maintained ~2,600-line `master.html` files
 (confirmed by diff, not assumed), which is exactly what Stage 3's MT-S
 master template replaces.
+
+## Stage 3: templates/, content contract, dependency tooling, shared renderer (scoped)
+
+**Done, real, verified:**
+- `templates/{MT-S,MT-C,MT-P}/template.json` — manifests mirroring
+  `master.spec.json`'s registry for the three approved masters (One
+  Person Office, Managed Office South Bangalore, WE 1001 Jayanagar).
+  `master.spec.json` stays the single source of truth; see
+  `templates/README.md`.
+- `contracts/content.schema.json` (Stage 1) is the content-separation
+  contract Stage 3 asks for (page identifier, template ID/version,
+  route, SEO, per-section content) — reused, not reinvented.
+- `tools/template_impact.py` — real dependency/impact-report tool
+  (`--section`, `--family`, or full report), reads `master.spec.json`
+  directly so it can't drift from the registry. Confirmed GSEQ/GSFQ are
+  the only sections shared across more than one family (7 families
+  each).
+- `tools/generate_migration_report.py` → `docs/architecture/MIGRATION_REPORT.md`
+  — every page, its master template, section dependencies, and *honest*
+  status (no family is marked "migrated" unless a renderer and content
+  separation actually exist and were verified).
+- `packages/renderer/` — real, importable shared rendering engine,
+  scoped honestly to the SEO/head layer (`make_head`, `json_ld`, already
+  proven by WE's own build). See `docs/architecture/RENDERER_INTEGRATION.md`
+  for why section-body rendering isn't in scope yet and what Dashboard-WE
+  would need (vendor+drift-check, or a real package registry — an infra
+  decision, not made unilaterally here).
+
+**Explicitly not done, with reasons (see `packages/dynamic/README.md`,
+`docs/architecture/DUPLICATE_SECTIONS.md`, `docs/architecture/MIGRATION_REPORT.md`):**
+- No page content was migrated onto a master template. MT-C and MT-P
+  each have one page instance; MT-S has 5 genuinely-diverging page
+  instances (not just text differences — the Options section's
+  structure differs between pages). Unifying any of these safely needs
+  either a full structural content-divergence audit (MT-S) or careful
+  extraction tooling that doesn't exist yet (MT-C/MT-P), and verifying
+  the result needs visual regression (blocked in this sandbox). Rather
+  than hand-extract large HTML files with embedded base64 images under
+  time pressure and risk a wrong or silently-fabricated result, this is
+  left as the clearly-scoped next piece of work.
+- No cross-repo wiring into Dashboard-WE. Editing a second repository's
+  dependencies/CI without being able to verify the combined result is
+  exactly the kind of risk this engagement's rules (dedicated branch,
+  test before completing, no incomplete deploys) exist to prevent.
+
+Verified: full rebuild byte-identical to the pre-Stage-3 build (same
+known PDF-timestamp exception), `validate_master_spec.py` passes,
+`template_impact.py` and `generate_migration_report.py` both run
+cleanly end to end.
