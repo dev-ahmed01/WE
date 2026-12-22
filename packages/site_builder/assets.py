@@ -92,8 +92,8 @@ def asset(kind, stem, content):
     folder = "css" if kind == "css" else "js"
     path = f"/assets/{folder}/{name}"
     write(path.lstrip("/"), content)
-    if kind == "js":
+    if kind in ("js", "css"):
         # CMS-rendered master pages need stable names across future WE builds.
         # Never use immutable caching for these aliases (see nginx.conf).
-        write(f"assets/js/current/{stem}.js", content)
+        write(f"assets/{folder}/current/{stem}.{kind}", content)
     return path
