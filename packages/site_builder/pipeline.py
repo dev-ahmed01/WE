@@ -275,7 +275,7 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
     parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
     footer_css = (SRC / "components/footer/footer.css").read_text(encoding="utf-8") + (SRC / "components/footer/icons.css").read_text(encoding="utf-8")
     parts.append('<link rel="stylesheet" href="'+asset("css", "site-footer", footer_css)+'">')
-    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(SRC / "components/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
+    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(ROOT / "packages/static/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
@@ -1207,8 +1207,8 @@ def main():
         if page["key"] == "category":
             css += "\n/* Approved sharper illustration cards */\n" + (SRC / "pages/managed-office/highlight-cards.css").read_text(encoding="utf-8")
         css += "\n/* Shared button and pill system */\n" + (ROOT / "packages/static/buttons/buttons.css").read_text(encoding="utf-8")
-        css += "\n/* Shared card families */\n" + (SRC / "components/cards/cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared section families */\n" + (SRC / "components/sections/sections.css").read_text(encoding="utf-8")
+        css += "\n/* Shared card families */\n" + (ROOT / "packages/static/cards/cards.css").read_text(encoding="utf-8")
+        css += "\n/* Shared section families */\n" + (ROOT / "packages/static/sections/sections.css").read_text(encoding="utf-8")
         css += "\n/* Final design consistency */\n" + (SRC / "styles/consistency.css").read_text(encoding="utf-8")
         if page["key"] == "workspaces":
             css += "\n/* Approved plain property hero */\n" + (SRC / "pages/workspaces/property-hero.css").read_text(encoding="utf-8")
@@ -1219,12 +1219,12 @@ def main():
         if page["key"] == "category":
             css += "\n/* Client-approved Managed Offices review */\n" + (SRC / "pages/managed-office/managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (SRC / "styles/site-polish.css").read_text(encoding="utf-8")
-        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (SRC / "components/cards/quadrant-highlights.css").read_text(encoding="utf-8")
+        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (ROOT / "packages/static/cards/quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8")
             css += "\n/* Homepage photographic solution groups */\n" + (SRC / "pages/home/photo-solutions.css").read_text(encoding="utf-8")
         if page["key"] in ("home", "workspaces"):
-            css += "\n/* Shared brochure enquiry dialog */\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+            css += "\n/* Shared brochure enquiry dialog */\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -1368,7 +1368,7 @@ drawer.dataset.ready='true';
 
     # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
-        ("styles/typography.css",ROOT / "packages/static/buttons/buttons.css","components/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
+        ("styles/typography.css",ROOT / "packages/static/buttons/buttons.css",ROOT / "packages/static/cards/cards.css","styles/consistency.css","styles/site-polish.css","pages/legal/legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
     legal_template = (SRC / "pages/legal/master.html").read_text(encoding="utf-8")
     legal_policies = [["privacy-policy","Privacy Policy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms-of-use","Terms of Use","https://workspacebyemlen.com/legal/terms-of-use/"],["payment-policy","Payment & Refund Policy","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","House Rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity-statement","Equal Opportunity Statement","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","Meeting & Conference Room Policy","https://workspacebyemlen.com/meeting-policy"],["internet-access-tos","Data Connection & Internet Access - ToS","https://workspacebyemlen.com/legal/internet-access-tos/"]]
@@ -1576,7 +1576,7 @@ drawer.dataset.ready='true';
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
     location_css = legal_css + "\n" + (SRC / "pages/home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (SRC / "pages/locations/locations-directory.css").read_text(encoding="utf-8")
-    location_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    location_css += "\n" + (ROOT / "packages/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
@@ -1596,7 +1596,7 @@ drawer.dataset.ready='true';
     from site_builder.pages.country import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in ("components/sections/sections.css",ROOT / "packages/static/forms/forms.css","components/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (SRC / "components/enquiry-dialog/brochure-dialog.css").read_text(encoding="utf-8")
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (ROOT / "packages/static/sections/sections.css",ROOT / "packages/static/forms/forms.css",ROOT / "packages/static/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (SRC / "pages/city/city-page.css").read_text(encoding="utf-8") + "\n" + (ROOT / "packages/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     shared_enquiry_css = (SRC / "styles/site-polish.css").read_text(encoding="utf-8").split("/* Shared home enquiry design", 1)[1]
     shared_enquiry_css = "/* Shared home enquiry design"+shared_enquiry_css
     city_css += "\n"+shared_enquiry_css
@@ -1617,7 +1617,7 @@ drawer.dataset.ready='true';
     # both live only in One-Person Office's own embedded styles.
     solution_locations_css = (SRC / "pages/solution/locations-section.css").read_text(encoding="utf-8")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
-            ROOT / "packages/static/forms/forms.css", "components/cards/quadrant-highlights.css",
+            ROOT / "packages/static/forms/forms.css", ROOT / "packages/static/cards/quadrant-highlights.css",
             "pages/city/city-page.css"))
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
