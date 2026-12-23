@@ -31,7 +31,10 @@ BANGALORE = {
         ("A team that supports you", "Speak directly with our team about your workspace and day-to-day requirements.", '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM17 19c0 2-2 2-5 2"/>'),
     ],
     "services": [
-        ("One-Person Office", "One-Person Office"),
+        ("Managed Office", "Managed Offices"),
+        ("Coworking", "Coworking Access Plans"),
+        ("Meeting Room", "Meeting Rooms"),
+        ("Virtual Office", "Virtual Office"),
     ],
     "faqs": [
         ("Where are your workspaces in Bangalore?", "Explore our featured locations in Jayanagar, JP Nagar, Bannerghatta Road and Arekere. Use the location explorer above to compare the areas and contact our team to confirm the property address and availability."),
@@ -44,22 +47,35 @@ BANGALORE = {
 }
 
 # Shared landing sections used by city and country pages.
-def landing_hero(city, image=None, photo_label=None, explore_href="#city-locations", artwork=None):
-    # Section 1B is inside the same illustrated hero, like Managed Offices.
-    name = city["name"]
-    if artwork is None:
-        artwork = (PAGES / "category/content/managed-office/split-illustration.html").read_text(encoding="utf-8")
-    return '<section id="city-hero" class="we-landing-hero"><div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p class="we-landing-intro">'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'+artwork+landing_highlights(city)+'</section>'
+# Generic, location-neutral workspace interiors for the hero collage (no
+# location labels) -- a reception/welcome area, open coworking workstations
+# and a meeting room, so the collage reads as "workspaces" generally.
+HERO_COLLAGE_IMAGES = [
+    "/assets/img/welcome-area-712a74c1.webp",
+    "/assets/img/workstations-2d09a12b.jpg",
+    "/assets/img/private-meeting-room-ca25c712.webp",
+]
 
-def city_photo_hero(city, location_cards):
-    """Editorial hero with two existing property photos and location captions."""
-    photos = []
-    for key in city["locations"][:2]:
-        image = require(r'<img\b[^>]*\bsrc="([^"]+)"', location_cards[key], key+" hero photo").group(1)
-        label = key.removeprefix("location-").replace("-", " ").title().replace("Jp ", "JP ")
-        photos.append('<figure class="we-city-hero-side-photo"><img src="'+esc(image)+'" alt="'+esc(label)+' workspace interior" decoding="async"><figcaption>'+esc(label)+'</figcaption></figure>')
-    artwork = '<div class="we-city-hero-side-photos">'+''.join(photos)+'</div>'
-    return landing_hero(city, artwork=artwork).replace('class="we-landing-hero"', 'class="we-landing-hero we-city-photo-hero"', 1).replace('<p class="we-landing-eyebrow">Workspace by Emlen</p>', '', 1)
+def hero_collage():
+    figs = []
+    for i, src in enumerate(HERO_COLLAGE_IMAGES):
+        loading = "eager" if i == 0 else "lazy"
+        figs.append('<figure class="we-hero-collage-img we-hero-collage-'+"abc"[i]+'"><img src="'+esc(src)
+                    + '" alt="" loading="'+loading+'" decoding="async"></figure>')
+    return '<div class="we-hero-collage" aria-hidden="true">'+''.join(figs)+'</div>'
+
+def landing_hero(city, explore_href="#city-locations"):
+    """Split hero: heading, description and CTAs in the left 60%; three large
+    overlapping generic workspace photos (no location labels) on the right."""
+    name = city["name"]
+    return ('<section id="city-hero" class="we-landing-hero we-split-hero"><div class="we-split-hero-row">'
+            '<div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p>'
+            '<h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1>'
+            '<p class="we-landing-intro">'+esc(city["intro"])+'</p>'
+            '<div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a>'
+            '<a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'
+            + hero_collage() + '</div>'
+            + landing_highlights(city) + '</section>')
 
 def landing_highlights(city):
     # Run the same quadrant component transformation and animation as Managed Offices.
@@ -137,7 +153,7 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     source_rows = re.findall(r"\{name:'([^']+)',img:'[^']*',address:'([^']+)',landmarks:\[([^\]]*)\],map:'([^']+)',exact:(true|false)\}", loc_source)
     data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
             for n, address, landmarks, query, exact in source_rows}
-    parts = [city_photo_hero(city, location_cards), landing_clientele(home_markup), landing_services(city, products)]
+    parts = [landing_hero(city), landing_clientele(home_markup), landing_services(city, products)]
     parts.append('<section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
     rows = []
     for index, key in enumerate(city["locations"]):

@@ -1901,79 +1901,6 @@ html#we-site body .we-policy-article .we-policy-body>:first-child{margin-top:0}
 @media(max-width:1050px){html#we-site body .legal-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){html#we-site body .legal-directory{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}html#we-site body .legal-directory a.we-legal-tile{min-height:110px;padding:16px;gap:12px;grid-template-columns:40px minmax(0,1fr) 18px}html#we-site body .we-legal-tile-icon{width:40px;height:40px}html#we-site body .we-policy-article .we-policy-section summary{padding:16px;min-height:62px}html#we-site body .we-policy-article .we-policy-body{padding:16px}}
 
-/* WE Design System — Sections & Backgrounds.
-   Keep the site's approved white canvas. Hero atmosphere is the one documented
-   page-background exception. All other brand effects are local to components. */
-:root {
-  --we-section-white:#fff;
-  --we-section-hero:radial-gradient(ellipse at 8% 24%,rgba(255,185,0,.065),transparent 54%),
-    radial-gradient(ellipse at 94% 30%,rgba(237,32,36,.055),transparent 53%);
-  --we-section-panel-radius:30px;
-  --we-section-panel-line:rgba(255,255,255,.94);
-  --we-section-panel-glass:linear-gradient(145deg,rgba(255,255,255,.93),rgba(255,255,255,.68));
-  --we-section-panel-shadow:0 18px 42px rgba(22,22,22,.075),inset 0 1px 0 rgba(255,255,255,.95);
-  --we-section-panel-blur:22px;
-}
-/* Hero Section: full-width white base, gentle atmosphere, original entry motion. */
-html#we-site body :is(section.hero,section.hero-section,section.we-hero.hp.hp-b){
-  --we-section-family:hero;
-  background-color:var(--we-section-white)!important;
-  background-image:var(--we-section-hero)!important;
-  background-repeat:no-repeat!important;
-}
-/* Card Section: keep original grid/rail dimensions, stacking and content.
-   Do not add wrapper cards or introduce new coloured section backgrounds. */
-html#we-site body :is(section.feat,section.lc,section.tm,section#photos,section#highlights,
-  section#amenities,section#solutions,section#locations,section#testimonials,
-  section#offices,section#values,section#options,section#benefits,section#how-it-works,
-  section#faq,section#faqs){
-  --we-section-family:cards;
-  background:var(--we-section-white)!important;
-}
-/* Lead Magnet: the containing section stays white, approved offer/ticket glow
-   and animation stay local. The two consultation compositions remain unchanged. */
-html#we-site body :is(section#find-fit,section#property-brochure,section#office-checklist,section#consultation,section.ap#app,section.other-wrap){
-  --we-section-family:lead-magnet;
-  background:var(--we-section-white)!important;
-}
-html#we-site body :is(#find-fit .qb,.ap .dp,#consultation .lm-banner){
-  --we-section-panel:lead-magnet;
-  border-radius:var(--we-section-panel-radius)!important;
-  border:1px solid var(--we-section-panel-line)!important;
-  background:var(--we-section-panel-glass)!important;
-  box-shadow:var(--we-section-panel-shadow)!important;
-  backdrop-filter:blur(var(--we-section-panel-blur)) saturate(125%);
-  -webkit-backdrop-filter:blur(var(--we-section-panel-blur)) saturate(125%);
-}
-/* Other Solutions is an existing brand-gradient lead/navigation magnet.
-   Preserve the red enclosure and the recently approved glass pills. */
-html#we-site body #other-solutions{
-  --we-section-panel:lead-magnet;
-  border-radius:var(--we-section-panel-radius)!important;
-}
-/* Subsection: translucent white enclosures for interactive content.
-   Existing forms keep the approved dedicated shared-form treatment. */
-html#we-site body :is(section#customise,section#why-us,section#enquiry,section.eq#enquire){
-  --we-section-family:subsection;
-  background:var(--we-section-white)!important;
-}
-html#we-site body :is(.cz-panel,.we-gal__shell,.we-lc__mapcard){
-  --we-section-panel:subsection;
-  border-radius:var(--we-section-panel-radius)!important;
-  border:1px solid var(--we-section-panel-line)!important;
-  background:var(--we-section-panel-glass)!important;
-  box-shadow:var(--we-section-panel-shadow)!important;
-  backdrop-filter:blur(var(--we-section-panel-blur)) saturate(125%);
-  -webkit-backdrop-filter:blur(var(--we-section-panel-blur)) saturate(125%);
-}
-html#we-site body .we-form-panel{--we-section-panel:subsection;}
-/* Keep the original hero glass panel/ticket and all animated geometry intact. */
-@media(max-width:640px){:root{--we-section-panel-radius:25px}}
-
-/* Property overview and brochure follow the shared white section system. */
-html#we-site body section.we-property-about{--we-section-family:subsection;background:#fff!important;padding-block:45px!important}
-html#we-site body #property-brochure .we-property-download-link{font:600 13px/1.5 var(--we-type-body)!important}
-
 /* Universal enquiry component, based on the selected One Person Office glass form.
    Form presentation is reusable; individual business fields and bindings are not replaced. */
 html#we-site body .we-form-panel {
@@ -2184,307 +2111,6 @@ html#we-site body #managedHl[data-card-variant="quadrant"]{width:var(--we-highli
 /* One Person Office values use the same Workspaces frame and minimum heights. */
 html#we-site body #values:has(> .container > #weHl[data-card-variant="quadrant"])>.container{width:var(--we-highlight-frame)!important;max-width:none!important;padding-inline:0!important;margin-inline:auto!important}
 
-/* Homepage brochure: one compact, customer-benefit-led surface. */
-html#we-site body #find-fit.we-brochure-section{background:#fff!important;overflow:visible!important}
-html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);width:min(1324px,calc(100% - 96px));margin:0 auto;padding:clamp(26px,3vw,40px);box-sizing:border-box;border:1px solid #e8e3df;border-radius:24px;background:#fff;position:relative;overflow:hidden}
-html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{content:"";display:block;position:absolute;left:0;top:26px;bottom:26px;width:4px;background:#FFB900;border-radius:0 4px 4px 0}
-html#we-site body #find-fit.we-brochure-section .we-brochure-copy{min-width:0;padding:0}
-html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{font:700 var(--we-type-section)/1.16 var(--we-type-heading)!important;letter-spacing:-.025em;margin:0;color:#161616;max-width:21ch}
-html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2 em{font-style:normal;color:#ED2024}
-html#we-site body #find-fit.we-brochure-section .we-brochure-action{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;justify-self:stretch;padding:0 0 0 clamp(24px,3vw,36px);border-radius:0;border-left:1px solid #e8e3df;background:#fff;box-sizing:border-box}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{list-style:none;display:grid;gap:10px;margin:0 0 10px;padding:0}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li{display:flex;align-items:flex-start;gap:10px;color:#161616;font:500 14px/1.5 var(--we-type-body)}
-html#we-site body #find-fit.we-brochure-section .we-brochure-benefits li::before{content:"";width:8px;height:13px;box-sizing:border-box;border:solid #ED2024;border-width:0 2px 2px 0;transform:rotate(45deg);flex:0 0 8px;margin:2px 3px 0 0}
-html#we-site body #find-fit.we-brochure-section .we-brochure-download{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;min-height:52px;padding:14px 24px;border-radius:13px;background:#d21b20;color:#fff!important;font:600 13px/1.5 var(--we-type-body)!important;text-decoration:none;box-shadow:0 6px 16px #ed20241a;transition:background .2s}
-html#we-site body #find-fit.we-brochure-section .we-brochure-download svg{flex:none}
-html#we-site body #find-fit.we-brochure-section .we-brochure-download:hover{background:#c9181b}
-html#we-site body #find-fit.we-brochure-section .we-brochure-download:focus{outline:2px solid #161616!important;outline-offset:4px!important}
-html#we-site body #find-fit.we-brochure-section .we-brochure-action small{font:400 12px/1.5 var(--we-type-body);margin:0;text-align:center;color:#595959}
-@media(max-width:900px){html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:22px}html#we-site body #find-fit.we-brochure-section .we-brochure-copy h2{max-width:none}html#we-site body #find-fit.we-brochure-section .we-brochure-action{border-left:0;border-top:1px solid #e8e3df;padding:18px 0 0}}
-@media(max-width:640px){html#we-site body #find-fit.we-brochure-section .we-brochure-wrap{width:calc(100% - 36px);padding:20px;border-radius:20px;gap:16px}html#we-site body #find-fit.we-brochure-section .we-brochure-wrap::before{top:20px;bottom:20px}html#we-site body #find-fit.we-brochure-section .we-brochure-action{padding:16px 0 0;gap:8px}html#we-site body #find-fit.we-brochure-section .we-brochure-benefits{gap:8px;margin-bottom:8px}html#we-site body #find-fit.we-brochure-section .we-brochure-download{width:100%}}
-@media(prefers-reduced-motion:reduce){html#we-site body #find-fit.we-brochure-section .we-brochure-download{transition:none}}
-
-
-html#we-site body #city-clientele .cl-logo-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px;width:min(1100px,calc(100% - 64px));margin:16px auto 0;padding:0}
-html#we-site body #city-clientele .cl-logo-cell{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;max-width:150px;margin:0 auto}
-html#we-site body #city-clientele .cl-logo-cell img{position:absolute;display:block;top:0;left:calc(var(--logo-index) * -100%);width:1200%;max-width:none;height:100%;object-fit:fill;animation:none;transform:none}
-@media(max-width:900px){html#we-site body #city-clientele .cl-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;width:calc(100% - 40px)}}
-@media(max-width:540px){html#we-site body #city-clientele .cl-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;width:calc(100% - 36px)}}
-@keyframes managedHlRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-@keyframes managedHlBar{0%,100%,60%{transform:scaleY(1)}30%{transform:scaleY(.6)}}
-@keyframes managedHlReady{0%,100%,70%{transform:scale(1)}35%{transform:scale(1.06)}}
-@keyframes we-service-pill-shine{
-  0%{left:-65%;opacity:0}
-  18%{opacity:1}
-  80%{opacity:.8}
-  100%{left:120%;opacity:0}
-}
-@keyframes we-consult-sheen{0%,56%{left:-55%;opacity:0}62%{opacity:1}82%,100%{left:130%;opacity:0}}
-html#we-site body #city-services .office-tile .office-glass strong{font:500 18px/1.3 var(--we-type-heading)!important;letter-spacing:-.02em!important;min-width:0;max-width:100%;overflow-wrap:anywhere}
-html#we-site body #city-services .office-tile .office-arrow{background:#ED2024!important;color:#fff!important;width:44px!important;height:44px!important;min-width:44px!important;border-radius:8px!important;flex:0 0 44px;transition:background .25s ease}
-html#we-site body #city-services .office-arrow svg{width:22px;height:22px;display:block;transition:transform .25s ease}
-html#we-site body #city-services .office-tile:is(:hover,:focus-visible) .office-arrow svg{transform:translateX(2px)}
-@media(prefers-reduced-motion:reduce){html#we-site body #top.hero .actions .button,html#we-site body #top.hero .actions .button::before,html#we-site body #city-services .office-arrow svg{transition:none!important}}
-html#we-site body #city-services .office-tile .office-glass{position:relative!important;isolation:isolate;overflow:hidden;border-radius:999px!important;background:linear-gradient(155deg,rgba(255,255,255,.27),rgba(72,0,0,.16) 55%,rgba(255,255,255,.12)),#ED2024!important;border:1px solid rgba(255,255,255,.53)!important;box-shadow:inset 0 1.2px 0 rgba(255,255,255,.42),0 9px 20px rgba(120,0,0,.13)!important;backdrop-filter:blur(22px) saturate(140%)!important;min-width:0}
-html#we-site body #city-services .office-tile .office-glass strong{position:relative;z-index:1;color:#fff!important;overflow-wrap:normal}
-html#we-site body #city-services .office-tile .office-glass .office-arrow{position:relative;z-index:1}
-html#we-site body #city-services .office-tile .office-glass::before{content:"";position:absolute;inset:1px 3px auto;height:48%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none;z-index:0}
-html#we-site body #city-services .office-tile .office-glass{min-height:60px!important;height:auto!important;max-height:none!important;padding:10px 14px!important;gap:10px!important;-webkit-backdrop-filter:blur(22px) saturate(140%)!important}
-html#we-site body #city-services .office-tile .office-glass strong{text-shadow:0 1px 2px rgba(72,0,0,.38);min-width:0;overflow-wrap:anywhere}
-html#we-site body #city-services .office-tile:is(:hover,:focus-visible) .office-glass{background:linear-gradient(155deg,rgba(255,255,255,.32),rgba(72,0,0,.12) 55%,rgba(255,255,255,.17)),#ED2024!important;border-color:rgba(255,255,255,.72)!important}
-html#we-site body #city-services .office-tile .office-glass,
-html#we-site body #other-solutions .other-pill{
-  backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
-}
-html#we-site body #city-services .office-tile .office-glass,
-html#we-site body #city-services .office-tile:is(:hover,:focus-visible) .office-glass,
-html#we-site body #locations .location-card.choose-location .location-label{
- background:var(--we-nav-material)!important;border:1px solid var(--we-nav-edge)!important;
- box-shadow:var(--we-nav-shadow)!important;backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
-}
-html#we-site body #city-services .office-tile .office-glass strong{color:#161616!important;text-shadow:none!important}
-html#we-site body #city-services .office-tile .office-glass::before,
-html#we-site body #locations .location-card.choose-location .location-label::before{
- content:"";position:absolute;inset:2px;height:auto;pointer-events:none;border-radius:inherit;z-index:0;
- background:radial-gradient(ellipse 21% 62% at 5% 3%,rgba(255,255,255,.45),transparent 100%),radial-gradient(ellipse 22% 78% at 96% 94%,rgba(255,255,255,.26),transparent 100%),linear-gradient(165deg,rgba(255,255,255,.12),transparent 45%)!important;
-}
-html#we-site body #city-services .office-tile .office-glass,
-html#we-site body #city-services .office-tile:is(:hover,:focus-visible) .office-glass{
- background:var(--we-nav-material)!important;
- border:1px solid var(--we-nav-edge)!important;
- box-shadow:var(--we-nav-shadow)!important;
- backdrop-filter:var(--we-nav-backdrop)!important;
- -webkit-backdrop-filter:var(--we-nav-backdrop)!important;
-}
-html#we-site body #city-services .office-tile .office-glass::before{
- content:'';position:absolute;inset:2px;height:auto;z-index:-1;pointer-events:none;border-radius:inherit;
- background:radial-gradient(ellipse 21% 62% at 5% 3%,rgba(255,255,255,.45),transparent 100%),radial-gradient(ellipse 22% 78% at 96% 94%,rgba(255,255,255,.26),transparent 100%),linear-gradient(165deg,rgba(255,255,255,.12),transparent 45%)!important;
- opacity:1;transform:none;filter:none;
-}
-html#we-site body #city-services .office-tile .office-glass::after{
- content:'';position:absolute;inset:1px;height:auto;width:auto;z-index:-1;pointer-events:none;border-radius:inherit;
- border:0;border-top:1px solid rgba(255,255,255,.73);border-bottom:1px solid rgba(125,106,95,.09);
- background:none!important;opacity:.95;transform:none;filter:none;animation:none!important;
-}
-html#we-site body #city-services .office-tile .office-glass>.we-office-shine{
- position:absolute;top:-45%;left:-65%;width:52%;height:190%;z-index:0;
- background:linear-gradient(105deg,transparent 15%,rgba(255,255,255,.24) 50%,transparent 85%);
- transform:skewX(-20deg);pointer-events:none;opacity:0;
-}
-html#we-site body #city-services .office-tile:focus-visible .we-office-shine,
-html#we-site body #city-services .office-tile .office-glass:hover>.we-office-shine{
- animation:we-service-pill-shine .85s ease-out 1;
-}
-html#we-site body #city-services .office-tile .office-glass>strong,
-html#we-site body #city-services .office-tile .office-glass>.office-arrow{position:relative;z-index:1}
-html#we-site body #city-services .office-tile.office-special .office-glass>strong{color:#fff!important;text-shadow:0 1px 2px rgba(22,22,22,.38)!important}
-@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){html#we-site body #city-services .office-tile .office-glass,
- html#we-site body #city-services .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.91)!important}
-html#we-site body #city-services .office-tile.office-special .office-glass>strong{color:#161616!important;text-shadow:none!important}}
-@media(prefers-reduced-motion:reduce){html#we-site body #city-services .office-tile .office-glass>.we-office-shine{animation:none!important;opacity:0!important}}
-html#we-site body #locations .location-card.choose-location .location-label>.we-office-shine,
-html#we-site body #options .sol-card .sol-glass>.we-office-shine{
- position:absolute;top:-45%;left:-65%;width:52%;height:190%;z-index:0;
- background:linear-gradient(105deg,transparent 15%,rgba(255,255,255,.24) 50%,transparent 85%);
- transform:skewX(-20deg);pointer-events:none;opacity:0;
-}
-html#we-site body #locations .location-card.choose-location:focus-visible .we-office-shine,
-html#we-site body #locations .location-label:hover>.we-office-shine,
-html#we-site body #options .sol-card .sol-glass:hover>.we-office-shine,
-html#we-site body #options .sol-card:focus-within .we-office-shine{
- animation:we-service-pill-shine .85s ease-out 1;
-}
-@media(prefers-reduced-motion:reduce){html#we-site body :is(#locations .location-label,#options .sol-glass)>.we-office-shine{animation:none!important;opacity:0!important}}
-html#we-site body #city-services .office-tile .office-glass{
- border-radius:var(--we-button-radius,13px)!important;
- box-sizing:border-box!important;display:flex!important;align-items:center!important;
- justify-content:space-between!important;gap:12px!important;
- min-height:58px!important;height:auto!important;max-height:none!important;
- padding:6px 6px 6px 14px!important;
-}
-html#we-site body #city-services .office-tile .office-glass>.office-arrow{
- flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;
- border-radius:calc(var(--we-button-radius,13px) - 6px)!important;
- display:grid!important;place-items:center!important;box-shadow:none!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass,
-html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass,
-html#we-site body #locations#locations#locations .location-card.choose-location .location-label,
-html#we-site body #locations#locations#locations .location-card.choose-location:is(:hover,:focus-visible) .location-label{
- border:1px solid transparent!important;box-shadow:0 6px 16px rgba(22,22,22,.10)!important;
- border-radius:var(--we-button-radius,13px)!important;
- box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:12px!important;min-height:58px!important;height:auto!important;max-height:none!important;padding:6px 6px 6px 14px!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass::before,
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass::after,
-html#we-site body #locations#locations#locations .location-card.choose-location .location-label::before,
-html#we-site body #locations#locations#locations .location-card.choose-location .location-label::after{
- content:none!important;display:none!important;border:0!important;box-shadow:none!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass>.office-arrow,
-html#we-site body #locations#locations#locations .location-card.choose-location .location-label>.round-arrow{
- flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#161616!important;
- display:grid!important;place-items:center!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass>.office-arrow{color:#fff!important}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass,
-html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass{
-  background:var(--we-nav-material)!important;
-  border:1px solid var(--we-nav-edge)!important;border-radius:18px!important;
-  box-shadow:var(--we-nav-shadow)!important;
-  backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
-  padding:8px 10px 8px 16px!important;min-height:72px!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass>strong{
-  color:#fff!important;text-shadow:0 1px 3px rgba(22,22,22,.70)!important;font-weight:600!important;min-width:0;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass>.office-arrow,
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass>.office-arrow{
-  background:#fff!important;color:#ED2024!important;border-radius:50%!important;
-  transition:background-color .2s,color .2s;
-}
-html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass>.office-arrow{
-  background:#ED2024!important;color:#fff!important;
-}
-@media(prefers-reduced-motion:reduce){html#we-site body #city-services#city-services#city-services .office-tile .office-arrow{transition:none!important}}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass::before{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;
-  height:auto!important;width:auto!important;z-index:0!important;pointer-events:none;
-  background:linear-gradient(90deg,rgba(22,22,22,.72) 0%,rgba(22,22,22,.65) calc(100% - 55px),rgba(22,22,22,.13) 100%)!important;
-  opacity:1!important;transform:none!important;filter:none!important;border-radius:inherit!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass>strong{color:#161616!important;text-shadow:none!important}
-@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){html#we-site body #city-services#city-services#city-services .office-tile .office-glass,
-  html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.94)!important}}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass,
-html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
- box-sizing:border-box!important;width:calc(100% - 24px)!important;margin:12px!important;
- height:auto!important;max-height:none!important;min-height:62px!important;padding:8px 10px 8px 14px!important;
- border-radius:var(--we-card-radius-inner)!important;background:var(--we-nav-material)!important;
- border:1px solid var(--we-nav-edge)!important;box-shadow:var(--we-nav-shadow)!important;
- backdrop-filter:var(--we-nav-backdrop)!important;-webkit-backdrop-filter:var(--we-nav-backdrop)!important;
- isolation:isolate;overflow:hidden;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass::before{
- content:""!important;display:block!important;position:absolute;inset:2px!important;width:auto!important;height:auto!important;
- z-index:-1!important;pointer-events:none;border-radius:inherit;border:0!important;padding:0;opacity:1!important;transform:none!important;filter:none!important;
- background:radial-gradient(ellipse 21% 62% at 5% 3%,rgba(255,255,255,.45),transparent 100%),radial-gradient(ellipse 22% 78% at 96% 94%,rgba(255,255,255,.26),transparent 100%),linear-gradient(165deg,rgba(255,255,255,.12),transparent 45%)!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass::after{
- content:""!important;display:block!important;position:absolute;inset:1px!important;width:auto!important;height:auto!important;
- z-index:-1!important;pointer-events:none;border-radius:inherit;border:0!important;border-top:1px solid rgba(255,255,255,.73)!important;border-bottom:1px solid rgba(125,106,95,.09)!important;
- padding:0!important;opacity:.95!important;background:none!important;transform:none!important;filter:none!important;
- mask:none!important;-webkit-mask:none!important;animation:none!important;box-shadow:none!important;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass>strong,
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass>strong{
- position:relative;z-index:1;display:block!important;flex:1 1 auto;min-width:0;max-width:none!important;margin:0!important;
- color:#161616!important;text-shadow:none!important;font:600 18px/1.25 var(--we-type-heading)!important;letter-spacing:-.02em!important;
- white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;overflow-wrap:normal!important;text-wrap:wrap;
-}
-html#we-site body #city-services#city-services#city-services .office-tile .office-glass>.office-arrow,
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass>.office-arrow{
- position:relative;z-index:1;display:grid!important;place-items:center!important;
- width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;
- background:#161616!important;color:#fff!important;border:0!important;border-radius:10px!important;
- box-shadow:none!important;transition:background-color .22s ease,color .22s ease;
-}
-html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass>.office-arrow{background:#ED2024!important;color:#fff!important}
-html#we-site body #city-services#city-services#city-services .office-tile.office-special{position:relative;padding:24px 20px 88px!important;justify-content:flex-start!important}
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass{position:absolute!important;left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;margin:0!important}
-html#we-site body #city-services#city-services#city-services .office-tile .office-arrow svg{width:18px!important;height:18px!important}
-@media(max-width:600px){html#we-site body #city-services#city-services#city-services .office-tile .office-glass{width:calc(100% - 20px)!important;margin:10px!important;padding:8px 10px 8px 12px!important}
-html#we-site body #city-services#city-services#city-services .office-tile.office-special .office-glass{left:10px!important;right:10px!important;bottom:10px!important;width:auto!important;margin:0!important}}
-@media(prefers-reduced-motion:reduce){html#we-site body #city-services .office-arrow{transition:none!important}}
-@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){html#we-site body #city-services#city-services#city-services .office-tile .office-glass,html#we-site body #city-services#city-services#city-services .office-tile:is(:hover,:focus-visible) .office-glass{background:rgba(255,252,248,.91)!important}}
-.tm{padding:clamp(56px,7vw,100px) clamp(16px,3.4vw,56px);background:linear-gradient(#fff,#fff7f3)}
-.tm-w{max-width:1240px;margin:0 auto}
-.tm-hd{text-align:center;max-width:820px;margin:0 auto clamp(30px,4vw,52px)}
-.tm-hd .bar{display:block;width:60px;height:5px;border-radius:5px;background:#FFB900;margin:0 auto 26px}
-.tm h2{font:800 clamp(32px,4vw,58px)/1.04 var(--heading);letter-spacing:-.055em;margin:0;color:#161616;text-wrap:balance}
-.tm h2 em{font-style:normal;color:#ED2024}
-.tm-hd p{margin:16px 0 0;font:400 clamp(14.5px,1.2vw,17.5px)/1.6 var(--body);color:#645f5b}
-.tm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px)}
-.tq{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#fff,#fff8f4);border:1px solid #f4e6dc;border-radius:30px;padding:clamp(22px,2.2vw,34px);box-shadow:0 22px 46px -30px rgba(80,45,25,.35);overflow:hidden}
-.tq-t{display:flex;justify-content:space-between;align-items:flex-start}
-.tq-e{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#ED2024}
-.tq-m{font:800 38px/.8 var(--heading);color:#ED2024;height:20px}
-.tq blockquote{margin:clamp(22px,2.4vw,36px) 0 clamp(22px,2.4vw,34px);font:700 clamp(18px,1.55vw,23px)/1.4 var(--heading);letter-spacing:-.025em;color:#161616;flex:1}
-.tq-p{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid #f0e3d9;margin-bottom:14px}
-.tq-p i{flex:none;width:44px;height:44px;border-radius:14px;background:#fdebe0;display:grid;place-items:center;font:800 18px/1 var(--heading);font-style:normal;color:#161616}
-.tq-p b{display:block;font:700 15px/1.2 var(--heading);color:#161616}
-.tq-p span{font:400 13px/1.4 var(--body);color:#8a837e}
-.tq:after{content:"";position:absolute;left:clamp(22px,2.2vw,34px);right:clamp(22px,2.2vw,34px);bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#ED2024,#FFB900)}
-.tm{overflow:hidden;padding-left:0;padding-right:0}
-.tm-w{max-width:none;padding:0}
-.tm-hd{padding:0 16px}
-.tm-tr{overflow:hidden;padding:10px 0 50px;margin:-10px 0 -26px}
-.tm-rail{display:flex;width:max-content;animation:tmr 40s linear infinite;will-change:transform}
-.tm-tr:hover .tm-rail,.tm-tr:focus-within .tm-rail{animation-play-state:paused}
-.tm-rail .tq{flex:0 0 clamp(290px,29vw,430px);margin:0 clamp(7px,.9vw,13px)!important}
-@keyframes tmr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.tm-tr{overflow-x:auto}
-.tm-rail{animation:none}
-.tm-rail .tq[aria-hidden]{display:none}}
-.tm{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(32px,4vw,56px)}
-.tm-tr{padding:10px 0 56px;margin:-10px 0 -34px}
-.lk-e,.dp-t small,.tq-e,.tc small{font-size:12px}
-.tq-e,.lk-e,.dp-t small{letter-spacing:.12em}
-html body :is(
-  section.hero, section.feat#why, section.lm#find-fit, section.lc#locations,
-  section.tm#stories, section.ap#app, section.eq#enquire,
-  section#top.we-hero.hp.hp-b, section.section#photos, section.section#highlights,
-  section.section#amenities, section.section#solutions, section.section#locations,
-  section.section#testimonials, section.section#enquiry, section.section#faqs,
-  section.hero#top, section.solutions-section#offices, section.other-wrap,
-  section#office-checklist.consult-section, section#benefits.benefits-section.bn-section,
-  section#why-us.why-section, section.faq-section#faq,
-  section#home.hero-section, section#values.values-section, section#options.options-section,
-  section#customise.cz-section, section#benefits.bn-section, section#consultation.lm-section,
-  section#how-it-works.steps-section, section#locations.locations-section, section#faqs.faq-section,
-  .after-section
-){
-  background: var(--site-page-background) !important;
-}
-html#we-site body :is(.ql h4,.cz-label,.faq-toggle,.faq-item summary,.faq-q span:first-child,
-  .we-am__item h3,.cz-tile-name,.hp-eyebrow,.eyebrow,.eb,.cl-cap,
-  .why-label,.why-kicker,.form-kicker,.steps-kicker,.consult-kicker,
-  .cz-eyebrow,.we-eyebrow,.mini-eyebrow,.location-landmark-title,
-  .location-photo-kicker,.location-details-kicker,.ticket-kicker,.hs-cta-line,
-  .metric small,.eq-s span,.tq-p b,.testimonial strong){
-  font-family: var(--we-type-body) !important;
-  font-size: var(--we-type-highlight) !important;
-  font-weight: 600 !important;
-}
-html#we-site body :is(.desc,.section-copy,.section-intro,.hero-intro,.solutions-desc,.consult-desc,.why-desc,.section-note,.form-subtitle,.faq-answer,.bn-text,.bn-row-desc,.we-hl__txt p,.we-mt__ov p,.hero .cards .card p,.we-form-intro,.tq blockquote,.testimonial blockquote,.testimonial p,.review-author small,.reviewCompany,.form-help,.form-note,.form-status){
-  font-family:var(--we-type-body)!important;font-size:14px!important;font-weight:400!important;line-height:1.65!important;letter-spacing:0!important;
-}
-html#we-site body :is(.eyebrow,.eb,.hp-eyebrow,.we-eyebrow,.why-kicker,.why-label,.form-kicker,.consult-kicker,.steps-kicker,.cz-eyebrow,.tq-e,.lk-e,.kicker,.we-am__item h3,.faq-item summary,.faq-toggle,.faq-q,.ql h4,.cz-label,.cz-tile-name){
-  font-family:var(--we-type-body)!important;font-size:16px!important;font-weight:600!important;line-height:1.35!important;letter-spacing:0!important;
-}
-html#we-site body :is(.tq,.t-card,.testimonial){
-  --we-card-family:testimonial;
-  background:#fff!important;border:1px solid var(--we-card-line)!important;
-  border-radius:var(--we-card-radius)!important;box-shadow:var(--we-card-shadow)!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-html#we-site body :is(.tq,.t-card,.testimonial) :is(blockquote,#reviewQuote){
-  font:400 14px/1.65 var(--we-type-body)!important;color:#161616!important;
-}
-html#we-site body :is(.tq,.t-card,.testimonial) :is(.t-author strong,.review-author strong,.tq-p b){
-  font:600 16px/1.35 var(--we-type-body)!important;color:#161616!important;
-}
-html#we-site body :is(.t-author,.review-author,.tq-p) small{
-  display:block;margin-top:4px;font:400 14px/1.5 var(--we-type-body)!important;color:#161616!important
-}
-html#we-site body section:is(.feat,.lc,.tm,#find-fit,section.ap#app,section.eq#enquire,
-  #photos,#highlights,#amenities,#solutions,#locations,#testimonials,#enquiry,
-  #offices,.other-wrap,#office-checklist,#values,#options,#customise,#consultation,#why-us,#faq,#faqs){
-  padding-block:var(--we-section-space) var(--we-section-end-space,var(--we-section-space))!important;
-}
 /* City landing pages — shared tokens and familiar Emlen glass treatments. */
 html#we-site body #we-city-main{padding-bottom:72px;min-width:0}
 #we-city-main .we-city-section{margin-top:90px;scroll-margin-top:var(--legal-anchor-offset,120px);min-width:0}
@@ -2692,131 +2318,39 @@ html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-column
  #we-city-main .we-city-photo-hero .we-city-hero-side-photo figcaption{font-size:11px}
 }
 
-/* Shared brochure component: text and download action on the left, aligned checklist on the right. */
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{margin:0 0 6px;max-width:23ch}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{border:0;cursor:pointer;justify-content:space-between;width:min(100%,290px);min-height:50px;background:#ED2024;color:#fff!important}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:8px 0 8px clamp(24px,3vw,40px);border-left:1px solid #e8e3df;border-top:0;justify-content:center}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{margin:0;gap:18px}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li{align-items:center;gap:13px}
-html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits li::before{margin:0 4px 3px 0}
-@media(max-width:900px){
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1fr);gap:20px}
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-copy h2{max-width:none}
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-action{padding:18px 0 0;border-left:0;border-top:1px solid #e8e3df}
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-benefits{gap:12px}
-}
-@media(max-width:640px){
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{padding:20px}
- html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-download{width:100%}
-}
-/* Native modal: top layer, keyboard focus containment and animated backdrop. */
-html#we-site body #weBrochureDialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);box-sizing:border-box;padding:0;border:0;border-radius:26px;overflow:auto;background:#fff;color:#161616;box-shadow:0 20px 80px rgba(22,22,22,.24);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
-html#we-site body #weBrochureDialog.is-visible{opacity:1;transform:none}
-html#we-site body #weBrochureDialog::backdrop{background:rgba(22,22,22,0);backdrop-filter:blur(0);transition:background .22s,backdrop-filter .22s}
-html#we-site body #weBrochureDialog.is-visible::backdrop{background:rgba(22,22,22,.42);backdrop-filter:blur(5px)}
-html#we-site body #weBrochureDialog .we-form-panel{padding:28px!important;border:0!important;border-radius:26px!important;box-shadow:none!important;background:#fff!important}
-html#we-site body #weBrochureDialog .we-form-kicker{padding-right:38px}
-html#we-site body #weBrochureDialog .we-form-intro{margin-bottom:18px!important}
-html#we-site body #weBrochureDialog .we-brochure-privacy{font:400 12px/1.5 var(--we-type-body);margin:14px 0 8px}
-html#we-site body #weBrochureDialog .we-brochure-privacy a{color:#ED2024;text-decoration:underline}
-html#we-site body #weBrochureDialog .we-brochure-close{position:absolute;z-index:2;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #e8e3df;border-radius:50%;background:#f7f6f5;color:#161616;cursor:pointer;padding:0}
-#weBrochureDialog .we-brochure-close svg{width:20px;height:20px}
-#weBrochureDialog .we-brochure-close:focus-visible{outline:2px solid #ED2024;outline-offset:3px}
-#weBrochureDialog #weBrochurePdf:not([hidden]){display:block;margin:0 28px 24px;color:#ED2024;text-decoration:underline;font:500 14px/1.5 var(--we-type-body)}
-@media(max-width:640px){html#we-site body #weBrochureDialog .we-form-panel{padding:22px 18px!important}html#we-site body #weBrochureDialog{border-radius:22px}}
-@media(prefers-reduced-motion:reduce){html#we-site body #weBrochureDialog,html#we-site body #weBrochureDialog::backdrop{transition:none!important}}
-
-/* Keep the complete enquiry form in one view on ordinary screens. Only allow
-   overflow on unusually short screens or when zoom/keyboard reduces space. */
-html#we-site body #weBrochureDialog{width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 24px);scrollbar-width:thin}
-html#we-site body #weBrochureDialog .we-form-panel{padding:22px 26px!important}
-html#we-site body #weBrochureDialog .we-form-kicker{font-size:12px!important;line-height:1.35!important;margin:0 0 6px!important}
-html#we-site body #weBrochureDialog .we-form-panel h2{margin:0 34px 5px 0!important}
-html#we-site body #weBrochureDialog .we-form-intro{margin:0 0 12px!important;line-height:1.45!important}
-html#we-site body #weBrochureDialog .field-grid{gap:9px 12px!important}
-html#we-site body #weBrochureDialog .we-field :is(input,select){height:44px!important;min-height:44px!important}
-html#we-site body #weBrochureDialog .we-field>label{top:22px}
-html#we-site body #weBrochureDialog .we-field:has(textarea)>label{top:12px}
-html#we-site body #weBrochureDialog .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(textarea:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:4px}
-html#we-site body #weBrochureDialog .we-field textarea{height:62px!important;min-height:62px!important;max-height:62px;resize:none;padding:11px 14px!important}
-html#we-site body #weBrochureDialog .we-field:is(:focus-within,:has(textarea:not(:placeholder-shown))) textarea{padding-top:21px!important}
-html#we-site body #weBrochureDialog .we-brochure-privacy{margin:10px 0 4px}
-html#we-site body #weBrochureDialog .we-form button[type=submit]{min-height:44px;margin-top:5px!important;padding:10px 14px!important}
-html#we-site body #weBrochureDialog .we-form .form-status{margin-top:7px;font-size:12px!important}
-html#we-site body #weBrochureDialog #weBrochurePdf:not([hidden]){margin:0 26px 14px}
-@media(max-width:640px){
- html#we-site body #weBrochureDialog{width:calc(100% - 24px)}
- html#we-site body #weBrochureDialog .we-form-panel{padding:18px!important}
- html#we-site body #weBrochureDialog .field-grid{gap:8px!important}
- html#we-site body #weBrochureDialog .we-brochure-close{top:12px;right:12px}
+/* ---------------------------------------------------------------------------
+   City / country split hero: heading, description and CTAs in the left 60%,
+   three large overlapping generic workspace photos (no labels) on the right.
+   Applies to both city and country pages (both use #we-city-main).
+--------------------------------------------------------------------------- */
+html#we-site body #we-city-main #city-hero.we-split-hero{text-align:left;padding:4px 0 0;overflow:visible}
+html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{display:grid;grid-template-columns:60% 40%;align-items:center;gap:clamp(28px,4vw,64px);min-width:0}
+html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{max-width:none;margin:0;padding:0;text-align:left}
+html#we-site body #we-city-main .we-split-hero .we-landing-eyebrow{margin:0 0 16px}
+html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:16ch;font-size:clamp(40px,4.4vw,56px)!important;line-height:1.08!important;letter-spacing:-.045em!important;text-wrap:balance}
+html#we-site body #we-city-main .we-split-hero .we-landing-intro{max-width:46ch;margin:20px 0 0;color:#595959;font-size:15px;line-height:1.75;text-wrap:pretty}
+html#we-site body #we-city-main .we-split-hero .we-city-actions{justify-content:flex-start;margin-top:28px}
+html#we-site body #we-city-main .we-split-hero .we-city-actions a{white-space:nowrap}
+/* overlapping-photo collage */
+html#we-site body #we-city-main .we-split-hero .we-hero-collage{position:relative;width:100%;min-width:0;aspect-ratio:1/1.04;min-height:440px}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-a{top:0;left:0;width:66%;height:52%;z-index:1}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-b{top:26%;right:0;width:56%;height:52%;z-index:3}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-c{bottom:0;left:9%;width:62%;height:46%;z-index:2}
+/* highlight cards sit below the split row */
+html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site body #we-city-main .we-split-hero .we-hl{margin-top:clamp(30px,4vw,56px)}
+@media(max-width:860px){
+  html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{grid-template-columns:1fr;gap:26px}
+  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%;aspect-ratio:1/.86;min-height:320px}
+  html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{order:1}
+  html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:none}
 }
 
-/* Keep the common card frame and checklist on all landing pages. */
-html#we-site body #we-city-main #find-fit .we-brochure-wrap{width:100%;max-width:none}
-html#we-site body #we-city-main #find-fit .we-brochure-action{justify-self:stretch}
-
-/* Shared home enquiry design on all embedded enquiry sections. */
-html#we-site body :is(#enquire .eq-w,#enquiry .enquiry-grid,#why-us .why-grid,#why-us .why-layout,.we-city-enquiry){display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:start!important;gap:clamp(24px,3.6vw,48px)!important;overflow:visible!important}
-html#we-site body :is(#enquire .eq-l,#enquiry .enquiry-copy,#why-us .why-copy,#why-us .why-left,.we-city-trust)>h2{font:700 var(--we-type-section)/1.17 var(--we-type-heading)!important;letter-spacing:-.035em!important;max-width:17em!important;margin:0 0 22px!important;text-wrap:balance}
-html#we-site body :is(#enquire .eq-l,#enquiry .enquiry-copy,#why-us .why-copy,#why-us .why-left,.we-city-trust)>h2 :is(em,span){color:#ED2024!important;font-style:normal}
-html#we-site body :is(#enquire .eq-l,#enquiry .enquiry-copy,#why-us .why-copy,#why-us .why-left,.we-city-trust)>p.we-shared-enquiry-intro{font:400 14px/1.65 var(--we-type-body)!important;color:#666!important;max-width:47em;margin:0 0 34px!important}
-html#we-site body :is(#enquiry .enquiry-copy,#why-us .why-copy,#why-us .why-left) > :is(.eyebrow-line,.why-kicker,.why-label){display:none!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){padding:17px 18px!important;border-radius:24px!important}
-html#we-site body :is(#enquiry,#why-us,#city-enquiry) :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus)::before{content:none!important;display:none!important}
-html#we-site body :is(#enquire .eq-g,#enquiry .benefit-grid,#why-us .we-enquiry-values,#city-enquiry .we-enquiry-values){margin:0!important;gap:16px!important}
-html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){min-height:110px!important;padding:22px 24px!important;border:1px solid #e8e4e0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 3px 14px rgba(22,22,22,.035)!important;box-sizing:border-box;min-width:0}
-html#we-site body :is(#enquire .eq-g>.eq-s b,#enquiry .stat-big,#why-us .metric>strong,#why-us .stat-card>strong,#city-enquiry .we-dedicated-metrics strong){font:800 34px/1.05 var(--we-type-heading)!important;color:#ED2024!important;letter-spacing:-.035em}
-html#we-site body :is(#enquire .eq-g>.eq-s:nth-last-child(2) b,#enquiry .stat-card:nth-child(2) .stat-big,#why-us .metric:nth-child(2)>strong,#why-us .stat-card:nth-child(2)>strong,#city-enquiry .we-dedicated-metrics>div:nth-child(2) strong){color:#161616!important}
-html#we-site body :is(#enquire .eq-g>.eq-s span,#enquiry .stat-card p,#why-us .metric>span,#why-us .stat-card>span,#city-enquiry .we-dedicated-metrics span){font:600 16px/1.45 var(--we-type-body)!important;color:#161616!important;white-space:normal!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-panel{padding:34px 32px 29px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field :is(input,select){height:54px!important;min-height:54px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field textarea{height:108px!important;min-height:108px!important}
-html#we-site body :is(#eqForm,#enquiryForm,#enquiry-form .field-grid,#officeEnquiry .field-grid,#city-enquiry #weDedicatedEnquiry .field-grid){gap:14px 15px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field:not(:has(textarea))>label{top:27px}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:6px}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-panel :is(.we-form-kicker,.form-kicker){margin:0 0 14px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-panel :is(.we-form-intro,.form-subtitle,.section-note){margin:0 0 25px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-main button[type=submit]{margin:8px 0 0!important}
-html#we-site body .we-form .we-field[hidden]{display:none!important}
-@media(max-width:1000px){html#we-site body :is(#enquire .eq-w,#enquiry .enquiry-grid,#why-us .why-grid,#why-us .why-layout,.we-city-enquiry){grid-template-columns:minmax(0,1fr)!important;gap:26px!important}}
-@media(max-width:640px){html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) .we-form-panel{padding:24px 18px!important}html#we-site body :is(#enquire .eq-g,#enquiry .benefit-grid,#why-us .we-enquiry-values,#city-enquiry .we-enquiry-values){gap:12px!important}html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){min-height:90px!important;padding:12px!important}html#we-site body :is(#enquire .eq-g>.eq-s b,#enquiry .stat-big,#why-us .metric>strong,#why-us .stat-card>strong,#city-enquiry .we-dedicated-metrics strong){font-size:28px!important}}
-/* The property solutions, brochure and stories are a continuous flow. */
-html#we-site body main>section#solutions{padding-bottom:18px!important}
-html#we-site body main>section#property-brochure{padding-block:18px!important}
-html#we-site body main>section#testimonials{padding-top:18px!important}
-/* The lead magnet is a compact three-field dialog, not the main enquiry. */
-html#we-site body .we-short-lead-fields .field.full{grid-column:1/-1}
-html#we-site body #weBrochureDialog .we-short-lead-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:640px){html#we-site body #weBrochureDialog .we-short-lead-fields{grid-template-columns:minmax(0,1fr)}}
-
-html#we-site body #officeEnquiry .field-grid>.field[hidden]{display:none!important}
-html#we-site body #speak-form .we-short-lead-fields>.field.full{grid-column:1/-1}
-html#we-site body #weBrochureDialog .we-short-lead-fields>.field.full{grid-column:1/-1}
-
-@media(max-width:640px){html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(.eq-c,.benefit-card,.we-enquiry-value):has(>.we-value-plus){border-radius:22px!important}}
-
-/* Same shared form dimensions beat earlier page-specific compact rules. */
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(#eqForm,#enquiryForm,#enquiry-form,#officeEnquiry,#weDedicatedEnquiry) .we-field :is(input,select){height:54px!important;min-height:54px!important}
-html#we-site body :is(#enquire,#enquiry,#why-us,#city-enquiry) :is(#eqForm,#enquiryForm,#enquiry-form,#officeEnquiry,#weDedicatedEnquiry) .we-field textarea{height:108px!important;min-height:108px!important}
-html#we-site body #why-us #officeEnquiry .field-grid{gap:14px 15px!important}
-html#we-site body #why-us #officeEnquiry .we-field:not(:has(textarea))>label{top:27px}
-html#we-site body #why-us #officeEnquiry .we-field:is(:focus-within,:has(input:not(:placeholder-shown)),:has(select option:checked:not([value=""])))>label{top:6px}
-html#we-site body #why-us #enquiry.we-form-panel:has(#officeEnquiry){padding:34px 32px 29px!important}
-html#we-site body #why-us #enquiry:has(#officeEnquiry) :is(.we-form-kicker,.form-kicker){margin:0 0 14px!important}
-html#we-site body #why-us #enquiry:has(#officeEnquiry) :is(.we-form-intro,.section-note){margin:0 0 25px!important}
-html#we-site body #enquiry-form > .field-grid > .field:has(textarea){grid-column:1/-1!important}
-html#we-site body > main > section#solutions{--we-section-end-space:18px}
-html#we-site body > main > section#property-brochure{--we-section-space:18px}
-html#we-site body > main > section#testimonials{--we-section-space:18px;--we-section-end-space:45px;padding-top:18px!important}
-html#we-site body #why-us .why-layout:has(#officeEnquiry){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
-@media(max-width:1000px){html#we-site body #why-us .why-layout:has(#officeEnquiry){grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:640px){
- html#we-site body :is(#enquire .eq-g>.eq-s,#enquiry .stat-card,#why-us .metric,#why-us .stat-card,#city-enquiry .we-dedicated-metrics>div){border-radius:16px!important}
- html#we-site body #why-us #enquiry.we-form-panel:has(#officeEnquiry){padding:24px 18px!important}
-}
+/* Four equal category cards (Managed Office / Coworking / Meeting Room /
+   Virtual Office): keep every tile one column so they sit 4-across, instead
+   of the old 3-card layout where the third tile spanned two columns. */
+html#we-site body #we-city-main #city-services .office-tile.tile-3{grid-column:auto}
 
 /* One-Person Office's real, live-built simple locations section (photo +
    frosted-glass name pill + dark chevron arrow, no code/address/chips/
@@ -2878,6 +2412,165 @@ html#we-site body #locations.locations-section .other-location .btn{margin-top:0
     display:block;padding:22px;border-radius:22px;
   }
   html#we-site body #locations.locations-section .other-location .btn{margin-top:18px}
+}
+
+.tm{padding:clamp(56px,7vw,100px) clamp(16px,3.4vw,56px);background:linear-gradient(#fff,#fff7f3)}
+.tm-w{max-width:1240px;margin:0 auto}
+.tm-hd{text-align:center;max-width:820px;margin:0 auto clamp(30px,4vw,52px)}
+.tm-hd .bar{display:block;width:60px;height:5px;border-radius:5px;background:#FFB900;margin:0 auto 26px}
+.tm h2{font:800 clamp(32px,4vw,58px)/1.04 var(--heading);letter-spacing:-.055em;margin:0;color:#161616;text-wrap:balance}
+.tm h2 em{font-style:normal;color:#ED2024}
+.tm-hd p{margin:16px 0 0;font:400 clamp(14.5px,1.2vw,17.5px)/1.6 var(--body);color:#645f5b}
+.tm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px)}
+.tq{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#fff,#fff8f4);border:1px solid #f4e6dc;border-radius:30px;padding:clamp(22px,2.2vw,34px);box-shadow:0 22px 46px -30px rgba(80,45,25,.35);overflow:hidden}
+.tq-t{display:flex;justify-content:space-between;align-items:flex-start}
+.tq-e{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#ED2024}
+.tq-m{font:800 38px/.8 var(--heading);color:#ED2024;height:20px}
+.tq blockquote{margin:clamp(22px,2.4vw,36px) 0 clamp(22px,2.4vw,34px);font:700 clamp(18px,1.55vw,23px)/1.4 var(--heading);letter-spacing:-.025em;color:#161616;flex:1}
+.tq-p{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid #f0e3d9;margin-bottom:14px}
+.tq-p i{flex:none;width:44px;height:44px;border-radius:14px;background:#fdebe0;display:grid;place-items:center;font:800 18px/1 var(--heading);font-style:normal;color:#161616}
+.tq-p b{display:block;font:700 15px/1.2 var(--heading);color:#161616}
+.tq-p span{font:400 13px/1.4 var(--body);color:#8a837e}
+.tq:after{content:"";position:absolute;left:clamp(22px,2.2vw,34px);right:clamp(22px,2.2vw,34px);bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#ED2024,#FFB900)}
+.tm{overflow:hidden;padding-left:0;padding-right:0}
+.tm-w{max-width:none;padding:0}
+.tm-hd{padding:0 16px}
+.tm-tr{overflow:hidden;padding:10px 0 50px;margin:-10px 0 -26px}
+.tm-rail{display:flex;width:max-content;animation:tmr 40s linear infinite;will-change:transform}
+.tm-tr:hover .tm-rail,.tm-tr:focus-within .tm-rail{animation-play-state:paused}
+.tm-rail .tq{flex:0 0 clamp(290px,29vw,430px);margin:0 clamp(7px,.9vw,13px)!important}
+@keyframes tmr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.tm-tr{overflow-x:auto}
+.tm-rail{animation:none}
+.tm-rail .tq[aria-hidden]{display:none}}
+.tm{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(32px,4vw,56px)}
+.tm-tr{padding:10px 0 56px;margin:-10px 0 -34px}
+.lk-e,.dp-t small,.tq-e,.tc small{font-size:12px}
+.tq-e,.lk-e,.dp-t small{letter-spacing:.12em}
+html body :is(
+  section.hero, section.feat#why, section.lm#find-fit, section.lc#locations,
+  section.tm#stories, section.ap#app, section.eq#enquire,
+  section#top.we-hero.hp.hp-b, section.section#photos, section.section#highlights,
+  section.section#amenities, section.section#solutions, section.section#locations,
+  section.section#testimonials, section.section#enquiry, section.section#faqs,
+  section.hero#top, section.solutions-section#offices, section.other-wrap,
+  section#office-checklist.consult-section, section#benefits.benefits-section.bn-section,
+  section#why-us.why-section, section.faq-section#faq,
+  section#home.hero-section, section#values.values-section, section#options.options-section,
+  section#customise.cz-section, section#benefits.bn-section, section#consultation.lm-section,
+  section#how-it-works.steps-section, section#locations.locations-section, section#faqs.faq-section,
+  .after-section
+){
+  background: var(--site-page-background) !important;
+}
+html#we-site body :is(.ql h4,.cz-label,.faq-toggle,.faq-item summary,.faq-q span:first-child,
+  .we-am__item h3,.cz-tile-name,.hp-eyebrow,.eyebrow,.eb,.cl-cap,
+  .why-label,.why-kicker,.form-kicker,.steps-kicker,.consult-kicker,
+  .cz-eyebrow,.we-eyebrow,.mini-eyebrow,.location-landmark-title,
+  .location-photo-kicker,.location-details-kicker,.ticket-kicker,.hs-cta-line,
+  .metric small,.eq-s span,.tq-p b,.testimonial strong){
+  font-family: var(--we-type-body) !important;
+  font-size: var(--we-type-highlight) !important;
+  font-weight: 600 !important;
+}
+html#we-site body :is(.desc,.section-copy,.section-intro,.hero-intro,.solutions-desc,.consult-desc,.why-desc,.section-note,.form-subtitle,.faq-answer,.bn-text,.bn-row-desc,.we-hl__txt p,.we-mt__ov p,.hero .cards .card p,.we-form-intro,.tq blockquote,.testimonial blockquote,.testimonial p,.review-author small,.reviewCompany,.form-help,.form-note,.form-status){
+  font-family:var(--we-type-body)!important;font-size:14px!important;font-weight:400!important;line-height:1.65!important;letter-spacing:0!important;
+}
+html#we-site body :is(.eyebrow,.eb,.hp-eyebrow,.we-eyebrow,.why-kicker,.why-label,.form-kicker,.consult-kicker,.steps-kicker,.cz-eyebrow,.tq-e,.lk-e,.kicker,.we-am__item h3,.faq-item summary,.faq-toggle,.faq-q,.ql h4,.cz-label,.cz-tile-name){
+  font-family:var(--we-type-body)!important;font-size:16px!important;font-weight:600!important;line-height:1.35!important;letter-spacing:0!important;
+}
+html#we-site body :is(.tq,.t-card,.testimonial){
+  --we-card-family:testimonial;
+  background:#fff!important;border:1px solid var(--we-card-line)!important;
+  border-radius:var(--we-card-radius)!important;box-shadow:var(--we-card-shadow)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html#we-site body :is(.tq,.t-card,.testimonial) :is(blockquote,#reviewQuote){
+  font:400 14px/1.65 var(--we-type-body)!important;color:#161616!important;
+}
+html#we-site body :is(.tq,.t-card,.testimonial) :is(.t-author strong,.review-author strong,.tq-p b){
+  font:600 16px/1.35 var(--we-type-body)!important;color:#161616!important;
+}
+html#we-site body :is(.t-author,.review-author,.tq-p) small{
+  display:block;margin-top:4px;font:400 14px/1.5 var(--we-type-body)!important;color:#161616!important
+}
+html#we-site body section:is(.feat,.lc,.tm,#find-fit,section.ap#app,section.eq#enquire,
+  #photos,#highlights,#amenities,#solutions,#locations,#testimonials,#enquiry,
+  #offices,.other-wrap,#office-checklist,#values,#options,#customise,#consultation,#why-us,#faq,#faqs){
+  padding-block:var(--we-section-space) var(--we-section-end-space,var(--we-section-space))!important;
+}
+/* Dedicated solution landing pages (private office, meeting rooms, virtual
+   office, etc). These reuse the exact approved hero, highlight, value-card,
+   location-grid, testimonial and FAQ markup from the Enquiry/Property-detail
+   pages, but that markup's own layout rules are scoped to #we-enquiry-main,
+   so none of it previously reached these pages: sections had no vertical
+   rhythm and the FAQ list never split into its two-column layout. This file
+   restores that structure for #we-solution-main specifically, then adds a
+   dedicated arrival "panel" to the hero and light alternating section tints
+   so the page reads as its own designed landing page rather than a bare
+   policy-page layout repurposed for a commercial product. No text, copy or
+   markup changes -- styling only. */
+
+html#we-site body #we-solution-main{padding-bottom:88px}
+
+/* Structural rules the shared .we-enquiry-block / .we-enquiry-faq markup
+   already relies on elsewhere, restored here so sections actually space
+   out and the FAQ keeps its two-column layout on this page too. */
+html#we-site body #we-solution-main .we-enquiry-block{margin:80px 0 0;padding:0}
+html#we-site body #we-solution-main .we-enquiry-block h2{margin:0 0 12px}
+html#we-site body #we-solution-main .we-enquiry-block p{margin:0 0 20px}
+html#we-site body #we-solution-main .we-enquiry-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px}
+html#we-site body #we-solution-main .we-enquiry-faq>div:first-child p{margin-bottom:0}
+html#we-site body #we-solution-main .we-enquiry-faq .we-policy-section{margin:0}
+html#we-site body #we-solution-main .we-enquiry-faq .we-policy-body p{margin:0}
+@media(max-width:900px){html#we-site body #we-solution-main .we-enquiry-faq{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){html#we-site body #we-solution-main .we-enquiry-block{margin-top:56px}}
+
+/* Hero arrival panel: give the plain legal-intro title block (inherited from
+   the policy-page template) its own tinted surface, so the page opens with
+   a real landing-page moment instead of a flat white policy header. */
+html#we-site body #we-solution-main{--legal-top:132px}
+html#we-site body #we-solution-main>.legal-intro{
+  box-sizing:border-box;width:100%;max-width:none;
+  background:linear-gradient(160deg,#fff8f4 0%,#fdeee9 58%,#fde3dd 100%);
+  border:1px solid #f6ddd4;border-radius:32px;
+  padding:clamp(32px,5vw,56px) clamp(24px,5vw,56px) clamp(28px,4.5vw,44px);
+  margin:0 0 32px;
+}
+html#we-site body #we-solution-main>.legal-intro h1{font-size:clamp(38px,5vw,56px)!important}
+html#we-site body #we-solution-main>.legal-intro p{max-width:58ch;font-size:17px}
+@media(max-width:600px){
+  html#we-site body #we-solution-main{--legal-top:104px}
+  html#we-site body #we-solution-main>.legal-intro{border-radius:24px;padding:26px 20px 22px;margin-bottom:22px}
+}
+
+/* Hero image: more depth/weight to match the premium quadrant-card treatment
+   used immediately below it in the Highlights section. */
+html#we-site body #we-solution-main .we-property-detail img{
+  border-radius:26px;box-shadow:0 20px 44px #16161614;
+}
+
+/* Section rhythm: alternating full-width tinted panels so the page doesn't
+   read as one unbroken column of white-on-white blocks. Highlights and
+   Locations stay on white (they already carry their own card chrome);
+   Values and FAQ get a soft contained panel to separate them visually. */
+html#we-site body #we-solution-main #solution-values,
+html#we-site body #we-solution-main .we-enquiry-faq{
+  box-sizing:border-box;background:#faf8f6;border:1px solid #efece9;border-radius:28px;
+  padding:clamp(28px,4vw,44px);
+}
+html#we-site body #we-solution-main #solution-faq{margin-top:80px}
+html#we-site body #we-solution-main #solution-values{margin-top:80px}
+@media(max-width:600px){
+  html#we-site body #we-solution-main #solution-values,
+  html#we-site body #we-solution-main .we-enquiry-faq{border-radius:20px;padding:20px}
+}
+
+/* The Values cards already carry their own white card chrome (site-polish.css);
+   drop their individual shadow/border on this tinted panel so they read as
+   content within the panel rather than cards floating on cards. */
+html#we-site body #we-solution-main #solution-values .we-enquiry-value{
+  border-color:#efe6e0;box-shadow:none;background:#fff;
 }
 
 /* Design tokens from One-Person Office's master template (source/pages/one-person/master.html).

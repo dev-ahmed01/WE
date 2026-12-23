@@ -1216,6 +1216,7 @@ drawer.dataset.ready='true';
             media = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', card)
             property_pages_data.append({
                 "location_id": location_id, "name": title, "code": property_codes[location_id],
+                "city": city,
                 "address": (address.group(1) if address else html.escape(city)),
                 "image": (None if property_illustrative[location_id] else media.group(1) if media else None), "url": property_routes[location_id],
             })
@@ -1383,25 +1384,15 @@ drawer.dataset.ready='true';
         head = make_head(dict(key="category-"+data["key"], url=data["url"]), {"description": description},
                           category_css_path, font_url, data["name"]+" Spaces | Workspace by Emlen")
         write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
-    # Property (single-location) pages: the same property-detail hero already
-    # approved for Jayanagar/the old stubs, plus the location directory,
-    # founder-note enquiry form and testimonials already shipping on every
-    # solution and category page. Reuses solution_css as-is (same wrapper id,
-    # we-solution-main, the CSS is already scoped to) -- see property.py.
-    from site_builder.pages.property import compose_property
+    # Property (single-location) pages: clone the already-approved Jayanagar
+    # property page (/workspaces/) and swap in each property's own identity
+    # (code, locality, address line, title/URL). Jayanagar's gallery, amenities,
+    # map and brochure carry over as approved placeholders until each property
+    # has its own confirmed content (editable later). See property.py.
+    from site_builder.pages.property import clone_property_page
+    workspaces_html = (OUT / "workspaces/index.html").read_text(encoding="utf-8")
     for data in property_pages_data:
-        markup = compose_property(data, location_cards, home_markup,
-            enquiry_markup=enquiry_markup, values=dedicated_cards, metrics=dedicated_metrics, founder=founder_note())
-        body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", markup, label=data["location_id"]+" property content")
-        body = rep(body, 'class="legal-main"', 'id="we-solution-main" class="legal-main we-solution-page"', label=data["location_id"]+" property layout")
-        body = apply_shared_footer(body, "property")
-        body = standardise_contact_fields(body)
-        body = remove_faq_actions(body)
-        body = extract_scripts(body, "property-"+data["location_id"])
-        description = data["name"]+" workspace by Emlen: "+data["address"]
-        head = make_head(dict(key="property-"+data["location_id"], url=data["url"]), {"description": description[:155]},
-                          solution_css_path, font_url, data["name"]+" Workspace | Workspace by Emlen")
-        write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
+        write(data["url"].strip("/")+"/index.html", clone_property_page(workspaces_html, data))
     # Country -> city -> property hierarchy. Both countries use the same landing
     # section functions and the original compiled managed-office benefits.
     from site_builder.pages.country import COUNTRIES, compose_country, benefit_styles

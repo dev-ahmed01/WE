@@ -2692,6 +2692,40 @@ html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-column
  #we-city-main .we-city-photo-hero .we-city-hero-side-photo figcaption{font-size:11px}
 }
 
+/* ---------------------------------------------------------------------------
+   City / country split hero: heading, description and CTAs in the left 60%,
+   three large overlapping generic workspace photos (no labels) on the right.
+   Applies to both city and country pages (both use #we-city-main).
+--------------------------------------------------------------------------- */
+html#we-site body #we-city-main #city-hero.we-split-hero{text-align:left;padding:4px 0 0;overflow:visible}
+html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{display:grid;grid-template-columns:60% 40%;align-items:center;gap:clamp(28px,4vw,64px);min-width:0}
+html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{max-width:none;margin:0;padding:0;text-align:left}
+html#we-site body #we-city-main .we-split-hero .we-landing-eyebrow{margin:0 0 16px}
+html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:16ch;font-size:clamp(40px,4.4vw,56px)!important;line-height:1.08!important;letter-spacing:-.045em!important;text-wrap:balance}
+html#we-site body #we-city-main .we-split-hero .we-landing-intro{max-width:46ch;margin:20px 0 0;color:#595959;font-size:15px;line-height:1.75;text-wrap:pretty}
+html#we-site body #we-city-main .we-split-hero .we-city-actions{justify-content:flex-start;margin-top:28px}
+html#we-site body #we-city-main .we-split-hero .we-city-actions a{white-space:nowrap}
+/* overlapping-photo collage */
+html#we-site body #we-city-main .we-split-hero .we-hero-collage{position:relative;width:100%;min-width:0;aspect-ratio:1/1.04;min-height:440px}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-a{top:0;left:0;width:66%;height:52%;z-index:1}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-b{top:26%;right:0;width:56%;height:52%;z-index:3}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-c{bottom:0;left:9%;width:62%;height:46%;z-index:2}
+/* highlight cards sit below the split row */
+html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site body #we-city-main .we-split-hero .we-hl{margin-top:clamp(30px,4vw,56px)}
+@media(max-width:860px){
+  html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{grid-template-columns:1fr;gap:26px}
+  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%;aspect-ratio:1/.86;min-height:320px}
+  html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{order:1}
+  html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:none}
+}
+
+/* Four equal category cards (Managed Office / Coworking / Meeting Room /
+   Virtual Office): keep every tile one column so they sit 4-across, instead
+   of the old 3-card layout where the third tile spanned two columns. */
+html#we-site body #we-city-main #city-services .office-tile.tile-3{grid-column:auto}
+
 /* Shared brochure component: text and download action on the left, aligned checklist on the right. */
 html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap::before{display:none!important;content:none!important}
 html#we-site body :is(#find-fit,#property-brochure).we-brochure-section .we-brochure-wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3vw,38px);align-items:center}
