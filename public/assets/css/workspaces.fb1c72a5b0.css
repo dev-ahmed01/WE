@@ -2271,19 +2271,20 @@ html#we-site body #solutions .we-solution-content{padding:16px 18px 16px 16px;ju
 html#we-site body #solutions .we-solution-heading h3{margin:0 0 6px!important}
 html#we-site body #solutions .we-solution-desc{margin:0!important}
 html#we-site body #solutions .we-solution-highlights{gap:8px 18px;margin:12px 0}
-html#we-site body #solutions .we-solution-bottom{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px;padding-top:12px;border-top:0}
-html#we-site body #solutions .we-solution-rate-copy{min-width:0}
-html#we-site body #solutions .we-solution-pricing{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0!important;font:500 15px/1.45 var(--we-type-body)!important}
+html#we-site body #solutions .we-solution-bottom{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"pricing pricing" "cta hook";align-items:center;gap:10px 16px;padding-top:12px;border-top:0}
+html#we-site body #solutions .we-solution-rate-copy{display:contents;min-width:0}
+html#we-site body #solutions .we-solution-pricing{grid-area:pricing;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0!important;font:500 15px/1.45 var(--we-type-body)!important}
 html#we-site body #solutions .we-solution-pricing span{font-weight:600;color:#ED2024;white-space:nowrap}
-html#we-site body #solutions .we-solution-bottom .we-solution-hook{margin:5px 0 0!important;font:700 13px/1.5 var(--we-type-body)!important;color:#595959}
-html#we-site body #solutions .we-solution-cta{justify-self:start;align-self:center;min-height:44px!important;padding:10px 18px!important;margin:0!important}
+html#we-site body #solutions .we-solution-bottom .we-solution-hook{grid-area:hook;justify-self:start;align-self:center;margin:0!important;font:700 13px/1.5 var(--we-type-body)!important;color:#595959}
+html#we-site body #solutions .we-solution-cta{grid-area:cta;justify-self:start;align-self:center;min-height:44px!important;padding:10px 18px!important;margin:0!important}
 @media(max-width:900px){html#we-site body #solutions .we-solution-row{gap:0;padding:0}}
 @media(max-width:640px){
 html#we-site body #solutions .we-solution-row{padding:0;gap:0}
 html#we-site body #solutions .we-solution-image{min-height:0;aspect-ratio:16/9}
 html#we-site body #solutions .we-solution-content{padding:14px 14px 16px}
-html#we-site body #solutions .we-solution-bottom{grid-template-columns:minmax(0,1fr);gap:10px}
+html#we-site body #solutions .we-solution-bottom{grid-template-columns:minmax(0,1fr);grid-template-areas:"pricing" "cta" "hook";gap:10px}
 html#we-site body #solutions .we-solution-cta{justify-self:stretch;width:100%!important}
+html#we-site body #solutions .we-solution-bottom .we-solution-hook{justify-self:start;margin-top:2px!important}
 }
 html#we-site body .we-property-about p+p{margin-top:14px}
 html#we-site body #property-about .container>p{width:100%;max-width:none;text-align:left;overflow-wrap:break-word}
