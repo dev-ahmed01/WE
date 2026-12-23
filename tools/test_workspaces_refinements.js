@@ -225,12 +225,11 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       const solutionLayout=await catalogue.locator('.we-solution-row').first().evaluate(e=>{
         const box=s=>e.querySelector(s).getBoundingClientRect();
         const image=box('.we-solution-image'),head=box('.we-solution-heading'),features=box('.we-solution-highlights'),price=box('.we-solution-pricing'),hook=box('.we-solution-hook'),cta=box('.we-solution-cta');
-        const rate=box('.we-solution-rate-copy');
-        return {stacked:image.bottom<=head.top+1,side:image.right<=head.left+1,ordered:head.bottom<=features.top+1&&features.bottom<=price.top+1&&price.bottom<=hook.top+1,actionSide:rate.right<=cta.left+1&&Math.abs((rate.top+rate.bottom)/2-(cta.top+cta.bottom)/2)<=2,actionBelow:hook.bottom<=cta.top+1,actionLeftAligned:Math.abs(cta.left-head.left)<=2,height:e.getBoundingClientRect().height,ctaColor:getComputedStyle(e.querySelector('.we-solution-cta')).backgroundColor};
+        return {stacked:image.bottom<=head.top+1,side:image.right<=head.left+1,ordered:head.bottom<=features.top+1&&features.bottom<=price.top+1&&price.bottom<=cta.top+1,hookRightOfCta:cta.right<=hook.left+1&&Math.abs((cta.top+cta.bottom)/2-(hook.top+hook.bottom)/2)<=4,hookBelowCta:hook.top>=cta.bottom-1,ctaLeftAligned:Math.abs(cta.left-head.left)<=2,height:e.getBoundingClientRect().height,ctaColor:getComputedStyle(e.querySelector('.we-solution-cta')).backgroundColor};
       });
-      assert.ok(solutionLayout.ordered,'heading, description, highlights, price and hook in order');
-      assert.ok(solutionLayout.actionBelow,'CTA sits below the hook text at every breakpoint '+JSON.stringify(solutionLayout));
-      if(width>640)assert.ok(solutionLayout.actionLeftAligned,'CTA left-aligns with the card content on desktop '+JSON.stringify(solutionLayout));
+      assert.ok(solutionLayout.ordered,'heading, description, highlights, price and CTA row in order');
+      assert.ok(width<=640?solutionLayout.hookBelowCta:solutionLayout.hookRightOfCta,'hook text sits beside the CTA on desktop and below it on mobile '+JSON.stringify(solutionLayout));
+      if(width>640)assert.ok(solutionLayout.ctaLeftAligned,'CTA left-aligns with the card content on desktop '+JSON.stringify(solutionLayout));
       if(width>640)assert.ok(solutionLayout.height<=260,'compact desktop card '+JSON.stringify(solutionLayout));
       assert.ok(width<=640?solutionLayout.stacked:solutionLayout.side,'responsive photo layout');
       assert.equal(solutionLayout.ctaColor,'rgb(237, 32, 36)','Emlen red CTA');
