@@ -1,49 +1,49 @@
 [
   {
     "key": "home",
-    "src": "pages/home/master.html",
+    "src": "master/static-pages/home/master.html",
     "out": "index.html",
     "url": "/"
   },
   {
     "key": "workspaces",
-    "src": "pages/workspaces/master.html",
+    "src": "master/pages/property/content/master.html",
     "out": "workspaces/index.html",
     "url": "/workspaces/"
   },
   {
     "key": "category",
-    "src": "pages/managed-office/master.html",
+    "src": "master/pages/category/content/managed-office/master.html",
     "out": "managed-office/south-bangalore/index.html",
     "url": "/managed-office/south-bangalore/"
   },
   {
     "key": "one-person",
-    "src": "pages/one-person/master.html",
+    "src": "master/pages/category/content/one-person/master.html",
     "out": "managed-office/one-person-office/index.html",
     "url": "/managed-office/one-person-office/"
   },
   {
     "key": "private-office",
-    "src": "pages/managed-office/private-office/master.html",
+    "src": "master/pages/category/content/one-person/master.html",
     "out": "managed-office/private-office/index.html",
     "url": "/managed-office/private-office/"
   },
   {
     "key": "small-team-office",
-    "src": "pages/managed-office/small-team-office/master.html",
+    "src": "master/pages/category/content/one-person/master.html",
     "out": "managed-office/small-team-office/index.html",
     "url": "/managed-office/small-team-office/"
   },
   {
     "key": "large-team-office",
-    "src": "pages/managed-office/large-team-office/master.html",
+    "src": "master/pages/category/content/one-person/master.html",
     "out": "managed-office/large-team-office/index.html",
     "url": "/managed-office/large-team-office/"
   },
   {
     "key": "full-floor-office",
-    "src": "pages/managed-office/full-floor-office/master.html",
+    "src": "master/pages/category/content/one-person/master.html",
     "out": "managed-office/full-floor-office/index.html",
     "url": "/managed-office/full-floor-office/"
   }

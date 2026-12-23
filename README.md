@@ -4,16 +4,16 @@ Static public website for `workspacebyemlen.co.uk`. Existing page designs and le
 
 ## Project structure
 
+Everything the site is built from lives under one `master/` tree, organised into buckets:
+
 | Location | Responsibility |
 | --- | --- |
-| `source/pages/` | Page master HTML, page-specific CSS, JS and illustrations |
-| `source/components/` | Shared footer, navigation, cards, forms, buttons, sections and enquiry dialog |
-| `source/styles/` | Global typography, background, consistency and finishing styles |
-| `source/data/` | Page registry, solution catalogue and navigation groups |
-| `source/runtime/` | Browser configuration, shared lead delivery and base CSS |
-| `master/site_builder/components/` | Reusable Python component renderers and transformations |
-| `master/site_builder/pages/` | Page composition helpers for city, country, managed office and one-person office |
-| `master/site_builder/pipeline.py` | Build orchestration, asset extraction, page wiring and output generation |
+| `master/static/` | Shared static design components (footer, navigation, cards, forms, buttons, sections, enquiry dialog) |
+| `master/dynamic/` | Shared dynamic design components |
+| `master/pages/<category>/` | Per-category page content and its template — `solution/`, `property/`, `city/`, `country/`, `category/` (each holds `content/` and, where applicable, a `template.json`) |
+| `master/static-pages/` | Fixed pages that rarely change — `home/`, `enquiry/`, `legal/`, `error/`, `locations/` |
+| `master/database/` | Data: page registry (`pages.json`), solution catalogue, navigation groups and the location roster (`locations.json`) |
+| `master/other/` | The build engine and everything else — `site_builder/` (pipeline, page composers, component renderers), `runtime/` (browser config, lead delivery, base CSS), `styles/` (global typography, background, consistency, finishing), `renderer/`, `design-system/`, `contracts/` |
 | `tools/` | Stable build/serve commands, audits and browser regression checks |
 | `public/` | Generated deployable website; never edit directly |
 | `deploy/` | Contabo, web-server and deployment configuration |
@@ -49,4 +49,4 @@ A successful push validation on `main` triggers the existing Contabo release wor
 
 The `.co.uk` site deliberately retains **noindex/nofollow**, a crawl disallow and an empty sitemap until launch is authorised.
 
-Lead delivery is configured in `source/runtime/config.js`. An empty `leadEndpoint` uses the existing WhatsApp fallback; it never reports a submitted lead as delivered before the user sends it. Runtime configuration in generated `public/` is overwritten on the next build.
+Lead delivery is configured in `master/other/runtime/config.js`. An empty `leadEndpoint` uses the existing WhatsApp fallback; it never reports a submitted lead as delivered before the user sends it. Runtime configuration in generated `public/` is overwritten on the next build.

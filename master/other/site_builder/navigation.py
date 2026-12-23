@@ -6,17 +6,17 @@ Logic is unchanged byte-for-byte; only location moved.
 """
 import html, json
 
-from .paths import ROOT, SRC
+from .paths import ROOT, SRC, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 
-SOLUTION_GROUPS = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
-CATALOGUE_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['catalogue_groups']
-HOME_SOLUTION_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['home_solution_groups']
+SOLUTION_GROUPS = json.loads((DB / "solutions.json").read_text(encoding="utf-8"))
+CATALOGUE_GROUPS = json.loads((DB / "navigation.json").read_text(encoding="utf-8"))['catalogue_groups']
+HOME_SOLUTION_GROUPS = json.loads((DB / "navigation.json").read_text(encoding="utf-8"))['home_solution_groups']
 # The nav mega-menu lists every workspace category (so admin-pushed pages in any
 # of them have somewhere to appear), independently of which ones the homepage
 # tile matrix (home_photo_solutions, below) currently shows.
-NAV_CATEGORY_GROUPS = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['nav_category_groups']
+NAV_CATEGORY_GROUPS = json.loads((DB / "navigation.json").read_text(encoding="utf-8"))['nav_category_groups']
 
-DIRECTORY_CATEGORIES = json.loads((SRC / "data/navigation.json").read_text(encoding="utf-8"))['directory_categories']
+DIRECTORY_CATEGORIES = json.loads((DB / "navigation.json").read_text(encoding="utf-8"))['directory_categories']
 
 
 def directory_solution_options():

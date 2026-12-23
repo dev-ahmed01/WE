@@ -13,7 +13,7 @@ import json
 import re
 from urllib.parse import quote
 
-from ..paths import SRC
+from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from .city import esc, landing_highlights, landing_stories
 
 VALUE_PLUS = ('<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
@@ -36,7 +36,7 @@ BENEFIT_PHOTOS = [
 # Full product catalogue (same source as the homepage "Find your kind of
 # workspace" grid), used here only to pick real, already-approved cross-sell
 # cards -- same names, descriptions and photos that already ship elsewhere.
-SOLUTION_GROUPS = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
+SOLUTION_GROUPS = json.loads((DB / "solutions.json").read_text(encoding="utf-8"))
 
 
 def _group_for(name):
@@ -664,7 +664,7 @@ def solution_benefits_detail(data):
 
 
 def solution_steps(data):
-    illustration = (SRC / "pages/solution/steps-illustration.html").read_text(encoding="utf-8")
+    illustration = (PAGES / "solution/content/steps-illustration.html").read_text(encoding="utf-8")
     items = []
     for index, (heading, desc) in enumerate(data["steps"], start=1):
         items.append(
@@ -780,6 +780,6 @@ def compose_solution(data, products, location_cards, home_markup, enquiry_markup
         parts.append(solution_enquiry(data, enquiry_markup, values, metrics, founder))
     parts.append(landing_stories(home_markup))
     parts.append(solution_faq(data))
-    parts.append('<script>' + (SRC / "pages/solution/rich-hero.js").read_text(encoding="utf-8") + '</script>')
-    parts.append('<script>' + (SRC / "pages/solution/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
+    parts.append('<script>' + (PAGES / "solution/content/rich-hero.js").read_text(encoding="utf-8") + '</script>')
+    parts.append('<script>' + (PAGES / "solution/content/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
     return "".join(parts)

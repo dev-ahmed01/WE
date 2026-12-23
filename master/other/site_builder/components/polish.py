@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from site_builder.pages.managed_office import ARROW, DIALOG, SCRIPT
 
-from ..paths import SRC
+from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 
 def once(body, old, new, label):
     if body.count(old) != 1:
@@ -78,5 +78,5 @@ def apply_site_polish(body, key):
                 '<button class="lm-cta" id="open-speak" type="button" aria-haspopup="dialog">Talk with us</button>',body,count=1)
             if n!=1: raise SystemExit("Cross-page polish: consultation CTA changed")
             body += '\n'+DIALOG+'\n<script>'+SCRIPT.replace("category-consultation",key+"-consultation")+'</script>\n'
-    body += '\n<script>\n'+(SRC/"styles/site-polish.js").read_text(encoding="utf-8")+'\n</script>\n'
+    body += '\n<script>\n'+(OTHER/"styles/site-polish.js").read_text(encoding="utf-8")+'\n</script>\n'
     return body

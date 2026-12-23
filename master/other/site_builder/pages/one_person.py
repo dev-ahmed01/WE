@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-from ..paths import SRC
+from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 
 def replace_once(text, old, new, label):
     if text.count(old) != 1:
@@ -10,7 +10,7 @@ def replace_once(text, old, new, label):
     return text.replace(old, new, 1)
 
 def apply_approved_sections(body):
-    cards = (SRC / "pages/one-person/approved-cards.html").read_text(encoding="utf-8").strip()
+    cards = (PAGES / "category/content/one-person/approved-cards.html").read_text(encoding="utf-8").strip()
     card_pattern = r'<div class="values-grid">\s*(?:<article class="value-card">[\s\S]*?</article>\s*){4}</div>'
     body, n = re.subn(card_pattern, lambda _: cards, body, count=1)
     if n != 1:
@@ -44,9 +44,9 @@ def apply_approved_sections(body):
 
     # Replace only the original benefits reveal IIFE with the approved animation.
     old_motion = r'/\* Section 6: benefits\.[^\n]*\*/\s*\(\(\)=>\{[\s\S]*?\n\}\)\(\);'
-    body, n = re.subn(old_motion, lambda _: "/* Approved benefits reveal */\n" + (SRC / "pages/one-person/approved-benefits.js").read_text(encoding="utf-8"), body, count=1)
+    body, n = re.subn(old_motion, lambda _: "/* Approved benefits reveal */\n" + (PAGES / "category/content/one-person/approved-benefits.js").read_text(encoding="utf-8"), body, count=1)
     if n != 1:
         raise SystemExit("one-person approved sections: benefits animation marker changed")
     # Existing values animation has no legacy cards to animate; keep its other effects intact.
-    body += '\n<script>\n' + (SRC / "pages/one-person/approved-cards.js").read_text(encoding="utf-8") + '\n</script>\n'
+    body += '\n<script>\n' + (PAGES / "category/content/one-person/approved-cards.js").read_text(encoding="utf-8") + '\n</script>\n'
     return body
