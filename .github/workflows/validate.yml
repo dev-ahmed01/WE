@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install build dependency
-        run: python -m pip install --disable-pip-version-check -r requirements-build.txt
+        run: python -m pip install --disable-pip-version-check -r do-not-touch/requirements-build.txt
 
       - name: Build production website in an isolated directory
         env:
