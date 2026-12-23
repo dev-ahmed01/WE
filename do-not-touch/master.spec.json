@@ -12,8 +12,8 @@
       "family": "MT-H",
       "approved_reference_page": "/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/static-pages/home/master.html",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "master/pages/static/home/master.html",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "HSHR",
         "HSCL",
@@ -38,10 +38,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/static-pages/home/master.html",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "master/pages/static/home/master.html",
       "supported_route_patterns": [
         "/"
       ],
@@ -52,12 +52,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -67,8 +67,8 @@
       "family": "MT-S",
       "approved_reference_page": "/managed-office/one-person-office/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/pages/category/content/one-person/master.html",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "master/pages/dynamic/category/content/one-person/master.html",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "SSHR",
         "SSVL",
@@ -97,10 +97,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/pages/category/content/one-person/master.html",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "master/pages/dynamic/category/content/one-person/master.html",
       "supported_route_patterns": [
         "/managed-office/{slug}/",
         "/coworking/{slug}/",
@@ -115,12 +115,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -130,8 +130,8 @@
       "family": "MT-C",
       "approved_reference_page": "/managed-office/south-bangalore/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/pages/category/content/managed-office/master.html",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "master/pages/dynamic/category/content/managed-office/master.html",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "CSHR",
         "CSHL",
@@ -157,10 +157,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/pages/category/content/managed-office/master.html",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "master/pages/dynamic/category/content/managed-office/master.html",
       "supported_route_patterns": [
         "/managed-office/south-bangalore/"
       ],
@@ -171,12 +171,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -186,8 +186,8 @@
       "family": "MT-P",
       "approved_reference_page": "/workspaces/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/pages/property/content/master.html",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "master/pages/dynamic/property/content/master.html",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "PSHR",
         "PSGL",
@@ -219,10 +219,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/pages/property/content/master.html",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "master/pages/dynamic/property/content/master.html",
       "supported_route_patterns": [
         "/workspaces/",
         "/properties/{slug}/"
@@ -234,12 +234,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -249,8 +249,8 @@
       "family": "MT-CT",
       "approved_reference_page": "/locations/bangalore/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pages/city.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pages/city.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "CTHR",
         "CTHL",
@@ -271,10 +271,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pages/city.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pages/city.py",
       "supported_route_patterns": [
         "/locations/bangalore/"
       ],
@@ -285,12 +285,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -300,8 +300,8 @@
       "family": "MT-CN",
       "approved_reference_page": "/locations/india/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pages/country.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pages/country.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "CNHR",
         "CNPR",
@@ -322,10 +322,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pages/country.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pages/country.py",
       "supported_route_patterns": [
         "/locations/india/"
       ],
@@ -336,12 +336,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -351,8 +351,8 @@
       "family": "MT-E",
       "approved_reference_page": "/enquiry/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pipeline.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pipeline.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "ESHR",
         "GSEQ",
@@ -372,10 +372,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pipeline.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
       "supported_route_patterns": [
         "/enquiry/"
       ],
@@ -386,12 +386,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -401,8 +401,8 @@
       "family": "MT-L",
       "approved_reference_page": "/legal/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/static-pages/legal/master.html",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "master/pages/static/legal/master.html",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "LSHR",
         "LSBD"
@@ -416,10 +416,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/static-pages/legal/master.html",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "master/pages/static/legal/master.html",
       "supported_route_patterns": [
         "/legal/{slug}/",
         "/emlen-legal/{file}.html"
@@ -431,12 +431,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -446,8 +446,8 @@
       "family": "MT-DL",
       "approved_reference_page": "/locations/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pipeline.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pipeline.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "DLHR",
         "DLFI",
@@ -462,10 +462,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pipeline.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
       "supported_route_patterns": [
         "/locations/"
       ],
@@ -476,12 +476,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -491,8 +491,8 @@
       "family": "MT-DS",
       "approved_reference_page": "/solutions/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pipeline.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pipeline.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "DSHR",
         "DSGR"
@@ -505,10 +505,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pipeline.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
       "supported_route_patterns": [
         "/solutions/"
       ],
@@ -519,12 +519,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -534,8 +534,8 @@
       "family": "MT-DR",
       "approved_reference_page": "/locations/",
       "template_version": "1.0.0",
-      "canonical_template_source": "master/other/site_builder/pipeline.py",
-      "build_entrypoint": "master/other/site_builder/pipeline.py",
+      "canonical_template_source": "do-not-touch/engine/site_builder/pipeline.py",
+      "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "DRHR",
         "DRFI",
@@ -550,10 +550,10 @@
       "component_dependencies": [
         "master/static/navigation/navigation.js",
         "master/static/footer/template.html",
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
-      "editable_content_schema_ref": "contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "master/other/site_builder/pipeline.py",
+      "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
+      "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
       "supported_route_patterns": [
         "/locations/?{filters}"
       ],
@@ -564,12 +564,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "master/other/styles",
+        "master/static/styles",
         "master/pages"
       ],
       "behaviour_dependencies": [
-        "master/other/runtime/site.js",
-        "master/other/runtime/live-publication.js"
+        "master/static/runtime/site.js",
+        "master/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     }
@@ -578,11 +578,11 @@
     {
       "id": "HSHR",
       "name": "Home hero",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -590,11 +590,11 @@
     {
       "id": "HSCL",
       "name": "Clientele",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -602,11 +602,11 @@
     {
       "id": "HSSO",
       "name": "Solutions",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -614,11 +614,11 @@
     {
       "id": "HSLM",
       "name": "Lead magnet",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -626,11 +626,11 @@
     {
       "id": "HSLO",
       "name": "Locations",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -638,11 +638,11 @@
     {
       "id": "HSTE",
       "name": "Testimonials",
-      "source": "master/static-pages/home/master.html",
+      "source": "master/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -660,17 +660,17 @@
         "MT-CN",
         "MT-E"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "master/other/runtime/site.js"
+        "master/static/runtime/site.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
     {
       "id": "GSFQ",
       "name": "FAQs",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-H",
         "MT-S",
@@ -680,7 +680,7 @@
         "MT-CN",
         "MT-E"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -688,11 +688,11 @@
     {
       "id": "SSHR",
       "name": "Solution hero",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -700,11 +700,11 @@
     {
       "id": "SSVL",
       "name": "Value highlights",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -712,11 +712,11 @@
     {
       "id": "SSOP",
       "name": "Options",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -724,11 +724,11 @@
     {
       "id": "SSCN",
       "name": "Consultation",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -736,11 +736,11 @@
     {
       "id": "SSBN",
       "name": "Benefits",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -748,11 +748,11 @@
     {
       "id": "SSST",
       "name": "Steps",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -760,11 +760,11 @@
     {
       "id": "SSLO",
       "name": "Locations",
-      "source": "master/pages/category/content/one-person/master.html",
+      "source": "master/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -772,11 +772,11 @@
     {
       "id": "SSTE",
       "name": "Testimonials",
-      "source": "master/other/site_builder/pages/solution.py",
+      "source": "do-not-touch/engine/site_builder/pages/solution.py",
       "template_dependencies": [
         "MT-S"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -784,11 +784,11 @@
     {
       "id": "CSHR",
       "name": "Category hero",
-      "source": "master/pages/category/content/managed-office/master.html",
+      "source": "master/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -796,11 +796,11 @@
     {
       "id": "CSHL",
       "name": "Highlights",
-      "source": "master/pages/category/content/managed-office/highlight-cards.html",
+      "source": "master/pages/dynamic/category/content/managed-office/highlight-cards.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -808,11 +808,11 @@
     {
       "id": "CSSL",
       "name": "Solutions",
-      "source": "master/pages/category/content/managed-office/master.html",
+      "source": "master/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -820,11 +820,11 @@
     {
       "id": "CSOT",
       "name": "Other solutions",
-      "source": "master/pages/category/content/managed-office/master.html",
+      "source": "master/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -832,11 +832,11 @@
     {
       "id": "CSLM",
       "name": "Consultation",
-      "source": "master/pages/category/content/managed-office/master.html",
+      "source": "master/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -844,11 +844,11 @@
     {
       "id": "CSBN",
       "name": "Benefits",
-      "source": "master/pages/category/content/managed-office/master.html",
+      "source": "master/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -856,11 +856,11 @@
     {
       "id": "PSHR",
       "name": "Property hero",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -868,11 +868,11 @@
     {
       "id": "PSGL",
       "name": "Gallery",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -880,11 +880,11 @@
     {
       "id": "PSAB",
       "name": "Property about",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -892,11 +892,11 @@
     {
       "id": "PSHL",
       "name": "Highlights",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -904,11 +904,11 @@
     {
       "id": "PSAM",
       "name": "Amenities",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -916,11 +916,11 @@
     {
       "id": "PSLO",
       "name": "Location details",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -928,11 +928,11 @@
     {
       "id": "PSSO",
       "name": "Solutions",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -940,11 +940,11 @@
     {
       "id": "PSLM",
       "name": "Lead magnet",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -952,11 +952,11 @@
     {
       "id": "PSTE",
       "name": "Testimonials",
-      "source": "master/pages/property/content/master.html",
+      "source": "master/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -964,11 +964,11 @@
     {
       "id": "CTHR",
       "name": "City hero",
-      "source": "master/other/site_builder/pages/city.py",
+      "source": "do-not-touch/engine/site_builder/pages/city.py",
       "template_dependencies": [
         "MT-CT"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -976,11 +976,11 @@
     {
       "id": "CTHL",
       "name": "Highlights",
-      "source": "master/other/site_builder/pages/city.py",
+      "source": "do-not-touch/engine/site_builder/pages/city.py",
       "template_dependencies": [
         "MT-CT"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -988,11 +988,11 @@
     {
       "id": "CTSO",
       "name": "Solutions",
-      "source": "master/other/site_builder/pages/city.py",
+      "source": "do-not-touch/engine/site_builder/pages/city.py",
       "template_dependencies": [
         "MT-CT"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1000,11 +1000,11 @@
     {
       "id": "CTLO",
       "name": "Locations",
-      "source": "master/other/site_builder/pages/city.py",
+      "source": "do-not-touch/engine/site_builder/pages/city.py",
       "template_dependencies": [
         "MT-CT"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1012,11 +1012,11 @@
     {
       "id": "CNHR",
       "name": "Country hero",
-      "source": "master/other/site_builder/pages/country.py",
+      "source": "do-not-touch/engine/site_builder/pages/country.py",
       "template_dependencies": [
         "MT-CN"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1024,11 +1024,11 @@
     {
       "id": "CNPR",
       "name": "Presence",
-      "source": "master/other/site_builder/pages/country.py",
+      "source": "do-not-touch/engine/site_builder/pages/country.py",
       "template_dependencies": [
         "MT-CN"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1036,11 +1036,11 @@
     {
       "id": "CNSO",
       "name": "Solutions",
-      "source": "master/other/site_builder/pages/country.py",
+      "source": "do-not-touch/engine/site_builder/pages/country.py",
       "template_dependencies": [
         "MT-CN"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1048,11 +1048,11 @@
     {
       "id": "CNLO",
       "name": "Locations",
-      "source": "master/other/site_builder/pages/country.py",
+      "source": "do-not-touch/engine/site_builder/pages/country.py",
       "template_dependencies": [
         "MT-CN"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1060,11 +1060,11 @@
     {
       "id": "ESHR",
       "name": "Enquiry introduction",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-E"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1072,11 +1072,11 @@
     {
       "id": "ESCL",
       "name": "Clientele",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-E"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1084,11 +1084,11 @@
     {
       "id": "ESLO",
       "name": "Locations",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-E"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1096,11 +1096,11 @@
     {
       "id": "LSHR",
       "name": "Legal introduction",
-      "source": "master/static-pages/legal/master.html",
+      "source": "master/pages/static/legal/master.html",
       "template_dependencies": [
         "MT-L"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1108,11 +1108,11 @@
     {
       "id": "LSBD",
       "name": "Legal body",
-      "source": "master/static-pages/legal/legal-terms-of-use.html",
+      "source": "master/pages/static/legal/legal-terms-of-use.html",
       "template_dependencies": [
         "MT-L"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1120,11 +1120,11 @@
     {
       "id": "DLHR",
       "name": "Locations introduction",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-DL"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1132,25 +1132,25 @@
     {
       "id": "DLFI",
       "name": "Locations filters",
-      "source": "master/static-pages/locations/locations-directory.js",
+      "source": "master/pages/static/locations/locations-directory.js",
       "template_dependencies": [
         "MT-DL"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "master/static-pages/locations/locations-directory.js"
+        "master/pages/static/locations/locations-directory.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
     {
       "id": "DLRS",
       "name": "Locations results",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-DL"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1158,11 +1158,11 @@
     {
       "id": "DSHR",
       "name": "Solutions introduction",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-DS"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1174,7 +1174,7 @@
       "template_dependencies": [
         "MT-DS"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1182,11 +1182,11 @@
     {
       "id": "DRHR",
       "name": "Search introduction",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-DR"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1194,25 +1194,25 @@
     {
       "id": "DRFI",
       "name": "Search filters",
-      "source": "master/static-pages/locations/locations-directory.js",
+      "source": "master/pages/static/locations/locations-directory.js",
       "template_dependencies": [
         "MT-DR"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "master/static-pages/locations/locations-directory.js"
+        "master/pages/static/locations/locations-directory.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
     {
       "id": "DRRS",
       "name": "Search results",
-      "source": "master/other/site_builder/pipeline.py",
+      "source": "do-not-touch/engine/site_builder/pipeline.py",
       "template_dependencies": [
         "MT-DR"
       ],
-      "content_schema": "contracts/content.schema.json#/$defs/section",
+      "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
@@ -1227,145 +1227,145 @@
     {
       "path": "/coworking/",
       "family": "MT-C",
-      "source": "master/other/site_builder/pages/category.py"
+      "source": "do-not-touch/engine/site_builder/pages/category.py"
     },
     {
       "path": "/coworking/access-plans/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/coworking/day-pass/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/coworking/dedicated-desk/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/emlen-legal/equal-opportunity-statement.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/equal-opportunity-statement.html",
+      "source": "master/pages/static/legal/reference/equal-opportunity-statement.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/house-rules.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/house-rules.html",
+      "source": "master/pages/static/legal/reference/house-rules.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/index.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/index.html",
+      "source": "master/pages/static/legal/reference/index.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/internet-access-tos.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/internet-access-tos.html",
+      "source": "master/pages/static/legal/reference/internet-access-tos.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/meeting-policy.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/meeting-policy.html",
+      "source": "master/pages/static/legal/reference/meeting-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/payment-policy.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/payment-policy.html",
+      "source": "master/pages/static/legal/reference/payment-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/privacy-policy.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/privacy-policy.html",
+      "source": "master/pages/static/legal/reference/privacy-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/terms-of-use.html",
       "family": "MT-L",
-      "source": "master/static-pages/legal/reference/terms-of-use.html",
+      "source": "master/pages/static/legal/reference/terms-of-use.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/enquiry/",
       "family": "MT-E",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/equal-opportunity-statement/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/house-rules/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/internet-access-tos/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/meeting-policy/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/payment-policy/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/privacy-policy/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/legal/terms-of-use/",
       "family": "MT-L",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/locations/",
       "family": "MT-DL",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/locations/bangalore/",
       "family": "MT-CT",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/locations/india/",
       "family": "MT-CN",
-      "source": "master/other/site_builder/pages/country.py"
+      "source": "do-not-touch/engine/site_builder/pages/country.py"
     },
     {
       "path": "/locations/united-kingdom/",
       "family": "MT-CN",
-      "source": "master/other/site_builder/pages/country.py"
+      "source": "do-not-touch/engine/site_builder/pages/country.py"
     },
     {
       "path": "/managed-office/day-office/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/managed-office/enterprise-gcc/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/managed-office/full-floor-office/",
@@ -1400,47 +1400,47 @@
     {
       "path": "/meeting-rooms/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/meeting-rooms/event-space/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/meeting-rooms/training-rooms/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/properties/arekere/",
       "family": "MT-P",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/properties/bannerghatta-road/",
       "family": "MT-P",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/properties/birmingham/",
       "family": "MT-P",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/properties/jp-nagar/",
       "family": "MT-P",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/solutions/",
       "family": "MT-DS",
-      "source": "master/other/site_builder/pipeline.py"
+      "source": "do-not-touch/engine/site_builder/pipeline.py"
     },
     {
       "path": "/virtual-office/",
       "family": "MT-S",
-      "source": "master/other/site_builder/pages/solution.py"
+      "source": "do-not-touch/engine/site_builder/pages/solution.py"
     },
     {
       "path": "/workspaces/",

@@ -5,9 +5,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = json.loads((ROOT / "master.spec.json").read_text(encoding="utf-8"))
-schema = json.loads((ROOT / "contracts/master.spec.schema.json").read_text(encoding="utf-8"))
-contract = json.loads((ROOT / "contracts/content.schema.json").read_text(encoding="utf-8"))
+spec = json.loads((ROOT / "do-not-touch/master.spec.json").read_text(encoding="utf-8"))
+schema = json.loads((ROOT / "do-not-touch/contracts/master.spec.schema.json").read_text(encoding="utf-8"))
+contract = json.loads((ROOT / "do-not-touch/contracts/content.schema.json").read_text(encoding="utf-8"))
 assert schema["$schema"].endswith("2020-12/schema") and "$defs" in contract
 assert spec["noindex_required"] is True
 assert re.fullmatch(r"[a-f0-9]{40}", spec["source_revision"])

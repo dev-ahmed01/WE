@@ -870,7 +870,7 @@ def main():
         else:
             # Each page's "src" in database/pages.json is a path relative to
             # the project root, pointing into the master/ buckets
-            # (master/static-pages/... for fixed pages, master/pages/<cat>/...
+            # (master/pages/static/... for fixed pages, master/pages/dynamic/<cat>/...
             # for template-family pages).
             raw = (ROOT / page["src"]).read_text(encoding="utf-8")
         raw = extract_data_uris(raw)
