@@ -7,12 +7,74 @@ one property: everything that isn't the real photo/address we already hold
 is brand-level copy already approved and reused site-wide.
 """
 import html
+import re
 
 from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
+
+SITE = "https://workspacebyemlen.co.uk"
 
 
 def esc(value):
     return html.escape(value, quote=True)
+
+
+def _locality(name):
+    # "Workspace by Emlen — Jayanagar" -> "Jayanagar"
+    return name.split("\u2014")[-1].split(" - ")[-1].strip() or name.strip()
+
+
+def clone_property_page(workspaces_html, data):
+    """Build a single-location property page by cloning the already-built,
+    approved Jayanagar property page (/workspaces/) and swapping only this
+    property's identity (code, locality, address line, page title/URL) into
+    the content. Jayanagar's gallery, amenities, map and brochure stay in
+    place as approved placeholders until each property has its own confirmed
+    content (editable later). The shared footer is protected from the swap so
+    its site-wide links stay correct."""
+    locality = _locality(data["name"])
+    code = data["code"]                      # e.g. "WE 1002"
+    code_ns = code.replace(" ", "")          # e.g. "WE1002"
+    city = data.get("city") or "Bangalore"
+    canonical = SITE + data["url"]
+    title = locality + " Workspace | Workspace by Emlen"
+    desc = (code + " \u00b7 " + locality + ", " + city + " \u2014 a Workspace by Emlen location. "
+            "Enquire about private offices, coworking, meeting rooms and flexible workspace options.")
+
+    head_part, body_part = workspaces_html.split("</head>", 1)
+
+    # ---- head: title, canonical/og url, description ----
+    head_part = re.sub(r"<title>.*?</title>", "<title>" + esc(title) + "</title>", head_part, count=1)
+    head_part = head_part.replace(SITE + "/workspaces/", canonical)
+    head_part = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                       lambda m: m.group(1) + esc(desc) + m.group(2), head_part, count=1)
+    head_part = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                       lambda m: m.group(1) + esc(title) + m.group(2), head_part, count=1)
+    head_part = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                       lambda m: m.group(1) + esc(desc) + m.group(2), head_part, count=1)
+
+    # ---- body: protect the shared footer, then swap this property's identity ----
+    footer = re.search(r"<footer[\s\S]*?</footer>", body_part)
+    token = "\x00WE_FOOTER\x00"
+    body_part = body_part[:footer.start()] + token + body_part[footer.end():]
+
+    # property code (keep the lowercase/hyphenated brochure file names as the
+    # Jayanagar placeholder -- they are not part of this swap)
+    body_part = body_part.replace("WE 1001", code).replace("We 1001", code).replace("WE1001", code_ns)
+
+    # locality, in each specific content phrase (never the bare footer link)
+    for old, new in [
+        ("workspace in Jayanagar,", "workspace in " + locality + ","),
+        ("About our Jayanagar workspace", "About our " + locality + " workspace"),
+        ("Located in Jayanagar 3rd Block, Bangalore", "Located in " + locality + ", " + city),
+        ("<br>Jayanagar.", "<br>" + locality + "."),
+        (", Jayanagar</li>", ", " + locality + "</li>"),
+        (" \u00b7 Jayanagar</p>", " \u00b7 " + locality + "</p>"),
+        (" - Jayanagar'", " - " + locality + "'"),
+    ]:
+        body_part = body_part.replace(old, new)
+
+    body_part = body_part.replace(token, footer.group(0))
+    return head_part + "</head>" + body_part
 
 
 # Generic, honest FAQ content: process-level answers that hold true for any

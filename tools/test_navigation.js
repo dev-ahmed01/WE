@@ -1343,7 +1343,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('#managedHl .we-quadrant-plus').count(),4);
       assert.ok(await city.locator('#city-clientele .cl-logo-cell').count()>=12);
       assert.equal(await city.locator('#city-clientele').evaluate(e=>e.tagName),'SECTION');
-      assert.equal(await city.locator('#city-services .office-tile .office-glass').count(),1);
+      assert.deepEqual(await city.locator('#city-services .office-tile .office-glass > strong').allTextContents(),['Managed Office','Coworking','Meeting Room','Virtual Office']);
       assert.equal(await city.locator('.we-city-property').count(),4);
       assert.equal(await city.locator('.we-city-property:visible').count(),1);
       const tabs=city.locator('[data-city-location]');
@@ -1363,15 +1363,14 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(await city.locator('#stories .tq:not([aria-hidden])').count()>=4);
       assert.equal(await city.locator('#city-hero #city-highlights').count(),1);
       assert.ok(await city.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'city matched highlight corners');
-      assert.equal(await city.locator('#city-hero.we-landing-hero.we-city-photo-hero').count(),1);
+      assert.equal(await city.locator('#city-hero.we-landing-hero.we-split-hero').count(),1);
       assert.equal(await city.locator('#city-hero .hero-art').count(),0);
-      assert.equal(await city.locator('#city-hero .we-landing-eyebrow').count(),0,'redundant brand eyebrow removed');
-      assert.equal(await city.locator('.we-city-hero-side-photo img').count(),2);
-      assert.ok(await city.locator('.we-city-hero-side-photo img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
-      const heroGeometry=await city.locator('#city-hero').evaluate(e=>{const [l,r]=Array.from(e.querySelectorAll('.we-city-hero-side-photo img')).map(n=>n.getBoundingClientRect()),copy=e.querySelector('.we-landing-hero-copy'),a=copy.getBoundingClientRect(),cta=e.querySelector('.we-city-actions').getBoundingClientRect(),h=e.querySelector('#city-highlights').getBoundingClientRect();return {side:l.right<=r.left+1,left:getComputedStyle(copy).textAlign==='left',safe:innerWidth>1050?a.right<=l.left+1:l.top>=cta.bottom-1,below:h.top>=Math.max(l.bottom,r.bottom,cta.bottom)-1,fit:e.getBoundingClientRect().right<=innerWidth+1,stagger:r.top-l.top,landscape:l.width/l.height>=1.35&&r.width/r.height>=1.35};});
-      assert.ok(heroGeometry.side&&heroGeometry.left&&heroGeometry.safe&&heroGeometry.below&&heroGeometry.fit&&heroGeometry.landscape,'editorial split hero with non-overlapping landscape photos and highlights below '+JSON.stringify(heroGeometry));
-      if(width>=1440){assert.ok(heroGeometry.stagger>=40,'editorial stagger');assert.ok(await city.locator('.we-city-hero-side-photo img').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width>=280&&r.height>=190;})),'generous landscape photography');}
-      assert.deepEqual(await city.locator('.we-city-hero-side-photo figcaption').allTextContents(),['Jayanagar','JP Nagar']);
+      assert.equal(await city.locator('.we-hero-collage-img img').count(),3,'three overlapping workspace photos');
+      assert.equal(await city.locator('.we-hero-collage figcaption').count(),0,'no location labels on hero photos');
+      assert.ok(await city.locator('.we-hero-collage-img img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
+      const heroGeometry=await city.locator('#city-hero').evaluate(e=>{const copy=e.querySelector('.we-landing-hero-copy'),a=copy.getBoundingClientRect(),collage=e.querySelector('.we-hero-collage').getBoundingClientRect(),row=e.querySelector('.we-split-hero-row').getBoundingClientRect(),cta=e.querySelector('.we-city-actions').getBoundingClientRect(),h=e.querySelector('#city-highlights').getBoundingClientRect();return {left:getComputedStyle(copy).textAlign==='left',split:innerWidth>860?a.right<=collage.left+1:true,below:h.top>=Math.max(collage.bottom,cta.bottom)-1,fit:e.getBoundingClientRect().right<=innerWidth+1,copyShare:innerWidth>860?a.width/row.width:0.6};});
+      assert.ok(heroGeometry.left&&heroGeometry.split&&heroGeometry.below&&heroGeometry.fit,'split hero: copy left, overlapping collage right, highlights below '+JSON.stringify(heroGeometry));
+      if(width>=1440){assert.ok(heroGeometry.copyShare>=0.5&&heroGeometry.copyShare<=0.68,'copy column is roughly 60% '+heroGeometry.copyShare);}
       assert.equal(await city.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
       assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
@@ -1394,7 +1393,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.equal(await country.locator('h1').innerText(),'Flexible workspaces in '+name+'.');
         assert.equal(await country.locator('.em-nav').count(),1);
         assert.equal(await country.locator('#managedHl[data-card-variant=quadrant] .we-hl__card').count(),4);
-        assert.equal(await country.locator('#city-services .office-tile').count(),1);
+        assert.deepEqual(await country.locator('#city-services .office-tile .office-glass > strong').allTextContents(),['Managed Office','Coworking','Meeting Room','Virtual Office']);
         assert.equal(await country.locator('#city-locations .office-tile').getAttribute('href'),target);
         assert.equal(await country.locator('#city-locations .office-tile .office-glass > strong').innerText(),locality);
         assert.equal(await country.locator('#city-guide #weBrochureOpen').count(),1);
@@ -1412,7 +1411,7 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await country.locator('#stories .tq:not([aria-hidden])').count()>=4);
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
       assert.ok(await country.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'country matched highlight corners');
-        assert.equal(await country.locator('#city-hero .hero-art svg').count(),2);
+        assert.equal(await country.locator('.we-hero-collage-img img').count(),3,'three overlapping workspace photos');
         assert.equal(await country.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
         assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await country.locator('.we-motion-toggle').count(),0);
