@@ -11,17 +11,17 @@ pages.
 """
 import json
 import re
-from urllib.parse import quote
 
 from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from .city import esc, landing_highlights, landing_stories
-# Benefits section design now lives as its own module in master/dynamic/.
-# Re-exported here so existing callers keep importing it from this module.
+# Section design now lives in per-section modules under master/dynamic/.
+# Re-exported here so existing callers keep importing from this module.
+from dynamic._shared import VALUE_PLUS
 from dynamic.benefits import solution_benefits_detail, BENEFIT_PHOTOS
-
-VALUE_PLUS = ('<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
-              '<line class="we-q-horizontal" x1="3" y1="24" x2="45" y2="24"/>'
-              '<line class="we-q-vertical" x1="24" y1="3" x2="24" y2="45"/></svg>')
+from dynamic.hero import solution_hero, NO_RENT_OFFER
+from dynamic.values import solution_values
+from dynamic.consultation import solution_consultation, _enquiry_href
+from dynamic.steps import solution_steps
 
 ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>')
@@ -37,21 +37,6 @@ def _group_for(name):
         if any(p["name"] == name for p in group["products"]):
             return group
     return None
-
-
-def _enquiry_href(data):
-    if data["url"] == "/virtual-office/":
-        solution_param = "virtual-office"
-    elif data["url"].startswith("/coworking/"):
-        solution_param = "coworking"
-    elif data["url"].startswith("/meeting-rooms/"):
-        solution_param = "meeting"
-    else:
-        solution_param = "managed-office"
-    return "/enquiry/?" + "&amp;".join([
-        "solution=" + solution_param,
-        "interest=" + quote(data["query_interest"]),
-    ])
 
 
 # One entry per dedicated-route solution. `key` matches the CMS live-publication
@@ -555,48 +540,6 @@ SOLUTIONS = [
 ]
 
 
-# Solution types billed per booking/day/hour (or, for Virtual Office, with no
-# physical space at all) rather than as a monthly rent -- "1 month rent free"
-# would misdescribe the product, so these pages keep the rest of the approved
-# hero but omit the rent-free offer ticket.
-NO_RENT_OFFER = {"day-office", "day-pass", "meeting-rooms", "training-rooms", "event-space", "virtual-office", "coworking"}
-
-
-def solution_hero(data, product):
-    """Hero matching One-Person Office's approved format: full-bleed photo,
-    headline, intro, a 3-item checklist drawn from this page's own already-
-    approved highlights, and -- for solutions actually billed as monthly
-    rent -- the same company-wide "1 month rent free" offer ticket used on
-    One-Person Office."""
-    img = product["img"]
-    name = data["headline"]
-    checklist = [item[0] for item in data["highlights"][:3]]
-    offer = ''
-    if data.get("key") not in NO_RENT_OFFER:
-        offer = ('<div aria-label="Special offer: get one month rent free on selected plans" class="hero-ticket" role="group">'
-                '<span aria-hidden="true" class="ticket-shade"></span><div class="ticket-body">'
-                '<div class="ticket-offer-copy"><div class="ticket-meta"><span class="ticket-kicker">Special offer</span>'
-                '<span class="ticket-small">Selected plans, T&amp;Cs apply</span></div>'
-                '<div class="ticket-title">Get <strong>1 month rent free</strong></div></div>'
-                '<span aria-hidden="true" class="ticket-perf"></span>'
-                '<div class="ticket-stub"><button aria-haspopup="dialog" class="ticket-unlock" id="unlock-offer" type="button">Unlock offer</button></div>'
-                '<span aria-hidden="true" class="ticket-sheen"></span></div></div>')
-    return ('<section aria-labelledby="heroTitle" class="hero-section" id="home"><div class="hero">'
-            '<div class="hero-photo"><img alt="' + esc(name) + ' workspace" decoding="async" fetchpriority="high" loading="eager" src="' + esc(img) + '"/></div>'
-            '<div class="hero-panel"><h1 id="heroTitle">' + esc(name) + '</h1>'
-            '<p class="hero-intro">' + esc(data["intro"]) + '</p>'
-            '<ul class="highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in checklist) + '</ul></div>'
-            + offer + '</div></section>')
-
-
-def solution_values(data):
-    return ('<section id="solution-values" class="we-enquiry-block" aria-labelledby="solution-values-title">'
-            '<h2 id="solution-values-title">Why choose <span class="red">' + esc(data["headline"]) + '.</span></h2>'
-            '<div class="we-enquiry-values">' + ''.join(
-                '<article class="we-enquiry-value">' + VALUE_PLUS + '<h3>' + esc(title) + '</h3><p>' + esc(copy) + '</p></article>'
-                for title, copy in data["benefits"]) + '</div></section>')
-
-
 def solution_crosssell(data):
     """"Find the office that fits your work" -- real sibling solutions, same
     photos, descriptions and routes already approved in solutions.json."""
@@ -621,37 +564,6 @@ def solution_crosssell(data):
             '<p class="sol-lede">Explore other flexible workspace solutions from Workspace by Emlen.</p></div>'
             '<ul aria-label="Related workspace options" class="sol-grid" role="list">' + ''.join(cards) + '</ul>'
             '</div></section>')
-
-
-def solution_consultation(data):
-    href = _enquiry_href(data)
-    return ('<section aria-labelledby="consultTitle" class="lm-section" id="consultation"><div class="container">'
-            '<div class="lm-banner"><div class="lm-copy"><span class="lm-eyebrow">OFFICE CONSULTATION</span>'
-            '<h2 id="consultTitle">Talk to us before <span class="red">you choose.</span></h2>'
-            '<p class="lm-note">A short call can help you compare options, locations and available plans for ' + esc(data["headline"]) + '.</p>'
-            '<ul class="lm-points" aria-label="What we can help you compare"><li>Workspace options</li><li>Locations</li><li>Available plans</li></ul>'
-            '<a class="lm-cta" href="' + href + '">Talk with us</a></div>'
-            '<aside class="lm-offer" aria-label="Consultation offer"><div class="lm-ticket"><div class="lm-ticket-top">'
-            '<span class="lm-offer-intro">Clients who spoke with us saved up to</span>'
-            '<span class="lm-offer-big"><span class="lm-num">30</span>% OFF</span></div>'
-            '<div class="lm-ticket-stub"><span class="lm-offer-after">after consultation.</span></div></div></aside>'
-            '</div></div></section>')
-
-
-def solution_steps(data):
-    illustration = (PAGES / "solution/content/steps-illustration.html").read_text(encoding="utf-8")
-    items = []
-    for index, (heading, desc) in enumerate(data["steps"], start=1):
-        items.append(
-            '<li class="hs-step" data-step="' + str(index) + '"><article class="hs-card">'
-            '<span class="hs-step-num" aria-hidden="true">0' + str(index) + '</span>'
-            '<h3>' + esc(heading) + '</h3><p>' + esc(desc) + '</p></article></li>')
-    return ('<section aria-labelledby="stepsTitle" class="steps-section" id="how-it-works"><div class="hs-inner">'
-            '<div class="hs-head"><header class="steps-heading"><p class="steps-kicker">HOW TO GET STARTED</p>'
-            '<h2 id="stepsTitle">Your workspace, <span class="red">made simple.</span></h2></header>'
-            '<div class="hs-cta"><a class="btn btn-red" href="tel:+919814953954">Talk with us</a></div></div>'
-            '<ol class="hs">' + ''.join(items) + '</ol></div>'
-            '<div class="hs-stage">' + illustration + '</div></section>')
 
 
 LOCATION_CHEVRON = ('<svg class="we-action-chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" '
