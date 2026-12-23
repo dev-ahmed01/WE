@@ -53,7 +53,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
       if(width>1100){
         const panel=page.locator('#enquiry .form-card');
         const geometry=await panel.evaluate(p=>{const s=getComputedStyle(p);return {pos:s.position,overflow:s.overflowY,maxHeight:s.maxHeight,scrollHeight:p.scrollHeight,clientHeight:p.clientHeight};});
-        assert.equal(geometry.pos,'relative','enquiry form panel is not sticky');
+        assert.equal(geometry.pos,'sticky','enquiry form panel is sticky');
         assert.equal(geometry.overflow,'visible','enquiry form panel has no internal scrollbar');
         assert.equal(geometry.maxHeight,'none','enquiry form panel height is unconstrained');
         assert.equal(geometry.scrollHeight,geometry.clientHeight,'enquiry form panel content never overflows its own box');
@@ -229,7 +229,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8802';
         return {stacked:image.bottom<=head.top+1,side:image.right<=head.left+1,ordered:head.bottom<=features.top+1&&features.bottom<=price.top+1&&price.bottom<=hook.top+1,actionSide:rate.right<=cta.left+1&&Math.abs((rate.top+rate.bottom)/2-(cta.top+cta.bottom)/2)<=2,actionBelow:hook.bottom<=cta.top+1,height:e.getBoundingClientRect().height,ctaColor:getComputedStyle(e.querySelector('.we-solution-cta')).backgroundColor};
       });
       assert.ok(solutionLayout.ordered,'heading, description, highlights, price and hook in order');
-      assert.ok(width<=640?solutionLayout.actionBelow:solutionLayout.actionSide,'CTA aligns with pricing on desktop and stacks on mobile '+JSON.stringify(solutionLayout));
+      assert.ok(solutionLayout.actionBelow,'CTA sits below the hook text at every breakpoint '+JSON.stringify(solutionLayout));
       if(width>640)assert.ok(solutionLayout.height<=260,'compact desktop card '+JSON.stringify(solutionLayout));
       assert.ok(width<=640?solutionLayout.stacked:solutionLayout.side,'responsive photo layout');
       assert.equal(solutionLayout.ctaColor,'rgb(237, 32, 36)','Emlen red CTA');

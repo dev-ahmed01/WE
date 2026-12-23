@@ -186,9 +186,7 @@ cards.forEach(card=>{
       layout.classList.add('we-enquiry-layout');
       layout.closest('section')?.classList.add('we-enquiry-section');
       const workspaces=!!hero,onePerson=!!document.querySelector('#officeEnquiry');
-      // The WE 1001 workspaces page enquiry form stays in normal flow with no
-      // internal scroll area, per client request; other pages keep their sticky panel.
-      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101&&!workspaces);
+      sticky.classList.toggle('we-sticky-enquiry',innerWidth>=1101);
       sticky.style.setProperty('--we-enquiry-panel-height',panel.getBoundingClientRect().height+'px');
       // Preserve a small sticky travel distance even when the optional enquiry
       // fields are taller than the left-side business cards.

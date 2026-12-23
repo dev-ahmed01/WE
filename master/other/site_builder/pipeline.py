@@ -1269,11 +1269,18 @@ drawer.dataset.ready='true';
         '<div class="legal-intro"><h1>Find a workspace <span class="red">near you.</span></h1><p>Explore our locations across Bangalore and Birmingham and find the right workspace for your team.</p></div>' ,
         '<section id="locations" class="lc" aria-label="All workspace locations"><div class="we-location-filters" role="group" aria-label="Filter workspace locations"><div class="lc-picker"><span>Country</span><select id="directoryCountry" aria-label="Filter by country"><option value="">All countries</option><option value="india">India</option><option value="uk">United Kingdom</option></select></div><div class="lc-picker"><span>City</span><select id="directoryLocation" aria-label="Filter by city" disabled><option value="">Select country first</option></select></div><div class="lc-picker"><span>Solution category</span><select id="directorySolution" aria-label="Filter by solution category">'+directory_solution_options()+'</select></div></div><div class="we-location-results-layout"><div class="we-location-results"><p class="we-location-empty" id="directoryEmpty" role="status" hidden>No confirmed locations match this selection. <a href="/enquiry/">Ask our team about availability.</a></p>'
     ]
+    def directory_card(card):
+        # The directory listing is the page's primary content, so each
+        # property name is a visible section heading (h2) here, unlike the
+        # shared card markup reused as supporting content elsewhere.
+        card = re.sub(r'<h3 class="lk-property-name">([^<]*)</h3>', r'<h2 class="lk-property-name">\1</h2>', card, count=1)
+        card = re.sub(r'<span class="lk-image-caption">Illustrative image</span>', '', card, count=1)
+        return card
     for country_id, country, city_id, city, ids in (
         ("india","India","bangalore","Bangalore",("location-jayanagar","location-jp-nagar","location-bannerghatta-road","location-arekere")),
         ("uk","United Kingdom","birmingham","Birmingham",("location-birmingham",)),
     ):
-        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(location_cards[i] for i in ids)+'</div></div></section>')
+        location_parts.append('<section class="we-location-country" data-country="'+country_id+'" aria-label="'+city+', '+country+'"><div class="we-location-city" id="'+city_id+'"><div class="we-location-grid">'+''.join(directory_card(location_cards[i]) for i in ids)+'</div></div></section>')
     location_parts.append('</div><aside class="we-location-help we-location-help--gradient" aria-labelledby="we-location-help-title"><h2 id="we-location-help-title">Didn’t find your location?</h2><div class="we-location-help-glass"><p>We can build a <strong>fully furnished office</strong> for your team at your desired location, ready in <strong>as little as 3 months.</strong></p></div><button class="we-location-help-cta" id="weBrochureOpen" type="button" aria-haspopup="dialog">Talk to us '+chevron+'</button></aside></div></section>'+location_help_dialog()+'<script>/* we-independent-location-directory */\n'+ (STATIC_PAGES / "locations/locations-directory.js").read_text(encoding="utf-8") + '</script>'+
         '<script>/* we-independent-consultation */\n'+ (STATIC_PAGES / "locations/locations-dialog-fallback.js").read_text(encoding="utf-8") + '</script>')
     location_body = rep(legal_template, "<!-- LEGAL_PAGE_CONTENT -->", "".join(location_parts), label="location directory content")

@@ -115,7 +115,7 @@ html#we-site body #solutions .we-solution-content{padding:16px 18px 16px 16px;ju
 html#we-site body #solutions .we-solution-heading h3{margin:0 0 6px!important}
 html#we-site body #solutions .we-solution-desc{margin:0!important}
 html#we-site body #solutions .we-solution-highlights{gap:8px 18px;margin:12px 0}
-html#we-site body #solutions .we-solution-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 20px;padding-top:12px;border-top:0}
+html#we-site body #solutions .we-solution-bottom{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px;padding-top:12px;border-top:0}
 html#we-site body #solutions .we-solution-rate-copy{min-width:0}
 html#we-site body #solutions .we-solution-pricing{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0!important;font:500 15px/1.45 var(--we-type-body)!important}
 html#we-site body #solutions .we-solution-pricing span{font-weight:600;color:#ED2024;white-space:nowrap}

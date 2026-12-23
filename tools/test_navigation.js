@@ -1171,7 +1171,7 @@ async function checkHomeDiscovery(page,mobile){
         await locations.locator('.em-nav__cta').waitFor();
         assert.equal(await locations.locator('.em-nav__cta').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)','Find Office retains red after click');
       }
-      assert.deepEqual(await locations.locator('.we-location-grid .lk h3').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
+      assert.deepEqual(await locations.locator('.we-location-grid .lk h2').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
       assert.deepEqual(await locations.locator('.we-location-grid .lk-property-name').allTextContents(),['WE 1001','WE 1002','WE 1003','WE 1004','WE - 1111']);
       assert.equal(await locations.locator('.we-location-help').count(),1);
       assert.ok(await locations.locator('.we-location-grid .lk').first().evaluate(e=>{const a=e.querySelector('img').getBoundingClientRect(),b=e.querySelector('.lk-g').getBoundingClientRect();return innerWidth<=600?a.bottom<=b.top+1:a.right<=b.left+1;}),'individual horizontal desktop listing cards');
@@ -1182,7 +1182,8 @@ async function checkHomeDiscovery(page,mobile){
       await locations.locator('#weBrochureDialog').waitFor({state:'detached'});
       assert.equal(await locations.locator('.we-location-grid img').count(),5);
       assert.equal(await locations.locator('.lc-photo-placeholder').count(),0);
-       assert.equal(await locations.locator('#location-birmingham .lk-image-caption').innerText(),'Illustrative image');
+       assert.equal(await locations.locator('#location-birmingham .lk-image-caption').count(),0,'visible illustrative badge removed from directory listing');
+       assert.ok((await locations.locator('#location-birmingham img').getAttribute('alt')).toLowerCase().includes('illustrative'),'accessible alt text still discloses illustrative photo');
       assert.equal(await locations.locator('#location-jayanagar a.lk-c').getAttribute('href'),'/workspaces/');
        assert.ok(await locations.locator('.we-location-grid .lk').evaluateAll(cards=>cards.every(card=>card.querySelectorAll('.lk-tags li').length===6)),'six solution options displayed consistently');
        assert.ok(await locations.locator('#location-jayanagar .lk-tags').evaluate(el=>!el.textContent.includes('Enterprise Solutions')&&el.querySelector('li').textContent==='Virtual Office'),'Enterprise removed, Virtual Office first');
@@ -1192,7 +1193,7 @@ async function checkHomeDiscovery(page,mobile){
       assert.deepEqual(await locations.locator('.we-location-grid .lk-c').allTextContents(),Array(5).fill('View details'));
       assert.ok(await locations.locator('.we-location-grid .lk-c').evaluateAll(buttons=>buttons.every(b=>Math.abs(b.getBoundingClientRect().left-(b.closest('.lk-g').getBoundingClientRect().left+parseFloat(getComputedStyle(b.closest('.lk-g')).paddingLeft)))<=4)),'View details left aligned');
       assert.ok(await locations.locator('.we-location-grid .lk>img').evaluateAll(imgs=>imgs.every(img=>{const i=img.getBoundingClientRect(),c=img.closest('.lk').getBoundingClientRect();return i.left>=c.left-1&&i.right<=c.right+1&&i.top>=c.top-1&&i.bottom<=c.bottom+1&&getComputedStyle(img).objectFit==='cover'})),'property image fits within each card');
-      assert.equal(await locations.locator('.we-location-country h2').count(),0,'no visible city group headings');
+      assert.equal(await locations.locator('.we-location-country h2:not(.lk-property-name)').count(),0,'no visible city group headings other than the property names');
       assert.deepEqual(await locations.locator('.we-location-country').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label'))),['Bangalore, India','Birmingham, United Kingdom']);
       assert.equal(await locations.locator('.we-country-links').count(),0,'no duplicate country shortcuts in directory');
       await locations.goto(BASE+'/locations/?location=birmingham',{waitUntil:'domcontentloaded'});
