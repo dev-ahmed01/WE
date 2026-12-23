@@ -2288,6 +2288,15 @@ html#we-site body #solutions .we-solution-cta{justify-self:stretch;width:100%!im
 html#we-site body .we-property-about p+p{margin-top:14px}
 html#we-site body #property-about .container>p{width:100%;max-width:none;text-align:left;overflow-wrap:break-word}
 
+/* Enquiry section: match the homepage enquiry card styling (warm cream cards, soft form, pill button). */
+html#we-site body #enquiry .benefit-card,html#we-site body #enquiry .stat-card,html#we-site body #enquiry .form-card{background:linear-gradient(160deg,#fff,#fff8f4);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #f4e6dc;box-shadow:0 18px 40px -30px rgba(80,45,25,.35)}
+html#we-site body #enquiry .form-card{box-shadow:0 30px 60px -38px rgba(80,45,25,.45)}
+html#we-site body #enquiry .form-card::before{content:none}
+html#we-site body #enquiry .field input,html#we-site body #enquiry .field select,html#we-site body #enquiry .field textarea{background:#fff;border:1.5px solid #f0e3d9;box-shadow:none}
+html#we-site body #enquiry .field input:focus,html#we-site body #enquiry .field select:focus,html#we-site body #enquiry .field textarea:focus{outline:none;border-color:#161616;box-shadow:0 0 0 4px rgba(22,22,22,.07)}
+html#we-site body #enquiry .form-submit{border-radius:999px}
+html#we-site body #enquiry .form-submit:hover{background:#ED2024}
+
 
 /* Unified white page background */
 /* One site-wide background token. Component surfaces remain independently styled. */
