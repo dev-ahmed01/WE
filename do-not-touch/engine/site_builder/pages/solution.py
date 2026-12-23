@@ -15,6 +15,9 @@ from urllib.parse import quote
 
 from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from .city import esc, landing_highlights, landing_stories
+# Benefits section design now lives as its own module in master/dynamic/.
+# Re-exported here so existing callers keep importing it from this module.
+from dynamic.benefits import solution_benefits_detail, BENEFIT_PHOTOS
 
 VALUE_PLUS = ('<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
               '<line class="we-q-horizontal" x1="3" y1="24" x2="45" y2="24"/>'
@@ -22,16 +25,6 @@ VALUE_PLUS = ('<svg class="we-value-plus" viewBox="0 0 48 48" aria-hidden="true"
 
 ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>')
-
-# The four real interior photos used in the approved One-Person Office
-# "A workspace that works around you" benefits section. Reused verbatim
-# (same files, same alt text) across every solution page -- no new photos.
-BENEFIT_PHOTOS = [
-    ("/assets/img/img-58b92861.jpg", "A warm, fully furnished private office with desk, laptop and chair"),
-    ("/assets/img/a-quiet-private-office-workspace-with-desk-and-g-07f0d268.jpg", "A quiet private office workspace with desk and glass partition"),
-    ("/assets/img/a-tidy-serviced-office-interior-with-desk-chair--2d11a7d7.jpg", "A tidy serviced office interior with desk, chair and plant"),
-    ("/assets/img/furnished-small-team-office-with-desk-and-chairs-32edef95.jpg", "A premium glass-enclosed office meeting area with modern furnishings"),
-]
 
 # Full product catalogue (same source as the homepage "Find your kind of
 # workspace" grid), used here only to pick real, already-approved cross-sell
@@ -643,24 +636,6 @@ def solution_consultation(data):
             '<span class="lm-offer-big"><span class="lm-num">30</span>% OFF</span></div>'
             '<div class="lm-ticket-stub"><span class="lm-offer-after">after consultation.</span></div></div></aside>'
             '</div></div></section>')
-
-
-def solution_benefits_detail(data):
-    rows = []
-    for index, (heading, desc, bullets) in enumerate(data["detail_benefits"]):
-        side = "left" if index % 2 == 0 else "right"
-        img, alt = BENEFIT_PHOTOS[index % len(BENEFIT_PHOTOS)]
-        rows.append(
-            '<article class="bn-row" data-side="' + side + '"><div class="bn-row-text">'
-            '<h3 class="bn-row-heading">' + esc(heading) + '</h3><p class="bn-row-desc">' + esc(desc) + '</p>'
-            '<ul class="bn-row-points">' + ''.join('<li>' + esc(b) + '</li>' for b in bullets) + '</ul></div>'
-            '<figure class="bn-row-photo"><img alt="' + esc(alt) + '" decoding="async" loading="lazy" src="' + esc(img) + '"/></figure></article>')
-    return ('<section aria-labelledby="benefits-title" class="bn-section" id="benefits"><div class="container">'
-            '<header class="bn-head"><div class="eyebrow">BENEFITS</div>'
-            '<h2 id="benefits-title" class="bn-heading"><span class="bn-heading-line">A workspace that</span> '
-            '<span class="bn-heading-line bn-heading-line--accent">works around you.</span></h2>'
-            '<p class="section-intro">Everything designed to make it easier to choose, move in and settle into your ' + esc(data["headline"]) + '.</p>'
-            '</header><div class="bn-rows">' + ''.join(rows) + '</div></div></section>')
 
 
 def solution_steps(data):
