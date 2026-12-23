@@ -878,8 +878,8 @@ async function checkHomeDiscovery(page,mobile){
           // Every category and named sub-solution must lead to its actual
           // compiled standalone landing page, including aliases such as
           // Conference Rooms -> Meeting Rooms and Business Address -> VO.
-          const definitions=JSON.parse(fs.readFileSync(path.join(__dirname,'../source/data/navigation.json'),'utf8')).nav_category_groups;
-          const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../source/data/solutions.json'),'utf8'))
+          const definitions=JSON.parse(fs.readFileSync(path.join(__dirname,'../master/database/navigation.json'),'utf8')).nav_category_groups;
+          const products=JSON.parse(fs.readFileSync(path.join(__dirname,'../master/database/solutions.json'),'utf8'))
             .flatMap(group=>group.products);
           const byName=new Map(products.map(product=>[product.name,product.href]));
           const checked=new Set();

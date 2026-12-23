@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/architecture/MIGRATION_REPORT.md: every page, its master
 template, section dependencies, and real (not aspirational) migration
-status. Driven by master.spec.json + source/data/pages.json so it can't
+status. Driven by master.spec.json + master/database/pages.json so it can't
 silently drift from the registry it reports on. Re-run after any change
 to either file.
 """
@@ -19,7 +19,7 @@ FAMILY_STATUS = {
             "small-team-office, large-team-office, full-floor-office) no longer keep 5 separately-maintained "
             "master.html files: one-person/master.html remains the single canonical template, and the other "
             "4 are reconstituted at build time from that template plus a small per-page patch "
-            "(master/solution/overrides/*.json, master/site_builder/mt_s_pages.py). Verified byte-identical: "
+            "(master/pages/solution/overrides/*.json, master/other/site_builder/mt_s_pages.py). Verified byte-identical: "
             "the 4 patches were computed directly from the original duplicate files via difflib (never "
             "hand-transcribed), and a full site rebuild diffed byte-identical against the pre-change baseline "
             "before the duplicate files were deleted -- see docs/architecture/DUPLICATE_SECTIONS.md and "
@@ -41,7 +41,7 @@ FAMILY_STATUS = {
 
 def main():
     spec = json.loads((ROOT / "master.spec.json").read_text(encoding="utf-8"))
-    pages = json.loads((ROOT / "source/data/pages.json").read_text(encoding="utf-8"))
+    pages = json.loads((ROOT / "master/database/pages.json").read_text(encoding="utf-8"))
     sections = {s["id"]: s for s in spec["sections"]}
     fams = {f["id"]: f for f in spec["template_families"]}
     routes_by_path = {r["path"]: r for r in spec["routes"]}
@@ -50,7 +50,7 @@ def main():
         "# Migration report",
         "",
         f"Generated from `master.spec.json` (spec {spec['spec_version']}, "
-        f"revision `{spec['source_revision'][:10]}`) and `source/data/pages.json` "
+        f"revision `{spec['source_revision'][:10]}`) and `master/database/pages.json` "
         f"by `tools/generate_migration_report.py`. Re-run after any change to either "
         f"file -- do not hand-edit this report.",
         "",

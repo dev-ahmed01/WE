@@ -6,7 +6,7 @@ Logic is unchanged byte-for-byte; only location moved.
 """
 import html, json
 
-from .paths import ROOT, SRC
+from .paths import ROOT, SRC, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from .config import SITE_URL, PHONE_TEL, ROBOTS_POLICY, HOME_DESCRIPTION
 from .assets import asset, sha, normalize_brand_red
 from .navigation import NAV_SCRIPT, NAV_STYLE
@@ -52,8 +52,8 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')
-    parts.append('<script src="'+asset("js", "we-cms-live", (SRC / "runtime/live-publication.js").read_text(encoding="utf-8"))+'" defer></script>')
-    parts.append('<script src="'+asset("js", "we-cms-shared-modules", (SRC / "runtime/live-shared-modules.js").read_text(encoding="utf-8"))+'" defer></script>')
+    parts.append('<script src="'+asset("js", "we-cms-live", (OTHER / "runtime/live-publication.js").read_text(encoding="utf-8"))+'" defer></script>')
+    parts.append('<script src="'+asset("js", "we-cms-shared-modules", (OTHER / "runtime/live-shared-modules.js").read_text(encoding="utf-8"))+'" defer></script>')
     parts.append(f'<script src="/assets/js/site-navigation.{sha(normalize_brand_red(NAV_SCRIPT))}.js" defer></script>')
     return "\n".join(parts)
 

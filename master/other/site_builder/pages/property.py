@@ -8,7 +8,7 @@ is brand-level copy already approved and reused site-wide.
 """
 import html
 
-from ..paths import SRC
+from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 
 
 def esc(value):
@@ -99,5 +99,5 @@ def compose_property(data, location_cards, home_markup, enquiry_markup=None, val
         parts.append(solution_enquiry({"headline": data["name"]}, enquiry_markup, values, metrics, founder))
     parts.append(landing_stories(home_markup))
     parts.append(solution_faq({"headline": data["name"], "faqs": PROPERTY_FAQS}))
-    parts.append('<script>' + (SRC / "pages/solution/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
+    parts.append('<script>' + (PAGES / "solution/content/benefits-reveal.js").read_text(encoding="utf-8") + '</script>')
     return "".join(parts)

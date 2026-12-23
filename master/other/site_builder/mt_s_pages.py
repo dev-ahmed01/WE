@@ -47,10 +47,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .paths import ROOT
+from .paths import ROOT, PAGES, STATIC_PAGES, DB, OTHER
 
-CANONICAL_PATH = ROOT / "source/pages/one-person/master.html"
-OVERRIDES_DIR = ROOT / "master/solution/overrides"
+CANONICAL_PATH = PAGES / "category/content/one-person/master.html"
+OVERRIDES_DIR = PAGES / "solution/overrides"
 
 # The four page keys (from source/data/pages.json) that used to carry
 # their own full copy of master.html and are now reconstituted from the

@@ -1,7 +1,7 @@
 """Reusable city landing-page composition, using the published property and service inventory."""
 import html
 import re
-from ..paths import SRC
+from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from urllib.parse import quote
 from site_builder.components.cards import quadrant_highlights
 from site_builder.pages.managed_office import ARROW as OFFICE_ARROW
@@ -48,7 +48,7 @@ def landing_hero(city, image=None, photo_label=None, explore_href="#city-locatio
     # Section 1B is inside the same illustrated hero, like Managed Offices.
     name = city["name"]
     if artwork is None:
-        artwork = (SRC / "pages/managed-office/split-illustration.html").read_text(encoding="utf-8")
+        artwork = (PAGES / "category/content/managed-office/split-illustration.html").read_text(encoding="utf-8")
     return '<section id="city-hero" class="we-landing-hero"><div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p><h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1><p class="we-landing-intro">'+esc(city["intro"])+'</p><div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a><a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'+artwork+landing_highlights(city)+'</section>'
 
 def city_photo_hero(city, location_cards):

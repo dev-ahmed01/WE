@@ -2,7 +2,7 @@
 import re
 from html import escape
 from urllib.parse import urlencode
-from ..paths import ROOT, SRC
+from ..paths import ROOT, SRC, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 import json
 from string import Template
 # Only link to existing published destinations. Birmingham is a location enquiry,
@@ -75,7 +75,7 @@ FOOTER_GROUP_KEYS = {
 
 def footer_solution_links():
     """List every canonical product once, grouped into two balanced columns."""
-    catalogue = json.loads((SRC / "data/solutions.json").read_text(encoding="utf-8"))
+    catalogue = json.loads((DB / "solutions.json").read_text(encoding="utf-8"))
     products = {p["name"]: p["href"] for group in catalogue for p in group["products"]}
     columns = [
         [
