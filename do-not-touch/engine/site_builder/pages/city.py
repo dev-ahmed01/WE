@@ -48,12 +48,15 @@ BANGALORE = {
 
 # Shared landing sections used by city and country pages.
 # Generic, location-neutral workspace interiors for the hero collage (no
-# location labels) -- a reception/welcome area, open coworking workstations
-# and a meeting room, so the collage reads as "workspaces" generally.
+# location labels) -- a wide workspace/meeting shot, a reception/lounge
+# corner and a private-desk shot, so the collage reads as "workspaces"
+# generally. These are the same higher-resolution generic photography
+# already reused across the solution pages, chosen over the earlier
+# collage images (all well under 200px tall) to avoid visible upscaling.
 HERO_COLLAGE_IMAGES = [
-    "/assets/img/welcome-area-712a74c1.webp",
-    "/assets/img/workstations-2d09a12b.jpg",
-    "/assets/img/private-meeting-room-ca25c712.webp",
+    "/assets/img/img-2444ee6e.jpg",
+    "/assets/img/img-652d6d19.jpg",
+    "/assets/img/img-cd77883f.jpg",
 ]
 
 def hero_collage():
@@ -66,10 +69,10 @@ def hero_collage():
 
 def landing_hero(city, explore_href="#city-locations"):
     """Split hero: heading, description and CTAs in the left 60%; three large
-    overlapping generic workspace photos (no location labels) on the right."""
+    generic workspace photos (no location labels) on the right."""
     name = city["name"]
     return ('<section id="city-hero" class="we-landing-hero we-split-hero"><div class="we-split-hero-row">'
-            '<div class="we-landing-hero-copy"><p class="we-landing-eyebrow">Workspace by Emlen</p>'
+            '<div class="we-landing-hero-copy">'
             '<h1>'+esc(city["headline"])+' <span class="red">'+esc(name)+'.</span></h1>'
             '<p class="we-landing-intro">'+esc(city["intro"])+'</p>'
             '<div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a>'
@@ -105,8 +108,59 @@ def landing_services(city, products, links=None):
         parts.append('<a class="'+classes+'" href="'+esc(links.get(key,product["href"]))+'">'+media+'<span class="office-glass"><span class="we-office-shine" aria-hidden="true"></span><strong>'+esc(caption)+'</strong><span class="office-arrow" aria-hidden="true">'+OFFICE_ARROW+'</span></span></a>')
     return "".join(parts)+'</div></section>'
 
-def landing_guide(home_markup):
+# Location-specific lead-magnet copy for the shared brochure banner, keyed by
+# the city/country "name" value. Targets the location's own search terms
+# (city/area names, "coworking", "managed office rent") instead of the
+# generic homepage copy, and leads with the benefit of downloading.
+GUIDE_COPY = {
+    "Bangalore": {
+        "heading": "Everything to check before you rent office space in <em>Bangalore.</em>",
+        "bullets": [
+            "Compare coworking and managed office rent across Bangalore",
+            "Avoid hidden deposits and fit-out costs before you sign",
+            "See what's included at Jayanagar, JP Nagar and Bannerghatta Road",
+            "Get move-in timelines for South Bangalore workspaces",
+        ],
+    },
+    "India": {
+        "heading": "Everything to check before you rent office space in <em>India.</em>",
+        "bullets": [
+            "Compare coworking and managed office rent across India",
+            "Avoid hidden deposits and fit-out costs before you sign",
+            "See what's included at our Bangalore workspace locations",
+            "Get move-in timelines for workspaces across India",
+        ],
+    },
+    "the United Kingdom": {
+        "heading": "Everything to check before you rent office space in <em>the United Kingdom.</em>",
+        "bullets": [
+            "Compare coworking and managed office rent in the UK",
+            "Avoid hidden deposits and fit-out costs before you sign",
+            "See what's included at our Birmingham workspace location",
+            "Get move-in timelines for UK workspaces",
+        ],
+    },
+}
+GUIDE_DEFAULT_BULLETS = [
+    "Avoid unexpected deposits and setup costs",
+    "Plan your move-in and save setup time",
+    "Understand what your monthly rent includes",
+    "Choose flexible terms that suit your team",
+]
+
+def landing_guide(home_markup, city=None):
     brochure = require(r'<section\b(?=[^>]*\bid="find-fit")[^>]*>[\s\S]*?</section>', home_markup, "homepage brochure").group(0)
+    if city is not None:
+        copy = GUIDE_COPY.get(city["name"])
+        if copy is None:
+            raise SystemExit("City guide: no lead-magnet copy configured for "+city["name"])
+        brochure, n = re.subn(r'Before signing up for an office, <em>check these first\.</em>', copy["heading"], brochure, count=1)
+        if n != 1:
+            raise AssertionError("City guide: expected exactly one headline to localise, found "+str(n))
+        for before, after in zip(GUIDE_DEFAULT_BULLETS, copy["bullets"]):
+            brochure, n = re.subn(r'<li>'+re.escape(before)+r'</li>', '<li>'+esc(after)+'</li>', brochure, count=1)
+            if n != 1:
+                raise AssertionError("City guide: expected exactly one bullet to localise for "+repr(before))
     return '<div id="city-guide" class="we-city-section">'+brochure+'</div>'
 
 def landing_enquiry(name, city_name, source, enquiry_markup, home_markup, values, metrics, founder):
@@ -172,8 +226,8 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
         parts.append('<button type="button" data-city-location="'+str(index)+'" aria-pressed="'+str(index==0).lower()+'" aria-controls="city-property-'+str(index)+'">'+esc(title)+'</button>')
     parts.append('</div><div class="we-city-location-layout"><div class="we-city-location-cards">')
     for i,(title,address,img,href,landmarks,maps,embed,exact,code) in enumerate(rows):
-        parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+('' if exact else '<small>Map shows the neighbourhood; confirm the exact address with our team.</small>')+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
+        parts.append('<article id="city-property-'+str(i)+'" class="we-city-property" data-map="'+esc(embed)+'" data-external="'+esc(maps)+'" data-name="'+esc(title)+'"'+(' hidden' if i else '')+'><img src="'+esc(img)+'" alt="'+esc(title)+' workspace" loading="lazy"><div class="we-city-property-copy"><span class="we-city-property-code">'+esc(code)+'</span><h3>'+esc(title)+'</h3><p>'+esc(address)+'</p><h4>Nearby landmarks</h4><ul>'+''.join('<li>'+esc(x)+'</li>' for x in landmarks)+'</ul>'+'<a class="we-city-primary" href="'+esc(href)+'">Explore workspace '+ARROW+'</a></div></article>')
     parts.append('</div><div class="we-city-map we-lc__mapcard"><iframe id="city-map-frame" title="Map showing '+esc(rows[0][0])+', '+esc(name)+'" src="'+esc(rows[0][6])+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="we-city-map-caption"><strong id="city-map-label">'+esc(rows[0][0])+'</strong><a id="city-map-external" href="'+esc(rows[0][5])+'" target="_blank" rel="noopener noreferrer">Open in Maps '+OUT+'</a></div></div></div></section>')
-    parts.extend([landing_guide(home_markup), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city)])
+    parts.extend([landing_guide(home_markup, city), landing_enquiry(name,name,"city-"+city["slug"],enquiry_markup,home_markup,values,metrics,founder), landing_stories(home_markup), landing_faq(city)])
     parts.append("""<script>(function(){var root=document.getElementById('city-locations'),buttons=Array.from(root.querySelectorAll('[data-city-location]')),cards=Array.from(root.querySelectorAll('.we-city-property')),frame=document.getElementById('city-map-frame'),label=document.getElementById('city-map-label'),external=document.getElementById('city-map-external');function choose(i){buttons.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i));});cards.forEach(function(c,j){c.hidden=j!==i;});var c=cards[i];if(frame.getAttribute('src')!==c.dataset.map)frame.src=c.dataset.map;frame.title='Map showing '+c.dataset.name+', Bangalore';label.textContent=c.dataset.name;external.href=c.dataset.external;}buttons.forEach(function(b,i){b.addEventListener('click',function(){choose(i);});});})();</script>""")
     return "".join(parts)

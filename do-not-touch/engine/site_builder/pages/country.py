@@ -98,7 +98,7 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
         hero,
         landing_services(country,products,links),
         city_card,
-        landing_guide(home_markup),
+        landing_guide(home_markup, country),
         landing_benefits(category_markup,name),
         landing_clientele(home_markup, moving=True),
         landing_enquiry(name,city,"country-"+country["slug"],enquiry_markup,home_markup,values,metrics,founder),
