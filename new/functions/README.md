@@ -16,12 +16,19 @@ One folder per page, one design file per page:
 ```
 new/functions/
   _design_system.py     shared tokens — colours, type, spacing, button variants
-  home/home_design.py       every element on the home page
+  home/home_design.py           every element on the home page
   location/location_design.py   the Locations page
   category/category_design.py   a category page (Coworking template)
   solution/solution_design.py   a solution page (One-Person Office template)
   enquiry/enquiry_design.py     the Enquiry page
+  city/city_design.py           a city page (split hero + category grid)
+  country/country_design.py     a country page
+  property/property_design.py   a property / WE-code page (e.g. WE 1001)
+  legal/legal_design.py         a legal / policy document page
+  error/error_design.py         the 404 page
 ```
+
+All ten page templates on the site are covered (163 catalogued elements).
 
 ## A design function
 Each function describes one element (or one state of one element) and returns a

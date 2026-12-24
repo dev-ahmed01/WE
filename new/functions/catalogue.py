@@ -6,7 +6,8 @@ Reference only — imports nothing from the build engine and is not imported by 
 import importlib, inspect, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-PAGES = ["home", "location", "category", "solution", "enquiry"]
+PAGES = ["home", "location", "category", "solution", "enquiry",
+         "city", "country", "property", "legal", "error"]
 
 
 def iter_elements():
