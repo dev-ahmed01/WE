@@ -49,13 +49,18 @@ BANGALORE = {
 # Shared landing sections used by city and country pages.
 # The hero's photo side is a pill-nav-driven "spotlight": plain text labels
 # in a single line, with one floating glass pill sliding behind whichever
-# one is active; the spotlight auto-advances left to right in a continuous
-# loop, pausing as soon as someone clicks a label. Behind it, a shallow
-# diagonal "strip" of four same-size photo cards flows forward one at a
-# time, each with that solution's own sub-options written directly on the
-# photo. The four photos are the site's existing high-resolution generic
-# workspace shots (the per-solution thumbnails in the product catalogue are
-# too low-resolution to enlarge here without visibly softening).
+# one is active; the spotlight auto-advances every 2 seconds in a
+# continuous loop, pausing as soon as someone clicks a label. Behind it,
+# four same-size photo cards sit in a loose quadrant cluster (top-left,
+# top-right, bottom-left, bottom-right, each overlapping its neighbours by
+# a modest band), so all four stay visible together and the hero stays
+# short enough for the highlight cards below to land on the same screen.
+# The spotlighted card simply comes to the front and shows that solution's
+# own sub-options written directly on the photo; every card only zooms on
+# hover/focus, never on its own. The four photos are the site's existing
+# high-resolution generic workspace shots (the per-solution thumbnails in
+# the product catalogue are too low-resolution to enlarge here without
+# visibly softening).
 SPOTLIGHT_SOLUTIONS = [
     ("Private Office", "/assets/img/img-2444ee6e.jpg", [
         ("One-Person Office", "/managed-office/one-person-office/"),
@@ -125,7 +130,7 @@ def hero_spotlight(products):
         "}"
         "function go(i){active=((i%total)+total)%total;apply();}"
         "function stop(){if(timer){clearInterval(timer);timer=null;}}"
-        "function start(){if(reduced||timer)return;timer=setInterval(function(){go(active+1);},3200);}"
+        "function start(){if(reduced||timer)return;timer=setInterval(function(){go(active+1);},2000);}"
         "pills.forEach(function(p,i){p.addEventListener('click',function(){stop();go(i);});});"
         "window.addEventListener('resize',moveIndicator);"
         "requestAnimationFrame(apply);"
