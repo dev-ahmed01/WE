@@ -1420,7 +1420,7 @@ html#we-site body #why-us #officeEnquiry .form-help{margin-top:8px!important}
 
 /* Shared 90px inter-section rhythm: 45px below + 45px above.
    Hero top offsets, content-internal spacing and GSAP pin clearance are independent. */
-html#we-site body :is(body > section,body > main > section):not(.hero,.hero-section,.we-hero,.benefits-section,#how-it-works){
+html#we-site body :is(body > section,body > main > section):not(.hero,.hero-section,.we-hero,.we-split-hero,.benefits-section,#how-it-works){
  padding-block:var(--we-section-space) var(--we-section-end-space,var(--we-section-space))!important;margin-block:0!important;
 }
 html#we-site body :is(section.hero,section.hero-section,section.we-hero){padding-bottom:var(--we-section-space)!important;margin-bottom:0!important}
@@ -2587,7 +2587,6 @@ html#we-site body #we-city-main #weDedicatedEnquiry .we-field:is(:focus-within,:
 
 /* Shared city/country hero: Section 1B is part of the illustrated masthead. */
 html#we-site body #we-city-main #city-hero.we-landing-hero{position:relative;isolation:isolate;text-align:center;padding:36px 0 0;min-width:0;overflow:visible}
-#we-city-main .we-landing-hero::before{content:"";position:absolute;inset:-150px 0 0;left:50%;width:100vw;max-width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 22%,#fffbed 0%,transparent 62%),radial-gradient(ellipse at 95% 5%,#fdf0f0 0%,transparent 72%),linear-gradient(#fff,#fff)}
 #we-city-main .we-landing-hero-copy{position:relative;z-index:1;max-width:890px;margin:0 auto;padding:0 12px}
 #we-city-main .we-landing-hero-copy h1{font:700 var(--we-type-hero,48px)/1.12 var(--we-type-heading);letter-spacing:-.04em;text-wrap:balance;margin:0}
 #we-city-main .we-landing-intro{font:400 14px/1.7 var(--we-type-body);color:#595959;max-width:680px;margin:14px auto 0}
@@ -2645,9 +2644,6 @@ html#we-site body #we-city-main #stories .tq-p span{font-size:12px!important}
 #we-city-main :is(.tm-tr,.we-logo-viewport):focus-visible{outline:2px solid #ED2024;outline-offset:-2px}
 @media(max-width:1000px){html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:270px;gap:16px}}
 @media(max-width:640px){html#we-site body #we-city-main #city-services .office-grid{--we-landing-tile-height:245px;gap:12px}html#we-site body #we-city-main #stories{margin-top:48px}}
-/* The landing masthead uses the content frame, not a scrollbar-inclusive 100vw. */
-#we-city-main .we-landing-hero::before{inset:-150px 0 0;width:auto;max-width:none;transform:none}
-
 
 
 /* Bangalore: editorial split composition with a generous two-photo gallery.
@@ -2697,34 +2693,45 @@ html#we-site body #we-city-main .we-city-photo-hero #city-highlights{grid-column
    right. Applies to both city and country pages (both use #we-city-main).
 --------------------------------------------------------------------------- */
 /* Nav sits at top:12px with a 72px min-height, so its bottom edge is ~84px;
-   154px here keeps a clean 70px gap to the heading on desktop/tablet. */
+   154px here keeps a clean 70px gap to the heading on desktop/tablet. The
+   hero section itself carries no top padding of its own (below), so this is
+   the only thing controlling that gap. */
 html#we-site body #we-city-main:has(.we-split-hero){padding-top:154px}
-html#we-site body #we-city-main #city-hero.we-split-hero{text-align:left;padding:4px 0 0;overflow:visible}
-html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{display:grid;grid-template-columns:56% 44%;align-items:center;gap:clamp(28px,4vw,64px);min-width:0}
+html#we-site body #we-city-main #city-hero.we-split-hero{text-align:left;padding:0;overflow:visible}
+/* Columns are fr-based (not raw percentages) so the row's gap is subtracted
+   from the available width instead of added on top of it -- with plain
+   percentages that summed to 100%, the gap pushed the photo column past the
+   container's right edge, eating the padding we need there. align-items is
+   flex-start (not center) so the heading sits flush with the row's own top
+   edge -- otherwise it gets vertically centered against the taller photo
+   column and the 70px nav gap above balloons out. */
+html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,.44fr);align-items:flex-start;gap:clamp(28px,4vw,64px);min-width:0}
 html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{max-width:none;margin:0;padding:0;text-align:left}
 html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:16ch;font-size:clamp(40px,4.4vw,56px)!important;line-height:1.08!important;letter-spacing:-.045em!important;text-wrap:balance}
 html#we-site body #we-city-main .we-split-hero .we-landing-intro{max-width:46ch;margin:20px 0 0;color:#595959;font-size:15px;line-height:1.75;text-wrap:pretty}
 html#we-site body #we-city-main .we-split-hero .we-city-actions{justify-content:flex-start;margin-top:28px}
 html#we-site body #we-city-main .we-split-hero .we-city-actions a{white-space:nowrap}
-/* Photo grid: one wide shot on top, two square-ish shots below. This fills
-   the column evenly with no dead middle space, is left-aligned by default
-   (no right-anchored absolute positioning), and is sized purely from the
-   column's own width via aspect-ratio, so it reads as bigger and wider on
-   large screens without ever exceeding its column (so it can't spill past
-   the viewport). overflow:hidden + a transform on the inner <img> gives
-   each photo a contained zoom on hover/focus. */
-html#we-site body #we-city-main .we-split-hero .we-hero-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;min-width:0}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:relative;margin:0;min-width:0;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45)}
+/* Overlapping photo collage: one tall photo on the left, two smaller photos
+   stacked on the right, each overlapping the one behind it (white border +
+   shadow) rather than sitting in a flat grid. The three boxes together cover
+   the full collage area at every width, so there's no dead space, and
+   nothing is sized or positioned off of the viewport, so it can't spill past
+   the edge -- the column's own right edge (governed by the fr-based row
+   above) sets how far it sits from the screen's right edge, matching the
+   gap the text has on the left. overflow:hidden + a transform on the inner
+   <img> gives each photo a contained zoom on hover/focus. */
+html#we-site body #we-city-main .we-split-hero .we-hero-collage{position:relative;width:100%;min-width:0;aspect-ratio:.92;min-height:460px}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;min-width:0;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45)}
 html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s cubic-bezier(.22,.68,0,1.01)}
 html#we-site body #we-city-main .we-split-hero .we-hero-collage-img:is(:hover,:focus-within) img{transform:scale(1.08)}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-a{grid-column:1/-1;aspect-ratio:1.85/1}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-b{grid-column:1;aspect-ratio:1.05/1}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-c{grid-column:2;aspect-ratio:1.05/1}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-a{top:0;left:0;width:62%;height:100%;z-index:1}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-b{top:0;right:0;width:48%;height:56%;z-index:2}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-c{bottom:0;right:0;width:48%;height:56%;z-index:3}
 /* highlight cards sit below the split row */
 html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site body #we-city-main .we-split-hero .we-hl{margin-top:clamp(30px,4vw,56px)}
 @media(max-width:860px){
   html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{grid-template-columns:1fr;gap:26px}
-  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%;gap:10px}
+  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%;aspect-ratio:1/.92;min-height:320px}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{order:1}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:none}
 }
