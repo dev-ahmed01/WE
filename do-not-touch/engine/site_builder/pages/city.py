@@ -48,21 +48,42 @@ BANGALORE = {
 
 # Shared landing sections used by city and country pages.
 # The hero's photo side is a pill-nav-driven "spotlight": one pill per
-# workspace solution, each with its own card in an overlapping stack; the
-# spotlight auto-advances through the pills and pauses as soon as someone
-# clicks one. Pulls the same name/image/link each solution already uses on
-# its own page, via the shared `products` catalogue (keyed by product name).
+# workspace solution, each with its own card in an overlapping stack; a
+# floating glass pill slides behind whichever pill is active, and the
+# spotlight auto-advances left to right, pausing as soon as someone clicks
+# a pill. Each card pulls the same photo its own page already uses, via the
+# shared `products` catalogue (keyed by product name), and is followed by a
+# short bullet list of that solution's own sub-options.
 SPOTLIGHT_SOLUTIONS = [
-    ("Private Office", "Private Offices"),
-    ("Coworking", "Coworking Access Plans"),
-    ("Meeting Room", "Meeting Rooms"),
-    ("Virtual Office", "Virtual Office"),
+    ("Private Office", "Private Offices", [
+        ("One-Person Office", "/managed-office/one-person-office/"),
+        ("Small Team Office", "/managed-office/small-team-office/"),
+        ("Large Team Office", "/managed-office/large-team-office/"),
+        ("Full Floor Office", "/managed-office/full-floor-office/"),
+    ]),
+    ("Coworking", "Coworking Access Plans", [
+        ("Dedicated Desk", "/coworking/dedicated-desk/"),
+        ("Coworking Access Plans", "/coworking/access-plans/"),
+        ("Day Pass", "/coworking/day-pass/"),
+    ]),
+    ("Meeting Room", "Meeting Rooms", [
+        ("Meeting Rooms", "/meeting-rooms/"),
+        ("Training Rooms", "/meeting-rooms/training-rooms/"),
+        ("Event Space", "/meeting-rooms/event-space/"),
+    ]),
+    ("Virtual Office", "Virtual Office", [
+        ("A professional business address", None),
+        ("Use for company registration", None),
+        ("Mail handling support", None),
+        ("Flexible plans", None),
+    ]),
 ]
 
 def hero_spotlight(products):
     pills = []
     cards = []
-    for i, (label, key) in enumerate(SPOTLIGHT_SOLUTIONS):
+    pointlists = []
+    for i, (label, key, points) in enumerate(SPOTLIGHT_SOLUTIONS):
         product = products[key]
         active = i == 0
         pills.append(
@@ -76,28 +97,52 @@ def hero_spotlight(products):
             '<img src="'+esc(product["img"])+'" alt="" loading="'+("eager" if active else "lazy")+'" decoding="async">'
             '<figcaption>'+esc(label)+'</figcaption></figure>'
         )
+        items = ''.join(
+            '<li>'+('<a href="'+esc(href)+'">'+esc(name)+'</a>' if href else esc(name))+'</li>'
+            for name, href in points
+        )
+        pointlists.append(
+            '<ul class="we-collage-points'+(' is-active' if active else '')+'" data-collage-points="'+str(i)+'" aria-label="'+esc(label)+' options">'
+            +items+'</ul>'
+        )
     script = (
         "<script>(function(){"
         "var root=document.querySelector('.we-hero-collage');if(!root)return;"
         "var pills=Array.from(root.querySelectorAll('.we-collage-pill'));"
         "var cards=Array.from(root.querySelectorAll('.we-hero-collage-img'));"
+        "var pointlists=Array.from(root.querySelectorAll('.we-collage-points'));"
+        "var track=root.querySelector('.we-collage-pills');"
+        "var indicator=root.querySelector('.we-collage-pill-indicator');"
         "var total=cards.length,active=0,timer=null;"
         "var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;"
+        "function moveIndicator(){"
+        "if(!indicator||!track)return;"
+        "var btn=pills[active];if(!btn)return;"
+        "var cRect=track.getBoundingClientRect(),bRect=btn.getBoundingClientRect();"
+        "indicator.style.width=bRect.width+'px';"
+        "indicator.style.transform='translateX('+(bRect.left-cRect.left)+'px)';"
+        "}"
         "function apply(){"
         "pills.forEach(function(p,i){var on=i===active;p.classList.toggle('is-active',on);p.setAttribute('aria-selected',String(on));});"
         "cards.forEach(function(c,i){var pos=(i-active+total)%total;c.dataset.stackPos=String(pos);c.classList.toggle('is-active',pos===0);});"
+        "pointlists.forEach(function(l,i){l.classList.toggle('is-active',i===active);});"
+        "moveIndicator();"
         "}"
         "function go(i){active=((i%total)+total)%total;apply();}"
         "function stop(){if(timer){clearInterval(timer);timer=null;}}"
         "function start(){if(reduced||timer)return;timer=setInterval(function(){go(active+1);},3200);}"
         "pills.forEach(function(p,i){p.addEventListener('click',function(){stop();go(i);});});"
+        "window.addEventListener('resize',moveIndicator);"
+        "requestAnimationFrame(apply);"
         "start();"
         "})();</script>"
     )
     return (
         '<div class="we-hero-collage">'
-        '<div class="we-collage-pills" role="tablist" aria-label="Browse workspace solutions">'+''.join(pills)+'</div>'
+        '<div class="we-collage-pills" role="tablist" aria-label="Browse workspace solutions">'
+        '<span class="we-collage-pill-indicator" aria-hidden="true"></span>'+''.join(pills)+'</div>'
         '<div class="we-collage-stack">'+''.join(cards)+'</div>'
+        +''.join(pointlists)+
         '</div>'+script
     )
 
