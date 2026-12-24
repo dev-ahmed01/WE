@@ -51,16 +51,15 @@ BANGALORE = {
 # in a single line, with one floating glass pill sliding behind whichever
 # one is active; the spotlight auto-advances every 2 seconds in a
 # continuous loop, pausing as soon as someone clicks a label. Behind it,
-# four same-size photo cards sit in a loose quadrant cluster (top-left,
-# top-right, bottom-left, bottom-right, each overlapping its neighbours by
-# a modest band), so all four stay visible together and the hero stays
-# short enough for the highlight cards below to land on the same screen.
-# The spotlighted card simply comes to the front and shows that solution's
-# own sub-options written directly on the photo; every card only zooms on
-# hover/focus, never on its own. The four photos are the site's existing
-# high-resolution generic workspace shots (the per-solution thumbnails in
-# the product catalogue are too low-resolution to enlarge here without
-# visibly softening).
+# four same-size photo cards fan out front-to-back along a shallow
+# diagonal cascade -- the spotlighted one at full size and brightness,
+# each one behind it a touch smaller and dimmer -- looping endlessly as
+# the spotlight advances. The spotlighted card shows that solution's own
+# sub-options written directly on the photo; every card also gets an
+# independent zoom on hover/focus. The four photos are the site's
+# existing high-resolution generic workspace shots (the per-solution
+# thumbnails in the product catalogue are too low-resolution to enlarge
+# here without visibly softening).
 SPOTLIGHT_SOLUTIONS = [
     ("Private Office", "/assets/img/img-2444ee6e.jpg", [
         ("One-Person Office", "/managed-office/one-person-office/"),

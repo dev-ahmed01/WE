@@ -242,26 +242,27 @@ html#we-site body #we-city-main .we-split-hero .we-collage-pill{position:relativ
 html#we-site body #we-city-main .we-split-hero .we-collage-pill:hover{color:#161616}
 html#we-site body #we-city-main .we-split-hero .we-collage-pill.is-active{color:#161616}
 html#we-site body #we-city-main .we-split-hero .we-collage-pill:focus-visible{outline:2px solid #ED2024;outline-offset:2px;border-radius:999px}
-/* Quadrant photo cluster: four equally-sized cards (same CSS width/height
+/* Diagonal photo cascade: four equally-sized cards (same CSS width/height
    at every stacking position -- getComputedStyle().width/height is
-   identical for all four; nothing auto-zooms) sit in the stack's four
-   corners -- top-left, top-right, bottom-left, bottom-right -- each
-   overlapping its neighbours by a modest band rather than one hiding
-   behind another, so all four are visible together. The card currently
-   spotlighted by the pill nav simply comes to the front (z-index) and
-   shows its own sub-options; every card only zooms on hover/focus, via a
-   transform on the inner <img>, kept contained by the card's own
-   overflow:hidden. The stack is kept short on purpose so the highlight
-   cards below land on the same screen as the hero. */
-html#we-site body #we-city-main .we-split-hero .we-collage-stack{position:relative;width:100%;min-width:0;aspect-ratio:1.3;min-height:300px}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;width:58%;height:58%;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 40px -20px rgba(22,22,22,.4);transition:z-index 0s,box-shadow .3s}
+   identical for all four; only the active one's `transform: scale()`
+   visually zooms it forward, a render-time effect, not a resize) fan out
+   front-to-back along a shallow diagonal, each a touch smaller and dimmer
+   than the one in front of it, looping endlessly as the spotlight
+   advances. overflow:hidden + a transform on the inner <img> layers a
+   second, independent zoom on hover/focus. Each card's own sub-options
+   are written directly on the photo (a bottom gradient scrim keeps them
+   readable over any image), visible only on the card at the front. The
+   stack's aspect ratio is kept a little shorter than the depth of the
+   fan alone would need, so the highlight cards below still land close to
+   the same screen as the hero. */
+html#we-site body #we-city-main .we-split-hero .we-collage-stack{position:relative;width:100%;min-width:0;aspect-ratio:1.24;min-height:300px}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;width:58%;height:70%;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45);transition:top .6s cubic-bezier(.22,.68,0,1.01),left .6s cubic-bezier(.22,.68,0,1.01),transform .6s cubic-bezier(.22,.68,0,1.01),filter .4s}
 html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s cubic-bezier(.22,.68,0,1.01)}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img:is(:hover,:focus-within) img{transform:scale(1.1)}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="0"]{top:0;left:0;z-index:4}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="1"]{top:0;left:42%;z-index:3}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="2"]{top:42%;left:0;z-index:2}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="3"]{top:42%;left:42%;z-index:1}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img.is-active{box-shadow:0 24px 48px -18px rgba(22,22,22,.55)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img:is(:hover,:focus-within) img{transform:scale(1.08)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="0"]{top:0;left:0;z-index:4;transform:scale(1.04);filter:none}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="1"]{top:8%;left:11%;z-index:3;transform:scale(.95);filter:brightness(.9)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="2"]{top:16%;left:22%;z-index:2;transform:scale(.9);filter:brightness(.8)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="3"]{top:24%;left:33%;z-index:1;transform:scale(.85);filter:brightness(.7)}
 html#we-site body #we-city-main .we-split-hero .we-collage-card-overlay{position:absolute;inset:auto 0 0 0;padding:16px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.4) 60%,transparent)}
 html#we-site body #we-city-main .we-split-hero .we-collage-card-label{margin:0;font:700 15px/1.3 var(--we-type-body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 html#we-site body #we-city-main .we-split-hero .we-collage-card-points{list-style:none;margin:8px 0 0;padding:0;display:none;flex-direction:column;gap:6px}
@@ -275,7 +276,7 @@ html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site bod
 @media(max-width:860px){
   html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{grid-template-columns:1fr;gap:26px}
   html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%}
-  html#we-site body #we-city-main .we-split-hero .we-collage-stack{aspect-ratio:1.1;min-height:260px}
+  html#we-site body #we-city-main .we-split-hero .we-collage-stack{aspect-ratio:1/.92;min-height:300px}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{order:1}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:none}
 }
