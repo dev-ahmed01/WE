@@ -47,31 +47,33 @@ BANGALORE = {
 }
 
 # Shared landing sections used by city and country pages.
-# The hero's photo side is a pill-nav-driven "spotlight": one pill per
-# workspace solution, each with its own card in an overlapping stack; a
-# floating glass pill slides behind whichever pill is active, and the
-# spotlight auto-advances left to right, pausing as soon as someone clicks
-# a pill. Each card pulls the same photo its own page already uses, via the
-# shared `products` catalogue (keyed by product name), and is followed by a
-# short bullet list of that solution's own sub-options.
+# The hero's photo side is a pill-nav-driven "spotlight": plain text labels
+# in a single line, with one floating glass pill sliding behind whichever
+# one is active; the spotlight auto-advances left to right in a continuous
+# loop, pausing as soon as someone clicks a label. Behind it, a shallow
+# diagonal "strip" of four same-size photo cards flows forward one at a
+# time, each with that solution's own sub-options written directly on the
+# photo. The four photos are the site's existing high-resolution generic
+# workspace shots (the per-solution thumbnails in the product catalogue are
+# too low-resolution to enlarge here without visibly softening).
 SPOTLIGHT_SOLUTIONS = [
-    ("Private Office", "Private Offices", [
+    ("Private Office", "/assets/img/img-2444ee6e.jpg", [
         ("One-Person Office", "/managed-office/one-person-office/"),
         ("Small Team Office", "/managed-office/small-team-office/"),
         ("Large Team Office", "/managed-office/large-team-office/"),
         ("Full Floor Office", "/managed-office/full-floor-office/"),
     ]),
-    ("Coworking", "Coworking Access Plans", [
+    ("Coworking", "/assets/img/img-58b92861.jpg", [
         ("Dedicated Desk", "/coworking/dedicated-desk/"),
         ("Coworking Access Plans", "/coworking/access-plans/"),
         ("Day Pass", "/coworking/day-pass/"),
     ]),
-    ("Meeting Room", "Meeting Rooms", [
+    ("Meeting Room", "/assets/img/img-cd77883f.jpg", [
         ("Meeting Rooms", "/meeting-rooms/"),
         ("Training Rooms", "/meeting-rooms/training-rooms/"),
         ("Event Space", "/meeting-rooms/event-space/"),
     ]),
-    ("Virtual Office", "Virtual Office", [
+    ("Virtual Office", "/assets/img/img-652d6d19.jpg", [
         ("A professional business address", None),
         ("Use for company registration", None),
         ("Mail handling support", None),
@@ -82,35 +84,29 @@ SPOTLIGHT_SOLUTIONS = [
 def hero_spotlight(products):
     pills = []
     cards = []
-    pointlists = []
-    for i, (label, key, points) in enumerate(SPOTLIGHT_SOLUTIONS):
-        product = products[key]
+    for i, (label, img, points) in enumerate(SPOTLIGHT_SOLUTIONS):
         active = i == 0
         pills.append(
             '<button type="button" class="we-collage-pill'+(' is-active' if active else '')+'" '
             'data-collage-pill="'+str(i)+'" role="tab" aria-selected="'+("true" if active else "false")+'">'
             +esc(label)+'</button>'
         )
-        cards.append(
-            '<figure class="we-hero-collage-img'+(' is-active' if active else '')+'" '
-            'data-collage-card="'+str(i)+'" data-stack-pos="'+str(i)+'">'
-            '<img src="'+esc(product["img"])+'" alt="" loading="'+("eager" if active else "lazy")+'" decoding="async">'
-            '<figcaption>'+esc(label)+'</figcaption></figure>'
-        )
         items = ''.join(
             '<li>'+('<a href="'+esc(href)+'">'+esc(name)+'</a>' if href else esc(name))+'</li>'
             for name, href in points
         )
-        pointlists.append(
-            '<ul class="we-collage-points'+(' is-active' if active else '')+'" data-collage-points="'+str(i)+'" aria-label="'+esc(label)+' options">'
-            +items+'</ul>'
+        cards.append(
+            '<figure class="we-hero-collage-img'+(' is-active' if active else '')+'" '
+            'data-collage-card="'+str(i)+'" data-stack-pos="'+str(i)+'">'
+            '<img src="'+esc(img)+'" alt="" loading="'+("eager" if active else "lazy")+'" decoding="async">'
+            '<div class="we-collage-card-overlay"><p class="we-collage-card-label">'+esc(label)+'</p>'
+            '<ul class="we-collage-card-points">'+items+'</ul></div></figure>'
         )
     script = (
         "<script>(function(){"
         "var root=document.querySelector('.we-hero-collage');if(!root)return;"
         "var pills=Array.from(root.querySelectorAll('.we-collage-pill'));"
         "var cards=Array.from(root.querySelectorAll('.we-hero-collage-img'));"
-        "var pointlists=Array.from(root.querySelectorAll('.we-collage-points'));"
         "var track=root.querySelector('.we-collage-pills');"
         "var indicator=root.querySelector('.we-collage-pill-indicator');"
         "var total=cards.length,active=0,timer=null;"
@@ -125,7 +121,6 @@ def hero_spotlight(products):
         "function apply(){"
         "pills.forEach(function(p,i){var on=i===active;p.classList.toggle('is-active',on);p.setAttribute('aria-selected',String(on));});"
         "cards.forEach(function(c,i){var pos=(i-active+total)%total;c.dataset.stackPos=String(pos);c.classList.toggle('is-active',pos===0);});"
-        "pointlists.forEach(function(l,i){l.classList.toggle('is-active',i===active);});"
         "moveIndicator();"
         "}"
         "function go(i){active=((i%total)+total)%total;apply();}"
@@ -142,7 +137,6 @@ def hero_spotlight(products):
         '<div class="we-collage-pills" role="tablist" aria-label="Browse workspace solutions">'
         '<span class="we-collage-pill-indicator" aria-hidden="true"></span>'+''.join(pills)+'</div>'
         '<div class="we-collage-stack">'+''.join(cards)+'</div>'
-        +''.join(pointlists)+
         '</div>'+script
     )
 

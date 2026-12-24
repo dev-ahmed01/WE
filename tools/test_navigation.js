@@ -1371,18 +1371,18 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await city.locator('.we-collage-pill.is-active').count(),1,'exactly one active pill at a time');
       assert.ok(await city.locator('.we-collage-pill-indicator').evaluate(e=>parseFloat(getComputedStyle(e).width)>0),'glass pill indicator sized behind the active pill');
       assert.equal(await city.locator('.we-hero-collage-img').count(),4,'four overlapping solution cards');
-      assert.deepEqual(await city.locator('.we-hero-collage-img figcaption').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
+      assert.deepEqual(await city.locator('.we-hero-collage-img .we-collage-card-label').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
       assert.ok(await city.locator('.we-hero-collage-img').evaluateAll(els=>{const s=els.map(e=>{const c=getComputedStyle(e);return {w:parseFloat(c.width),h:parseFloat(c.height)};});return s.every(x=>Math.abs(x.w-s[0].w)<1&&Math.abs(x.h-s[0].h)<1);}),'all four cards share the same base size (the active one is scaled up via transform, not resized)');
       assert.ok(await city.locator('.we-hero-collage-img img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
-      assert.equal(await city.locator('.we-collage-points.is-active').count(),1,'exactly one active sub-option list');
-      assert.deepEqual(await city.locator('.we-collage-points.is-active li').allTextContents(),['One-Person Office','Small Team Office','Large Team Office','Full Floor Office'],'private office sub-options listed');
+      assert.equal(await city.locator('.we-hero-collage-img.is-active .we-collage-card-points').count(),1,'exactly one active sub-option list');
+      assert.deepEqual(await city.locator('.we-hero-collage-img.is-active .we-collage-card-points li').allTextContents(),['One-Person Office','Small Team Office','Large Team Office','Full Floor Office'],'private office sub-options listed');
       const heroGeometry=await city.locator('#city-hero').evaluate(e=>{const copy=e.querySelector('.we-landing-hero-copy'),a=copy.getBoundingClientRect(),collage=e.querySelector('.we-hero-collage').getBoundingClientRect(),row=e.querySelector('.we-split-hero-row').getBoundingClientRect(),cta=e.querySelector('.we-city-actions').getBoundingClientRect(),h=e.querySelector('#city-highlights').getBoundingClientRect();return {left:getComputedStyle(copy).textAlign==='left',split:innerWidth>860?a.right<=collage.left+1:true,below:h.top>=Math.max(collage.bottom,cta.bottom)-1,fit:e.getBoundingClientRect().right<=innerWidth+1,copyShare:innerWidth>860?a.width/row.width:0.6};});
       assert.ok(heroGeometry.left&&heroGeometry.split&&heroGeometry.below&&heroGeometry.fit,'split hero: copy left, overlapping cards right, highlights below '+JSON.stringify(heroGeometry));
       if(width>=1440){assert.ok(heroGeometry.copyShare>=0.5&&heroGeometry.copyShare<=0.68,'copy column is roughly 60% '+heroGeometry.copyShare);}
       await city.locator('.we-collage-pill').nth(2).click();
       assert.equal(await city.locator('.we-collage-pill').nth(2).getAttribute('aria-selected'),'true','clicking a pill makes it the active one');
-      assert.equal(await city.locator('.we-hero-collage-img[data-stack-pos="0"] figcaption').innerText(),'Meeting Room','clicked pill brings its card to the front');
-      assert.deepEqual(await city.locator('.we-collage-points.is-active li').allTextContents(),['Meeting Rooms','Training Rooms','Event Space'],'clicking a pill swaps in its own sub-options');
+      assert.equal(await city.locator('.we-hero-collage-img[data-stack-pos="0"] .we-collage-card-label').innerText(),'Meeting Room','clicked pill brings its card to the front');
+      assert.deepEqual(await city.locator('.we-hero-collage-img.is-active .we-collage-card-points li').allTextContents(),['Meeting Rooms','Training Rooms','Event Space'],'clicking a pill swaps in its own sub-options');
       assert.equal(await city.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
       assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
@@ -1427,8 +1427,8 @@ async function checkHomeDiscovery(page,mobile){
         assert.deepEqual(await country.locator('.we-collage-pill').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office']);
         assert.ok(await country.locator('.we-collage-pill').evaluateAll(els=>{const r=els.map(e=>e.getBoundingClientRect());return r.every(x=>Math.abs(x.top-r[0].top)<1);}),'all four pills sit on one line');
         assert.equal(await country.locator('.we-hero-collage-img').count(),4,'four overlapping solution cards');
-        assert.deepEqual(await country.locator('.we-hero-collage-img figcaption').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
-        assert.deepEqual(await country.locator('.we-collage-points.is-active li').allTextContents(),['One-Person Office','Small Team Office','Large Team Office','Full Floor Office'],'private office sub-options listed');
+        assert.deepEqual(await country.locator('.we-hero-collage-img .we-collage-card-label').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
+        assert.deepEqual(await country.locator('.we-hero-collage-img.is-active .we-collage-card-points li').allTextContents(),['One-Person Office','Small Team Office','Large Team Office','Full Floor Office'],'private office sub-options listed');
         assert.equal(await country.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
         assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await country.locator('.we-motion-toggle').count(),0);
