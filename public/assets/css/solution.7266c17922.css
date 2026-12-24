@@ -2337,27 +2337,40 @@ html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-widt
 html#we-site body #we-city-main .we-split-hero .we-landing-intro{max-width:46ch;margin:20px 0 0;color:#595959;font-size:15px;line-height:1.75;text-wrap:pretty}
 html#we-site body #we-city-main .we-split-hero .we-city-actions{justify-content:flex-start;margin-top:28px}
 html#we-site body #we-city-main .we-split-hero .we-city-actions a{white-space:nowrap}
-/* Overlapping photo collage: one tall photo on the left, two smaller photos
-   stacked on the right, each overlapping the one behind it (white border +
-   shadow) rather than sitting in a flat grid. The three boxes together cover
-   the full collage area at every width, so there's no dead space, and
-   nothing is sized or positioned off of the viewport, so it can't spill past
-   the edge -- the column's own right edge (governed by the fr-based row
-   above) sets how far it sits from the screen's right edge, matching the
-   gap the text has on the left. overflow:hidden + a transform on the inner
-   <img> gives each photo a contained zoom on hover/focus. */
-html#we-site body #we-city-main .we-split-hero .we-hero-collage{position:relative;width:100%;min-width:0;aspect-ratio:.92;min-height:460px}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;min-width:0;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45)}
+/* Solution spotlight: a pill nav (one pill per workspace solution) sits
+   above an overlapping stack of equally-sized photo cards. The pills
+   auto-advance left to right; clicking one jumps straight to its card and
+   stops the auto-advance (handled entirely by the inline script next to the
+   markup). Nothing here is sized or positioned off of the viewport, so it
+   can't spill past the edge -- the column's own right edge (governed by the
+   fr-based row above) sets how far it sits from the screen's right edge,
+   matching the gap the text has on the left. */
+html#we-site body #we-city-main .we-split-hero .we-hero-collage{display:flex;flex-direction:column;gap:20px;width:100%;min-width:0}
+html#we-site body #we-city-main .we-split-hero .we-collage-pills{display:flex;flex-wrap:wrap;gap:8px}
+html#we-site body #we-city-main .we-split-hero .we-collage-pill{border:1px solid #e7e3e0;border-radius:999px;background:#fff;padding:9px 18px;font:600 13px/1.3 var(--we-type-body);color:#595959;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+html#we-site body #we-city-main .we-split-hero .we-collage-pill:hover{border-color:#161616;color:#161616}
+html#we-site body #we-city-main .we-split-hero .we-collage-pill.is-active{background:#161616;border-color:#161616;color:#fff}
+html#we-site body #we-city-main .we-split-hero .we-collage-pill:focus-visible{outline:2px solid #ED2024;outline-offset:2px}
+/* Overlapping card stack: four equally-sized cards (same width/height at
+   every stacking position -- only their offset and z-index change), fanned
+   out behind whichever one is currently spotlighted. overflow:hidden + a
+   transform on the inner <img> gives each card a contained zoom on
+   hover/focus, independent of the stack's own position transition. */
+html#we-site body #we-city-main .we-split-hero .we-collage-stack{position:relative;width:100%;min-width:0;aspect-ratio:.92;min-height:400px}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{position:absolute;margin:0;width:78%;height:78%;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 54px -26px rgba(22,22,22,.45);transition:top .5s cubic-bezier(.22,.68,0,1.01),left .5s cubic-bezier(.22,.68,0,1.01),filter .5s}
 html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s cubic-bezier(.22,.68,0,1.01)}
 html#we-site body #we-city-main .we-split-hero .we-hero-collage-img:is(:hover,:focus-within) img{transform:scale(1.08)}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-a{top:0;left:0;width:62%;height:100%;z-index:1}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-b{top:0;right:0;width:48%;height:56%;z-index:2}
-html#we-site body #we-city-main .we-split-hero .we-hero-collage-c{bottom:0;right:0;width:48%;height:56%;z-index:3}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="0"]{top:0;left:0;z-index:4;filter:none}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="1"]{top:7%;left:7%;z-index:3;filter:brightness(.92)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="2"]{top:14%;left:14%;z-index:2;filter:brightness(.85)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img[data-stack-pos="3"]{top:21%;left:21%;z-index:1;filter:brightness(.78)}
+html#we-site body #we-city-main .we-split-hero .we-hero-collage-img figcaption{position:absolute;left:12px;bottom:12px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 12px/1.3 var(--we-type-body);color:#161616;box-shadow:0 6px 16px rgba(22,22,22,.12)}
 /* highlight cards sit below the split row */
 html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site body #we-city-main .we-split-hero .we-hl{margin-top:clamp(30px,4vw,56px)}
 @media(max-width:860px){
   html#we-site body #we-city-main #city-hero.we-split-hero .we-split-hero-row{grid-template-columns:1fr;gap:26px}
-  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%;aspect-ratio:1/.92;min-height:320px}
+  html#we-site body #we-city-main .we-split-hero .we-hero-collage{order:2;max-width:440px;margin:0 auto;width:100%}
+  html#we-site body #we-city-main .we-split-hero .we-collage-stack{aspect-ratio:1/.92;min-height:300px}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy{order:1}
   html#we-site body #we-city-main .we-split-hero .we-landing-hero-copy h1{max-width:none}
 }
@@ -2366,6 +2379,7 @@ html#we-site body #we-city-main .we-split-hero #city-highlights,html#we-site bod
   html#we-site body #we-city-main:has(.we-split-hero){padding-top:143px}
 }
 @media(prefers-reduced-motion:reduce){
+  html#we-site body #we-city-main .we-split-hero .we-hero-collage-img{transition:none}
   html#we-site body #we-city-main .we-split-hero .we-hero-collage-img img{transition:none}
 }
 

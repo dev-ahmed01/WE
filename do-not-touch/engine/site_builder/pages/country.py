@@ -87,7 +87,7 @@ def compose_country(country, products, location_cards, home_markup, enquiry_mark
         city_media='<img src="'+esc(image)+'" alt="'+esc(city)+' workspace" loading="lazy">'
     else:
         city_media=require(r'<div class="lc-photo-placeholder"[^>]*>[\s\S]*?</div>',property_card,"country photo placeholder").group(0)
-    hero=landing_hero(country)
+    hero=landing_hero(country, products)
     # Link UK enquiries locally rather than sending them to India-specific product pages.
     links={}
     if country["slug"]=="united-kingdom":

@@ -1365,12 +1365,19 @@ async function checkHomeDiscovery(page,mobile){
       assert.ok(await city.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'city matched highlight corners');
       assert.equal(await city.locator('#city-hero.we-landing-hero.we-split-hero').count(),1);
       assert.equal(await city.locator('#city-hero .hero-art').count(),0);
-      assert.equal(await city.locator('.we-hero-collage-img img').count(),3,'three overlapping workspace photos');
-      assert.equal(await city.locator('.we-hero-collage figcaption').count(),0,'no location labels on hero photos');
+      assert.equal(await city.locator('.we-collage-pill').count(),4,'four solution pills');
+      assert.deepEqual(await city.locator('.we-collage-pill').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office']);
+      assert.equal(await city.locator('.we-collage-pill.is-active').count(),1,'exactly one active pill at a time');
+      assert.equal(await city.locator('.we-hero-collage-img').count(),4,'four overlapping solution cards, same size');
+      assert.deepEqual(await city.locator('.we-hero-collage-img figcaption').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
+      assert.ok(await city.locator('.we-hero-collage-img').evaluateAll(els=>{const r=els.map(e=>e.getBoundingClientRect());return r.every(x=>Math.abs(x.width-r[0].width)<1&&Math.abs(x.height-r[0].height)<1);}),'all four cards are the same size');
       assert.ok(await city.locator('.we-hero-collage-img img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.naturalWidth>0);}));
       const heroGeometry=await city.locator('#city-hero').evaluate(e=>{const copy=e.querySelector('.we-landing-hero-copy'),a=copy.getBoundingClientRect(),collage=e.querySelector('.we-hero-collage').getBoundingClientRect(),row=e.querySelector('.we-split-hero-row').getBoundingClientRect(),cta=e.querySelector('.we-city-actions').getBoundingClientRect(),h=e.querySelector('#city-highlights').getBoundingClientRect();return {left:getComputedStyle(copy).textAlign==='left',split:innerWidth>860?a.right<=collage.left+1:true,below:h.top>=Math.max(collage.bottom,cta.bottom)-1,fit:e.getBoundingClientRect().right<=innerWidth+1,copyShare:innerWidth>860?a.width/row.width:0.6};});
-      assert.ok(heroGeometry.left&&heroGeometry.split&&heroGeometry.below&&heroGeometry.fit,'split hero: copy left, overlapping collage right, highlights below '+JSON.stringify(heroGeometry));
+      assert.ok(heroGeometry.left&&heroGeometry.split&&heroGeometry.below&&heroGeometry.fit,'split hero: copy left, overlapping cards right, highlights below '+JSON.stringify(heroGeometry));
       if(width>=1440){assert.ok(heroGeometry.copyShare>=0.5&&heroGeometry.copyShare<=0.68,'copy column is roughly 60% '+heroGeometry.copyShare);}
+      await city.locator('.we-collage-pill').nth(2).click();
+      assert.equal(await city.locator('.we-collage-pill').nth(2).getAttribute('aria-selected'),'true','clicking a pill makes it the active one');
+      assert.equal(await city.locator('.we-hero-collage-img[data-stack-pos="0"] figcaption').innerText(),'Meeting Room','clicked pill brings its card to the front');
       assert.equal(await city.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
       assert.ok(await city.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await city.locator('.we-motion-toggle').count(),0);
@@ -1411,7 +1418,10 @@ async function checkHomeDiscovery(page,mobile){
         assert.ok(await country.locator('#stories .tq:not([aria-hidden])').count()>=4);
         assert.equal(await country.locator('#city-hero #city-highlights').count(),1);
       assert.ok(await country.locator('.we-hl__card > .we-hl__art').evaluateAll(els=>els.length===4&&els.every(e=>getComputedStyle(e).borderRadius===getComputedStyle(e.parentElement).borderRadius)),'country matched highlight corners');
-        assert.equal(await country.locator('.we-hero-collage-img img').count(),3,'three overlapping workspace photos');
+        assert.equal(await country.locator('.we-collage-pill').count(),4,'four solution pills');
+        assert.deepEqual(await country.locator('.we-collage-pill').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office']);
+        assert.equal(await country.locator('.we-hero-collage-img').count(),4,'four overlapping solution cards, same size');
+        assert.deepEqual(await country.locator('.we-hero-collage-img figcaption').allTextContents(),['Private Office','Coworking','Meeting Room','Virtual Office'],'solution name visible on each card');
         assert.equal(await country.locator('#city-services .office-special').count(),0,'enterprise/GCC solution retired along with its page');
         assert.ok(await country.locator('#city-services .office-tile').evaluateAll(els=>{const heights=els.map(e=>e.getBoundingClientRect().height);return Math.max(...heights)-Math.min(...heights)<=2;}),'remaining service card');
       assert.equal(await country.locator('.we-motion-toggle').count(),0);

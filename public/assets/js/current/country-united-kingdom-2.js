@@ -1,1 +1,29 @@
-(function(){var f=document.getElementById('weDedicatedEnquiry'),status=document.getElementById('weDedicatedEnquiryStatus');var query=new URLSearchParams(location.search);if(query.get('solution')==='day-pass')f.elements.workspaceType.value='Day pass';var interest=query.get('interest'),property=query.get('property');if(interest||property)f.elements.requirements.value='Interested in '+[interest,property].filter(Boolean).join(' at ').slice(0,240);var solutions={'managed-office':'Managed office','coworking':'Coworking','meeting':'Meeting and conference rooms','virtual-office':'Virtual office','other':'Other'};if(solutions[query.get('solution')])f.elements.workspaceType.value=solutions[query.get('solution')];f.addEventListener('submit',function(e){e.preventDefault();var button=f.querySelector('button[type=submit]'),payload=Object.assign({source:'country-united-kingdom'},Object.fromEntries(new FormData(f)));payload.name=[payload.name.trim(),payload.lastName.trim()].filter(Boolean).join(' ');if(!window.EmlenLead){status.hidden=false;status.textContent='Please try again or call our team.';return;}button.disabled=true;EmlenLead.deliver(EmlenLead.format(payload),payload,status).then(function(result){if(result.mode==='api')f.reset();}).catch(function(){}).finally(function(){button.disabled=false;});});})();;
+(()=>{'use strict';
+const selector='[data-card-variant="quadrant"] .we-hl__card';
+const cards=[...document.querySelectorAll(selector)];
+let touchMode=false;
+function origin(card,event){
+ const r=card.getBoundingClientRect();
+ const x=event?Math.max(0,Math.min(r.width,event.clientX-r.left)):r.width/2;
+ const y=event?Math.max(0,Math.min(r.height,event.clientY-r.top)):r.height/2;
+ card.style.setProperty('--we-fill-x',x+'px');
+ card.style.setProperty('--we-fill-y',y+'px');
+ card.style.setProperty('--we-fill-size',(2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+8)+'px');
+}
+document.addEventListener('pointerdown',event=>{
+ touchMode=event.pointerType==='touch';
+ if(touchMode&&!event.target.closest(selector))cards.forEach(card=>card.classList.remove('is-active'));
+});
+cards.forEach(card=>{
+ card.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')origin(card,event)});
+ card.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')origin(card,event)});
+ card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))origin(card)});
+ card.addEventListener('click',()=>{
+  if(!touchMode)return;
+  const active=card.classList.contains('is-active');
+  cards.forEach(item=>item.classList.remove('is-active'));
+  if(!active)card.classList.add('is-active');
+ });
+});
+})();;

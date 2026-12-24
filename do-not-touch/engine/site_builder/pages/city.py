@@ -47,29 +47,63 @@ BANGALORE = {
 }
 
 # Shared landing sections used by city and country pages.
-# Generic, location-neutral workspace interiors for the hero collage (no
-# location labels) -- a wide workspace/meeting shot, a reception/lounge
-# corner and a private-desk shot, so the collage reads as "workspaces"
-# generally. These are the same higher-resolution generic photography
-# already reused across the solution pages, chosen over the earlier
-# collage images (all well under 200px tall) to avoid visible upscaling.
-HERO_COLLAGE_IMAGES = [
-    "/assets/img/img-2444ee6e.jpg",
-    "/assets/img/img-652d6d19.jpg",
-    "/assets/img/img-cd77883f.jpg",
+# The hero's photo side is a pill-nav-driven "spotlight": one pill per
+# workspace solution, each with its own card in an overlapping stack; the
+# spotlight auto-advances through the pills and pauses as soon as someone
+# clicks one. Pulls the same name/image/link each solution already uses on
+# its own page, via the shared `products` catalogue (keyed by product name).
+SPOTLIGHT_SOLUTIONS = [
+    ("Private Office", "Private Offices"),
+    ("Coworking", "Coworking Access Plans"),
+    ("Meeting Room", "Meeting Rooms"),
+    ("Virtual Office", "Virtual Office"),
 ]
 
-def hero_collage():
-    figs = []
-    for i, src in enumerate(HERO_COLLAGE_IMAGES):
-        loading = "eager" if i == 0 else "lazy"
-        figs.append('<figure class="we-hero-collage-img we-hero-collage-'+"abc"[i]+'"><img src="'+esc(src)
-                    + '" alt="" loading="'+loading+'" decoding="async"></figure>')
-    return '<div class="we-hero-collage" aria-hidden="true">'+''.join(figs)+'</div>'
+def hero_spotlight(products):
+    pills = []
+    cards = []
+    for i, (label, key) in enumerate(SPOTLIGHT_SOLUTIONS):
+        product = products[key]
+        active = i == 0
+        pills.append(
+            '<button type="button" class="we-collage-pill'+(' is-active' if active else '')+'" '
+            'data-collage-pill="'+str(i)+'" role="tab" aria-selected="'+("true" if active else "false")+'">'
+            +esc(label)+'</button>'
+        )
+        cards.append(
+            '<figure class="we-hero-collage-img'+(' is-active' if active else '')+'" '
+            'data-collage-card="'+str(i)+'" data-stack-pos="'+str(i)+'">'
+            '<img src="'+esc(product["img"])+'" alt="" loading="'+("eager" if active else "lazy")+'" decoding="async">'
+            '<figcaption>'+esc(label)+'</figcaption></figure>'
+        )
+    script = (
+        "<script>(function(){"
+        "var root=document.querySelector('.we-hero-collage');if(!root)return;"
+        "var pills=Array.from(root.querySelectorAll('.we-collage-pill'));"
+        "var cards=Array.from(root.querySelectorAll('.we-hero-collage-img'));"
+        "var total=cards.length,active=0,timer=null;"
+        "var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;"
+        "function apply(){"
+        "pills.forEach(function(p,i){var on=i===active;p.classList.toggle('is-active',on);p.setAttribute('aria-selected',String(on));});"
+        "cards.forEach(function(c,i){var pos=(i-active+total)%total;c.dataset.stackPos=String(pos);c.classList.toggle('is-active',pos===0);});"
+        "}"
+        "function go(i){active=((i%total)+total)%total;apply();}"
+        "function stop(){if(timer){clearInterval(timer);timer=null;}}"
+        "function start(){if(reduced||timer)return;timer=setInterval(function(){go(active+1);},3200);}"
+        "pills.forEach(function(p,i){p.addEventListener('click',function(){stop();go(i);});});"
+        "start();"
+        "})();</script>"
+    )
+    return (
+        '<div class="we-hero-collage">'
+        '<div class="we-collage-pills" role="tablist" aria-label="Browse workspace solutions">'+''.join(pills)+'</div>'
+        '<div class="we-collage-stack">'+''.join(cards)+'</div>'
+        '</div>'+script
+    )
 
-def landing_hero(city, explore_href="#city-locations"):
-    """Split hero: heading, description and CTAs in the left 60%; three large
-    generic workspace photos (no location labels) on the right."""
+def landing_hero(city, products, explore_href="#city-locations"):
+    """Split hero: heading, description and CTAs in the left column; an
+    auto-advancing pill nav and overlapping solution-card stack on the right."""
     name = city["name"]
     return ('<section id="city-hero" class="we-landing-hero we-split-hero"><div class="we-split-hero-row">'
             '<div class="we-landing-hero-copy">'
@@ -77,7 +111,7 @@ def landing_hero(city, explore_href="#city-locations"):
             '<p class="we-landing-intro">'+esc(city["intro"])+'</p>'
             '<div class="we-city-actions"><a class="we-city-primary" href="'+esc(explore_href)+'">Explore Workspaces '+ARROW+'</a>'
             '<a class="we-city-secondary" href="#city-enquiry">Request a Callback</a></div></div>'
-            + hero_collage() + '</div>'
+            + hero_spotlight(products) + '</div>'
             + landing_highlights(city) + '</section>')
 
 def landing_highlights(city):
@@ -207,7 +241,7 @@ def compose_city(city, products, location_cards, raw_property, home_markup, enqu
     source_rows = re.findall(r"\{name:'([^']+)',img:'[^']*',address:'([^']+)',landmarks:\[([^\]]*)\],map:'([^']+)',exact:(true|false)\}", loc_source)
     data = {n: (address, re.findall(r"'([^']+)'", landmarks), query, exact == "true")
             for n, address, landmarks, query, exact in source_rows}
-    parts = [landing_hero(city), landing_clientele(home_markup), landing_services(city, products)]
+    parts = [landing_hero(city, products), landing_clientele(home_markup), landing_services(city, products)]
     parts.append('<section id="city-locations" class="we-city-section"><div class="we-city-section-head"><h2>Find us across <span class="red">South '+esc(name)+'.</span></h2><p>Choose a location to explore the workspace, nearby landmarks and map.</p></div><div class="we-city-location-tabs" role="group" aria-label="Choose a location">')
     rows = []
     for index, key in enumerate(city["locations"]):
