@@ -1,8 +1,8 @@
-"""home_page_nav_button_04_HoverOnRed — home page design element. Reference only; not used by the build."""
-from home_base import *  # noqa: F401,F403
+"""chrome_nav_button_04_HoverOnRed — home page design element. Reference only; not used by the build."""
+from chrome_base import *  # noqa: F401,F403
 
 
-def home_page_nav_button_04_HoverOnRed():
+def chrome_nav_button_04_HoverOnRed():
     return {"element": "Primary nav button — hover state", "state_of": "home_page_nav_button_03_Red",
             "trigger": ":hover, :focus-visible",
             "color": {"bg": COLORS["red"], "fg": COLORS["white"]},

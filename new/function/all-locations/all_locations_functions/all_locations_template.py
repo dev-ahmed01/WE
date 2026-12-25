@@ -1,24 +1,24 @@
 """all_locations page template — top-to-bottom section composition.
 
-Each element now lives in its own file (all_locations_base.py holds the shared tokens
-and helpers). TEMPLATE lists the element files that compose each section in
-render order; page_template() imports each one and resolves its design record.
-Hover/focus/open state variants have their own files too and are reached from
-each element's record. Reference only — not imported by the build.
+Each page element lives in its own file (all_locations_base.py holds shared tokens and
+helpers). The nav/header and footer come from the shared chrome
+(_shared/chrome_functions). TEMPLATE lists the element files per section in
+render order; page_template() imports each and resolves its design record.
+Reference only — not imported by the build.
 """
 import importlib, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_chrome = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), '_shared', 'chrome_functions')
+sys.path.insert(0, _chrome)
+from chrome_template import FULL_NAV, MINIMAL_HEADER, FOOTER  # noqa: E402  (shared chrome)
 
 PAGE = "all_locations"
-ELEMENT_COUNT = 12
 
 # section  ->  element file/function names, in render order
 TEMPLATE = {
-    "hero": [
-        "location_page_hero_heading_01_Ink",
-        "location_page_hero_intro_01_Muted"
-    ],
+    "header": MINIMAL_HEADER,
     "card": [
         "location_page_card_01_WE1001",
         "location_page_card_02_WE1002",
@@ -30,10 +30,15 @@ TEMPLATE = {
         "location_page_country_group_01_Heading"
     ],
     "form": [
+        "location_page_form_button_01_Submit",
         "location_page_form_field_01_Name",
-        "location_page_form_field_02_Phone",
-        "location_page_form_button_01_Submit"
+        "location_page_form_field_02_Phone"
     ],  # + 1 state variant file(s)
+    "hero": [
+        "location_page_hero_heading_01_Ink",
+        "location_page_hero_intro_01_Muted"
+    ],
+    "footer": FOOTER,
 }
 
 
