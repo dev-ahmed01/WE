@@ -1,9 +1,10 @@
-"""Home page template — top-to-bottom section composition.
+"""home page template — top-to-bottom section composition.
 
-References the element design functions in home_design.py, grouped by the
-section they belong to, in render order. Hover/focus/open state variants stay
-defined in home_design.py and are reached from each element's own record.
-Reference only — not imported by the build.
+Each element now lives in its own file (home_base.py holds the shared tokens
+and helpers). TEMPLATE lists the element files that compose each section in
+render order; page_template() imports each one and resolves its design record.
+Hover/focus/open state variants have their own files too and are reached from
+each element's record. Reference only — not imported by the build.
 """
 import importlib, os, sys
 
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PAGE = "home"
 ELEMENT_COUNT = 46
 
-# section  ->  element design-function names, in render order
+# section  ->  element file/function names, in render order
 TEMPLATE = {
     "nav": [
         "home_page_nav_logo_01_Default",
@@ -22,7 +23,7 @@ TEMPLATE = {
         "home_page_nav_link_04_AboutUs",
         "home_page_nav_button_01_Line",
         "home_page_nav_button_03_Red"
-    ],  # + 3 state variant(s) in home_design
+    ],  # + 3 state variant file(s)
     "hero": [
         "home_page_hero_heading_01_Ink",
         "home_page_hero_heading_02_RedAccent",
@@ -38,7 +39,7 @@ TEMPLATE = {
         "home_page_amenity_pill_06_Parking",
         "home_page_amenity_pill_07_Printer",
         "home_page_amenity_pill_08_Meeting"
-    ],  # + 1 state variant(s) in home_design
+    ],  # + 1 state variant file(s)
     "section": [
         "home_page_section_heading_01_Why"
     ],
@@ -70,14 +71,16 @@ TEMPLATE = {
         "home_page_footer_panel_03_Locations",
         "home_page_footer_panel_04_Company",
         "home_page_footer_panel_05_Legal"
-    ],  # + 1 state variant(s) in home_design
+    ],  # + 1 state variant file(s)
 }
 
 
 def page_template():
     """Resolve the template into [(section, [design_record, ...]), ...]."""
-    d = importlib.import_module("home_design")
-    return [(s, [getattr(d, n)() for n in names]) for s, names in TEMPLATE.items()]
+    out = []
+    for section, names in TEMPLATE.items():
+        out.append((section, [getattr(importlib.import_module(n), n)() for n in names]))
+    return out
 
 
 if __name__ == "__main__":
