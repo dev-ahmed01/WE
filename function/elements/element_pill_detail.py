@@ -3,5 +3,5 @@ from element_base import *  # noqa: F401,F403
 
 
 def element_pill_detail():
-    return pill_record("High-speed Wi-Fi", "general detail", ".hero-tag, .we-pill",
-                       interactive=False, hover_state="element_pill_detail_hover")
+    return detail_pill("High-speed Wi-Fi", selector=".hero-tag, .we-pill",
+                       hover_state="element_pill_detail_hover")

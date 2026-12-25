@@ -3,6 +3,5 @@ from element_base import *  # noqa: F401,F403
 
 
 def element_card_highlight():
-    return card_record("Highlight illustration", "highlight", ".we-hl__card",
-                       radius="30px", hover_state="element_card_highlight_hover",
-                       note="Dotted-art shell used for Benefits / Highlights on every page.")
+    return highlight_card("Highlight illustration", hover_state="element_card_highlight_hover",
+                          note="Dotted-art shell used for Benefits / Highlights on every page.")

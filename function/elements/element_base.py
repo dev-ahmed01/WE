@@ -115,8 +115,69 @@ def section_rhythm_record():
             "note": "Mirrors sections.css --we-section-* tokens; keeps spacing uniform site-wide."}
 
 
+# --- Named primitive wrappers --------------------------------------------
+# Pages call these so a primitive's design is owned here (change once -> every
+# page updates). A page passes only its own content (label / href / selector)
+# and overrides page-specific fields on the returned record locally.
+
+def primary_button(label, href="/enquiry/", extra_class=""):
+    """Red / Main-CTA button."""
+    r = button_record(label, "btn-red", href=href, extra_class=extra_class)
+    r["use"] = "highlight / primary CTA"
+    return r
+
+
+def secondary_button(label, href="/enquiry/", extra_class=""):
+    """Outline / Second-CTA button."""
+    r = button_record(label, "btn-line", href=href, extra_class=extra_class)
+    r["use"] = "navigation / secondary CTA"
+    return r
+
+
+def tertiary_button(label, href="/enquiry/", extra_class=""):
+    """Neutral-dark / general-detail button."""
+    r = button_record(label, "btn-ink", href=href, extra_class=extra_class)
+    r["use"] = "general detail"
+    return r
+
+
+def accent_button(label, href="/enquiry/", extra_class=""):
+    """Yellow accent button."""
+    r = button_record(label, "btn-yellow", href=href, extra_class=extra_class)
+    r["use"] = "accent CTA"
+    return r
+
+
+def highlight_card(name, selector=".we-hl__card", radius="30px",
+                   hover_state=None, note=None):
+    """Highlight / illustration card (benefits, highlights)."""
+    return card_record(name, "highlight", selector, radius=radius,
+                       hover_state=hover_state, note=note)
+
+
+def navigation_card(name, selector=".office-tile", radius="16px",
+                    hover_state=None, note=None):
+    """A card whose whole surface links elsewhere (category / location / solution)."""
+    return card_record(name, "navigation", selector, radius=radius,
+                       hover_state=hover_state, note=note)
+
+
+def cta_pill(label, selector=".cat-pill", hover_state=None):
+    """Actionable pill (filter / toggle)."""
+    return pill_record(label, "CTA", selector, interactive=True, hover_state=hover_state)
+
+
+def detail_pill(label, selector=".hero-tag", hover_state=None):
+    """Label / info pill."""
+    return pill_record(label, "general detail", selector, interactive=False,
+                       hover_state=hover_state)
+
+
 __all__ = [
     "COLORS", "TYPE", "SPACING", "BUTTONS", "BUTTON_BOX", "button_record",
     "hover_record", "card_record", "pill_record", "background_record",
     "bullet_record", "anchor_record", "section_rhythm_record",
+    # named primitive wrappers pages compose:
+    "primary_button", "secondary_button", "tertiary_button", "accent_button",
+    "highlight_card", "navigation_card", "cta_pill", "detail_pill",
 ]

@@ -3,9 +3,7 @@ from home_base import *  # noqa: F401,F403
 
 
 def home_page_findfit_card():
-    return {"element": "Find-your-fit card (hover card) — default",
-            "selector": "#find-fit .card",
-            "note": "Workspace-type choice card; one per solution category.",
-            "color": {"bg": COLORS["white"], "border": COLORS["line"]},
-            "box": {"radius": "16px", "shadow": "resting card shadow"},
-            "states": ["home_page_findfit_card_hover"]}
+    r = navigation_card("Find-your-fit card (hover card)", selector="#find-fit .card",
+                        hover_state="home_page_findfit_card_hover")
+    r["note"] = "Workspace-type choice card; one per solution category."
+    return r

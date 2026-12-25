@@ -3,6 +3,6 @@ from category_base import *  # noqa: F401,F403
 
 
 def category_page_locations_card():
-    return {"element": "Locations section card", "selector": ".locations-section .office-tile",
-            "color": {"bg": COLORS["white"], "border": COLORS["line"]}, "box": {"radius": "16px"},
-            "states": ["category_page_locations_card_hover"]}
+    # navigation-card geometry from the shared hub; category keeps its selector + hover.
+    return navigation_card("Locations section card", selector=".locations-section .office-tile",
+                           hover_state="category_page_locations_card_hover")

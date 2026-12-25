@@ -3,6 +3,6 @@ from category_base import *  # noqa: F401,F403
 
 
 def category_page_hero_button_primary():
-    r = button_record("Enquire Now", "btn-red")
+    r = primary_button("Enquire Now")
     r["states"] = ["category_page_hero_button_hover"]
     return r

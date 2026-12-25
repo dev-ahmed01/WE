@@ -3,6 +3,6 @@ from chrome_base import *  # noqa: F401,F403
 
 
 def chrome_nav_button_secondary():
-    r = button_record("Talk to our team", "btn-line")
+    r = secondary_button("Talk to our team")
     r["states"] = ["chrome_nav_button_secondary_hover"]
     return r
