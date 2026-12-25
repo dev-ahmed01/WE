@@ -1,6 +1,6 @@
 """Site-wide constants: brand, contact details, and the deploy-time robots policy.
 
-Extracted from master/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Values are unchanged byte-for-byte; only their location moved.
 """
 import os

@@ -1,16 +1,16 @@
-# master/property, master/solution, master/category
+# new/source/property, new/source/solution, new/source/category
 
-One directory per approved master template family — `master/solution`
-(MT-S), `master/category` (MT-C), `master/property` (MT-P): the three
+One directory per approved master template family — `new/source/solution`
+(MT-S), `new/source/category` (MT-C), `new/source/property` (MT-P): the three
 "approved references" named in `CONTRIBUTING.md` (One Person Office, Managed
-Office South Bangalore, WE 1001 Jayanagar). Each `master/<family>/template.json`
+Office South Bangalore, WE 1001 Jayanagar). Each `new/source/<family>/template.json`
 mirrors that family's entry in `master.spec.json` — **`master.spec.json`
 remains the single source of truth**; this directory is a convenience
 view for template-focused tooling and for Dashboard-WE integration work,
 not a second place to edit template metadata. `tools/validate_master_spec.py`
 only validates `master.spec.json` itself; these manifests are regenerated
 from it, not hand-maintained — if you change a family in `master.spec.json`,
-regenerate the matching `master/<family>/template.json` the same way (see
+regenerate the matching `new/source/<family>/template.json` the same way (see
 the inline script used to create them in
 `docs/architecture/MIGRATION_MAP.md`'s Stage 3 entry) rather than editing
 both by hand and risking drift.
@@ -25,7 +25,7 @@ both by hand and risking drift.
   (private-office, small-team-office, large-team-office,
   full-floor-office), each as a `difflib` patch against the canonical
   `one-person/master.html` rather than a full duplicated file. See
-  `master/site_builder/mt_s_pages.py` and
+  `new/source/site_builder/mt_s_pages.py` and
   `docs/architecture/DUPLICATE_SECTIONS.md` for what this is and how it
   was verified. This is **not** the `content.json` model below — it's a
   narrower, mechanically-safe fix for the physical file duplication,
@@ -43,15 +43,15 @@ both by hand and risking drift.
   instances (the "options" section layout, not just text) in a way that
   would need visual-regression tooling (which needs a real browser environment to run) to
   unify safely. Not fabricated here.
-- **No live rendering wired to these files.** `master/site_builder/`
+- **No live rendering wired to these files.** `new/source/site_builder/`
   (via `pipeline.py` and `pages/*.py`) remains the live, verified build
   path, and continues to compose every page by calling the shared
-  functions in `master/site_builder/components/*.py` and reading the
-  shared assets in `master/static/` (and, once populated,
-  `master/dynamic/`) — never by duplicating that markup per page or per
-  template family. A change to a shared component or a `master/static/`
+  functions in `new/source/site_builder/components/*.py` and reading the
+  shared assets in `new/source/static/` (and, once populated,
+  `new/source/dynamic/`) — never by duplicating that markup per page or per
+  template family. A change to a shared component or a `new/source/static/`
   asset therefore applies automatically to every page and template that
-  calls it. See `master/renderer/README.md` for the one piece of
+  calls it. See `new/source/renderer/README.md` for the one piece of
   rendering logic (SEO head generation) that genuinely is
   shared/reusable today (its module docstring explains what's missing
   for full section-body rendering).

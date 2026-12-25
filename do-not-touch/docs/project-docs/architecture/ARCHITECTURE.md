@@ -12,10 +12,10 @@ flowchart TD
  Gateway --> Site
 ```
 
-**Present:** `master/site_builder/pipeline.py` compiles `source/pages`, shared components and Python composers into disposable `public/`; `source/runtime/live-publication.js` applies allowlisted text/src/href patches to existing static routes. The admin also stores complete HTML snapshots and renders new CMS routes independently. Both paths must coexist until a versioned release can replace copied masters safely.
+**Present:** `new/source/site_builder/pipeline.py` compiles `source/pages`, shared components and Python composers into disposable `public/`; `source/runtime/live-publication.js` applies allowlisted text/src/href patches to existing static routes. The admin also stores complete HTML snapshots and renders new CMS routes independently. Both paths must coexist until a versioned release can replace copied masters safely.
 
 **Target contract:** WE publishes immutable `renderer_version`, `renderer_digest`, `schema_version`, template and section manifest, compiled assets and a trusted render service/package. Dashboard pins these values on drafts and publications and persists only content, SEO, route, asset references and publication history. Preview and publish invoke the same pinned WE renderer. Reject unknown fields, missing required sections and incompatible major versions before activation; retain the previous release for rollback. No runtime eval or admin-side arbitrary template HTML.
 
-**Boundaries:** WE: `source/pages/`, `source/components/`, `source/styles/`, `source/runtime/`, `master/site_builder/`, `master.spec.json`, `contracts/`. Dashboard: `apps/api/app/models.py`, `main.py`, `storage.py`, `dynamic_pages.py`, `live_publication.py`, `apps/web/src/`, Alembic. Admin's `official_pages/` and `official_templates.py` are transitional duplicates.
+**Boundaries:** WE: `source/pages/`, `source/components/`, `source/styles/`, `source/runtime/`, `new/source/site_builder/`, `master.spec.json`, `contracts/`. Dashboard: `apps/api/app/models.py`, `main.py`, `storage.py`, `dynamic_pages.py`, `live_publication.py`, `apps/web/src/`, Alembic. Admin's `official_pages/` and `official_templates.py` are transitional duplicates.
 
 Changes to shared contracts require coordinated, tested releases of both repositories. Current registry version 1.0.0 is descriptive; runtime wiring is a later stage.

@@ -9,7 +9,7 @@ There are, right now, three different mechanisms doing "add a page by
 adding data, not by duplicating a template" — built independently, at
 different times, never cross-referenced:
 
-## 1. MT-S overrides (`master/solution/overrides/*.json`)
+## 1. MT-S overrides (`new/source/solution/overrides/*.json`)
 
 Private Office, Small Team Office, Large Team Office and Full Floor Office
 are diff-opcode patches against the canonical `one-person/master.html`,
@@ -20,7 +20,7 @@ rebuild diff, `docs/architecture/MIGRATION_MAP.md`).
 
 ## 2. `compose_property()` (the 4 non-Jayanagar location pages)
 
-`master/site_builder/pages/property.py::compose_property()` builds
+`new/source/site_builder/pages/property.py::compose_property()` builds
 JP Nagar, Bannerghatta Road, Arekere and Birmingham by assembling **MT-S's
 own registered section functions** (`solution_consultation` = SSCN,
 `solution_benefits_detail` = SSBN, `solution_steps` = SSST,
@@ -28,7 +28,7 @@ own registered section functions** (`solution_consultation` = SSCN,
 shared GSEQ/GSFQ) plus one section that's genuinely new and not registered
 anywhere: `property_hero()`, a condensed hero distinct from Jayanagar's own
 registered `PSHR`. As of this change, the roster of which locations exist
-is data (`master/property/content/locations.json`), not code — see
+is data (`new/source/property/content/locations.json`), not code — see
 `UNIFIED_TEMPLATE_SYSTEM_PLAN.md` Phase 1.
 
 **Correction to earlier Stage/Phase-1 drafts of this plan:** these 4 pages
@@ -47,7 +47,7 @@ pages are already correct (`family: MT-P`), which is what
 
 ## 3. `compose_category()` (the `/coworking/` category overview)
 
-`master/site_builder/pages/category.py::compose_category()` does the
+`new/source/site_builder/pages/category.py::compose_category()` does the
 exact same thing as `compose_property()` — same section functions, same
 pattern — for the `CATEGORIES` data list (currently one entry,
 `coworking`). Per that file's own header comment, this was a deliberate,
@@ -66,7 +66,7 @@ scaling mechanism at all — it's one bespoke page. If the business ever
 needs a second Managed-Office-category location (a "North Bangalore"
 equivalent), that page would currently have to be hand-built or
 duplicated. Building a real content/template split for it requires the
-same per-section content modeling `master/templates-manifests.md` already flags as
+same per-section content modeling `new/source/templates-manifests.md` already flags as
 blocked on visual-regression tooling that needs a real browser environment to run -- doing it
 by hand, unverified, on an approved reference page risks silently
 changing live Managed Office markup, which `CONTRIBUTING.md` explicitly
@@ -76,7 +76,7 @@ attempted here.
 **`property_hero()` and `category_services()`/`landing_highlights()`**
 (the genuinely page-type-specific pieces, as opposed to the reused MT-S
 sections) are not yet registered as sections in `master.spec.json` or
-modeled into `master/dynamic/`. Same reasoning as
-`master/dynamic/README.md` already gives for not fabricating
+modeled into `new/source/dynamic/`. Same reasoning as
+`new/source/dynamic/README.md` already gives for not fabricating
 placeholder schemas: real content modeling, not done here, flagged for
 follow-up.

@@ -2,9 +2,9 @@
   "id": "MT-S",
   "name": "Solution",
   "template_version": "1.0.0",
-  "canonical_template_source": "master/pages/category/content/one-person/master.html",
+  "canonical_template_source": "new/source/pages/category/content/one-person/master.html",
   "approved_reference_page": "/managed-office/one-person-office/",
-  "build_entrypoint": "master/other/site_builder/pipeline.py",
+  "build_entrypoint": "new/source/other/site_builder/pipeline.py",
   "ordered_section_ids": [
     "SSHR",
     "SSVL",

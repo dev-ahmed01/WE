@@ -4,21 +4,21 @@ Static public website for `workspacebyemlen.co.uk`. Existing page designs and le
 
 ## Project structure
 
-Design lives under `master/`; everything else lives under `do-not-touch/`. The top level is deliberately minimal.
+Design lives under `new/source/`; everything else lives under `do-not-touch/`. The top level is deliberately minimal.
 
 | Location | Responsibility |
 | --- | --- |
-| `master/static/` | Design system and shared static components — `design-system/` (colour and spacing tokens), `buttons/`, `cards/` (incl. highlight cards), `forms/`, `navigation/`, `sections/`, `footer/`, `dialogs/`, plus the shared `runtime/` (browser config, lead delivery, base CSS) and global `styles/` |
-| `master/dynamic/` | Per-section design modules — the content-driven design of each page section |
-| `master/pages/static/` | Fixed pages that rarely change — `home/`, `enquiry/`, `legal/`, `error/`, `locations/` |
-| `master/pages/dynamic/<category>/` | Per-category page content and its template — `solution/`, `property/`, `city/`, `country/`, `category/`. Each holds the master template plus the pages created from it (the ones that multiply, named in the admin) |
-| `master/database/` | Data: page registry (`pages.json`), solution catalogue, navigation groups and the location roster (`locations.json`) |
+| `new/source/static/` | Design system and shared static components — `design-system/` (colour and spacing tokens), `buttons/`, `cards/` (incl. highlight cards), `forms/`, `navigation/`, `sections/`, `footer/`, `dialogs/`, plus the shared `runtime/` (browser config, lead delivery, base CSS) and global `styles/` |
+| `new/source/dynamic/` | Per-section design modules — the content-driven design of each page section |
+| `new/source/pages/static/` | Fixed pages that rarely change — `home/`, `enquiry/`, `legal/`, `error/`, `locations/` |
+| `new/source/pages/dynamic/<category>/` | Per-category page content and its template — `solution/`, `property/`, `city/`, `country/`, `category/`. Each holds the master template plus the pages created from it (the ones that multiply, named in the admin) |
+| `new/source/database/` | Data: page registry (`pages.json`), solution catalogue, navigation groups and the location roster (`locations.json`) |
 | `do-not-touch/` | Everything the site needs but nobody edits by hand — `engine/` (the build pipeline, page composers, component renderers), `contracts/` (content and spec schemas), `master.spec.json`, `docs/`, build requirements |
 | `tools/` | Stable build/serve commands, audits and browser regression checks |
 | `public/` | Generated deployable website; never edit directly |
 | `deploy/` | Contabo, web-server and deployment configuration |
 
-The build engine lives in `do-not-touch/engine/` rather than inside `master/`, so the `master/` tree stays design-only. See [the editing guide](do-not-touch/docs/project-docs/project-structure.md) for component ownership and page routes.
+The build engine lives in `do-not-touch/engine/` rather than inside `new/source/`, so the `new/source/` tree stays design-only. See [the editing guide](do-not-touch/docs/project-docs/project-structure.md) for component ownership and page routes.
 
 ## Build and preview
 
@@ -49,4 +49,4 @@ A successful push validation on `main` triggers the existing Contabo release wor
 
 The `.co.uk` site deliberately retains **noindex/nofollow**, a crawl disallow and an empty sitemap until launch is authorised.
 
-Lead delivery is configured in `master/static/runtime/config.js`. An empty `leadEndpoint` uses the existing WhatsApp fallback; it never reports a submitted lead as delivered before the user sends it. Runtime configuration in generated `public/` is overwritten on the next build.
+Lead delivery is configured in `new/source/static/runtime/config.js`. An empty `leadEndpoint` uses the existing WhatsApp fallback; it never reports a submitted lead as delivered before the user sends it. Runtime configuration in generated `public/` is overwritten on the next build.

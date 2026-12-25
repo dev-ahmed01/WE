@@ -4,7 +4,7 @@ Source revisions: WE `d5865ca503f53ee3cc08589e2590fdba9f283b79`, Dashboard `86dc
 
 ## Stack and source map
 
-WE is a Python/Pillow static site builder with hand-authored HTML/CSS/JS, Python section composers and Playwright/Node tests. `tools/build.py` calls `master/site_builder/pipeline.py`; data: `source/data/pages.json`, `solutions.json`, `navigation.json`; components: navigation, footer, forms, cards, buttons; runtime: site lead delivery, live patches, shared modules. Build extracts inline styles/scripts and base64 media, fingerprints assets, rewrites SEO heads, writes `public/`, robots, an empty sitemap and legal routes. Homepage, Managed Office, One Person and Jayanagar use large bespoke HTML masters; several other solution pages have copied One Person masters; city, country, coworking, legal, enquiry and directories are composed in Python.
+WE is a Python/Pillow static site builder with hand-authored HTML/CSS/JS, Python section composers and Playwright/Node tests. `tools/build.py` calls `new/source/site_builder/pipeline.py`; data: `source/data/pages.json`, `solutions.json`, `navigation.json`; components: navigation, footer, forms, cards, buttons; runtime: site lead delivery, live patches, shared modules. Build extracts inline styles/scripts and base64 media, fingerprints assets, rewrites SEO heads, writes `public/`, robots, an empty sitemap and legal routes. Homepage, Managed Office, One Person and Jayanagar use large bespoke HTML masters; several other solution pages have copied One Person masters; city, country, coworking, legal, enquiry and directories are composed in Python.
 
 Dashboard has FastAPI/SQLAlchemy/Alembic/PostgreSQL, boto3 S3 object store, React 19/TypeScript/Vite frontend, Docker Compose/Nginx and Contabo workflows. `apps/api/app/main.py` implements auth, users, templates, pages, preview, publish, push-live, media, redirects, SEO and public endpoints. `models.py` holds users, templates, shared_content, pages, publications, redirects, media and audit_log. Migrations 0001 initial, 0002 QA fixes and 0003 template library removal exist. `official_templates.py` reads packaged `official_pages/*.html` and CSS; `template_engine.py` extracts fields and renders saved values; `dynamic_pages.py` activates immutable publications for new routes; `live_publication.py` maps fixed static targets to safe patches. `storage.py` stores templates/media in S3 compatible storage. Frontend `apps/web/src/App.tsx`, `AddPageWorkspace.tsx`, `SeoSettings.tsx` and modules implement editorial views.
 
@@ -15,10 +15,10 @@ This lists build-generated public paths, including legacy standalone legal HTML.
 | URL | Family | Definition |
 | --- | --- | --- |
 | `/` | MT-H | `source/data/pages.json` |
-| `/coworking/` | MT-C | `master/site_builder/pages/category.py` |
-| `/coworking/access-plans/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/coworking/day-pass/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/coworking/dedicated-desk/` | MT-S | `master/site_builder/pages/solution.py` |
+| `/coworking/` | MT-C | `new/source/site_builder/pages/category.py` |
+| `/coworking/access-plans/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/coworking/day-pass/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/coworking/dedicated-desk/` | MT-S | `new/source/site_builder/pages/solution.py` |
 | `/emlen-legal/equal-opportunity-statement.html` | MT-L | `source/pages/legal/reference/equal-opportunity-statement.html` |
 | `/emlen-legal/house-rules.html` | MT-L | `source/pages/legal/reference/house-rules.html` |
 | `/emlen-legal/index.html` | MT-L | `source/pages/legal/reference/index.html` |
@@ -27,36 +27,36 @@ This lists build-generated public paths, including legacy standalone legal HTML.
 | `/emlen-legal/payment-policy.html` | MT-L | `source/pages/legal/reference/payment-policy.html` |
 | `/emlen-legal/privacy-policy.html` | MT-L | `source/pages/legal/reference/privacy-policy.html` |
 | `/emlen-legal/terms-of-use.html` | MT-L | `source/pages/legal/reference/terms-of-use.html` |
-| `/enquiry/` | MT-E | `master/site_builder/pipeline.py` |
-| `/legal/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/equal-opportunity-statement/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/house-rules/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/internet-access-tos/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/meeting-policy/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/payment-policy/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/privacy-policy/` | MT-L | `master/site_builder/pipeline.py` |
-| `/legal/terms-of-use/` | MT-L | `master/site_builder/pipeline.py` |
-| `/locations/` | MT-DL | `master/site_builder/pipeline.py` |
-| `/locations/bangalore/` | MT-CT | `master/site_builder/pipeline.py` |
-| `/locations/india/` | MT-CN | `master/site_builder/pages/country.py` |
-| `/locations/united-kingdom/` | MT-CN | `master/site_builder/pages/country.py` |
-| `/managed-office/day-office/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/managed-office/enterprise-gcc/` | MT-S | `master/site_builder/pages/solution.py` |
+| `/enquiry/` | MT-E | `new/source/site_builder/pipeline.py` |
+| `/legal/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/equal-opportunity-statement/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/house-rules/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/internet-access-tos/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/meeting-policy/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/payment-policy/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/privacy-policy/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/legal/terms-of-use/` | MT-L | `new/source/site_builder/pipeline.py` |
+| `/locations/` | MT-DL | `new/source/site_builder/pipeline.py` |
+| `/locations/bangalore/` | MT-CT | `new/source/site_builder/pipeline.py` |
+| `/locations/india/` | MT-CN | `new/source/site_builder/pages/country.py` |
+| `/locations/united-kingdom/` | MT-CN | `new/source/site_builder/pages/country.py` |
+| `/managed-office/day-office/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/managed-office/enterprise-gcc/` | MT-S | `new/source/site_builder/pages/solution.py` |
 | `/managed-office/full-floor-office/` | MT-S | `source/data/pages.json` |
 | `/managed-office/large-team-office/` | MT-S | `source/data/pages.json` |
 | `/managed-office/one-person-office/` | MT-S | `source/data/pages.json` |
 | `/managed-office/private-office/` | MT-S | `source/data/pages.json` |
 | `/managed-office/small-team-office/` | MT-S | `source/data/pages.json` |
 | `/managed-office/south-bangalore/` | MT-C | `source/data/pages.json` |
-| `/meeting-rooms/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/meeting-rooms/event-space/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/meeting-rooms/training-rooms/` | MT-S | `master/site_builder/pages/solution.py` |
-| `/properties/arekere/` | MT-P | `master/site_builder/pipeline.py` |
-| `/properties/bannerghatta-road/` | MT-P | `master/site_builder/pipeline.py` |
-| `/properties/birmingham/` | MT-P | `master/site_builder/pipeline.py` |
-| `/properties/jp-nagar/` | MT-P | `master/site_builder/pipeline.py` |
-| `/solutions/` | MT-DS | `master/site_builder/pipeline.py` |
-| `/virtual-office/` | MT-S | `master/site_builder/pages/solution.py` |
+| `/meeting-rooms/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/meeting-rooms/event-space/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/meeting-rooms/training-rooms/` | MT-S | `new/source/site_builder/pages/solution.py` |
+| `/properties/arekere/` | MT-P | `new/source/site_builder/pipeline.py` |
+| `/properties/bannerghatta-road/` | MT-P | `new/source/site_builder/pipeline.py` |
+| `/properties/birmingham/` | MT-P | `new/source/site_builder/pipeline.py` |
+| `/properties/jp-nagar/` | MT-P | `new/source/site_builder/pipeline.py` |
+| `/solutions/` | MT-DS | `new/source/site_builder/pipeline.py` |
+| `/virtual-office/` | MT-S | `new/source/site_builder/pages/solution.py` |
 | `/workspaces/` | MT-P | `source/data/pages.json` |
 
 `/search/` is not a separate generated page: search/filter UI currently lives on the locations directory. The 404 is `source/pages/error/404.html`.

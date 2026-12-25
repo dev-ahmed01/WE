@@ -1,6 +1,6 @@
 """Shared design tokens for the element catalogue.
 
-Mirrors master/static/design-system/tokens.css and the component CSS so every
+Mirrors new/source/static/design-system/tokens.css and the component CSS so every
 design function can reference the same source-of-truth values. Reference only —
 not used by the build.
 """

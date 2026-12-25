@@ -1,6 +1,6 @@
 """Asset processing: fingerprinted CSS/JS files and data-URI extraction to /assets.
 
-Extracted from master/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved. `OUT` is still resolved
 once at import time from EMLEN_OUT, exactly as before.
 """
