@@ -1,7 +1,7 @@
 """SEO generation: <head> composition (meta tags, Open Graph, canonical,
 robots, icons, fonts, vendor script tags) and per-page JSON-LD.
 
-Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from do-not-touch/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved.
 """
 import html, json
@@ -46,9 +46,9 @@ def make_head(page, metas, css_path, font_url, title, extra_css=()):
         parts.append(f'<link rel="stylesheet" href="{html.escape(font_url, quote=True)}">')
     parts.append(f'<link rel="stylesheet" href="{css_path}">')
     parts.append('<link rel="stylesheet" href="/assets/css/site.css">')
-    footer_css = (ROOT / "new/source/static/footer/footer.css").read_text(encoding="utf-8") + (ROOT / "new/source/static/footer/icons.css").read_text(encoding="utf-8")
+    footer_css = (ROOT / "do-not-touch/source/static/footer/footer.css").read_text(encoding="utf-8") + (ROOT / "do-not-touch/source/static/footer/icons.css").read_text(encoding="utf-8")
     parts.append('<link rel="stylesheet" href="'+asset("css", "site-footer", footer_css)+'">')
-    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(ROOT / "new/source/static/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
+    parts.append('<link rel="stylesheet" href="'+asset("css","matched-card-corners",(ROOT / "do-not-touch/source/static/cards/matched-card-corners.css").read_text(encoding="utf-8"))+'">')
     parts.append(f'<link rel="stylesheet" href="/assets/css/site-navigation.{sha(normalize_brand_red(NAV_STYLE))}.css">')
     parts.append('<script src="/assets/js/config.js"></script>')
     parts.append('<script src="/assets/js/site.js" defer></script>')

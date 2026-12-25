@@ -12,7 +12,7 @@
       "family": "MT-H",
       "approved_reference_page": "/",
       "template_version": "1.0.0",
-      "canonical_template_source": "new/source/pages/static/home/master.html",
+      "canonical_template_source": "do-not-touch/source/pages/static/home/master.html",
       "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "HSHR",
@@ -36,12 +36,12 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "new/source/pages/static/home/master.html",
+      "default_content_ref": "do-not-touch/source/pages/static/home/master.html",
       "supported_route_patterns": [
         "/"
       ],
@@ -52,12 +52,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -67,7 +67,7 @@
       "family": "MT-S",
       "approved_reference_page": "/managed-office/one-person-office/",
       "template_version": "1.0.0",
-      "canonical_template_source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "canonical_template_source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "SSHR",
@@ -95,12 +95,12 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "default_content_ref": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "supported_route_patterns": [
         "/managed-office/{slug}/",
         "/coworking/{slug}/",
@@ -115,12 +115,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -130,7 +130,7 @@
       "family": "MT-C",
       "approved_reference_page": "/managed-office/south-bangalore/",
       "template_version": "1.0.0",
-      "canonical_template_source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "canonical_template_source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "CSHR",
@@ -155,12 +155,12 @@
         "CSOT"
       ],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "default_content_ref": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "supported_route_patterns": [
         "/managed-office/south-bangalore/"
       ],
@@ -171,12 +171,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -186,7 +186,7 @@
       "family": "MT-P",
       "approved_reference_page": "/workspaces/",
       "template_version": "1.0.0",
-      "canonical_template_source": "new/source/pages/dynamic/property/content/master.html",
+      "canonical_template_source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "PSHR",
@@ -217,12 +217,12 @@
         "PSAB"
       ],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "new/source/pages/dynamic/property/content/master.html",
+      "default_content_ref": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "supported_route_patterns": [
         "/workspaces/",
         "/properties/{slug}/"
@@ -234,12 +234,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -269,9 +269,9 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pages/city.py",
@@ -285,12 +285,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -320,9 +320,9 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pages/country.py",
@@ -336,12 +336,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -370,9 +370,9 @@
         "ESLO"
       ],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
@@ -386,12 +386,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -401,7 +401,7 @@
       "family": "MT-L",
       "approved_reference_page": "/legal/",
       "template_version": "1.0.0",
-      "canonical_template_source": "new/source/pages/static/legal/master.html",
+      "canonical_template_source": "do-not-touch/source/pages/static/legal/master.html",
       "build_entrypoint": "do-not-touch/engine/site_builder/pipeline.py",
       "ordered_section_ids": [
         "LSHR",
@@ -414,12 +414,12 @@
         "LSBD"
       ],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
-      "default_content_ref": "new/source/pages/static/legal/master.html",
+      "default_content_ref": "do-not-touch/source/pages/static/legal/master.html",
       "supported_route_patterns": [
         "/legal/{slug}/",
         "/emlen-legal/{file}.html"
@@ -431,12 +431,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -460,9 +460,9 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
@@ -476,12 +476,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -503,9 +503,9 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
@@ -519,12 +519,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     },
@@ -548,9 +548,9 @@
       ],
       "optional_section_ids": [],
       "component_dependencies": [
-        "new/source/static/navigation/navigation.js",
-        "new/source/static/footer/template.html",
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/navigation/navigation.js",
+        "do-not-touch/source/static/footer/template.html",
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "editable_content_schema_ref": "do-not-touch/contracts/content.schema.json#/$defs/pageInstance",
       "default_content_ref": "do-not-touch/engine/site_builder/pipeline.py",
@@ -564,12 +564,12 @@
         "content": "CMS fields only"
       },
       "asset_dependencies": [
-        "new/source/static/styles",
-        "new/source/pages"
+        "do-not-touch/source/static/styles",
+        "do-not-touch/source/pages"
       ],
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js",
-        "new/source/static/runtime/live-publication.js"
+        "do-not-touch/source/static/runtime/site.js",
+        "do-not-touch/source/static/runtime/live-publication.js"
       ],
       "migration_status": "baseline-only"
     }
@@ -578,7 +578,7 @@
     {
       "id": "HSHR",
       "name": "Home hero",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -590,7 +590,7 @@
     {
       "id": "HSCL",
       "name": "Clientele",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -602,7 +602,7 @@
     {
       "id": "HSSO",
       "name": "Solutions",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -614,7 +614,7 @@
     {
       "id": "HSLM",
       "name": "Lead magnet",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -626,7 +626,7 @@
     {
       "id": "HSLO",
       "name": "Locations",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -638,7 +638,7 @@
     {
       "id": "HSTE",
       "name": "Testimonials",
-      "source": "new/source/pages/static/home/master.html",
+      "source": "do-not-touch/source/pages/static/home/master.html",
       "template_dependencies": [
         "MT-H"
       ],
@@ -650,7 +650,7 @@
     {
       "id": "GSEQ",
       "name": "Enquiry",
-      "source": "new/source/static/forms/enquiry.html",
+      "source": "do-not-touch/source/static/forms/enquiry.html",
       "template_dependencies": [
         "MT-H",
         "MT-S",
@@ -663,7 +663,7 @@
       "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "new/source/static/runtime/site.js"
+        "do-not-touch/source/static/runtime/site.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
@@ -688,7 +688,7 @@
     {
       "id": "SSHR",
       "name": "Solution hero",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -700,7 +700,7 @@
     {
       "id": "SSVL",
       "name": "Value highlights",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -712,7 +712,7 @@
     {
       "id": "SSOP",
       "name": "Options",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -724,7 +724,7 @@
     {
       "id": "SSCN",
       "name": "Consultation",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -736,7 +736,7 @@
     {
       "id": "SSBN",
       "name": "Benefits",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -748,7 +748,7 @@
     {
       "id": "SSST",
       "name": "Steps",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -760,7 +760,7 @@
     {
       "id": "SSLO",
       "name": "Locations",
-      "source": "new/source/pages/dynamic/category/content/one-person/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/one-person/master.html",
       "template_dependencies": [
         "MT-S"
       ],
@@ -784,7 +784,7 @@
     {
       "id": "CSHR",
       "name": "Category hero",
-      "source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -796,7 +796,7 @@
     {
       "id": "CSHL",
       "name": "Highlights",
-      "source": "new/source/pages/dynamic/category/content/managed-office/highlight-cards.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/highlight-cards.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -808,7 +808,7 @@
     {
       "id": "CSSL",
       "name": "Solutions",
-      "source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -820,7 +820,7 @@
     {
       "id": "CSOT",
       "name": "Other solutions",
-      "source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -832,7 +832,7 @@
     {
       "id": "CSLM",
       "name": "Consultation",
-      "source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -844,7 +844,7 @@
     {
       "id": "CSBN",
       "name": "Benefits",
-      "source": "new/source/pages/dynamic/category/content/managed-office/master.html",
+      "source": "do-not-touch/source/pages/dynamic/category/content/managed-office/master.html",
       "template_dependencies": [
         "MT-C"
       ],
@@ -856,7 +856,7 @@
     {
       "id": "PSHR",
       "name": "Property hero",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -868,7 +868,7 @@
     {
       "id": "PSGL",
       "name": "Gallery",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -892,7 +892,7 @@
     {
       "id": "PSHL",
       "name": "Highlights",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -904,7 +904,7 @@
     {
       "id": "PSAM",
       "name": "Amenities",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -916,7 +916,7 @@
     {
       "id": "PSLO",
       "name": "Location details",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -952,7 +952,7 @@
     {
       "id": "PSTE",
       "name": "Testimonials",
-      "source": "new/source/pages/dynamic/property/content/master.html",
+      "source": "do-not-touch/source/pages/dynamic/property/content/master.html",
       "template_dependencies": [
         "MT-P"
       ],
@@ -1096,7 +1096,7 @@
     {
       "id": "LSHR",
       "name": "Legal introduction",
-      "source": "new/source/pages/static/legal/master.html",
+      "source": "do-not-touch/source/pages/static/legal/master.html",
       "template_dependencies": [
         "MT-L"
       ],
@@ -1108,7 +1108,7 @@
     {
       "id": "LSBD",
       "name": "Legal body",
-      "source": "new/source/pages/static/legal/legal-terms-of-use.html",
+      "source": "do-not-touch/source/pages/static/legal/legal-terms-of-use.html",
       "template_dependencies": [
         "MT-L"
       ],
@@ -1132,14 +1132,14 @@
     {
       "id": "DLFI",
       "name": "Locations filters",
-      "source": "new/source/pages/static/locations/locations-directory.js",
+      "source": "do-not-touch/source/pages/static/locations/locations-directory.js",
       "template_dependencies": [
         "MT-DL"
       ],
       "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "new/source/pages/static/locations/locations-directory.js"
+        "do-not-touch/source/pages/static/locations/locations-directory.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
@@ -1170,7 +1170,7 @@
     {
       "id": "DSGR",
       "name": "Solution groups",
-      "source": "new/source/database/solutions.json",
+      "source": "do-not-touch/source/database/solutions.json",
       "template_dependencies": [
         "MT-DS"
       ],
@@ -1194,14 +1194,14 @@
     {
       "id": "DRFI",
       "name": "Search filters",
-      "source": "new/source/pages/static/locations/locations-directory.js",
+      "source": "do-not-touch/source/pages/static/locations/locations-directory.js",
       "template_dependencies": [
         "MT-DR"
       ],
       "content_schema": "do-not-touch/contracts/content.schema.json#/$defs/section",
       "styling_owner": "WE",
       "behaviour_dependencies": [
-        "new/source/pages/static/locations/locations-directory.js"
+        "do-not-touch/source/pages/static/locations/locations-directory.js"
       ],
       "markup_attribute_status": "planned-for-subsequent-behaviour-preserving-release"
     },
@@ -1222,7 +1222,7 @@
     {
       "path": "/",
       "family": "MT-H",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/coworking/",
@@ -1247,49 +1247,49 @@
     {
       "path": "/emlen-legal/equal-opportunity-statement.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/equal-opportunity-statement.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/equal-opportunity-statement.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/house-rules.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/house-rules.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/house-rules.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/index.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/index.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/index.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/internet-access-tos.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/internet-access-tos.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/internet-access-tos.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/meeting-policy.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/meeting-policy.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/meeting-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/payment-policy.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/payment-policy.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/payment-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/privacy-policy.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/privacy-policy.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/privacy-policy.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
       "path": "/emlen-legal/terms-of-use.html",
       "family": "MT-L",
-      "source": "new/source/pages/static/legal/reference/terms-of-use.html",
+      "source": "do-not-touch/source/pages/static/legal/reference/terms-of-use.html",
       "canonical_policy": "legacy-standalone-legal-route"
     },
     {
@@ -1370,32 +1370,32 @@
     {
       "path": "/managed-office/full-floor-office/",
       "family": "MT-S",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/managed-office/large-team-office/",
       "family": "MT-S",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/managed-office/one-person-office/",
       "family": "MT-S",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/managed-office/private-office/",
       "family": "MT-S",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/managed-office/small-team-office/",
       "family": "MT-S",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/managed-office/south-bangalore/",
       "family": "MT-C",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     },
     {
       "path": "/meeting-rooms/",
@@ -1445,7 +1445,7 @@
     {
       "path": "/workspaces/",
       "family": "MT-P",
-      "source": "new/source/database/pages.json"
+      "source": "do-not-touch/source/database/pages.json"
     }
   ]
 }

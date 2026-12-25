@@ -1,6 +1,6 @@
 """Asset processing: fingerprinted CSS/JS files and data-URI extraction to /assets.
 
-Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from do-not-touch/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved. `OUT` is still resolved
 once at import time from EMLEN_OUT, exactly as before.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 from .paths import ROOT, SRC
 from .config import BRAND_RED
 
-OUT = Path(os.environ.get("EMLEN_OUT", ROOT / "public"))
+OUT = Path(os.environ.get("EMLEN_OUT", ROOT / "_build"))
 
 
 def rep(text, old, new, count=1, label=""):

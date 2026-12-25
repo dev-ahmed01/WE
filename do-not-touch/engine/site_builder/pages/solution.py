@@ -14,7 +14,7 @@ import re
 
 from ..paths import SRC, ROOT, STATIC, DYNAMIC, PAGES, STATIC_PAGES, DB, OTHER
 from .city import esc, landing_highlights, landing_stories
-# Section design now lives in per-section modules under new/source/dynamic/.
+# Section design now lives in per-section modules under do-not-touch/source/dynamic/.
 # Re-exported here so existing callers keep importing from this module.
 from dynamic._shared import VALUE_PLUS
 from dynamic.benefits import solution_benefits_detail, BENEFIT_PHOTOS

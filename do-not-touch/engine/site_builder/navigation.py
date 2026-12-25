@@ -1,7 +1,7 @@
 """Navigation generation: mega-menu category data and the fingerprint-ready
 navigation.js / navigation.css shared assets.
 
-Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from do-not-touch/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved.
 """
 import html, json
@@ -44,5 +44,5 @@ def navigation_solution_groups():
     return groups
 
 
-NAV_SCRIPT = (ROOT / "new/source/static/navigation/navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
-NAV_STYLE = (ROOT / "new/source/static/navigation/navigation.css").read_text(encoding="utf-8")
+NAV_SCRIPT = (ROOT / "do-not-touch/source/static/navigation/navigation.js").read_text(encoding="utf-8").replace("/* SOLUTION_CATALOGUE */ []", json.dumps(navigation_solution_groups(), ensure_ascii=False))
+NAV_STYLE = (ROOT / "do-not-touch/source/static/navigation/navigation.css").read_text(encoding="utf-8")

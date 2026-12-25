@@ -646,7 +646,7 @@ PATCHES["full-floor-office"] = make_duplicated_page_patch("full-floor-office", "
 # ----------------------------------------------------------------------------------------------- main
 
 
-DEDICATED_ENQUIRY_FORM = (ROOT / "new/source/static/forms/enquiry.html").read_text(encoding="utf-8")
+DEDICATED_ENQUIRY_FORM = (ROOT / "do-not-touch/source/static/forms/enquiry.html").read_text(encoding="utf-8")
 
 
 def brochure_component(property_guide=False):
@@ -864,13 +864,13 @@ def main():
             # source/pages/one-person/master.html (see
             # docs/architecture/DUPLICATE_SECTIONS.md). They're now reconstituted
             # from the canonical template + a small per-page patch at build time;
-            # see new/source/site_builder/mt_s_pages.py. The result is byte-identical
+            # see do-not-touch/source/site_builder/mt_s_pages.py. The result is byte-identical
             # to the file that used to be here.
             raw = materialize_mt_s_page(page["key"])
         else:
             # Each page's "src" in database/pages.json is a path relative to
-            # the project root, pointing into the new/source/ buckets
-            # (new/source/pages/static/... for fixed pages, new/source/pages/dynamic/<cat>/...
+            # the project root, pointing into the do-not-touch/source/ buckets
+            # (do-not-touch/source/pages/static/... for fixed pages, do-not-touch/source/pages/dynamic/<cat>/...
             # for template-family pages).
             raw = (ROOT / page["src"]).read_text(encoding="utf-8")
         raw = extract_data_uris(raw)
@@ -897,12 +897,12 @@ def main():
         # Apply the same plain page surface last at build time; fingerprint it with the page CSS.
         css += "\n/* Unified white page background */\n" + (OTHER / "styles/background.css").read_text(encoding="utf-8")
         css += "\n/* WE Design System typography */\n" + (OTHER / OTHER / "styles/typography.css").read_text(encoding="utf-8")
-        css += "\n/* Shared enquiry forms */\n" + (ROOT / "new/source/static/forms/forms.css").read_text(encoding="utf-8")
+        css += "\n/* Shared enquiry forms */\n" + (ROOT / "do-not-touch/source/static/forms/forms.css").read_text(encoding="utf-8")
         if page["key"] == "category":
             css += "\n/* Approved sharper illustration cards */\n" + (PAGES / "category/content/managed-office/highlight-cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared button and pill system */\n" + (ROOT / "new/source/static/buttons/buttons.css").read_text(encoding="utf-8")
-        css += "\n/* Shared card families */\n" + (ROOT / "new/source/static/cards/cards.css").read_text(encoding="utf-8")
-        css += "\n/* Shared section families */\n" + (ROOT / "new/source/static/sections/sections.css").read_text(encoding="utf-8")
+        css += "\n/* Shared button and pill system */\n" + (ROOT / "do-not-touch/source/static/buttons/buttons.css").read_text(encoding="utf-8")
+        css += "\n/* Shared card families */\n" + (ROOT / "do-not-touch/source/static/cards/cards.css").read_text(encoding="utf-8")
+        css += "\n/* Shared section families */\n" + (ROOT / "do-not-touch/source/static/sections/sections.css").read_text(encoding="utf-8")
         css += "\n/* Final design consistency */\n" + (OTHER / OTHER / "styles/consistency.css").read_text(encoding="utf-8")
         if page["key"] == "workspaces":
             css += "\n/* Approved plain property hero */\n" + (PAGES / "property/content/property-hero.css").read_text(encoding="utf-8")
@@ -913,12 +913,12 @@ def main():
         if page["key"] == "category":
             css += "\n/* Client-approved Managed Offices review */\n" + (PAGES / "category/content/managed-office/managed-review.css").read_text(encoding="utf-8")
         css += "\n/* Cross-page client refinements */\n" + (OTHER / OTHER / "styles/site-polish.css").read_text(encoding="utf-8")
-        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (ROOT / "new/source/static/cards/quadrant-highlights.css").read_text(encoding="utf-8")
+        css += "\n/* Shared quadrant highlight cards (reference v3) */\n" + (ROOT / "do-not-touch/source/static/cards/quadrant-highlights.css").read_text(encoding="utf-8")
         if page["key"] == "home":
             css += "\n/* Homepage location discovery rail */\n" + (STATIC_PAGES / "home/location-discovery.css").read_text(encoding="utf-8")
             css += "\n/* Homepage photographic solution groups */\n" + (STATIC_PAGES / "home/photo-solutions.css").read_text(encoding="utf-8")
         if page["key"] in ("home", "workspaces"):
-            css += "\n/* Shared brochure enquiry dialog */\n" + (ROOT / "new/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
+            css += "\n/* Shared brochure enquiry dialog */\n" + (ROOT / "do-not-touch/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
         # Exact brand red for all solid brand accents, including interaction states.
         # Preserve intentional gradient stops and semantic contrast/error colors.
         css = normalize_brand_red(css)
@@ -1062,7 +1062,7 @@ drawer.dataset.ready='true';
 
     # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
-        (OTHER / "styles/typography.css",ROOT / "new/source/static/buttons/buttons.css",ROOT / "new/source/static/cards/cards.css",OTHER / "styles/consistency.css",OTHER / "styles/site-polish.css",STATIC_PAGES / "legal/legal.css"))
+        (OTHER / "styles/typography.css",ROOT / "do-not-touch/source/static/buttons/buttons.css",ROOT / "do-not-touch/source/static/cards/cards.css",OTHER / "styles/consistency.css",OTHER / "styles/site-polish.css",STATIC_PAGES / "legal/legal.css"))
     legal_path = asset("css","legal",normalize_brand_red(legal_css))
     legal_template = (STATIC_PAGES / "legal/master.html").read_text(encoding="utf-8")
     legal_policies = [["privacy-policy","Privacy Policy","https://workspacebyemlen.com/legal/privacy-policy/"],["terms-of-use","Terms of Use","https://workspacebyemlen.com/legal/terms-of-use/"],["payment-policy","Payment & Refund Policy","https://workspacebyemlen.com/legal/payment-policy/"],["house-rules","House Rules","https://workspacebyemlen.com/legal/house-rules/"],["equal-opportunity-statement","Equal Opportunity Statement","https://workspacebyemlen.com/legal/equal-opportunity-statement/"],["meeting-policy","Meeting & Conference Room Policy","https://workspacebyemlen.com/meeting-policy"],["internet-access-tos","Data Connection & Internet Access - ToS","https://workspacebyemlen.com/legal/internet-access-tos/"]]
@@ -1151,7 +1151,7 @@ drawer.dataset.ready='true';
     home_markup = (OUT / "index.html").read_text(encoding="utf-8")
     location_cards = {}
     property_pages_data = []
-    # The registered location roster lives in new/source/property/content/locations.json
+    # The registered location roster lives in do-not-touch/source/property/content/locations.json
     # (Phase 1 of docs/architecture/UNIFIED_TEMPLATE_SYSTEM_PLAN.md): adding a new
     # location is a content-file addition here, not a pipeline.py edit. Only the
     # derivation logic below (reading each location's existing homepage card,
@@ -1262,7 +1262,7 @@ drawer.dataset.ready='true';
     enquiry_css += "\n" + embedded_location_card_fix("#we-enquiry-main #locations.lc")
     # Reuse the exact logo sprite rules, scoped to the enquiry clientele.
     enquiry_css += "\n" + "\n".join(line.replace(".hero .cl-logo", "#enquiry-clientele .cl-logo") for line in (STATIC_PAGES / "home/photo-solutions.css").read_text(encoding="utf-8").splitlines() if ".cl-logo-grid" in line or ".cl-logo-cell" in line)
-    enquiry_css += "\n" + (ROOT / "new/source/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (STATIC_PAGES / "enquiry/enquiry-page.css").read_text(encoding="utf-8")
+    enquiry_css += "\n" + (ROOT / "do-not-touch/source/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (STATIC_PAGES / "enquiry/enquiry-page.css").read_text(encoding="utf-8")
     enquiry_path = asset("css", "enquiry", normalize_brand_red(enquiry_css))
     enquiry_head = make_head(dict(key="enquiry",url="/enquiry/"), {"description":"Enquire about Workspace by Emlen offices, coworking and meeting rooms in Bangalore and Birmingham."}, enquiry_path, font_url, "Talk with us | Workspace by Emlen")
     write("enquiry/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+enquiry_head+'</head><body>'+enquiry_body+'</body></html>')
@@ -1289,7 +1289,7 @@ drawer.dataset.ready='true';
     location_body = apply_shared_footer(location_body, "legal")
     location_body = extract_scripts(location_body, "locations")
     location_css = legal_css + "\n" + (STATIC_PAGES / "home/location-discovery.css").read_text(encoding="utf-8") + "\n" + (STATIC_PAGES / "locations/locations-directory.css").read_text(encoding="utf-8")
-    location_css += "\n" + (ROOT / "new/source/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "new/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
+    location_css += "\n" + (ROOT / "do-not-touch/source/static/forms/forms.css").read_text(encoding="utf-8") + "\n" + (ROOT / "do-not-touch/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     location_path = asset("css", "locations", location_css)
     location_head = make_head(dict(key="locations",url="/locations/"), {"description":"Browse Workspace by Emlen locations in Bangalore and Birmingham."}, location_path, font_url, "All Locations | Workspace by Emlen")
     write("locations/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+location_head+'</head><body>'+location_body+'</body></html>')
@@ -1309,7 +1309,7 @@ drawer.dataset.ready='true';
     from site_builder.pages.country import component_styles
     city_office_css = component_styles(category_benefits_css, r'#offices\b[^{}]*\.office-(?:tile|glass|arrow|special)|\.we-office-shine').replace("#offices", "#city-services")
     city_stories_css = component_styles(home_landing_css, r'(?<![\w-])\.(?:tm|tq)(?![\w-])|\.tm-|\.tq-|#stories\b', r'\btmr\b')
-    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (ROOT / "new/source/static/sections/sections.css",ROOT / "new/source/static/forms/forms.css",ROOT / "new/source/static/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (PAGES / "city/content/city-page.css").read_text(encoding="utf-8") + "\n" + (ROOT / "new/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
+    city_css = legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (ROOT / "do-not-touch/source/static/sections/sections.css",ROOT / "do-not-touch/source/static/forms/forms.css",ROOT / "do-not-touch/source/static/cards/quadrant-highlights.css")) + "\n/* Homepage brochure:" + brochure_styles + "\n" + city_clientele_css + "\n" + city_office_css + "\n" + city_stories_css + "\n" + (PAGES / "city/content/city-page.css").read_text(encoding="utf-8") + "\n" + (ROOT / "do-not-touch/source/static/dialogs/brochure-dialog.css").read_text(encoding="utf-8")
     shared_enquiry_css = (OTHER / OTHER / "styles/site-polish.css").read_text(encoding="utf-8").split("/* Shared home enquiry design", 1)[1]
     shared_enquiry_css = "/* Shared home enquiry design"+shared_enquiry_css
     city_css += "\n"+shared_enquiry_css
@@ -1319,7 +1319,7 @@ drawer.dataset.ready='true';
     # Dedicated solution landing pages. Each reuses the exact approved
     # property-detail hero, quadrant highlights, enquiry value cards, the real
     # location directory and the homepage testimonials -- no new illustrations,
-    # no invented claims. See new/source/site_builder/pages/solution.py.
+    # no invented claims. See do-not-touch/source/site_builder/pages/solution.py.
     from site_builder.pages.solution import SOLUTIONS, compose_solution
     # The locations section now reuses One-Person Office's own real card
     # markup/id (#locations .location-card.choose-location), so it already
@@ -1330,7 +1330,7 @@ drawer.dataset.ready='true';
     # both live only in One-Person Office's own embedded styles.
     solution_locations_css = (PAGES / "solution/content/locations-section.css").read_text(encoding="utf-8")
     solution_css = (legal_css + "\n" + "\n".join((SRC / name).read_text(encoding="utf-8") for name in (
-            ROOT / "new/source/static/forms/forms.css", ROOT / "new/source/static/cards/quadrant-highlights.css",
+            ROOT / "do-not-touch/source/static/forms/forms.css", ROOT / "do-not-touch/source/static/cards/quadrant-highlights.css",
             PAGES / "city/content/city-page.css"))
         + "\n" + solution_locations_css
         + "\n" + city_stories_css
@@ -1364,7 +1364,7 @@ drawer.dataset.ready='true';
                           solution_css_path, font_url, data["headline"]+" | Workspace by Emlen")
         write(data["url"].strip("/")+"/index.html", '<!doctype html><html id="we-site" lang="en"><head>'+head+'</head><body>'+body+'</body></html>')
     # Category landing pages: an overview above a family of solution pages.
-    # Only Coworking needs a new route -- see new/source/site_builder/pages/category.py.
+    # Only Coworking needs a new route -- see do-not-touch/source/site_builder/pages/category.py.
     from site_builder.pages.category import CATEGORIES, compose_category
     category_css = (city_css + "\n" + solution_locations_css
         + "\n" + (OTHER / "design-system/tokens.css").read_text(encoding="utf-8")

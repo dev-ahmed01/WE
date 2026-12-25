@@ -1,6 +1,6 @@
 """Icon / favicon / Open Graph image generation.
 
-Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from do-not-touch/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved.
 """
 import base64, io, os

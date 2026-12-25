@@ -17,7 +17,7 @@ that motivated this.
 
 What this module does
 ----------------------
-Each of the four `new/source/solution/overrides/<key>.json` files is a
+Each of the four `do-not-touch/source/solution/overrides/<key>.json` files is a
 difflib.SequenceMatcher opcode list computed directly from the *original*
 duplicate file against the canonical one-person/master.html -- not
 hand-transcribed. `materialize(key)` replays those opcodes against the
@@ -35,7 +35,7 @@ What this does NOT do
 ----------------------
 It does not make MT-S template-driven in the Stage-3 "renderer consumes
 structured content.json" sense -- there is still no generic section-body
-renderer (see new/source/renderer/README and
+renderer (see do-not-touch/source/renderer/README and
 docs/architecture/RENDERER_INTEGRATION.md for why that's a separate,
 larger piece of work). This only removes the *duplicate source files*;
 the patches below are themselves still presentation-coupled HTML

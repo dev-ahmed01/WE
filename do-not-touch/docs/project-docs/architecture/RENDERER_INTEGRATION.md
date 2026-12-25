@@ -7,12 +7,12 @@ implementations of the same template renderer."
 
 ## What exists today
 
-`new/source/renderer/` in this repo (WE) re-exports `make_head` and
-`json_ld` from `new/source/site_builder/seo.py` — the exact functions
+`do-not-touch/source/renderer/` in this repo (WE) re-exports `make_head` and
+`json_ld` from `do-not-touch/source/site_builder/seo.py` — the exact functions
 WE's own build already calls. This is real: nothing was duplicated or
 rewritten to make this export possible, and WE's build continues to
-call the same functions directly (see `new/source/site_builder/pipeline.py`).
-Scope is SEO/head generation only — see `new/source/renderer/__init__.py`'s
+call the same functions directly (see `do-not-touch/source/site_builder/pipeline.py`).
+Scope is SEO/head generation only — see `do-not-touch/source/renderer/__init__.py`'s
 own docstring for why section-body rendering isn't included (no generic
 section renderer exists anywhere in this codebase yet; it's bespoke
 per-page composition, which is a larger piece of follow-on work, not
@@ -26,8 +26,8 @@ non-negotiable rules don't authorize standing up new infrastructure
 neither executed here without the infra decision being made explicitly:
 
 1. **Vendor + drift-check (interim, no new infra).** Dashboard-WE keeps
-   a copy of `new/source/renderer/` (and its one dependency,
-   `new/source/site_builder/seo.py` + the three modules it imports:
+   a copy of `do-not-touch/source/renderer/` (and its one dependency,
+   `do-not-touch/source/site_builder/seo.py` + the three modules it imports:
    `config.py`, `assets.py`, `navigation.py`) under its own tree, with a
    provenance header naming the exact WE commit it was copied from.
    A CI check in Dashboard-WE diffs its vendored copy against WE's `main`
@@ -35,7 +35,7 @@ neither executed here without the infra decision being made explicitly:
    "two independent implementations silently diverge" failure mode the
    brief warns against, without requiring a registry.
 2. **Real package registry (the eventual fix).** WE's CI publishes
-   `new/source/renderer` (plus its dependencies) to a private index on
+   `do-not-touch/source/renderer` (plus its dependencies) to a private index on
    tag/release; Dashboard-WE depends on it as a normal pinned
    dependency. This needs someone to choose and provision a registry
    (GitHub Packages, a private PyPI, etc.) and wire WE's publish step —
@@ -48,7 +48,7 @@ CI without the ability to run Dashboard-WE's own test suite against the
 change in a combined way that proves nothing broke across the repo
 boundary — exactly the kind of cross-repo risk the brief's rules (one
 dedicated branch per stage, test before completing) are meant to
-prevent. What *is* done: the WE-side half (`new/source/renderer/`) is real
+prevent. What *is* done: the WE-side half (`do-not-touch/source/renderer/`) is real
 and importable today, so whichever option gets chosen, there is one
 canonical implementation on the WE side to point at — the renderer
 itself does not need to be built twice.

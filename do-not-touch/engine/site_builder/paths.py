@@ -1,19 +1,19 @@
 """Canonical project paths shared by every builder package.
 
-The project is organised as a clean new/source/ tree of buckets:
+The project is organised as a clean do-not-touch/source/ tree of buckets:
 
-    new/source/static/            design system + shared static components
+    do-not-touch/source/static/            design system + shared static components
                               (colors/design-system, buttons, cards, forms,
                               navigation, sections, footer, dialogs, plus the
                               shared runtime/ and global styles/)
-    new/source/dynamic/           per-section design modules (content-driven)
-    new/source/pages/static/      fixed pages (home, enquiry, legal, error, locations)
-    new/source/pages/dynamic/<cat>/   per-category page content + its template
+    do-not-touch/source/dynamic/           per-section design modules (content-driven)
+    do-not-touch/source/pages/static/      fixed pages (home, enquiry, legal, error, locations)
+    do-not-touch/source/pages/dynamic/<cat>/   per-category page content + its template
                               (city, country, solution, category, property)
-    new/source/database/          data (pages, navigation, solutions, locations)
+    do-not-touch/source/database/          data (pages, navigation, solutions, locations)
 
-The build engine itself lives outside new/source/ in do-not-touch/engine/ so
-the new/source/ tree the client edits stays design-only. Every builder resolves
+The build engine itself lives outside do-not-touch/source/ in do-not-touch/engine/ so
+the do-not-touch/source/ tree the client edits stays design-only. Every builder resolves
 content through the bucket constants below rather than hard-coding the
 layout, so the folders can move without touching read sites scattered
 across the pipeline.
@@ -24,13 +24,13 @@ from pathlib import Path
 # paths.py lives at do-not-touch/engine/site_builder/paths.py -> ROOT is 3 up.
 ROOT = Path(__file__).resolve().parents[3]
 
-MASTER = ROOT / "new" / "source"
+MASTER = ROOT / "do-not-touch" / "source"
 STATIC = MASTER / "static"
 DYNAMIC = MASTER / "dynamic"
 PAGES = MASTER / "pages" / "dynamic"
 STATIC_PAGES = MASTER / "pages" / "static"
 DB = MASTER / "database"
-# The shared runtime/, styles/ and design-system/ now live under new/source/static/.
+# The shared runtime/, styles/ and design-system/ now live under do-not-touch/source/static/.
 # OTHER is retained as a compatibility alias (it only ever prefixed those three)
 # so existing ``OTHER / "runtime|styles|design-system/..."`` reads resolve there.
 OTHER = STATIC
