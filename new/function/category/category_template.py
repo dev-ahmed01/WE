@@ -9,8 +9,8 @@ Reference only — not imported by the build.
 import importlib, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-_chrome = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__)))), '_shared', 'chrome_functions')
+_chrome = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), 'nav-and-footer')
 sys.path.insert(0, _chrome)
 from chrome_template import FULL_NAV, MINIMAL_HEADER, FOOTER  # noqa: E402  (shared chrome)
 

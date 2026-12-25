@@ -10,8 +10,10 @@ has a single, documented design definition.
 new/
 ├─ function/                      design source — one folder per page type
 │   ├─ _design_system.py          shared tokens (mirrors master/static/design-system)
-│   └─ <page>/<page>_functions/
-│        ├─ <page>_design.py      every element, one design function each
+│   ├─ nav-and-footer/            the shared nav + footer elements
+│   └─ <page>/
+│        ├─ <ElementName>.py      one file per element (named by function)
+│        ├─ <page>_base.py        shared tokens/helpers for this page
 │        └─ <page>_template.py    section-by-section composition of those elements
 └─ public/                        organised output mirror
     ├─ asset/                     pictures (img + icons)
@@ -24,8 +26,9 @@ new/
 
 ## `function/` — element design + template
 
-Each page type has a `<page>_functions/` folder containing **one file per
-element, named by function** (not by content or index):
+Each page type has its own folder (`home/`, `city/`, `all-locations/`, …)
+containing **one file per element, named by function** (not by content or
+index):
 
 - **`<ElementName>.py`** — a single element design function named for its
   **role**, e.g. `location_page_listing_card.py`, `home_page_amenity_pill.py`,
@@ -51,7 +54,7 @@ Page types: `home`, `category`, `solution`, `enquiries`, `legal`,
 landing). `city`, `country` and `error` are carried over from the earlier
 catalogue so no page type is lost.
 
-### `function/_shared/chrome_functions/` — the nav + footer
+### `function/nav-and-footer/` — the shared nav + footer
 
 The top nav and footer are the same across pages, so they are catalogued once
 here instead of being repeated in every page folder:
