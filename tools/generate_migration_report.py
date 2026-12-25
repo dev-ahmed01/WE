@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/architecture/MIGRATION_REPORT.md: every page, its master
 template, section dependencies, and real (not aspirational) migration
-status. Driven by master.spec.json + new/source/database/pages.json so it can't
+status. Driven by master.spec.json + do-not-touch/source/database/pages.json so it can't
 silently drift from the registry it reports on. Re-run after any change
 to either file.
 """
@@ -19,16 +19,16 @@ FAMILY_STATUS = {
             "small-team-office, large-team-office, full-floor-office) no longer keep 5 separately-maintained "
             "master.html files: one-person/master.html remains the single canonical template, and the other "
             "4 are reconstituted at build time from that template plus a small per-page patch "
-            "(new/source/pages/solution/overrides/*.json, new/source/other/site_builder/mt_s_pages.py). Verified byte-identical: "
+            "(do-not-touch/source/pages/solution/overrides/*.json, do-not-touch/source/other/site_builder/mt_s_pages.py). Verified byte-identical: "
             "the 4 patches were computed directly from the original duplicate files via difflib (never "
             "hand-transcribed), and a full site rebuild diffed byte-identical against the pre-change baseline "
             "before the duplicate files were deleted -- see docs/architecture/DUPLICATE_SECTIONS.md and "
             "MIGRATION_MAP.md for the verification trail. This removes the physical duplication; it is still "
             "not the Stage-3 content.json/generic-renderer model -- the patches are HTML fragments, not a "
             "content schema, and no content.json instance exists for this family yet.",
-    "MT-C": "Registry + new/source/category/ manifest only. Single page instance (south-bangalore); content-separation "
+    "MT-C": "Registry + do-not-touch/source/category/ manifest only. Single page instance (south-bangalore); content-separation "
             "data model defined (contracts/content.schema.json) but no content.json instance extracted yet.",
-    "MT-P": "Registry + new/source/property/ manifest only. Single page instance (Jayanagar); same status as MT-C.",
+    "MT-P": "Registry + do-not-touch/source/property/ manifest only. Single page instance (Jayanagar); same status as MT-C.",
     "MT-CT": "Not migrated this stage (city pages; not a Stage 3 target family)",
     "MT-CN": "Not migrated this stage (country pages; not a Stage 3 target family)",
     "MT-E": "Not migrated this stage (enquiry pages; not a Stage 3 target family)",
@@ -41,7 +41,7 @@ FAMILY_STATUS = {
 
 def main():
     spec = json.loads((ROOT / "master.spec.json").read_text(encoding="utf-8"))
-    pages = json.loads((ROOT / "new/source/database/pages.json").read_text(encoding="utf-8"))
+    pages = json.loads((ROOT / "do-not-touch/source/database/pages.json").read_text(encoding="utf-8"))
     sections = {s["id"]: s for s in spec["sections"]}
     fams = {f["id"]: f for f in spec["template_families"]}
     routes_by_path = {r["path"]: r for r in spec["routes"]}
@@ -50,7 +50,7 @@ def main():
         "# Migration report",
         "",
         f"Generated from `master.spec.json` (spec {spec['spec_version']}, "
-        f"revision `{spec['source_revision'][:10]}`) and `new/source/database/pages.json` "
+        f"revision `{spec['source_revision'][:10]}`) and `do-not-touch/source/database/pages.json` "
         f"by `tools/generate_migration_report.py`. Re-run after any change to either "
         f"file -- do not hand-edit this report.",
         "",
@@ -83,8 +83,8 @@ def main():
         "",
         "A family is only marked as having a working renderer and content "
         "separation when both exist and were verified by a byte-identical "
-        "rebuild. A `new/source/<property|solution|category>/template.json` manifest existing is not "
-        "migration -- it is a registry mirror (see `new/source/templates-manifests.md`). "
+        "rebuild. A `do-not-touch/source/<property|solution|category>/template.json` manifest existing is not "
+        "migration -- it is a registry mirror (see `do-not-touch/source/templates-manifests.md`). "
         "No family in this report claims full migration; see "
         "`docs/architecture/MIGRATION_MAP.md` for exactly what was verified "
         "and what remains.",

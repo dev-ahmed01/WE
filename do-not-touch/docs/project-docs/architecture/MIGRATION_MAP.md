@@ -25,14 +25,14 @@ non-determinism already documented in `docs/project-structure.md`).
 
 | Component | From | To | Consumers updated | Verified |
 | --- | --- | --- | --- | --- |
-| Buttons | `source/components/buttons/buttons.css` | `new/source/static/buttons/buttons.css` | `new/source/site_builder/pipeline.py` (2 call sites: main page CSS bundle, legal-page CSS bundle) | Build output byte-identical (PDFs identical after date-strip); `tools/check_links.py`, `tools/check_noindex.py`, `tools/check_navigation.js`, `tools/validate_master_spec.py` all pass unchanged |
-| Forms | `source/components/forms/{forms.css,enquiry.html}` | `new/source/static/forms/{forms.css,enquiry.html}` | `new/source/site_builder/pipeline.py` (5 call sites: main page bundle, enquiry page, locations page, city page, solution-family pages; `DEDICATED_ENQUIRY_FORM` constant). `master.spec.json`'s `GSEQ` (global Enquiry) section `source` field updated to match — this is the first component migration that also required a registry update, since GSEQ is a registered section | Build output byte-identical (PDFs identical after date-strip); full check suite + `tools/validate_master_spec.py` pass |
-| Cards, Dialogs, Sections | `source/components/{cards,enquiry-dialog,sections}/*` | `new/source/static/{cards,dialogs,sections}/*` | `new/source/site_builder/pipeline.py` (8 call sites) and `new/source/site_builder/components/cards.py` (`quadrant_highlights()`) | Caught and fixed a real bug before commit: `cards.py` used `ROOT` without importing it, which crashed the build entirely (`NameError`) — this is exactly why the rebuild-and-diff step runs on every migration, not just a spot check. After the fix: build output byte-identical, full check suite + spec validator pass |
-| Navigation, Footer | `source/components/{navigation,footer}/*` | `new/source/static/{navigation,footer}/*` | `new/source/site_builder/pipeline.py`, `new/source/site_builder/components/footer.py`; `master.spec.json` updated in 22 places (all 11 templates' `component_dependencies`, plus `GSEQ`-adjacent section/route `source`/`behaviour_dependencies` entries referencing `navigation.js`/`footer/template.html`); `tools/check_navigation.js` (a standalone audit script with its own hardcoded source path, not part of the build) updated; `docs/project-structure.md` editing guide updated | Caught a second real issue: `tools/check_navigation.js` read `source/components/navigation/navigation.js` directly and would have silently kept passing against a stale copy if `git mv` hadn't deleted the old path (it failed loudly with ENOENT instead, since the file no longer existed at all) — fixed. Build output byte-identical, full check suite + spec validator pass. Playwright browser suite (`npm run test:browser`) runs in WE's own CI on every push rather than locally, and is not claimed as passed outside of CI |
-| Design tokens | `source/pages/solution/design-tokens.css` | `new/source/design-system/tokens.css` | `new/source/site_builder/pipeline.py` (2 call sites, solution-family pages) | Build output byte-identical, full check suite + spec validator pass. See `new/source/design-system/README.md` for why broader token *adoption* (rewiring other components to consume these vars) is intentionally deferred, not done as part of this move |
+| Buttons | `source/components/buttons/buttons.css` | `do-not-touch/source/static/buttons/buttons.css` | `do-not-touch/source/site_builder/pipeline.py` (2 call sites: main page CSS bundle, legal-page CSS bundle) | Build output byte-identical (PDFs identical after date-strip); `tools/check_links.py`, `tools/check_noindex.py`, `tools/check_navigation.js`, `tools/validate_master_spec.py` all pass unchanged |
+| Forms | `source/components/forms/{forms.css,enquiry.html}` | `do-not-touch/source/static/forms/{forms.css,enquiry.html}` | `do-not-touch/source/site_builder/pipeline.py` (5 call sites: main page bundle, enquiry page, locations page, city page, solution-family pages; `DEDICATED_ENQUIRY_FORM` constant). `master.spec.json`'s `GSEQ` (global Enquiry) section `source` field updated to match — this is the first component migration that also required a registry update, since GSEQ is a registered section | Build output byte-identical (PDFs identical after date-strip); full check suite + `tools/validate_master_spec.py` pass |
+| Cards, Dialogs, Sections | `source/components/{cards,enquiry-dialog,sections}/*` | `do-not-touch/source/static/{cards,dialogs,sections}/*` | `do-not-touch/source/site_builder/pipeline.py` (8 call sites) and `do-not-touch/source/site_builder/components/cards.py` (`quadrant_highlights()`) | Caught and fixed a real bug before commit: `cards.py` used `ROOT` without importing it, which crashed the build entirely (`NameError`) — this is exactly why the rebuild-and-diff step runs on every migration, not just a spot check. After the fix: build output byte-identical, full check suite + spec validator pass |
+| Navigation, Footer | `source/components/{navigation,footer}/*` | `do-not-touch/source/static/{navigation,footer}/*` | `do-not-touch/source/site_builder/pipeline.py`, `do-not-touch/source/site_builder/components/footer.py`; `master.spec.json` updated in 22 places (all 11 templates' `component_dependencies`, plus `GSEQ`-adjacent section/route `source`/`behaviour_dependencies` entries referencing `navigation.js`/`footer/template.html`); `tools/check_navigation.js` (a standalone audit script with its own hardcoded source path, not part of the build) updated; `docs/project-structure.md` editing guide updated | Caught a second real issue: `tools/check_navigation.js` read `source/components/navigation/navigation.js` directly and would have silently kept passing against a stale copy if `git mv` hadn't deleted the old path (it failed loudly with ENOENT instead, since the file no longer existed at all) — fixed. Build output byte-identical, full check suite + spec validator pass. Playwright browser suite (`npm run test:browser`) runs in WE's own CI on every push rather than locally, and is not claimed as passed outside of CI |
+| Design tokens | `source/pages/solution/design-tokens.css` | `do-not-touch/source/design-system/tokens.css` | `do-not-touch/source/site_builder/pipeline.py` (2 call sites, solution-family pages) | Build output byte-identical, full check suite + spec validator pass. See `do-not-touch/source/design-system/README.md` for why broader token *adoption* (rewiring other components to consume these vars) is intentionally deferred, not done as part of this move |
 
 All static components that exist as distinct shared implementations in
-this codebase are now migrated (see `new/source/static/README.md` for the
+this codebase are now migrated (see `do-not-touch/source/static/README.md` for the
 full list, and for why Inputs/Icons/Badges/Tabs/Accordions/loading-error
 states were *not* fabricated as empty packages — they don't exist as
 separate implementations today). Three lessons carried forward from this
@@ -47,18 +47,18 @@ landed, not after:
    build with a `NameError` until fixed; a change that only touches
    string literals without ever executing the code path would not have
    caught it (caught on the Cards migration).
-3. **Grep `tools/` too, not just `new/source/`** — `check_navigation.js` is
+3. **Grep `tools/` too, not just `do-not-touch/source/`** — `check_navigation.js` is
    a standalone audit script with its own hardcoded path to the same
    source file; it is not part of the build and would not have been
    caught by a build-output diff alone (caught on the Navigation
    migration).
 
-## Build pipeline refactor (`new/source/site_builder/pipeline.py` modularization)
+## Build pipeline refactor (`do-not-touch/source/site_builder/pipeline.py` modularization)
 
 `pipeline.py` (1,794 lines) split into focused modules by responsibility —
-see `new/source/site-builder/README.md` for the full table and why the
-split lives in the existing underscore-named `new/source/site_builder/`
-package rather than literally at `new/source/site-builder/` (Python import
+see `do-not-touch/source/site-builder/README.md` for the full table and why the
+split lives in the existing underscore-named `do-not-touch/source/site_builder/`
+package rather than literally at `do-not-touch/source/site-builder/` (Python import
 paths can't contain a hyphen). In one pass, since every extracted
 function and constant moved with no logic change (pure relocation, same
 pattern as the component migrations above): `config.py` (site-wide
@@ -82,8 +82,8 @@ exception), full check suite + spec validator pass.
 
 ## Dynamic section extraction: scoped, not fabricated
 
-`new/source/dynamic/` stays unpopulated this stage — see
-`new/source/dynamic/README.md` for why generating empty-content
+`do-not-touch/source/dynamic/` stays unpopulated this stage — see
+`do-not-touch/source/dynamic/README.md` for why generating empty-content
 `schema.json`/`defaults.json` scaffolds now (ahead of the actual content
 modeling) would be hollow busywork rather than real progress, and why
 that modeling is Stage 3's job for the three approved masters. Stage 2
@@ -101,7 +101,7 @@ master template replaces.
   `master.spec.json`'s registry for the three approved masters (One
   Person Office, Managed Office South Bangalore, WE 1001 Jayanagar).
   `master.spec.json` stays the single source of truth; see
-  `new/source/templates-manifests.md`.
+  `do-not-touch/source/templates-manifests.md`.
 - `contracts/content.schema.json` (Stage 1) is the content-separation
   contract Stage 3 asks for (page identifier, template ID/version,
   route, SEO, per-section content) — reused, not reinvented.
@@ -114,14 +114,14 @@ master template replaces.
   — every page, its master template, section dependencies, and *honest*
   status (no family is marked "migrated" unless a renderer and content
   separation actually exist and were verified).
-- `new/source/renderer/` — real, importable shared rendering engine,
+- `do-not-touch/source/renderer/` — real, importable shared rendering engine,
   scoped honestly to the SEO/head layer (`make_head`, `json_ld`, already
   proven by WE's own build). See `docs/architecture/RENDERER_INTEGRATION.md`
   for why section-body rendering isn't in scope yet and what Dashboard-WE
   would need (vendor+drift-check, or a real package registry — an infra
   decision, not made unilaterally here).
 
-**Explicitly not done, with reasons (see `new/source/dynamic/README.md`,
+**Explicitly not done, with reasons (see `do-not-touch/source/dynamic/README.md`,
 `docs/architecture/DUPLICATE_SECTIONS.md`, `docs/architecture/MIGRATION_REPORT.md`):**
 - No page content was migrated onto a master template. MT-C and MT-P
   each have one page instance; MT-S has 5 genuinely-diverging page
@@ -158,13 +158,13 @@ for the full writeup).
   reference page per `CONTRIBUTING.md`.
 - `source/pages/managed-office/{private-office,small-team-office,
   large-team-office,full-floor-office}/master.html` were deleted.
-- `new/source/solution/overrides/<key>.json` (4 files) replace them: each is
+- `do-not-touch/source/solution/overrides/<key>.json` (4 files) replace them: each is
   a `difflib.SequenceMatcher` opcode list computed directly from the
   original duplicate file against the canonical one — never
   hand-transcribed, so there's no transcription-error risk.
-- `new/source/site_builder/mt_s_pages.py` replays a page's opcodes against
+- `do-not-touch/source/site_builder/mt_s_pages.py` replays a page's opcodes against
   the canonical file at build time to reconstitute its full HTML.
-- `new/source/site_builder/pipeline.py`'s `PAGES` loop now calls that for
+- `do-not-touch/source/site_builder/pipeline.py`'s `PAGES` loop now calls that for
   these 4 keys instead of reading a file; everything downstream (CSS
   assembly, asset extraction, SEO, etc.) is unchanged.
 

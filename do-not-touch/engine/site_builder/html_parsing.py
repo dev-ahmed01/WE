@@ -1,7 +1,7 @@
 """HTML parsing: splitting head/body, collecting <meta>, and extracting
 inline <style>/<script> blocks into fingerprinted asset files.
 
-Extracted from new/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
+Extracted from do-not-touch/source/site_builder/pipeline.py (Stage 2 pipeline refactor).
 Logic is unchanged byte-for-byte; only location moved.
 """
 import html, re

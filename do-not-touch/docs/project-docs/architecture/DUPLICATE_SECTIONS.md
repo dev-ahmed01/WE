@@ -40,10 +40,10 @@ reference page (see `CONTRIBUTING.md`) and `master.spec.json`'s
 `canonical_template_source` for MT-S, and this change does not touch it.
 
 The other 4 page files were replaced with
-`new/source/solution/overrides/<key>.json` — a `difflib.SequenceMatcher`
+`do-not-touch/source/solution/overrides/<key>.json` — a `difflib.SequenceMatcher`
 opcode list computed **directly from the original duplicate file against
 the canonical template**, not hand-transcribed. At build time,
-`new/source/site_builder/mt_s_pages.materialize(key)` replays those
+`do-not-touch/source/site_builder/mt_s_pages.materialize(key)` replays those
 opcodes against the live canonical file and hands the result to the
 exact same per-page processing every other page goes through
 (`pipeline.py`'s `PAGES` loop); nothing downstream of that line changed.
@@ -71,13 +71,13 @@ margin is as strong as a check gets — verified before deletion:
 - **`GSEQ` (global shared enquiry form)** — registered once in
   `master.spec.json`, consumed by all three primary master families
   (MT-S, MT-C, MT-P) from the single
-  `new/source/static/forms/enquiry.html` (migrated earlier in Stage 2).
+  `do-not-touch/source/static/forms/enquiry.html` (migrated earlier in Stage 2).
   Not duplicated per family.
 - **`GSFQ` (global shared FAQ section)** — also registered once and
   shared across MT-S, MT-C, and MT-P per `master.spec.json`'s
   `ordered_section_ids` for each family.
 - **Navigation and footer** — single implementation
-  (`new/source/static/navigation/`, `new/source/static/footer/`), already
+  (`do-not-touch/source/static/navigation/`, `do-not-touch/source/static/footer/`), already
   consolidated in this stage, consumed by all 11 template families.
 
 ## Not yet assessed
