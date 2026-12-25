@@ -1,9 +1,10 @@
-"""All-locations (locations landing) template — top-to-bottom section composition.
+"""all_locations page template — top-to-bottom section composition.
 
-References the element design functions in all_locations_design.py, grouped by the
-section they belong to, in render order. Hover/focus/open state variants stay
-defined in all_locations_design.py and are reached from each element's own record.
-Reference only — not imported by the build.
+Each element now lives in its own file (all_locations_base.py holds the shared tokens
+and helpers). TEMPLATE lists the element files that compose each section in
+render order; page_template() imports each one and resolves its design record.
+Hover/focus/open state variants have their own files too and are reached from
+each element's record. Reference only — not imported by the build.
 """
 import importlib, os, sys
 
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PAGE = "all_locations"
 ELEMENT_COUNT = 12
 
-# section  ->  element design-function names, in render order
+# section  ->  element file/function names, in render order
 TEMPLATE = {
     "hero": [
         "location_page_hero_heading_01_Ink",
@@ -32,14 +33,16 @@ TEMPLATE = {
         "location_page_form_field_01_Name",
         "location_page_form_field_02_Phone",
         "location_page_form_button_01_Submit"
-    ],  # + 1 state variant(s) in all_locations_design
+    ],  # + 1 state variant file(s)
 }
 
 
 def page_template():
     """Resolve the template into [(section, [design_record, ...]), ...]."""
-    d = importlib.import_module("all_locations_design")
-    return [(s, [getattr(d, n)() for n in names]) for s, names in TEMPLATE.items()]
+    out = []
+    for section, names in TEMPLATE.items():
+        out.append((section, [getattr(importlib.import_module(n), n)() for n in names]))
+    return out
 
 
 if __name__ == "__main__":

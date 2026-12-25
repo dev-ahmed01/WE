@@ -24,17 +24,21 @@ new/
 
 ## `function/` — element design + template
 
-Each page type has a `<page>_functions/` folder with two files:
+Each page type has a `<page>_functions/` folder containing **one file per
+element**:
 
-- **`<page>_design.py`** — one function per element, named
+- **`<ElementName>.py`** — a single element design function, named
   `<page>_page_<section>_<element>_NN_Variant`
-  (e.g. `home_page_nav_button_03_Red`, `home_page_nav_button_04_HoverOnRed`).
+  (e.g. `home_page_nav_button_03_Red.py`, `home_page_nav_button_04_HoverOnRed.py`).
   Each returns a design record: the element, its CSS selector, markup, colour,
-  type, box/shadow and any hover/focus state variants.
+  type, box/shadow and any hover/focus state variants. State variants are their
+  own files too.
+- **`<page>_base.py`** — the shared design-system imports (tokens, button
+  helper) and any private helpers the element files reuse, re-exported so each
+  element file does `from <page>_base import *`.
 - **`<page>_template.py`** — the page assembled top to bottom: a `TEMPLATE`
-  mapping of `section -> [element function names]` in render order, and
-  `page_template()` which resolves it to the live design records. State
-  variants stay defined in the design file and are reached from each record.
+  mapping of `section -> [element file names]` in render order, and
+  `page_template()` which imports each element file and resolves its record.
 
 Page types: `home`, `category`, `solution`, `enquiries`, `legal`,
 `properties`, `all-solutions` (solutions landing), `all-locations` (locations
