@@ -13,14 +13,14 @@ def _amenity_pill(label):
         "color": {"bg": COLORS["white"], "fg": COLORS["ink"], "icon": COLORS["red"]},
         "box": {"radius": "999px", "shadow": "soft card shadow"},
         "motion": "gentle float driven by --y/--t/--dl inline vars",
-        "states": ["home_page_amenity_pill_09_HoverOnPill"],
+        "states": ["home_page_amenity_pill_hover"],
     }
 
 def _clientele_logo(name):
     return {"element": "Clientele logo — %s" % name, "selector": ".clientele img / .we-logo-wall img",
             "html": '<img class="client-logo" alt="%s" loading="lazy" src="/assets/img/clients/%s.png">' % (name, name.lower()),
             "note": "Greyscale by default; one of the 'Trusted by companies' wall.",
-            "states": ["home_page_clientele_logo_13_HoverColor"]}
+            "states": ["home_page_clientele_logo_hover"]}
 
 __all__ = [
     "COLORS",

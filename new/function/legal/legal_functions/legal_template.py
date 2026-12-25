@@ -1,7 +1,7 @@
 """legal page template — top-to-bottom section composition.
 
-Each page element lives in its own file (legal_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (legal_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,26 +20,25 @@ PAGE = "legal"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "link": [
-        "legal_page_link_01_Red",
-        "legal_page_link_02_HoverUnderline"
-    ],
+        "legal_page_link"
+    ],  # + 1 state file(s)
     "list": [
-        "legal_page_list_item_01_Default"
+        "legal_page_list_item"
     ],
     "paragraph": [
-        "legal_page_paragraph_01_Body"
+        "legal_page_paragraph"
     ],
     "section": [
-        "legal_page_section_heading_01_Ink"
+        "legal_page_section_heading"
     ],
     "subheading": [
-        "legal_page_subheading_01_Ink"
+        "legal_page_subheading"
     ],
     "title": [
-        "legal_page_title_01_Ink"
+        "legal_page_title"
     ],
     "updated": [
-        "legal_page_updated_01_Muted"
+        "legal_page_updated_line"
     ],
     "footer": FOOTER,
 }
@@ -55,4 +54,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

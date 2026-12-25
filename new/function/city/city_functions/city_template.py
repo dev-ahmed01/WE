@@ -1,7 +1,7 @@
 """city page template — top-to-bottom section composition.
 
-Each page element lives in its own file (city_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (city_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,29 +20,22 @@ PAGE = "city"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "brochure": [
-        "city_page_brochure_button_01_Red"
-    ],  # + 1 state variant file(s)
+        "city_page_brochure_button"
+    ],  # + 1 state file(s)
     "category": [
-        "city_page_category_card_01_ManagedOffice",
-        "city_page_category_card_02_Coworking",
-        "city_page_category_card_03_MeetingRoom",
-        "city_page_category_card_04_VirtualOffice",
-        "city_page_category_card_05_HoverLift"
-    ],
+        "city_page_category_card"
+    ],  # + 1 state file(s)
     "hero": [
-        "city_page_hero_collage_01_ImageTop",
-        "city_page_hero_collage_02_ImageMid",
-        "city_page_hero_collage_03_ImageBottom",
-        "city_page_hero_cta_01_Red",
-        "city_page_hero_heading_01_Ink",
-        "city_page_hero_intro_01_Muted"
-    ],  # + 1 state variant file(s)
+        "city_page_hero_collage_image",
+        "city_page_hero_cta",
+        "city_page_hero_heading",
+        "city_page_hero_intro"
+    ],  # + 1 state file(s)
     "location": [
-        "city_page_location_card_01_Default",
-        "city_page_location_card_02_HoverLift"
-    ],
+        "city_page_location_card"
+    ],  # + 1 state file(s)
     "testimonial": [
-        "city_page_testimonial_card_01_Default"
+        "city_page_testimonial_card"
     ],
     "footer": FOOTER,
 }
@@ -58,4 +51,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

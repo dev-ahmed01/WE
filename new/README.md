@@ -25,14 +25,20 @@ new/
 ## `function/` — element design + template
 
 Each page type has a `<page>_functions/` folder containing **one file per
-element**:
+element, named by function** (not by content or index):
 
-- **`<ElementName>.py`** — a single element design function, named
-  `<page>_page_<section>_<element>_NN_Variant`
-  (e.g. `home_page_nav_button_03_Red.py`, `home_page_nav_button_04_HoverOnRed.py`).
-  Each returns a design record: the element, its CSS selector, markup, colour,
-  type, box/shadow and any hover/focus state variants. State variants are their
-  own files too.
+- **`<ElementName>.py`** — a single element design function named for its
+  **role**, e.g. `location_page_listing_card.py`, `home_page_amenity_pill.py`,
+  `enquiry_page_form_field.py`, `city_page_brochure_button.py`. Each returns a
+  design record: the element, its CSS selector, markup, colour, type, box/shadow
+  and its state variants.
+- **Repeated content instances collapse to one file.** The four location cards
+  (WE 1001–1004), the twelve clientele logos, the eight amenity pills, etc. are
+  each the *same* component with different content, so each is one function file
+  (`…_listing_card`, `…_clientele_logo`, `…_amenity_pill`) rather than one file
+  per instance. Different content is fine — the file documents the type.
+- **State variants are their own files**, tied to the function:
+  `…_hover`, `…_open`, `…_focus` (e.g. `home_page_amenity_pill_hover.py`).
 - **`<page>_base.py`** — the shared design-system imports (tokens, button
   helper) and any private helpers the element files reuse, re-exported so each
   element file does `from <page>_base import *`.

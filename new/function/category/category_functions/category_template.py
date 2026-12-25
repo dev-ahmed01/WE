@@ -1,7 +1,7 @@
 """category page template — top-to-bottom section composition.
 
-Each page element lives in its own file (category_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (category_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,34 +20,33 @@ PAGE = "category"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "benefits": [
-        "category_page_benefits_eyebrow_01_Default",
-        "category_page_benefits_row_01_Default"
+        "category_page_benefits_eyebrow",
+        "category_page_benefits_row"
     ],
     "consultation": [
-        "category_page_consultation_banner_01_Default",
-        "category_page_consultation_button_01_Red",
-        "category_page_consultation_offer_01_Ticket"
-    ],  # + 1 state variant file(s)
+        "category_page_consultation_banner",
+        "category_page_consultation_button",
+        "category_page_consultation_offer_ticket"
+    ],  # + 1 state file(s)
     "enquiry": [
-        "category_page_enquiry_value_01_Default"
+        "category_page_enquiry_value_card"
     ],
     "hero": [
-        "category_page_hero_button_01_Red",
-        "category_page_hero_button_02_RedCall",
-        "category_page_hero_checklist_01_Default",
-        "category_page_hero_heading_01_Ink",
-        "category_page_hero_intro_01_Muted"
-    ],  # + 1 state variant file(s)
+        "category_page_hero_button_primary",
+        "category_page_hero_button_secondary",
+        "category_page_hero_checklist",
+        "category_page_hero_heading",
+        "category_page_hero_intro"
+    ],  # + 1 state file(s)
     "locations": [
-        "category_page_locations_card_01_Default",
-        "category_page_locations_card_02_HoverLift"
-    ],
+        "category_page_locations_card"
+    ],  # + 1 state file(s)
     "steps": [
-        "category_page_steps_button_01_Red",
-        "category_page_steps_card_01_Default"
+        "category_page_steps_button",
+        "category_page_steps_card"
     ],
     "testimonial": [
-        "category_page_testimonial_card_01_Default"
+        "category_page_testimonial_card"
     ],
     "footer": FOOTER,
 }
@@ -63,4 +62,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")
