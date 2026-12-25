@@ -1,27 +1,26 @@
 """city page template — top-to-bottom section composition.
 
-Each element now lives in its own file (city_base.py holds the shared tokens
-and helpers). TEMPLATE lists the element files that compose each section in
-render order; page_template() imports each one and resolves its design record.
-Hover/focus/open state variants have their own files too and are reached from
-each element's record. Reference only — not imported by the build.
+Each page element lives in its own file (city_base.py holds shared tokens and
+helpers). The nav/header and footer come from the shared chrome
+(_shared/chrome_functions). TEMPLATE lists the element files per section in
+render order; page_template() imports each and resolves its design record.
+Reference only — not imported by the build.
 """
 import importlib, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_chrome = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), '_shared', 'chrome_functions')
+sys.path.insert(0, _chrome)
+from chrome_template import FULL_NAV, MINIMAL_HEADER, FOOTER  # noqa: E402  (shared chrome)
 
 PAGE = "city"
-ELEMENT_COUNT = 17
 
 # section  ->  element file/function names, in render order
 TEMPLATE = {
-    "hero": [
-        "city_page_hero_heading_01_Ink",
-        "city_page_hero_intro_01_Muted",
-        "city_page_hero_cta_01_Red",
-        "city_page_hero_collage_01_ImageTop",
-        "city_page_hero_collage_02_ImageMid",
-        "city_page_hero_collage_03_ImageBottom"
+    "header": MINIMAL_HEADER,
+    "brochure": [
+        "city_page_brochure_button_01_Red"
     ],  # + 1 state variant file(s)
     "category": [
         "city_page_category_card_01_ManagedOffice",
@@ -30,16 +29,22 @@ TEMPLATE = {
         "city_page_category_card_04_VirtualOffice",
         "city_page_category_card_05_HoverLift"
     ],
+    "hero": [
+        "city_page_hero_collage_01_ImageTop",
+        "city_page_hero_collage_02_ImageMid",
+        "city_page_hero_collage_03_ImageBottom",
+        "city_page_hero_cta_01_Red",
+        "city_page_hero_heading_01_Ink",
+        "city_page_hero_intro_01_Muted"
+    ],  # + 1 state variant file(s)
     "location": [
         "city_page_location_card_01_Default",
         "city_page_location_card_02_HoverLift"
     ],
-    "brochure": [
-        "city_page_brochure_button_01_Red"
-    ],  # + 1 state variant file(s)
     "testimonial": [
         "city_page_testimonial_card_01_Default"
     ],
+    "footer": FOOTER,
 }
 
 

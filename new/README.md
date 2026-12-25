@@ -45,6 +45,24 @@ Page types: `home`, `category`, `solution`, `enquiries`, `legal`,
 landing). `city`, `country` and `error` are carried over from the earlier
 catalogue so no page type is lost.
 
+### `function/_shared/chrome_functions/` — the nav + footer
+
+The top nav and footer are the same across pages, so they are catalogued once
+here instead of being repeated in every page folder:
+
+- **full nav** (`header.nav`) — logo, links, CTAs → used by `home` and
+  `properties` (which renders the same elements under `header.we-nav`).
+- **minimal header** (`header.legal-original`) — logo only → used by the
+  content pages (category, solution, enquiries, legal, the two landings, city,
+  country).
+- **universal footer** — brand + Solutions / Locations / Company / Legal
+  columns → every page but `404`.
+
+Each page's `<page>_template.py` pulls the right variant from
+`chrome_template.py` (`FULL_NAV`, `MINIMAL_HEADER`, `FOOTER`) and composes it
+around that page's own sections, so every page covers its header and footer
+without duplicating the files.
+
 ## `public/` — organised output mirror
 
 A by-type view of the generated site: the pictures under `asset/`, the
