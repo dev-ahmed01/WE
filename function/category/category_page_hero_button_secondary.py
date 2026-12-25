@@ -3,6 +3,6 @@ from category_base import *  # noqa: F401,F403
 
 
 def category_page_hero_button_secondary():
-    r = button_record("Talk with us", "btn-red", href="tel:+919814953954")
+    r = primary_button("Talk with us", href="tel:+919814953954")
     r["states"] = ["category_page_hero_button_hover"]
     return r

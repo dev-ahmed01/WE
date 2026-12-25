@@ -3,5 +3,4 @@ from element_base import *  # noqa: F401,F403
 
 
 def element_pill_cta():
-    return pill_record("Private Office", "CTA", ".cat-pill", interactive=True,
-                       hover_state="element_pill_cta_hover")
+    return cta_pill("Private Office", hover_state="element_pill_cta_hover")

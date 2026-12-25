@@ -3,6 +3,6 @@ from chrome_base import *  # noqa: F401,F403
 
 
 def chrome_nav_button_primary():
-    r = button_record("Enquire now", "btn-red")
+    r = primary_button("Enquire now")
     r["states"] = ["chrome_nav_button_primary_hover"]
     return r
