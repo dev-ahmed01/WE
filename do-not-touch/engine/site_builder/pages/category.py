@@ -10,7 +10,7 @@ Only Coworking gets a new route here. Meeting Rooms, Virtual Office,
 Enterprise & GCC and Day Office (On-Demand) already have their own dedicated
 solution pages at exactly the URL a category overview would use, and those
 pages already cross-link to their category siblings via the "Find the option
-that fits your work" section -- see master/site_builder/pages/solution.py.
+that fits your work" section -- see new/source/site_builder/pages/solution.py.
 Managed Offices keeps its existing, independently bespoke category page at
 /managed-office/south-bangalore/, which this module does not touch.
 """

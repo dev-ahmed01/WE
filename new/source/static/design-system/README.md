@@ -1,4 +1,4 @@
-# master/design-system
+# new/source/design-system
 
 Central design tokens (colour, typography, spacing, component sizes,
 radius) extracted from the values measured in

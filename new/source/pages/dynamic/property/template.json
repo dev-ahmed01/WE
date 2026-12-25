@@ -2,9 +2,9 @@
   "id": "MT-P",
   "name": "Property",
   "template_version": "1.0.0",
-  "canonical_template_source": "master/pages/property/content/master.html",
+  "canonical_template_source": "new/source/pages/property/content/master.html",
   "approved_reference_page": "/workspaces/",
-  "build_entrypoint": "master/other/site_builder/pipeline.py",
+  "build_entrypoint": "new/source/other/site_builder/pipeline.py",
   "ordered_section_ids": [
     "PSHR",
     "PSGL",

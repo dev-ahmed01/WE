@@ -8,18 +8,18 @@ Honest scope: this currently covers the **SEO/head layer only**
 Open Graph, JSON-LD. It does not cover section-body HTML rendering:
 no generic "render section X with content Y" function exists anywhere
 in this codebase yet (WE's page composition in
-master/site_builder/pages/*.py is still bespoke per-family string
+new/source/site_builder/pages/*.py is still bespoke per-family string
 patching against each page's own master.html, not generic section
 rendering from structured content -- see
 docs/architecture/MIGRATION_REPORT.md for exactly which families still
 work that way). Building that out is real, substantial follow-on work,
 not something this module can shortcut.
 
-What IS real here: make_head/json_ld in master/site_builder/seo.py
+What IS real here: make_head/json_ld in new/source/site_builder/seo.py
 are already pure functions of (page dict, metas dict, ...) -> str, with
 no dependency on WE's build-time file layout beyond reading a handful
 of static assets by path. WE's own build already calls these exact
-functions (see master/site_builder/pipeline.py); nothing new was
+functions (see new/source/site_builder/pipeline.py); nothing new was
 built for WE -- this module just re-exports what's already proven, so
 there is one canonical implementation to point a second consumer at.
 
@@ -39,8 +39,8 @@ import sys
 from pathlib import Path
 
 # Match the exact import convention tools/build.py already uses: add
-# master/ (this file's parent directory) to sys.path, then import
-# site_builder as a top-level package. There is no master/__init__.py
+# new/source/ (this file's parent directory) to sys.path, then import
+# site_builder as a top-level package. There is no new/source/__init__.py
 # (by design -- see tools/build.py), so `from master.site_builder...`
 # would not work; this mirrors the real, working mechanism instead of
 # inventing a second one.

@@ -5,33 +5,33 @@
 | Page family | Canonical master / composer | Published route |
 | --- | --- | --- |
 | Home | `pages/home/master.html` | `/` |
-| Enquiry | `pages/enquiry/enquiry-page.css` + `master/site_builder/pipeline.py` | `/enquiry/` |
+| Enquiry | `pages/enquiry/enquiry-page.css` + `new/source/site_builder/pipeline.py` | `/enquiry/` |
 | Property / workspaces | `source/pages/workspaces/master.html` | `/workspaces/`, `/properties/*/` |
 | Managed office | `source/pages/managed-office/master.html` | `/managed-office/south-bangalore/` |
 | One-person office | `source/pages/one-person/master.html` | `/managed-office/one-person-office/` |
 | Legal | `source/pages/legal/master.html`, policy fragments in the same directory | `/legal/*/` |
-| City | `master/site_builder/pages/city.py` | `/locations/bangalore/` |
-| Country | `master/site_builder/pages/country.py` | `/locations/india/`, `/locations/united-kingdom/` |
-| Enquiry / directories | `master/site_builder/pipeline.py` composes existing shared elements | `/enquiry/`, `/locations/`, `/solutions/` |
+| City | `new/source/site_builder/pages/city.py` | `/locations/bangalore/` |
+| Country | `new/source/site_builder/pages/country.py` | `/locations/india/`, `/locations/united-kingdom/` |
+| Enquiry / directories | `new/source/site_builder/pipeline.py` composes existing shared elements | `/enquiry/`, `/locations/`, `/solutions/` |
 
 The four original hand-off HTML files are retained intact as `master.html` in their page folders. Their embedded styles and scripts remain part of those designs. Build-time refinements live alongside them, or in shared components when used across pages. Future extraction should preserve transformation order and stable DOM IDs, which existing interactions depend on.
 
 `source/data/pages.json` registers the four master page outputs. Secondary routes are composed by the pipeline. This is a static HTML build, not a new JavaScript framework or workspace package installation.
 
-`pages/` (top-level, alongside `master/` and `source/`) holds the site's genuinely static, one-off pages — ones that are hand-built once and aren't expected to change the way the templated families do: `pages/home/` (the homepage's `master.html` plus its page-specific CSS/JS) and `pages/enquiry/` (the enquiry form page's CSS; its markup is composed directly in `pipeline.py`, so there's no `master.html` to edit for it). A handful of `pages/home/`'s CSS files are also reused by the enquiry, locations and city pages for shared visual treatments (the clientele logo strip, the location-discovery rail) — that reuse is read directly from `pages/home/` in those cases, not duplicated.
+`pages/` (top-level, alongside `new/source/` and `source/`) holds the site's genuinely static, one-off pages — ones that are hand-built once and aren't expected to change the way the templated families do: `pages/home/` (the homepage's `master.html` plus its page-specific CSS/JS) and `pages/enquiry/` (the enquiry form page's CSS; its markup is composed directly in `pipeline.py`, so there's no `master.html` to edit for it). A handful of `pages/home/`'s CSS files are also reused by the enquiry, locations and city pages for shared visual treatments (the clientele logo strip, the location-discovery rail) — that reuse is read directly from `pages/home/` in those cases, not duplicated.
 
 ## Reusable components
 
 | Change | Edit |
 | --- | --- |
-| Footer layout/content | `master/static/footer/template.html` |
-| Footer spacing, typography, responsive layout | `master/static/footer/footer.css` |
-| Footer icon appearance / SVG marks | `master/static/footer/icons.css`, `icons.json` |
-| Footer location tabs | `master/static/footer/directory.js`, `directory.json` |
-| Footer rendering / solution grouping | `master/site_builder/components/footer.py` |
-| Navigation menus | `master/static/navigation/` |
-| Buttons, cards, dialogs, sections, forms | Matching folder under `master/static/` (see `docs/architecture/MIGRATION_MAP.md` for migration status if a component isn't there yet) |
-| Form DOM transformations / lead field alignment | `master/site_builder/components/forms.py` |
+| Footer layout/content | `new/source/static/footer/template.html` |
+| Footer spacing, typography, responsive layout | `new/source/static/footer/footer.css` |
+| Footer icon appearance / SVG marks | `new/source/static/footer/icons.css`, `icons.json` |
+| Footer location tabs | `new/source/static/footer/directory.js`, `directory.json` |
+| Footer rendering / solution grouping | `new/source/site_builder/components/footer.py` |
+| Navigation menus | `new/source/static/navigation/` |
+| Buttons, cards, dialogs, sections, forms | Matching folder under `new/source/static/` (see `docs/architecture/MIGRATION_MAP.md` for migration status if a component isn't there yet) |
+| Form DOM transformations / lead field alignment | `new/source/site_builder/components/forms.py` |
 | Shared browser lead submission | `source/runtime/site.js` |
 | Lead endpoint and app-store links | `source/runtime/config.js` |
 | Solution names and canonical destinations | `source/data/solutions.json` |
@@ -43,8 +43,8 @@ Each generated page uses the same fingerprinted footer stylesheet. Footer rules 
 
 - Edit canonical source, then rebuild. Do not patch generated assets by hand.
 - Keep public routes, field IDs, data attributes and submission payload contracts stable.
-- Put page-specific styles next to the relevant master; use `master/static/` for shared, centralised components (see `docs/architecture/MIGRATION_MAP.md` for what's migrated so far).
-- Reuse a renderer in `master/site_builder/components/` across page families instead of copying markup into new masters.
+- Put page-specific styles next to the relevant master; use `new/source/static/` for shared, centralised components (see `docs/architecture/MIGRATION_MAP.md` for what's migrated so far).
+- Reuse a renderer in `new/source/site_builder/components/` across page families instead of copying markup into new masters.
 - Keep `tools/build.py` as the stable command used by local development, GitHub Actions and Contabo. Python packages use explicit imports and share `paths.py`, including `EMLEN_SRC` handling.
 - Original external policy snapshots are in `source/pages/legal/reference/`; their published `/emlen-legal/` URLs remain unchanged.
 - Historical design/navigation audit documents describe prior implementation locations; use this guide for current ownership.

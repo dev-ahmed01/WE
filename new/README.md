@@ -9,7 +9,7 @@ has a single, documented design definition.
 ```
 new/
 ├─ function/                      design source — one folder per page type
-│   ├─ _design_system.py          shared tokens (mirrors master/static/design-system)
+│   ├─ _design_system.py          shared tokens (mirrors new/source/static/design-system)
 │   ├─ nav-and-footer/            the shared nav + footer elements
 │   └─ <page>/
 │        ├─ <ElementName>.py      one file per element (named by function)

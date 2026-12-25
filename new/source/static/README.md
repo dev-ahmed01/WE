@@ -1,4 +1,4 @@
-# master/static
+# new/source/static
 
 Centralised, shared, non-page-specific UI building blocks. Each component
 keeps its existing CSS/JS/HTML content byte-for-byte on migration — only
@@ -10,13 +10,13 @@ broke, what was fixed, how each migration was verified).
 
 | Component | Location | Consumed by |
 | --- | --- | --- |
-| Buttons | `buttons/buttons.css` | `master/site_builder/pipeline.py` |
-| Forms | `forms/{forms.css,enquiry.html}` | `master/site_builder/pipeline.py`; registered as the `GSEQ` global section in `master.spec.json` |
-| Cards | `cards/{cards.css,matched-card-corners.css,quadrant-highlights.{css,js}}` | `master/site_builder/pipeline.py`, `master/site_builder/components/cards.py` |
-| Dialogs | `dialogs/brochure-dialog.css` | `master/site_builder/pipeline.py` |
-| Sections (global layout primitives) | `sections/sections.css` | `master/site_builder/pipeline.py` |
-| Navigation | `navigation/{navigation.css,navigation.js}` | `master/site_builder/pipeline.py`; referenced by all 11 template families in `master.spec.json` |
-| Footer | `footer/{footer.css,icons.css,icons.json,directory.js,directory.json,template.html}` | `master/site_builder/components/footer.py`; `template.html` referenced by all 11 template families in `master.spec.json` |
+| Buttons | `buttons/buttons.css` | `new/source/site_builder/pipeline.py` |
+| Forms | `forms/{forms.css,enquiry.html}` | `new/source/site_builder/pipeline.py`; registered as the `GSEQ` global section in `master.spec.json` |
+| Cards | `cards/{cards.css,matched-card-corners.css,quadrant-highlights.{css,js}}` | `new/source/site_builder/pipeline.py`, `new/source/site_builder/components/cards.py` |
+| Dialogs | `dialogs/brochure-dialog.css` | `new/source/site_builder/pipeline.py` |
+| Sections (global layout primitives) | `sections/sections.css` | `new/source/site_builder/pipeline.py` |
+| Navigation | `navigation/{navigation.css,navigation.js}` | `new/source/site_builder/pipeline.py`; referenced by all 11 template families in `master.spec.json` |
+| Footer | `footer/{footer.css,icons.css,icons.json,directory.js,directory.json,template.html}` | `new/source/site_builder/components/footer.py`; `template.html` referenced by all 11 template families in `master.spec.json` |
 
 Every migrated component's source directory under the old
 `source/components/` is now empty (kept as empty directories only
@@ -48,5 +48,5 @@ of these** in the current codebase:
 Fabricating empty package directories for components that don't exist
 yet would misrepresent the codebase to future developers reading this file.
 If one of these patterns is introduced later, it should get its own
-`master/static/<name>/` at that point, following the same pattern as
+`new/source/static/<name>/` at that point, following the same pattern as
 the components above.

@@ -8,7 +8,7 @@ from string import Template
 # Only link to existing published destinations. Birmingham is a location enquiry,
 # not a claim of confirmed product inventory or a separate product landing page.
 BIRMINGHAM = "/locations/?location=birmingham#location-birmingham"
-GROUPS = json.loads((ROOT / "master/static/footer/directory.json").read_text(encoding="utf-8"))
+GROUPS = json.loads((ROOT / "new/source/static/footer/directory.json").read_text(encoding="utf-8"))
 
 def solution_directory():
     tabs, panels = [], []
@@ -20,8 +20,8 @@ def solution_directory():
         panels.append(f'<section class="we-footer-panel" id="{panel_id}" role="tabpanel" aria-labelledby="{tab_id}" tabindex="0"><h5 class="we-footer-panel-title">{escape(title)}</h5><div class="we-footer-city-grid"><div><h5>Bangalore, India</h5><ul>{local}</ul></div><div><h5>Birmingham, United Kingdom</h5><ul>{uk}</ul></div></div></section>')
     return ('<details class="we-footer-directory"><summary>Explore workspaces by location</summary><div class="we-footer-categories" role="tablist" aria-label="Workspace solutions">' + "".join(tabs) + '</div><div class="we-footer-panels">' + "".join(panels) + '</div></details>')
 
-DIRECTORY_SCRIPT = (ROOT / "master/static/footer/directory.js").read_text(encoding="utf-8")
-# Kept as a plain inline block here: master/site_builder/html_parsing.py's
+DIRECTORY_SCRIPT = (ROOT / "new/source/static/footer/directory.js").read_text(encoding="utf-8")
+# Kept as a plain inline block here: new/source/site_builder/html_parsing.py's
 # extract_scripts() (run on every page right after apply_shared_footer(),
 # per pipeline.py) already turns every inline <script> in the body into a
 # fingerprinted external <script src="/assets/js/...") defer> file as part
@@ -37,7 +37,7 @@ DIRECTORY_SCRIPT = (ROOT / "master/static/footer/directory.js").read_text(encodi
 # -- see docs/architecture/FOOTER_CMS_REGISTRY.md.
 
 # Local SVG brand marks: Lobe Icons (AI) and Simple Icons (social).
-FOOTER_ICONS = json.loads((ROOT / "master/static/footer/icons.json").read_text(encoding="utf-8"))
+FOOTER_ICONS = json.loads((ROOT / "new/source/static/footer/icons.json").read_text(encoding="utf-8"))
 
 # Maps each hand-authored footer column to the matching CMS publication
 # category. Keys must match Dashboard-WE's dynamic_pages.py::NAV_GROUPS
@@ -124,7 +124,7 @@ def apply_shared_footer(body,key):
         icon_link("linkedin", "https://in.linkedin.com/company/workspace-by-emlen", "Workspace by Emlen on LinkedIn"),
         icon_link("whatsapp", "https://wa.me/919814953954", "Message Workspace by Emlen on WhatsApp"),
     ])
-    footer = Template((ROOT / "master/static/footer/template.html").read_text(encoding="utf-8")).substitute(
+    footer = Template((ROOT / "new/source/static/footer/template.html").read_text(encoding="utf-8")).substitute(
         logo=logo, ai_icons=ai_icons, social_icons=social_icons,
         solution_links=footer_solution_links(), directory=solution_directory(),
     )

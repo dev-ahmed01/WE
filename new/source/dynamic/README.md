@@ -1,10 +1,10 @@
-# master/dynamic
+# new/source/dynamic
 
 Target home for extracted, independently identifiable website sections,
 one directory per registered section ID from `master.spec.json` (e.g.
-`master/dynamic/solution/SSHR/{section.html,styles.css,behaviour.js,schema.json,defaults.json,tests/}`).
+`new/source/dynamic/solution/SSHR/{section.html,styles.css,behaviour.js,schema.json,defaults.json,tests/}`).
 
-Static component centralisation (`master/static/`) and the pipeline
+Static component centralisation (`new/source/static/`) and the pipeline
 module split landed first and are verified — see
 `docs/architecture/MIGRATION_MAP.md` — satisfying the brief's own
 ordering ("do not proceed to master template consolidation until the
@@ -34,7 +34,7 @@ reasonably assume a populated `schema.json` reflects actual analysis.
 Rather than fabricate that, this pass moves straight to Stage 3's
 template/content-separation work for the three approved masters, where
 each section's real content model gets extracted as part of building the
-template, not as a disconnected pre-step. `master/dynamic/` gets
+template, not as a disconnected pre-step. `new/source/dynamic/` gets
 populated as a byproduct of that work landing, not before it.
 
 ## Known duplicate section implementations (Stage 2 point 4)
@@ -52,5 +52,5 @@ for: one canonical template, 5 rows of page content. By contrast, the
 `GSEQ` (global shared enquiry form) section genuinely *is* already
 consolidated — registered once in `master.spec.json` and consumed by
 all three primary master families (MT-S, MT-C, MT-P) from the single
-`master/static/forms/enquiry.html` migrated earlier in this stage, not
+`new/source/static/forms/enquiry.html` migrated earlier in this stage, not
 duplicated per family.

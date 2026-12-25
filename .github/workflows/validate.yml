@@ -64,7 +64,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --check master/static/navigation/navigation.js
+          node --check new/source/static/navigation/navigation.js
           node --check tools/test_navigation.js
           node --check tools/test_workspaces_refinements.js
           node --check tools/test_managed_office_design.js

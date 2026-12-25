@@ -1,49 +1,49 @@
 [
   {
     "key": "home",
-    "src": "master/pages/static/home/master.html",
+    "src": "new/source/pages/static/home/master.html",
     "out": "index.html",
     "url": "/"
   },
   {
     "key": "workspaces",
-    "src": "master/pages/dynamic/property/content/master.html",
+    "src": "new/source/pages/dynamic/property/content/master.html",
     "out": "workspaces/index.html",
     "url": "/workspaces/"
   },
   {
     "key": "category",
-    "src": "master/pages/dynamic/category/content/managed-office/master.html",
+    "src": "new/source/pages/dynamic/category/content/managed-office/master.html",
     "out": "managed-office/south-bangalore/index.html",
     "url": "/managed-office/south-bangalore/"
   },
   {
     "key": "one-person",
-    "src": "master/pages/dynamic/category/content/one-person/master.html",
+    "src": "new/source/pages/dynamic/category/content/one-person/master.html",
     "out": "managed-office/one-person-office/index.html",
     "url": "/managed-office/one-person-office/"
   },
   {
     "key": "private-office",
-    "src": "master/pages/dynamic/category/content/one-person/master.html",
+    "src": "new/source/pages/dynamic/category/content/one-person/master.html",
     "out": "managed-office/private-office/index.html",
     "url": "/managed-office/private-office/"
   },
   {
     "key": "small-team-office",
-    "src": "master/pages/dynamic/category/content/one-person/master.html",
+    "src": "new/source/pages/dynamic/category/content/one-person/master.html",
     "out": "managed-office/small-team-office/index.html",
     "url": "/managed-office/small-team-office/"
   },
   {
     "key": "large-team-office",
-    "src": "master/pages/dynamic/category/content/one-person/master.html",
+    "src": "new/source/pages/dynamic/category/content/one-person/master.html",
     "out": "managed-office/large-team-office/index.html",
     "url": "/managed-office/large-team-office/"
   },
   {
     "key": "full-floor-office",
-    "src": "master/pages/dynamic/category/content/one-person/master.html",
+    "src": "new/source/pages/dynamic/category/content/one-person/master.html",
     "out": "managed-office/full-floor-office/index.html",
     "url": "/managed-office/full-floor-office/"
   }

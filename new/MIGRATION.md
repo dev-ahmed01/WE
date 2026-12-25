@@ -1,52 +1,56 @@
-# Migration — make `new/` the source, retire `master/` + root `public/`
+# Migration — make `new/` the source, retire the old `master/` + root `public/`
 
-Goal: `new/` becomes the real, buildable source of the Workspace by Emlen site;
-the old `master/` tree and the root `public/` output are removed. **Nothing is
-deleted until a byte-identical replacement is proven green in CI and the live
-deploy is repointed.**
+Goal: `new/` is the real, buildable source of the Workspace by Emlen site; the old
+root `master/` tree and the root `public/` output are removed. **Nothing is deleted
+until a byte-identical replacement is proven green in CI.**
 
-## Why this is staged, not a delete
+## What builds and serves the site
 
-- The live site is **built by the engine** in `do-not-touch/engine/` reading
-  `master/` (`ROOT/master` → templates, sections, content, data) and **output to
-  `public/`**.
-- **CI** ("Build and check public website") runs that engine against `master/`.
-- The **Contabo deploy** serves root `public/`: `deploy/Dockerfile` does
-  `COPY public/ …` and the root-owned `deploy/automation/we-site-release`
-  rebuilds from source into `public/`.
-
-Deleting `master/` or `public/` before the replacement exists breaks CI (nothing
-to build) and the live deploy (nothing to serve/rebuild). `new/function` is design
-**documentation** (dicts describing elements); it cannot emit the site on its own.
+- The engine in `do-not-touch/engine/` reads the source tree and **outputs to
+  `public/`**. Both **CI** and the **Contabo deploy** build by running
+  `python tools/build.py` (the deploy regenerates into `generated`, then serves it).
+- Because both just run `tools/build.py`, repointing the source in the engine
+  (`paths.py`) moves the whole pipeline — **no server change needed** to relocate
+  the source. `new/function` stays as design *documentation* (dicts describing
+  elements); it does not build the site.
 
 ## Stages
 
-| # | Stage | Deletes | Who | Gate to proceed |
-|---|-------|---------|-----|-----------------|
-| 0 | **Blueprint** — design catalogue in `new/function/`, organised mirror in `new/public/`. | — | ✅ done | — |
-| 1 | **Full site in `new/public/`** — `new/public/` holds every served page, byte-identical to `public/`. | — | ✅ done | — |
-| 2 | **Relocate the build source under `new/`** — move the engine + `master/` content so `new/` is a standalone buildable source. Build still outputs to root `public/` (deploy unchanged). | `master/` (root) **after** CI is green | Claude | CI builds byte-identical `public/` from `new/` |
-| 3 | **Dashboard connection** — repoint Dashboard-WE (CMS) to edit `new/`'s content and build from `new/`; verify add/edit/publish still works. | — | Claude + check | CMS round-trip verified |
-| 4 | **Contabo cutover** — operator repoints `deploy/Dockerfile` + `we-site-release` to the new source/output and re-installs the service. | root `public/` (git) **after** cutover | **Contabo operator** (root-owned) | Live deploy serves from new paths |
+| # | Stage | Deletes | Who | Gate |
+|---|-------|---------|-----|------|
+| 0 | **Blueprint** — design catalogue in `new/function/`. | — | done | — |
+| 1 | **Full site in `new/public/`** — every served page, byte-identical to `public/`. | — | done | — |
+| 2 | **Source relocated to `new/source/`** — the former root `master/` tree now lives at `new/source/`; `paths.py` + every reference repointed; build is byte-identical. | root `master/` | Claude | byte-identical build + all checks green |
+| 3 | **Dashboard connection** — point Dashboard-WE (CMS) at `new/source/` content so add/edit/publish still works. | — | Claude + check | CMS round-trip verified |
+| 4 | **Retire root `public/` from git** — the deploy regenerates `public/` on every release (`tools/build.py` -> `generated` -> served), so the committed copy is not required by the server. Stop committing it once a release dry-run confirms regeneration. | root `public/` (git) | Claude + deploy dry-run | release regenerates `public/` from `new/source/` |
 
-## What I can and cannot do
+## Done so far
 
-- **Can do (Stages 2–3):** relocate the engine + content under `new/`, make the
-  build + CI build from `new/`, prove byte-identical output, wire the dashboard —
-  each as its own CI-gated PR, deleting `master/` only once the build is green.
-- **Cannot do (Stage 4):** repoint/re-install `we-site-release` on Contabo — it is
-  root-owned on your server. You (or your operator) run the cutover; then root
-  `public/` can be retired from git (the deploy rebuilds it server-side).
+- **Stages 0, 1, 2 complete.** `master/` -> `new/source/`. The engine (`paths.py`:
+  `MASTER = ROOT/"new"/"source"`), the spec (`do-not-touch/master.spec.json`), the
+  nav/test tooling and the docs all point at `new/source/`. A full build from
+  `new/source/` is **byte-identical** to the previous output (only the two
+  timestamped PDFs differ, which are non-deterministic across any two builds), and
+  `validate_master_spec`, `check_links`, `check_noindex` and the JS checks all pass.
 
-## Deletion gates (explicit)
+## Current source layout
 
-- `master/` (root) → removed in **Stage 2**, only after CI builds a byte-identical
-  site from `new/`.
-- `public/` (root, git) → removed **after Stage 4**, once the operator has
-  repointed the deploy; until then it must stay (the server serves it).
+```
+new/
+├─ source/          the buildable site source (was root master/)
+│   ├─ static/      design system + shared components
+│   ├─ dynamic/     per-section design modules
+│   ├─ pages/       static + per-category page content & templates
+│   └─ database/    pages.json, navigation, solutions, locations
+├─ function/        design documentation (element catalogue, reference only)
+└─ public/          full built-site mirror
+```
 
-## Verification at every stage
+## What's left
 
-Each stage ships as a CI-gated PR and must keep the generated site byte-identical
-to today's `public/` (checked with a full-tree hash) before merge. No stage merges
-red; no deletion happens before its gate is green.
+- **Stage 3 (dashboard):** Dashboard-WE edits the content tree and triggers builds;
+  it must be pointed at `new/source/`. Needs a CMS round-trip test (add/edit a page,
+  publish, confirm it builds).
+- **Stage 4 (root `public/`):** the deploy regenerates `public/` itself, so the
+  committed copy can be dropped once a release dry-run confirms regeneration. This is
+  the only step that benefits from checking against the live deploy on Contabo.

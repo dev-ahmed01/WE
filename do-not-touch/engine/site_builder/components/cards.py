@@ -69,4 +69,4 @@ def quadrant_highlights(body, key):
     body, count = re.subn(pattern,card,body)
     if count != 4:
         raise SystemExit("Expected four quadrant cards: "+key+" ("+str(count)+")")
-    return body+'\n<script>\n'+(ROOT/"master/static/cards/quadrant-highlights.js").read_text(encoding="utf-8")+'\n</script>\n'
+    return body+'\n<script>\n'+(ROOT/"new/source/static/cards/quadrant-highlights.js").read_text(encoding="utf-8")+'\n</script>\n'
