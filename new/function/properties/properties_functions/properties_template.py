@@ -1,7 +1,7 @@
 """properties page template — top-to-bottom section composition.
 
-Each page element lives in its own file (properties_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (properties_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -18,33 +18,28 @@ PAGE = "properties"
 
 # section  ->  element file/function names, in render order
 TEMPLATE = {
-    "nav": FULL_NAV, # header.we-nav on properties, same elements
+    "nav": FULL_NAV,  # header.we-nav on properties
     "about": [
-        "property_page_about_body_01_Muted",
-        "property_page_about_heading_01_Ink"
+        "property_page_about_body",
+        "property_page_about_heading"
     ],
     "amenity": [
-        "property_page_amenity_item_01_Default"
+        "property_page_amenity_item"
     ],
     "hero": [
-        "property_page_hero_address_01_Muted",
-        "property_page_hero_button_01_Red",
-        "property_page_hero_heading_01_Code"
-    ],  # + 1 state variant file(s)
+        "property_page_hero_address",
+        "property_page_hero_button",
+        "property_page_hero_heading"
+    ],  # + 1 state file(s)
     "highlight": [
-        "property_page_highlight_card_01_SolutionRange",
-        "property_page_highlight_card_02_SupportTeam",
-        "property_page_highlight_card_03_Community",
-        "property_page_highlight_card_04_EmlenApp",
-        "property_page_highlight_card_05_HoverLift"
-    ],
+        "property_page_highlight_card"
+    ],  # + 1 state file(s)
     "map": [
-        "property_page_map_01_Embed"
+        "property_page_map_embed"
     ],
     "room": [
-        "property_page_room_card_01_Default",
-        "property_page_room_card_02_HoverLift"
-    ],
+        "property_page_room_card"
+    ],  # + 1 state file(s)
     "footer": FOOTER,
 }
 
@@ -59,4 +54,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

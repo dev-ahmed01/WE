@@ -1,7 +1,7 @@
 """solution page template — top-to-bottom section composition.
 
-Each page element lives in its own file (solution_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (solution_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,27 +20,26 @@ PAGE = "solution"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "benefits": [
-        "solution_page_benefits_row_01_Default"
+        "solution_page_benefits_row"
     ],
     "faq": [
-        "solution_page_faq_item_01_Default"
-    ],  # + 1 state variant file(s)
+        "solution_page_faq_item"
+    ],  # + 1 state file(s)
     "hero": [
-        "solution_page_hero_button_01_RedCall",
-        "solution_page_hero_button_02_Yellow",
-        "solution_page_hero_heading_01_Ink",
-        "solution_page_hero_offer_01_Ticket"
-    ],  # + 2 state variant file(s)
+        "solution_page_hero_button_primary",
+        "solution_page_hero_button_secondary",
+        "solution_page_hero_heading",
+        "solution_page_hero_offer_ticket"
+    ],  # + 2 state file(s)
     "options": [
-        "solution_page_options_card_01_Default",
-        "solution_page_options_card_02_HoverLift"
-    ],
+        "solution_page_options_card"
+    ],  # + 1 state file(s)
     "steps": [
-        "solution_page_steps_card_01_Default"
+        "solution_page_steps_card"
     ],
     "values": [
-        "solution_page_values_card_01_Default",
-        "solution_page_values_heading_01_RedAccent"
+        "solution_page_values_card",
+        "solution_page_values_heading"
     ],
     "footer": FOOTER,
 }
@@ -56,4 +55,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

@@ -12,7 +12,7 @@ def _location_card(code):
                     '<a class="btn btn-line" href="/enquiry/">View location</a></article>' % code,
             "color": {"bg": COLORS["white"], "border": COLORS["line"]},
             "box": {"radius": "16px", "shadow": "resting card shadow"},
-            "states": ["location_page_card_05_HoverLift"]}
+            "states": ["location_page_listing_card_hover"]}
 
 __all__ = [
     "COLORS",

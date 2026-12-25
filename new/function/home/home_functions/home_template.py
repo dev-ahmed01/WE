@@ -1,7 +1,7 @@
 """home page template — top-to-bottom section composition.
 
-Each page element lives in its own file (home_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (home_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,45 +20,25 @@ PAGE = "home"
 TEMPLATE = {
     "nav": FULL_NAV,
     "amenity": [
-        "home_page_amenity_pill_01_Wifi",
-        "home_page_amenity_pill_02_Power",
-        "home_page_amenity_pill_03_AirCon",
-        "home_page_amenity_pill_04_Reception",
-        "home_page_amenity_pill_05_TeaCoffee",
-        "home_page_amenity_pill_06_Parking",
-        "home_page_amenity_pill_07_Printer",
-        "home_page_amenity_pill_08_Meeting"
-    ],  # + 1 state variant file(s)
+        "home_page_amenity_pill"
+    ],  # + 1 state file(s)
     "clientele": [
-        "home_page_clientele_logo_01_Asego",
-        "home_page_clientele_logo_02_Docpulse",
-        "home_page_clientele_logo_03_SemanticWebTech",
-        "home_page_clientele_logo_04_Skaas",
-        "home_page_clientele_logo_05_GPSTEK",
-        "home_page_clientele_logo_06_UpMdn",
-        "home_page_clientele_logo_07_Ambition",
-        "home_page_clientele_logo_08_AirborneVisa",
-        "home_page_clientele_logo_09_UltraBiochem",
-        "home_page_clientele_logo_10_Usha",
-        "home_page_clientele_logo_11_Diamond",
-        "home_page_clientele_logo_12_OrnateSolar",
-        "home_page_clientele_logo_13_HoverColor"
-    ],
+        "home_page_clientele_logo"
+    ],  # + 1 state file(s)
     "findfit": [
-        "home_page_findfit_card_01_Default",
-        "home_page_findfit_card_02_HoverLift"
-    ],
+        "home_page_findfit_card"
+    ],  # + 1 state file(s)
     "hero": [
-        "home_page_hero_heading_01_Ink",
-        "home_page_hero_heading_02_RedAccent",
-        "home_page_hero_subtitle_01_Muted",
-        "home_page_hero_wordmask_03_RevealAnimation"
+        "home_page_hero_heading",
+        "home_page_hero_heading_accent",
+        "home_page_hero_subtitle",
+        "home_page_hero_wordmask"
     ],
     "section": [
-        "home_page_section_heading_01_Why"
+        "home_page_section_heading"
     ],
     "stories": [
-        "home_page_stories_quote_01_Default"
+        "home_page_stories_quote"
     ],
     "footer": FOOTER,
 }
@@ -74,4 +54,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

@@ -1,7 +1,7 @@
 """country page template — top-to-bottom section composition.
 
-Each page element lives in its own file (country_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (country_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,21 +20,19 @@ PAGE = "country"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "benefits": [
-        "country_page_benefits_card_01_Default",
-        "country_page_benefits_card_02_HoverLift",
-        "country_page_benefits_heading_01_Ink"
-    ],
+        "country_page_benefits_card",
+        "country_page_benefits_heading"
+    ],  # + 1 state file(s)
     "brochure": [
-        "country_page_brochure_button_01_Red"
-    ],  # + 1 state variant file(s)
+        "country_page_brochure_button"
+    ],  # + 1 state file(s)
     "city": [
-        "country_page_city_card_01_Default",
-        "country_page_city_card_02_HoverLift"
-    ],
+        "country_page_city_card"
+    ],  # + 1 state file(s)
     "hero": [
-        "country_page_hero_cta_01_Red",
-        "country_page_hero_heading_01_Ink"
-    ],  # + 1 state variant file(s)
+        "country_page_hero_cta",
+        "country_page_hero_heading"
+    ],  # + 1 state file(s)
     "footer": FOOTER,
 }
 
@@ -49,4 +47,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

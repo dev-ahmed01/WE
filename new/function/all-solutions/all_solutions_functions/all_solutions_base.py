@@ -12,7 +12,7 @@ def _cat_card(idx, label, href, blurb):
             "color": {"fg": COLORS["ink"], "accent": COLORS["red"]},
             "type": {"family": "Bricolage Grotesque", "weight": 600},
             "note": "Hover lifts the card and turns the Explore chevron red.",
-            "states": ["all_solutions_page_card_99_HoverOnCard"]}
+            "states": ["all_solutions_page_catalogue_card_hover"]}
 
 __all__ = [
     "COLORS",

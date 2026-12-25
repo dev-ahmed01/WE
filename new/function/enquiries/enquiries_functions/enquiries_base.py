@@ -15,7 +15,7 @@ def _field(label, name, tag="input", kind="text", required=True, optional=False)
     return {"element": "Enquiry field — %s%s" % (label, opt), "selector": "#enquiry-form [name=%s]" % name,
             "html": '<label>%s%s</label>%s' % (label, opt, html),
             "color": {"fg": COLORS["ink"], "border": COLORS["line"]}, "box": {"radius": "10px"},
-            "states": ["enquiry_page_form_field_09_FocusRing"]}
+            "states": ["enquiry_page_form_field_focus"]}
 
 __all__ = [
     "COLORS",

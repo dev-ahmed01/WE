@@ -1,7 +1,7 @@
 """all_solutions page template — top-to-bottom section composition.
 
-Each page element lives in its own file (all_solutions_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (all_solutions_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -19,21 +19,16 @@ PAGE = "all_solutions"
 # section  ->  element file/function names, in render order
 TEMPLATE = {
     "header": MINIMAL_HEADER,
-    "card": [
-        "all_solutions_page_card_01_OfficeSpaces",
-        "all_solutions_page_card_02_Coworking",
-        "all_solutions_page_card_03_FlexibleOffices",
-        "all_solutions_page_card_04_VirtualOffices",
-        "all_solutions_page_card_05_MeetingRooms",
-        "all_solutions_page_card_06_Managed"
-    ],  # + 1 state variant file(s)
+    "catalogue": [
+        "all_solutions_page_catalogue_card"
+    ],  # + 1 state file(s)
     "cta": [
-        "all_solutions_page_cta_button_01_Red",
-        "all_solutions_page_cta_heading_01_Ink"
-    ],  # + 1 state variant file(s)
+        "all_solutions_page_cta_button",
+        "all_solutions_page_cta_heading"
+    ],  # + 1 state file(s)
     "hero": [
-        "all_solutions_page_hero_heading_01_Ink",
-        "all_solutions_page_hero_subcopy_01_Muted"
+        "all_solutions_page_hero_heading",
+        "all_solutions_page_hero_subcopy"
     ],
     "footer": FOOTER,
 }
@@ -49,4 +44,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

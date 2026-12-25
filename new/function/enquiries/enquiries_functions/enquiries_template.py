@@ -1,7 +1,7 @@
 """enquiries page template — top-to-bottom section composition.
 
-Each page element lives in its own file (enquiries_base.py holds shared tokens and
-helpers). The nav/header and footer come from the shared chrome
+Each element lives in its own file, named by function (enquiries_base.py holds the
+shared tokens/helpers). The nav/header and footer come from the shared chrome
 (_shared/chrome_functions). TEMPLATE lists the element files per section in
 render order; page_template() imports each and resolves its design record.
 Reference only — not imported by the build.
@@ -20,30 +20,22 @@ PAGE = "enquiries"
 TEMPLATE = {
     "header": MINIMAL_HEADER,
     "about": [
-        "enquiry_page_about_block_01_Default"
+        "enquiry_page_about_block"
     ],
     "clientele": [
-        "enquiry_page_clientele_logo_01_Default",
-        "enquiry_page_clientele_logo_02_HoverColor"
-    ],
+        "enquiry_page_clientele_logo"
+    ],  # + 1 state file(s)
     "faq": [
-        "enquiry_page_faq_item_01_Default"
-    ],  # + 1 state variant file(s)
+        "enquiry_page_faq_item"
+    ],  # + 1 state file(s)
     "form": [
-        "enquiry_page_form_button_01_Submit",
-        "enquiry_page_form_consent_01_Checkbox",
-        "enquiry_page_form_field_01_FirstName",
-        "enquiry_page_form_field_02_LastName",
-        "enquiry_page_form_field_03_WhatsApp",
-        "enquiry_page_form_field_04_Email",
-        "enquiry_page_form_field_05_TeamSize",
-        "enquiry_page_form_field_06_City",
-        "enquiry_page_form_field_07_Solution",
-        "enquiry_page_form_field_08_Requirements",
-        "enquiry_page_form_heading_01_Ink"
-    ],  # + 2 state variant file(s)
+        "enquiry_page_form_consent_checkbox",
+        "enquiry_page_form_field",
+        "enquiry_page_form_heading",
+        "enquiry_page_form_submit"
+    ],  # + 2 state file(s)
     "hero": [
-        "enquiry_page_hero_heading_01_Ink"
+        "enquiry_page_hero_heading"
     ],
     "footer": FOOTER,
 }
@@ -59,4 +51,4 @@ def page_template():
 
 if __name__ == "__main__":
     for section, records in page_template():
-        print(f"{section:14} {len(records)} element(s)")
+        print(f"{section:16} {len(records)} element(s)")

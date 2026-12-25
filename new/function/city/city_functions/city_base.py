@@ -10,7 +10,7 @@ def _office_tile(label):
             "html": '<a class="office-tile" href="/%s/"><h3>%s</h3><p>Explore</p></a>'
                     % (label.lower().replace(" ", "-"), label),
             "color": {"bg": COLORS["white"], "border": COLORS["line"]}, "box": {"radius": "16px"},
-            "states": ["city_page_category_card_05_HoverLift"]}
+            "states": ["city_page_category_card_hover"]}
 
 __all__ = [
     "COLORS",

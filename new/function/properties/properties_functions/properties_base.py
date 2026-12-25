@@ -10,7 +10,7 @@ def _highlight_card(label):
             "html": '<article class="highlight-card"><h3>%s</h3><p>Copy</p></article>' % label,
             "color": {"bg": COLORS["white"], "border": COLORS["line"], "accent": COLORS["red"]},
             "box": {"radius": "16px", "shadow": "resting card shadow"},
-            "states": ["property_page_highlight_card_05_HoverLift"]}
+            "states": ["property_page_highlight_card_hover"]}
 
 __all__ = [
     "COLORS",
