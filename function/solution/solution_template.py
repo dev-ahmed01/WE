@@ -1,58 +1,70 @@
-"""solution page template — top-to-bottom section composition.
+"""solution module -- front-end template.
 
-Each element lives in its own file, named by function (solution_base.py holds the
-shared tokens/helpers). The nav/header and footer come from the shared chrome
-(_shared/chrome_functions). TEMPLATE lists the element files per section in
-render order; page_template() imports each and resolves its design record.
-Reference only — not imported by the build.
+The page, top to bottom, as sections. Each section composes the shared
+elements/ primitives (see `uses`) and renders the module's stored
+content (see `content`); nav/footer come from the shared chrome. All
+styling lives in the master (elements/, nav-and-footer/) -- this file only
+arranges. Driven by solution_function.py. Reference only; not used by the build.
 """
-import importlib, os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-_chrome = os.path.join(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))), 'nav-and-footer')
-sys.path.insert(0, _chrome)
-from chrome_template import FULL_NAV, MINIMAL_HEADER, FOOTER  # noqa: E402  (shared chrome)
-
-PAGE = "solution"
-
-# section  ->  element file/function names, in render order
-TEMPLATE = {
-    "header": MINIMAL_HEADER,
-    "benefits": [
-        "solution_page_benefits_row"
-    ],
-    "faq": [
-        "solution_page_faq_item"
-    ],  # + 1 state file(s)
-    "hero": [
-        "solution_page_hero_button_primary",
-        "solution_page_hero_button_secondary",
-        "solution_page_hero_heading",
-        "solution_page_hero_offer_ticket"
-    ],  # + 2 state file(s)
-    "options": [
-        "solution_page_options_card"
-    ],  # + 1 state file(s)
-    "steps": [
-        "solution_page_steps_card"
-    ],
-    "values": [
-        "solution_page_values_card",
-        "solution_page_values_heading"
-    ],
-    "footer": FOOTER,
-}
-
-
-def page_template():
-    """Resolve the template into [(section, [design_record, ...]), ...]."""
-    out = []
-    for section, names in TEMPLATE.items():
-        out.append((section, [getattr(importlib.import_module(n), n)() for n in names]))
-    return out
-
-
-if __name__ == "__main__":
-    for section, records in page_template():
-        print(f"{section:16} {len(records)} element(s)")
+SECTIONS = [
+    {
+        "section": "header",
+        "chrome": "MINIMAL_HEADER"
+    },
+    {
+        "section": "benefits",
+        "content": [
+            "benefits_row"
+        ]
+    },
+    {
+        "section": "faq",
+        "content": [
+            "faqs"
+        ]
+    },
+    {
+        "section": "hero",
+        "uses": [
+            "primary_button",
+            "secondary_button"
+        ],
+        "content": [
+            "hero_heading",
+            "hero_offer_ticket"
+        ]
+    },
+    {
+        "section": "options",
+        "uses": [
+            "navigation_card"
+        ],
+        "content": [
+            "options"
+        ]
+    },
+    {
+        "section": "steps",
+        "uses": [
+            "navigation_card"
+        ],
+        "content": [
+            "steps"
+        ]
+    },
+    {
+        "section": "values",
+        "uses": [
+            "highlight_card"
+        ],
+        "content": [
+            "values",
+            "values_heading"
+        ]
+    },
+    {
+        "section": "footer",
+        "chrome": "FOOTER"
+    }
+]

@@ -1,65 +1,85 @@
-"""category page template — top-to-bottom section composition.
+"""category module -- front-end template.
 
-Each element lives in its own file, named by function (category_base.py holds the
-shared tokens/helpers). The nav/header and footer come from the shared chrome
-(_shared/chrome_functions). TEMPLATE lists the element files per section in
-render order; page_template() imports each and resolves its design record.
-Reference only — not imported by the build.
+The page, top to bottom, as sections. Each section composes the shared
+elements/ primitives (see `uses`) and renders the module's stored
+content (see `content`); nav/footer come from the shared chrome. All
+styling lives in the master (elements/, nav-and-footer/) -- this file only
+arranges. Driven by category_function.py. Reference only; not used by the build.
 """
-import importlib, os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-_chrome = os.path.join(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))), 'nav-and-footer')
-sys.path.insert(0, _chrome)
-from chrome_template import FULL_NAV, MINIMAL_HEADER, FOOTER  # noqa: E402  (shared chrome)
-
-PAGE = "category"
-
-# section  ->  element file/function names, in render order
-TEMPLATE = {
-    "header": MINIMAL_HEADER,
-    "benefits": [
-        "category_page_benefits_eyebrow",
-        "category_page_benefits_row"
-    ],
-    "consultation": [
-        "category_page_consultation_banner",
-        "category_page_consultation_button",
-        "category_page_consultation_offer_ticket"
-    ],  # + 1 state file(s)
-    "enquiry": [
-        "category_page_enquiry_value_card"
-    ],
-    "hero": [
-        "category_page_hero_button_primary",
-        "category_page_hero_button_secondary",
-        "category_page_hero_checklist",
-        "category_page_hero_heading",
-        "category_page_hero_intro"
-    ],  # + 1 state file(s)
-    "locations": [
-        "category_page_locations_card"
-    ],  # + 1 state file(s)
-    "steps": [
-        "category_page_steps_button",
-        "category_page_steps_card"
-    ],
-    "testimonial": [
-        "category_page_testimonial_card"
-    ],
-    "footer": FOOTER,
-}
-
-
-def page_template():
-    """Resolve the template into [(section, [design_record, ...]), ...]."""
-    out = []
-    for section, names in TEMPLATE.items():
-        out.append((section, [getattr(importlib.import_module(n), n)() for n in names]))
-    return out
-
-
-if __name__ == "__main__":
-    for section, records in page_template():
-        print(f"{section:16} {len(records)} element(s)")
+SECTIONS = [
+    {
+        "section": "header",
+        "chrome": "MINIMAL_HEADER"
+    },
+    {
+        "section": "benefits",
+        "content": [
+            "benefits_eyebrow",
+            "benefits_row"
+        ]
+    },
+    {
+        "section": "consultation",
+        "uses": [
+            "primary_button"
+        ],
+        "content": [
+            "consultation_banner",
+            "consultation_offer_ticket"
+        ]
+    },
+    {
+        "section": "enquiry",
+        "uses": [
+            "highlight_card"
+        ],
+        "content": [
+            "enquiry_value"
+        ]
+    },
+    {
+        "section": "hero",
+        "uses": [
+            "primary_button",
+            "secondary_button",
+            "bullet_point"
+        ],
+        "content": [
+            "hero_heading",
+            "hero_intro"
+        ]
+    },
+    {
+        "section": "locations",
+        "uses": [
+            "navigation_card"
+        ],
+        "content": [
+            "locations"
+        ]
+    },
+    {
+        "section": "steps",
+        "uses": [
+            "primary_button",
+            "navigation_card"
+        ],
+        "content": [
+            "steps"
+        ]
+    },
+    {
+        "section": "testimonial",
+        "uses": [
+            "navigation_card"
+        ],
+        "content": [
+            "testimonial"
+        ]
+    },
+    {
+        "section": "footer",
+        "chrome": "FOOTER"
+    }
+]

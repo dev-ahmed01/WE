@@ -19,20 +19,24 @@ elements/element_base.py   the primitives, built from tokens:
         │                  accent_button, highlight_card / navigation_card,
         │                  cta_pill / detail_pill, bullet, backgrounds, section rhythm
         │
-function/<page>/<page>_base.py   imports the hub, delegates its helpers to it
+function/<module>/<module>_template.py   the page's sections name the shared
+        │                                 primitives they compose (`uses`)
         │
-function/<page>/<page>_page_*.py   page elements call the shared primitive and
-                                   override only page-specific content
+function/<module>/<module>_function.py   the module's form + table + template
+                                         driver (the "brain")
 ```
+
+Each page module is just those **two files**; there are no per-element files.
+The primitives they compose all live here in `elements/`.
 
 ## Examples
 
 Global — make every primary button bigger: edit `primary_button` /
-`BUTTON_BOX` in `element_base.py`. Every page's primary button updates.
+`BUTTON_BOX` in `element_base.py`. Every module that composes it updates.
 
-Page-specific — the city "category" tile needs its own markup: `city_base.py`
-calls `navigation_card(...)` (shared design) then overrides `html` locally. The
-card's surface, shadow and padding still come from the hub; only the markup is
+Page-specific — a module needs its own markup/content: it stays in that
+module's `_function.py` / `_template.py` (its form fields and section content),
+while the primitive's look still comes from the hub; only the content is
 city's.
 
 ## Terminology ↔ senior's element/use matrix ↔ real class
