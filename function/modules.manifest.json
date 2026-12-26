@@ -1,0 +1,1275 @@
+{
+  "version": 1,
+  "source": "we/function",
+  "modules": [
+    {
+      "name": "all_locations",
+      "label": "All Locations",
+      "table": "location_archive",
+      "columns": [
+        {
+          "name": "callback_field",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "country_group_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "listing",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "callback_field",
+          "label": "Callback field",
+          "type": "text"
+        },
+        {
+          "name": "country_group_heading",
+          "label": "Country group heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero intro",
+          "type": "textarea"
+        },
+        {
+          "name": "listing",
+          "label": "Listing",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "callback",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "callback_field"
+          ]
+        },
+        {
+          "section": "country",
+          "content": [
+            "country_group_heading"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "listing",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "listing"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "all_solutions",
+      "label": "All Solutions",
+      "table": "solution_archive",
+      "columns": [
+        {
+          "name": "catalogue",
+          "type": "json"
+        },
+        {
+          "name": "cta_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_subcopy",
+          "type": "text"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "catalogue",
+          "label": "Catalogue",
+          "type": "repeater"
+        },
+        {
+          "name": "cta_heading",
+          "label": "Cta heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_subcopy",
+          "label": "Hero subcopy",
+          "type": "textarea"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "catalogue",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "catalogue"
+          ]
+        },
+        {
+          "section": "cta",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "cta_heading"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_subcopy"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "table": "categories",
+      "columns": [
+        {
+          "name": "benefits_eyebrow",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "benefits_row",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "consultation_banner",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "consultation_offer_ticket",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "enquiry_value",
+          "type": "json"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "locations",
+          "type": "json"
+        },
+        {
+          "name": "steps",
+          "type": "json"
+        },
+        {
+          "name": "testimonial",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "benefits_eyebrow",
+          "label": "Benefits eyebrow",
+          "type": "text"
+        },
+        {
+          "name": "benefits_row",
+          "label": "Benefits row",
+          "type": "text"
+        },
+        {
+          "name": "consultation_banner",
+          "label": "Consultation banner",
+          "type": "text"
+        },
+        {
+          "name": "consultation_offer_ticket",
+          "label": "Consultation offer ticket",
+          "type": "text"
+        },
+        {
+          "name": "enquiry_value",
+          "label": "Enquiry value",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero intro",
+          "type": "textarea"
+        },
+        {
+          "name": "locations",
+          "label": "Locations",
+          "type": "repeater"
+        },
+        {
+          "name": "steps",
+          "label": "Steps",
+          "type": "repeater"
+        },
+        {
+          "name": "testimonial",
+          "label": "Testimonial",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "benefits",
+          "content": [
+            "benefits_eyebrow",
+            "benefits_row"
+          ]
+        },
+        {
+          "section": "consultation",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "consultation_banner",
+            "consultation_offer_ticket"
+          ]
+        },
+        {
+          "section": "enquiry",
+          "uses": [
+            "highlight_card"
+          ],
+          "content": [
+            "enquiry_value"
+          ]
+        },
+        {
+          "section": "hero",
+          "uses": [
+            "primary_button",
+            "secondary_button",
+            "bullet_point"
+          ],
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "locations",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "locations"
+          ]
+        },
+        {
+          "section": "steps",
+          "uses": [
+            "primary_button",
+            "navigation_card"
+          ],
+          "content": [
+            "steps"
+          ]
+        },
+        {
+          "section": "testimonial",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "testimonial"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "label": "City",
+      "table": "city_pages",
+      "columns": [
+        {
+          "name": "category",
+          "type": "json"
+        },
+        {
+          "name": "hero_collage_image",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "location",
+          "type": "json"
+        },
+        {
+          "name": "testimonial",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_collage_image",
+          "label": "Hero collage image",
+          "type": "image"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero intro",
+          "type": "textarea"
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "repeater"
+        },
+        {
+          "name": "testimonial",
+          "label": "Testimonial",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "brochure",
+          "uses": [
+            "primary_button"
+          ]
+        },
+        {
+          "section": "category",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "category"
+          ]
+        },
+        {
+          "section": "hero",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "hero_collage_image",
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "location",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "location"
+          ]
+        },
+        {
+          "section": "testimonial",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "testimonial"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "label": "Country",
+      "table": "country_pages",
+      "columns": [
+        {
+          "name": "benefits",
+          "type": "json"
+        },
+        {
+          "name": "benefits_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "city",
+          "type": "json"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "benefits",
+          "label": "Benefits",
+          "type": "repeater"
+        },
+        {
+          "name": "benefits_heading",
+          "label": "Benefits heading",
+          "type": "text"
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "benefits",
+          "uses": [
+            "highlight_card"
+          ],
+          "content": [
+            "benefits",
+            "benefits_heading"
+          ]
+        },
+        {
+          "section": "brochure",
+          "uses": [
+            "primary_button"
+          ]
+        },
+        {
+          "section": "city",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "city"
+          ]
+        },
+        {
+          "section": "hero",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "hero_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "enquiries",
+      "label": "Enquiries",
+      "table": "lead_submissions",
+      "columns": [
+        {
+          "name": "about_block",
+          "type": "text"
+        },
+        {
+          "name": "clientele_logo",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "faqs",
+          "type": "json"
+        },
+        {
+          "name": "form_consent_checkbox",
+          "type": "boolean"
+        },
+        {
+          "name": "form_field",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "form_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "about_block",
+          "label": "About block",
+          "type": "textarea"
+        },
+        {
+          "name": "clientele_logo",
+          "label": "Clientele logo",
+          "type": "image"
+        },
+        {
+          "name": "faqs",
+          "label": "FAQs",
+          "type": "repeater"
+        },
+        {
+          "name": "form_consent_checkbox",
+          "label": "Form consent checkbox",
+          "type": "checkbox"
+        },
+        {
+          "name": "form_field",
+          "label": "Form field",
+          "type": "text"
+        },
+        {
+          "name": "form_heading",
+          "label": "Form heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "about",
+          "content": [
+            "about_block"
+          ]
+        },
+        {
+          "section": "clientele",
+          "content": [
+            "clientele_logo"
+          ]
+        },
+        {
+          "section": "faq",
+          "content": [
+            "faqs"
+          ]
+        },
+        {
+          "section": "form",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "form_consent_checkbox",
+            "form_field",
+            "form_heading"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "error",
+      "label": "Error",
+      "table": "error_pages",
+      "columns": [
+        {
+          "name": "heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "textarea"
+        }
+      ],
+      "sections": [
+        {
+          "section": "cta",
+          "uses": [
+            "primary_button"
+          ]
+        },
+        {
+          "section": "heading",
+          "content": [
+            "heading"
+          ]
+        },
+        {
+          "section": "message",
+          "content": [
+            "message"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "label": "Home",
+      "table": "home_page",
+      "columns": [
+        {
+          "name": "amenity",
+          "type": "json"
+        },
+        {
+          "name": "clientele_logo",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "findfit",
+          "type": "json"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading_accent",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_subtitle",
+          "type": "text"
+        },
+        {
+          "name": "hero_wordmask",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "section_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "stories_quote",
+          "type": "text"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "amenity",
+          "label": "Amenity",
+          "type": "repeater"
+        },
+        {
+          "name": "clientele_logo",
+          "label": "Clientele logo",
+          "type": "image"
+        },
+        {
+          "name": "findfit",
+          "label": "Findfit",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading_accent",
+          "label": "Hero heading accent",
+          "type": "text"
+        },
+        {
+          "name": "hero_subtitle",
+          "label": "Hero subtitle",
+          "type": "textarea"
+        },
+        {
+          "name": "hero_wordmask",
+          "label": "Hero wordmask",
+          "type": "text"
+        },
+        {
+          "name": "section_heading",
+          "label": "Section heading",
+          "type": "text"
+        },
+        {
+          "name": "stories_quote",
+          "label": "Stories quote",
+          "type": "textarea"
+        }
+      ],
+      "sections": [
+        {
+          "section": "nav",
+          "chrome": "FULL_NAV"
+        },
+        {
+          "section": "amenity",
+          "uses": [
+            "detail_pill"
+          ],
+          "content": [
+            "amenity"
+          ]
+        },
+        {
+          "section": "clientele",
+          "content": [
+            "clientele_logo"
+          ]
+        },
+        {
+          "section": "findfit",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "findfit"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_heading_accent",
+            "hero_subtitle",
+            "hero_wordmask"
+          ]
+        },
+        {
+          "section": "section",
+          "content": [
+            "section_heading"
+          ]
+        },
+        {
+          "section": "stories",
+          "content": [
+            "stories_quote"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "legal",
+      "label": "Legal",
+      "table": "legal_pages",
+      "columns": [
+        {
+          "name": "link",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "list",
+          "type": "json"
+        },
+        {
+          "name": "paragraph",
+          "type": "text"
+        },
+        {
+          "name": "section_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "subheading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "title",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "updated_line",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "link",
+          "label": "Link",
+          "type": "text"
+        },
+        {
+          "name": "list",
+          "label": "List item",
+          "type": "repeater"
+        },
+        {
+          "name": "paragraph",
+          "label": "Paragraph",
+          "type": "textarea"
+        },
+        {
+          "name": "section_heading",
+          "label": "Section heading",
+          "type": "text"
+        },
+        {
+          "name": "subheading",
+          "label": "Subheading",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "name": "updated_line",
+          "label": "Updated line",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "link",
+          "content": [
+            "link"
+          ]
+        },
+        {
+          "section": "list",
+          "content": [
+            "list"
+          ]
+        },
+        {
+          "section": "paragraph",
+          "content": [
+            "paragraph"
+          ]
+        },
+        {
+          "section": "section",
+          "content": [
+            "section_heading"
+          ]
+        },
+        {
+          "section": "subheading",
+          "content": [
+            "subheading"
+          ]
+        },
+        {
+          "section": "title",
+          "content": [
+            "title"
+          ]
+        },
+        {
+          "section": "updated",
+          "content": [
+            "updated_line"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "properties",
+      "label": "Properties",
+      "table": "properties",
+      "columns": [
+        {
+          "name": "about_body",
+          "type": "text"
+        },
+        {
+          "name": "about_heading",
+          "type": "text"
+        },
+        {
+          "name": "amenity",
+          "type": "json"
+        },
+        {
+          "name": "hero_address",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "highlight",
+          "type": "json"
+        },
+        {
+          "name": "map_embed",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "room",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "about_body",
+          "label": "About body",
+          "type": "textarea"
+        },
+        {
+          "name": "about_heading",
+          "label": "About heading",
+          "type": "textarea"
+        },
+        {
+          "name": "amenity",
+          "label": "Amenity item",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_address",
+          "label": "Hero address",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "highlight",
+          "label": "Highlight",
+          "type": "repeater"
+        },
+        {
+          "name": "map_embed",
+          "label": "Map embed",
+          "type": "text"
+        },
+        {
+          "name": "room",
+          "label": "Room",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "nav",
+          "chrome": "FULL_NAV"
+        },
+        {
+          "section": "about",
+          "content": [
+            "about_body",
+            "about_heading"
+          ]
+        },
+        {
+          "section": "amenity",
+          "content": [
+            "amenity"
+          ]
+        },
+        {
+          "section": "hero",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "hero_address",
+            "hero_heading"
+          ]
+        },
+        {
+          "section": "highlight",
+          "uses": [
+            "highlight_card"
+          ],
+          "content": [
+            "highlight"
+          ]
+        },
+        {
+          "section": "map",
+          "content": [
+            "map_embed"
+          ]
+        },
+        {
+          "section": "room",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "room"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "solution",
+      "label": "Solution",
+      "table": "solutions",
+      "columns": [
+        {
+          "name": "benefits_row",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "faqs",
+          "type": "json"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_offer_ticket",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "options",
+          "type": "json"
+        },
+        {
+          "name": "steps",
+          "type": "json"
+        },
+        {
+          "name": "values",
+          "type": "json"
+        },
+        {
+          "name": "values_heading",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "benefits_row",
+          "label": "Benefits row",
+          "type": "text"
+        },
+        {
+          "name": "faqs",
+          "label": "FAQs",
+          "type": "repeater"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_offer_ticket",
+          "label": "Hero offer ticket",
+          "type": "text"
+        },
+        {
+          "name": "options",
+          "label": "Options",
+          "type": "repeater"
+        },
+        {
+          "name": "steps",
+          "label": "Steps",
+          "type": "repeater"
+        },
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "repeater"
+        },
+        {
+          "name": "values_heading",
+          "label": "Values heading",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "benefits",
+          "content": [
+            "benefits_row"
+          ]
+        },
+        {
+          "section": "faq",
+          "content": [
+            "faqs"
+          ]
+        },
+        {
+          "section": "hero",
+          "uses": [
+            "primary_button",
+            "secondary_button"
+          ],
+          "content": [
+            "hero_heading",
+            "hero_offer_ticket"
+          ]
+        },
+        {
+          "section": "options",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "options"
+          ]
+        },
+        {
+          "section": "steps",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "steps"
+          ]
+        },
+        {
+          "section": "values",
+          "uses": [
+            "highlight_card"
+          ],
+          "content": [
+            "values",
+            "values_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    }
+  ]
+}
