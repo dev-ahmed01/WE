@@ -1,24 +1,24 @@
-"""all_locations module -- the brain (function file).
+"""solution_archive module (Solution Archive) -- the brain (function file).
 
 Defines the module's admin add/edit form, its database table, and drives
-the front-end template. One module = this file + all_locations_template.py; there are
+the front-end template. One module = this file + solution_archive_template.py; there are
 no per-element files and no separate dashboard logic (it lives here). The
 shared look comes from elements/. Reference only; not used by the build.
 """
-from all_locations_template import SECTIONS  # noqa: F401
+from solution_archive_template import SECTIONS  # noqa: F401
 
-MODULE = 'all_locations'
+MODULE = 'solution_archive'
 
 # The add/edit form shown in the admin dashboard for this module.
 ADMIN_FORM = [
     {
-        "name": "callback_field",
-        "label": "Callback field",
-        "type": "text"
+        "name": "catalogue",
+        "label": "Catalogue",
+        "type": "repeater"
     },
     {
-        "name": "country_group_heading",
-        "label": "Country group heading",
+        "name": "cta_heading",
+        "label": "Cta heading",
         "type": "text"
     },
     {
@@ -27,27 +27,22 @@ ADMIN_FORM = [
         "type": "text"
     },
     {
-        "name": "hero_intro",
-        "label": "Hero intro",
+        "name": "hero_subcopy",
+        "label": "Hero subcopy",
         "type": "textarea"
-    },
-    {
-        "name": "listing",
-        "label": "Listing",
-        "type": "repeater"
     }
 ]
 
 # The database table this module stores its content in.
 DATABASE_TABLE = {
-    "name": "location_archive",
+    "name": "solution_archive",
     "columns": [
         {
-            "name": "callback_field",
-            "type": "varchar(300)"
+            "name": "catalogue",
+            "type": "json"
         },
         {
-            "name": "country_group_heading",
+            "name": "cta_heading",
             "type": "varchar(300)"
         },
         {
@@ -55,12 +50,8 @@ DATABASE_TABLE = {
             "type": "varchar(300)"
         },
         {
-            "name": "hero_intro",
+            "name": "hero_subcopy",
             "type": "text"
-        },
-        {
-            "name": "listing",
-            "type": "json"
         }
     ]
 }
