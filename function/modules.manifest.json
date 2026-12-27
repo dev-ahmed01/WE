@@ -3,181 +3,6 @@
   "source": "we/function",
   "modules": [
     {
-      "name": "all_locations",
-      "label": "All Locations",
-      "table": "location_archive",
-      "columns": [
-        {
-          "name": "callback_field",
-          "type": "varchar(300)"
-        },
-        {
-          "name": "country_group_heading",
-          "type": "varchar(300)"
-        },
-        {
-          "name": "hero_heading",
-          "type": "varchar(300)"
-        },
-        {
-          "name": "hero_intro",
-          "type": "text"
-        },
-        {
-          "name": "listing",
-          "type": "json"
-        }
-      ],
-      "admin_form": [
-        {
-          "name": "callback_field",
-          "label": "Callback field",
-          "type": "text"
-        },
-        {
-          "name": "country_group_heading",
-          "label": "Country group heading",
-          "type": "text"
-        },
-        {
-          "name": "hero_heading",
-          "label": "Hero heading",
-          "type": "text"
-        },
-        {
-          "name": "hero_intro",
-          "label": "Hero intro",
-          "type": "textarea"
-        },
-        {
-          "name": "listing",
-          "label": "Listing",
-          "type": "repeater"
-        }
-      ],
-      "sections": [
-        {
-          "section": "header",
-          "chrome": "MINIMAL_HEADER"
-        },
-        {
-          "section": "callback",
-          "uses": [
-            "primary_button"
-          ],
-          "content": [
-            "callback_field"
-          ]
-        },
-        {
-          "section": "country",
-          "content": [
-            "country_group_heading"
-          ]
-        },
-        {
-          "section": "hero",
-          "content": [
-            "hero_heading",
-            "hero_intro"
-          ]
-        },
-        {
-          "section": "listing",
-          "uses": [
-            "navigation_card"
-          ],
-          "content": [
-            "listing"
-          ]
-        },
-        {
-          "section": "footer",
-          "chrome": "FOOTER"
-        }
-      ]
-    },
-    {
-      "name": "all_solutions",
-      "label": "All Solutions",
-      "table": "solution_archive",
-      "columns": [
-        {
-          "name": "catalogue",
-          "type": "json"
-        },
-        {
-          "name": "cta_heading",
-          "type": "varchar(300)"
-        },
-        {
-          "name": "hero_heading",
-          "type": "varchar(300)"
-        },
-        {
-          "name": "hero_subcopy",
-          "type": "text"
-        }
-      ],
-      "admin_form": [
-        {
-          "name": "catalogue",
-          "label": "Catalogue",
-          "type": "repeater"
-        },
-        {
-          "name": "cta_heading",
-          "label": "Cta heading",
-          "type": "text"
-        },
-        {
-          "name": "hero_heading",
-          "label": "Hero heading",
-          "type": "text"
-        },
-        {
-          "name": "hero_subcopy",
-          "label": "Hero subcopy",
-          "type": "textarea"
-        }
-      ],
-      "sections": [
-        {
-          "section": "header",
-          "chrome": "MINIMAL_HEADER"
-        },
-        {
-          "section": "catalogue",
-          "uses": [
-            "navigation_card"
-          ],
-          "content": [
-            "catalogue"
-          ]
-        },
-        {
-          "section": "cta",
-          "uses": [
-            "primary_button"
-          ],
-          "content": [
-            "cta_heading"
-          ]
-        },
-        {
-          "section": "hero",
-          "content": [
-            "hero_heading",
-            "hero_subcopy"
-          ]
-        },
-        {
-          "section": "footer",
-          "chrome": "FOOTER"
-        }
-      ]
-    },
-    {
       "name": "category",
       "label": "Category",
       "table": "categories",
@@ -1130,6 +955,101 @@
       ]
     },
     {
+      "name": "property_archive",
+      "label": "Property Archive",
+      "table": "property_archive",
+      "columns": [
+        {
+          "name": "callback_field",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "country_group_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "listing",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "callback_field",
+          "label": "Callback field",
+          "type": "text"
+        },
+        {
+          "name": "country_group_heading",
+          "label": "Country group heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero intro",
+          "type": "textarea"
+        },
+        {
+          "name": "listing",
+          "label": "Listing",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "callback",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "callback_field"
+          ]
+        },
+        {
+          "section": "country",
+          "content": [
+            "country_group_heading"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "listing",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "listing"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
       "name": "solution",
       "label": "Solution",
       "table": "solutions",
@@ -1263,6 +1183,86 @@
           "content": [
             "values",
             "values_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "solution_archive",
+      "label": "Solution Archive",
+      "table": "solution_archive",
+      "columns": [
+        {
+          "name": "catalogue",
+          "type": "json"
+        },
+        {
+          "name": "cta_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_subcopy",
+          "type": "text"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "catalogue",
+          "label": "Catalogue",
+          "type": "repeater"
+        },
+        {
+          "name": "cta_heading",
+          "label": "Cta heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_subcopy",
+          "label": "Hero subcopy",
+          "type": "textarea"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "catalogue",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "catalogue"
+          ]
+        },
+        {
+          "section": "cta",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "cta_heading"
+          ]
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_subcopy"
           ]
         },
         {

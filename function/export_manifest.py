@@ -10,6 +10,7 @@ database table + columns (DATABASE_TABLE) and the front-end section composition
 
 Reference artifact — not used by the site build.
 """
+import glob
 import importlib
 import json
 import os
@@ -17,20 +18,25 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# folder -> function/template file stem
-MODULES = {
-    "all-locations": "all_locations", "all-solutions": "all_solutions",
-    "category": "category", "city": "city", "country": "country",
-    "enquiries": "enquiries", "error": "error", "home": "home",
-    "legal": "legal", "properties": "properties", "solution": "solution",
-}
+# Shared folders hold no page modules.
+SKIP_DIRS = {"elements", "nav-and-footer", "__pycache__"}
+
+
+def _module_files():
+    """Every <stem>_function.py anywhere under function/ (a folder may hold more
+    than one module, e.g. properties/ holds property + property_archive)."""
+    for path in sorted(glob.glob(os.path.join(HERE, "**", "*_function.py"), recursive=True)):
+        rel = os.path.relpath(path, HERE)
+        if any(part in SKIP_DIRS for part in rel.split(os.sep)):
+            continue
+        yield os.path.dirname(path), os.path.basename(path)[:-3]  # (dir, stem)
 
 
 def build():
     modules = []
-    for folder, stem in MODULES.items():
-        sys.path.insert(0, os.path.join(HERE, folder))
-        fn = importlib.import_module(stem + "_function")
+    for folder, stem in _module_files():
+        sys.path.insert(0, folder)
+        fn = importlib.import_module(stem)
         modules.append({
             "name": fn.MODULE,
             "label": fn.MODULE.replace("_", " ").title(),
