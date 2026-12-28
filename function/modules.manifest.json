@@ -5,6 +5,7 @@
     {
       "name": "category",
       "label": "Category",
+      "singleton": false,
       "table": "categories",
       "columns": [
         {
@@ -180,6 +181,7 @@
     {
       "name": "city",
       "label": "City",
+      "singleton": false,
       "table": "city_pages",
       "columns": [
         {
@@ -297,6 +299,7 @@
     {
       "name": "country",
       "label": "Country",
+      "singleton": false,
       "table": "country_pages",
       "columns": [
         {
@@ -386,6 +389,7 @@
     {
       "name": "enquiries",
       "label": "Enquiries",
+      "singleton": true,
       "table": "lead_submissions",
       "columns": [
         {
@@ -503,6 +507,7 @@
     {
       "name": "error",
       "label": "Error",
+      "singleton": true,
       "table": "error_pages",
       "columns": [
         {
@@ -550,6 +555,7 @@
     {
       "name": "home",
       "label": "Home",
+      "singleton": true,
       "table": "home_page",
       "columns": [
         {
@@ -695,6 +701,7 @@
     {
       "name": "legal",
       "label": "Legal",
+      "singleton": false,
       "table": "legal_pages",
       "columns": [
         {
@@ -819,6 +826,7 @@
     {
       "name": "properties",
       "label": "Properties",
+      "singleton": false,
       "table": "properties",
       "columns": [
         {
@@ -957,6 +965,7 @@
     {
       "name": "property_archive",
       "label": "Property Archive",
+      "singleton": true,
       "table": "property_archive",
       "columns": [
         {
@@ -1052,6 +1061,7 @@
     {
       "name": "solution",
       "label": "Solution",
+      "singleton": false,
       "table": "solutions",
       "columns": [
         {
@@ -1194,6 +1204,7 @@
     {
       "name": "solution_archive",
       "label": "Solution Archive",
+      "singleton": true,
       "table": "solution_archive",
       "columns": [
         {

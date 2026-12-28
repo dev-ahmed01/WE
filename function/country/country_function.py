@@ -9,6 +9,9 @@ from country_template import SECTIONS  # noqa: F401
 
 MODULE = 'country'
 
+# Singleton: one page only (won't multiply) vs a module that has many pages.
+SINGLETON = False
+
 # The add/edit form shown in the admin dashboard for this module.
 ADMIN_FORM = [
     {
