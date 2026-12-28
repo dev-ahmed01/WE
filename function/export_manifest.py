@@ -40,6 +40,9 @@ def build():
         modules.append({
             "name": fn.MODULE,
             "label": fn.MODULE.replace("_", " ").title(),
+            # Singleton = one page only (home, enquiries, archives); otherwise the
+            # module has many pages. Drives the admin's Modules vs Other grouping.
+            "singleton": bool(getattr(fn, "SINGLETON", False)),
             "table": fn.DATABASE_TABLE["name"],
             "columns": fn.DATABASE_TABLE["columns"],
             "admin_form": fn.ADMIN_FORM,

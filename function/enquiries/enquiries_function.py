@@ -9,6 +9,9 @@ from enquiries_template import SECTIONS  # noqa: F401
 
 MODULE = 'enquiries'
 
+# Singleton: one page only (won't multiply) vs a module that has many pages.
+SINGLETON = True
+
 # The add/edit form shown in the admin dashboard for this module.
 ADMIN_FORM = [
     {
