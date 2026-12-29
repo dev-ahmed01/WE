@@ -79,7 +79,7 @@ def main():
                     "POST", auth=True)
     assert rollback["publication"]["version"] == 1
     restored = call(PUBLIC, "/", text=True)
-    assert changed_heading not in restored and old_heading in restored, "Rollback did not restore approved HTML"
+    assert restored == original, "Rollback did not restore the exact original published HTML"
 
     # New dynamic page: use a compiled, approved solution master at a new URL.
     new = call(ADMIN, "/api/modules/solution/pages", "POST", {
