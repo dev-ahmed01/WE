@@ -17,11 +17,11 @@ automatic HTTPS and deployment workflows.
   `public.lead_submissions` and immutable `module_publications`
 - Public live HTML: `we-live` Docker volume, rebuilt from PostgreSQL on startup
 - TLS: built-in Caddy; 1Panel is optional for managing Docker and files and
-  must not run a conflicting OpenResty proxy on port 80/443.
+  must not run a conflicting OpenResty proxy on port 80/443. Hostinger's 1Panel template currently uses Ubuntu 26.04; both 24.04 and 26.04 are supported by the bootstrap.
 
 ## Required first-time inputs (cannot be automated without server access)
 
-1. Purchase KVM 4, choose a **fresh Ubuntu 24.04 LTS VPS** and configure SSH key access for root.
+1. Purchase KVM 4 and select **Hostinger's 1Panel template (Ubuntu 26.04)** or a clean Ubuntu 24.04/26.04 VPS. Configure SSH key access for root. Do not install 1Panel's OpenResty on ports 80/443 because the WE gateway already owns these.
 2. Create the GitHub environment `hostinger-production`. Add these four
    environment secrets:
    - `HOSTINGER_HOST`: VPS hostname or public IP (not a URL).
