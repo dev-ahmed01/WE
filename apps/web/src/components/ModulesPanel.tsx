@@ -100,7 +100,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
       } catch {
         // Friendly newline format is supported as well as exact JSON arrays.
         if (input.startsWith('[') || input.startsWith('{')) throw new Error(f.label + ' must be a valid JSON array')
-        parsed = input.split('\\n').map(x => x.trim()).filter(Boolean)
+        parsed = input.split('\n').map(x => x.trim()).filter(Boolean)
       }
       if (!Array.isArray(parsed)) throw new Error(f.label + ' must be a JSON array')
       o[f.name] = parsed
