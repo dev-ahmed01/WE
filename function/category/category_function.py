@@ -117,3 +117,39 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/managed-office/south-bangalore/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "section.hero h1"
+    },
+    "hero_intro": {
+        "selector": "section.hero .copy > p"
+    },
+    "benefits_eyebrow": {
+        "selector": "#benefits-heading"
+    },
+    "benefits_row": {
+        "selector": "#benefits .bn-title"
+    },
+    "consultation_banner": {
+        "selector": "#consult-heading"
+    },
+    "consultation_offer_ticket": {
+        "selector": "#office-checklist"
+    },
+    "enquiry_value": {
+        "selector": "#why-us .we-enquiry-value"
+    },
+    "locations": {
+        "selector": "#offices .office-grid a"
+    },
+    "steps": {
+        "selector": "#benefits .bn-row"
+    },
+    "testimonial": {
+        "selector": "#why-us .we-enquiry-value"
+    }
+}

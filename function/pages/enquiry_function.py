@@ -66,3 +66,27 @@ DATABASE_TABLE = {"name": "enquiry_pages", "columns": [
 ]}
 def template():
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/enquiry/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "#enquiry-form h1"
+    },
+    "founder_note": {
+        "selector": ".we-founder-note p"
+    },
+    "clientele": {
+        "selector": "#enquiry-clientele .cl-logo-cell"
+    },
+    "about_body": {
+        "selector": "#enquiry-about > p"
+    },
+    "locations": {
+        "selector": "#locations .lk-property-card"
+    },
+    "faqs": {
+        "selector": "#faqs .we-policy-section"
+    }
+}

@@ -81,3 +81,27 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/locations/bangalore/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "#city-hero h1"
+    },
+    "hero_intro": {
+        "selector": "#city-hero .we-landing-intro"
+    },
+    "hero_collage_image": {
+        "selector": "#city-hero img"
+    },
+    "category": {
+        "selector": "#city-services a"
+    },
+    "location": {
+        "selector": "#city-locations a"
+    },
+    "testimonial": {
+        "selector": "#stories .tm-card"
+    }
+}

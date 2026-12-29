@@ -50,6 +50,8 @@ def build():
             "columns": fn.DATABASE_TABLE["columns"],
             "admin_form": fn.ADMIN_FORM,
             "sections": fn.template(),
+            "public_template": getattr(fn, "PUBLIC_TEMPLATE", None),
+            "public_bindings": getattr(fn, "PUBLIC_BINDINGS", {}),
         })
     modules.sort(key=lambda m: m["name"])
     return {"version": 1, "source": "we/function", "modules": modules}

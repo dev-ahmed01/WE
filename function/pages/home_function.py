@@ -66,3 +66,27 @@ DATABASE_TABLE = {"name": "home_pages", "columns": [
 ]}
 def template():
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": ".hero h1"
+    },
+    "hero_intro": {
+        "selector": ".hero .main p"
+    },
+    "office_spaces_heading": {
+        "selector": "#home-solutions-title"
+    },
+    "highlights": {
+        "selector": ".hero-tag"
+    },
+    "solutions": {
+        "selector": ".home-solution-group"
+    },
+    "locations": {
+        "selector": "#locations .lk-property-card"
+    }
+}
