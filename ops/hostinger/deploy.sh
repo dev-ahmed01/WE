@@ -43,4 +43,23 @@ for i in $(seq 1 45); do
 done
 echo "WE health checks FAILED. Previous release: ${previous:-none}. Keeping backups and release artifacts for safe recovery." >&2
 "${compose[@]}" ps >&2
+# The database migrations are additive. Recover the previous known-good image
+# automatically and leave the failed release available for forensic review.
+if [[ -n "$previous" && "$previous" != "$release" && -s "$previous/compose.hostinger.yaml" ]]; then
+  echo "Restoring previous verified release from $previous" >&2
+  cd "$previous"
+  oldcompose=(docker compose -f compose.hostinger.yaml)
+  if "${oldcompose[@]}" build migrate admin public &&
+     "${oldcompose[@]}" up -d --no-deps --force-recreate api admin public gateway; then
+    for i in $(seq 1 30); do
+      if curl -fsS --max-time 3 http://127.0.0.1:8081/api/health/ready >/dev/null &&
+         curl -fsS --max-time 3 http://127.0.0.1:8080/ >/dev/null; then
+        echo "Previous WE release recovered; the failed new release remains unactivated." >&2
+        exit 1
+      fi
+      sleep 3
+    done
+  fi
+  echo "CRITICAL: automatic previous-release recovery failed. Operator intervention required." >&2
+fi
 exit 1
