@@ -113,6 +113,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     if (!mod) return
     // Clear any previously-opened (possibly locked) page so it cannot block a new one.
     setLocked(false); setArchived(false); setMeta(null); setOpenId(null); setPreview(false)
+    setPub(null); setOrigValues({}); setFields(mod.admin_form); setDraftPreviewHtml('')
     setAdding(true); setTitle(''); setPublicPath('')
     setVals(Object.fromEntries(mod.admin_form.map(f => [f.name, ''])))
   }
