@@ -1,21 +1,13 @@
-"""Dashboard-WE API: WE modules + module pages (module -> page -> fields).
+"""WE CMS API: module definitions are generated from this repository's function files.
 
-Module definitions come live from WE main. Every read pulls
-we/function/modules.manifest.json from the WE repo (GitHub contents API +
-WE_REPO_TOKEN, cached ~5 min); Dashboard-WE keeps no authoritative definition of
-its own (the DB holds only an offline-fallback copy). So every add/edit form is
-driven by the module's ADMIN_FORM as defined in WE main.
-
-A page created under a module stores its field values in Postgres
-(module_pages.values) -- that is content data, not a definition; opening the page
-returns those values plus the WE-main form definition (module -> page -> fields).
-
-Reading modules/pages needs a signed-in user; writing pages is staff-only.
+Run function/_system/export_manifest.py during the build. Page values are stored
+in module_pages; PostgreSQL named-column views are generated from the manifest.
+Publishing must be connected to the approved public renderer before cutover.
 """
-import base64
 import json
+import os
 import re
-import time
+from pathlib import Path
 
 import httpx
 from fastapi import APIRouter, Depends
@@ -41,40 +33,20 @@ SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 # (in-memory cached ~5 min). The WE repo is private, so it is read through the
 # GitHub contents API with WE_REPO_TOKEN. The DB keeps only a last-known copy as
 # an offline fallback, so the admin still works if WE main is momentarily down.
-DEFAULT_MANIFEST_URL = "https://api.github.com/repos/dev-ahmed01/we/contents/function/modules.manifest.json?ref=main"
-_CACHE = {"data": None, "ts": 0.0}
-_TTL_SECONDS = 300
-
-
-def _manifest_url() -> str:
-    return get_settings().we_manifest_url or DEFAULT_MANIFEST_URL
+# The deployed WE image owns its generated manifest. No GitHub token, remote
+# lookup or independently drifting CMS definition is required.
+_DEFAULT_PATH = Path(__file__).resolve().parents[4] / "function" / "modules.manifest.json"
 
 
 def _fetch_we_manifest():
-    """Fetch the module manifest live from WE main (cached ~5 min). Returns the
-    manifest dict, or the last cached copy / None on failure."""
-    url = _manifest_url()
-    if not url:
-        return None
-    now = time.time()
-    if _CACHE["data"] is not None and now - _CACHE["ts"] < _TTL_SECONDS:
-        return _CACHE["data"]
-    headers = {"Accept": "application/vnd.github+json"}
-    token = getattr(get_settings(), "we_repo_token", "")
-    if token:
-        headers["Authorization"] = "Bearer " + token
+    path = Path(os.environ.get("WE_MANIFEST_PATH") or _DEFAULT_PATH)
     try:
-        resp = httpx.get(url, headers=headers, timeout=10)
-        resp.raise_for_status()
-        data = resp.json()
-        # GitHub "contents" API returns base64; raw returns the JSON directly.
-        if isinstance(data, dict) and data.get("encoding") == "base64" and "content" in data:
-            data = json.loads(base64.b64decode(data["content"]))
-    except Exception:
-        return _CACHE["data"]  # serve stale cache if WE main is briefly unreachable
-    _CACHE["data"] = data
-    _CACHE["ts"] = now
-    return data
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("source") != "we/function" or not isinstance(data.get("modules"), list):
+            return None
+        return data
+    except (OSError, ValueError, TypeError):
+        return None
 
 
 def _module_specs(db: Session = None) -> dict:

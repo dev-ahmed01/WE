@@ -25,8 +25,9 @@ export default function ModuleSidebar({activeModule, activeNav, isAdmin, api, on
     api<ModuleLite[]>('/api/modules').then(setMods).catch(() => setMods([]))
   }, [reloadKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const multiply = mods.filter(m => !m.singleton)
-  const singles = mods.filter(m => m.singleton)
+  const pageModuleNames = new Set(['home', 'enquiry', 'legal', 'property_archive', 'solution_archive'])
+  const singles = mods.filter(m => m.singleton || pageModuleNames.has(m.name))
+  const multiply = mods.filter(m => !m.singleton && !pageModuleNames.has(m.name))
 
   const item = (m: ModuleLite) =>
     <button key={m.name} type="button"
@@ -45,8 +46,8 @@ export default function ModuleSidebar({activeModule, activeNav, isAdmin, api, on
       {multiply.map(item)}
       {!multiply.length && <div className="empty" style={{padding: '12px', fontSize: '12px'}}>Loading from WE…</div>}
     </nav>
-    <nav className="navigation" aria-label="Other pages">
-      <p className="side-label">Other</p>
+    <nav className="navigation" aria-label="Static pages">
+      <p className="side-label">Pages</p>
       {singles.map(item)}
     </nav>
     <nav className="navigation we-admin-nav" aria-label="Site tools">
@@ -57,7 +58,7 @@ export default function ModuleSidebar({activeModule, activeNav, isAdmin, api, on
       </button>
     </nav>
     {isAdmin && <small style={{padding: '10px 13px', color: '#777', fontSize: '10px', display: 'flex', gap: 6, alignItems: 'center'}}>
-      <RefreshCw size={11}/> Definitions live from WE main
+      <RefreshCw size={11}/> Definitions from WE function files
     </small>}
     <button className="logout" type="button" onClick={onSignOut}><LogOut size={17}/> Sign out</button>
   </aside>
