@@ -65,16 +65,12 @@ def test_single_head_and_no_destructive_0012():
     # The destructive purge revision is gone; the compat one is present.
     assert not any('purge_legacy_cms' in n for n in files), 'destructive purge migration still present'
     assert any('module_legacy_compat' in n for n in files), 'compat migration missing'
-    # Exactly one head in the chain.
-    revs, downs = {}, {}
-    for name, src in files.items():
-        r = re.search(r'revision\\s*=\\s*["\\\']([^"\\\']+)["\\\']', src)
-        d = re.search(r'down_revision\\s*=\\s*["\\\']?([^"\\\'\\n]+)["\\\']?', src)
-        if r:
-            revs[r.group(1)] = name
-            downs[r.group(1)] = d.group(1).strip() if d and d.group(1).strip() != 'None' else None
-    heads = set(revs) - {v for v in downs.values() if v}
-    assert len(heads) == 1, f'expected a single migration head, found {[revs[h] for h in heads]}'
+    # Ask Alembic itself to validate the DAG; hand-written regex parsers
+    # incorrectly treat historical single- vs double-quoted revision IDs.
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+    config = Config(str(VERSIONS.parent.parent / "alembic.ini"))
+    assert ScriptDirectory.from_config(config).get_heads() == ("0014",)
     # The compat migration must match production: no dropped tables, NO index,
     # and a non-destructive (no-op) downgrade that keeps the compatibility data.
     compat_src = next(src for n, src in files.items() if 'module_legacy_compat' in n)
