@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+[[ "$(id -u)" == "0" ]] || { echo "Deployment requires root/sudo" >&2; exit 1; }
+rev="${1:?Pass the 40-character approved Git commit SHA}"
+[[ "$rev" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid SHA" >&2; exit 1; }
+base=/opt/apps/WE
+exec 9>"$base/deploy.lock"
+flock -n 9 || { echo "Another release is already running" >&2; exit 1; }
+incoming="$base/incoming/$rev.tar.gz"
+release="$base/releases/$rev"
+[[ -s "$incoming" ]] || { echo "Missing release archive" >&2; exit 1; }
+mkdir -p "$release"
+if [[ ! -f "$release/compose.hostinger.yaml" ]]; then
+  tar -xzf "$incoming" -C "$release"
+fi
+[[ -s "$base/.env" ]] || { echo "Missing private $base/.env provisioning" >&2; exit 1; }
+cp "$base/.env" "$release/.env"
+chmod 0600 "$release/.env"
+cd "$release"
+set -a; source "$release/.env"; set +a
+compose=(docker compose -f compose.hostinger.yaml)
+# Validate every required configuration value before changing containers.
+"${compose[@]}" config --quiet
+previous="$(readlink -f "$base/current" || true)"
+# Back up the live DB before schema evolution. Abort on any backup failure.
+if docker ps --format '{{.Names}}' | grep -q '^we-hostinger-db-1$'; then
+  bash "$release/ops/hostinger/backup.sh" "pre-$rev"
+fi
+"${compose[@]}" build --pull migrate admin public
+"${compose[@]}" up -d db objects
+"${compose[@]}" run --rm migrate
+"${compose[@]}" up -d --no-deps --force-recreate api admin public gateway
+for i in $(seq 1 45); do
+  if curl -fsS --max-time 3 http://127.0.0.1:8081/api/health/ready >/dev/null &&
+     curl -fsS --max-time 3 http://127.0.0.1:8080/ >/dev/null; then
+      ln -sfn "$release" "$base/current.next"
+      mv -Tf "$base/current.next" "$base/current"
+      printf '%s\n' "$rev" >"$base/active-release"
+      echo "Release $rev healthy on Hostinger. HTTPS auto-configures when DNS points here."
+      exit 0
+  fi
+  sleep 3
+done
+echo "WE health checks FAILED. Previous release: ${previous:-none}. Keeping backups and release artifacts for safe recovery." >&2
+"${compose[@]}" ps >&2
+exit 1
