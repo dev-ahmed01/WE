@@ -174,13 +174,15 @@ def _apply_repeater(soup: BeautifulSoup, selector: str, items: list):
     originals = soup.select(selector)
     if not originals:
         raise PublicationError("No approved cards for repeater " + selector)
-    parent = originals[0].parent
-    if any(node.parent is not parent for node in originals):
-        raise PublicationError("Repeater cards do not share one parent")
-    # Unedited fields retain the exact approved HTML, styles and behaviour.
+    # Unedited fields retain exact approved HTML, including carousels spread
+    # over multiple parent wrappers. Only edited repeaters need a cloneable
+    # single-parent structure.
     defaults = [_item_as_data(item) for item in originals]
     if items == defaults:
         return
+    parent = originals[0].parent
+    if any(node.parent is not parent for node in originals):
+        raise PublicationError("Edited repeater cards must share one parent")
     template = copy.deepcopy(originals[0])
     for index, node in enumerate(originals):
         if index >= len(items):
