@@ -119,7 +119,7 @@ describe('ModulesPanel archived + legacy compatibility', () => {
     const row = (await screen.findByText('Fresh Page')).closest('.list-row') as HTMLElement
     fireEvent.click(within(row).getByText('Open'))
     await waitFor(() => expect(screen.getByText('Save')).toBeTruthy())
-    expect(screen.getByText('Publish')).toBeTruthy()
+    expect(screen.getByText('Push to live')).toBeTruthy()
     expect((screen.getByDisplayValue('Fresh Page') as HTMLInputElement).readOnly).toBe(false)
   })
 })
