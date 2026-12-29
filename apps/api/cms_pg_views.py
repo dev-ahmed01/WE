@@ -51,7 +51,7 @@ def validate(manifest):
         tables.add(table)
         form = {field["name"] for field in mod["admin_form"]}
         cols = [field["name"] for field in mod["columns"]]
-        if len(cols) != len(set(cols)) or form != set(cols):
+        if len(form) != len(mod["admin_form"]) or len(cols) != len(set(cols)) or form != set(cols):
             raise ValueError("%s must have exactly one column per ADMIN_FORM field" % name)
         for field in mod["columns"]:
             identifier(field["name"])
@@ -106,6 +106,15 @@ def apply(manifest):
                     (m["name"], m.get("label") or m["name"], m["table"], Json(m["admin_form"]),
                      Json(m["columns"]), Json(m["sections"]))
                 )
+            # Seed fixed pages as drafts in an empty installation. Never
+            # overwrite or publish existing live pages or imported data.
+            for name, slug, title in (("home", "home", "Home"), ("enquiry", "enquiry", "Enquiry")):
+                if any(m["name"] == name for m in manifest["modules"]):
+                    conn.execute(
+                        'INSERT INTO public.module_pages (module_name,title,slug,"values",status,created_at,updated_at) '
+                        "VALUES (%s,%s,%s,'{}'::json,'draft',now(),now()) ON CONFLICT (slug) DO NOTHING",
+                        (name, title, slug)
+                    )
             for sql in statements(manifest):
                 conn.execute(sql)
 
