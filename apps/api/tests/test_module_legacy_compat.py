@@ -68,8 +68,8 @@ def test_single_head_and_no_destructive_0012():
     # Exactly one head in the chain.
     revs, downs = {}, {}
     for name, src in files.items():
-        r = re.search(r"revision\s*=\s*'([^']+)'", src)
-        d = re.search(r"down_revision\s*=\s*'?([^'\n]+)'?", src)
+        r = re.search(r'revision\\s*=\\s*["\\\']([^"\\\']+)["\\\']', src)
+        d = re.search(r'down_revision\\s*=\\s*["\\\']?([^"\\\'\\n]+)["\\\']?', src)
         if r:
             revs[r.group(1)] = name
             downs[r.group(1)] = d.group(1).strip() if d and d.group(1).strip() != 'None' else None

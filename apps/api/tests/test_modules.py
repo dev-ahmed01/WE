@@ -166,7 +166,7 @@ def test_publish_then_edit_then_republish(monkeypatch):
         assert pub.status_code == 200, pub.text
         assert pub.json()['page']['status'] == 'published'
         assert pub.json()['publication']['version'] == 1
-        assert pub.json()['publication']['public_path'] == 'city/bangalore/index.html'
+        assert pub.json()['publication']['public_path'] == 'locations/bangalore/index.html'
 
         v1 = client.get(f'/api/modules/city/pages/{page_id}/published', headers=h)
         assert v1.status_code == 200
@@ -180,7 +180,7 @@ def test_publish_then_edit_then_republish(monkeypatch):
                                       'hero_intro': 'Flexible offices.'}})
         pub2 = client.post(f'/api/modules/city/pages/{page_id}/publish', headers=h)
         assert pub2.json()['publication']['version'] == 2
-        assert pub2.json()['publication']['public_path'] == 'city/bangalore/index.html'
+        assert pub2.json()['publication']['public_path'] == 'locations/bangalore/index.html'
 
         v2 = client.get(f'/api/modules/city/pages/{page_id}/published', headers=h)
         assert 'New Bangalore heading' in v2.text
