@@ -54,6 +54,32 @@ if [[ -n "${ADMIN_USERNAME:-}" ]]; then
   [[ "$ADMIN_USERNAME" =~ ^[A-Za-z0-9_-]+$ ]] || exit 1
   printf 'ADMIN_USERNAME=%s\n' "$ADMIN_USERNAME" >>"$base/.env.tmp"
 fi
+# Optional offsite encrypted restic backups (set in HOSTINGER_SETUP_ENV).
+# Never echo these values to deployment logs.
+if [[ -n "${RESTIC_REPOSITORY:-}" ]]; then
+  [[ -n "${RESTIC_PASSWORD:-}" ]] || { echo "Offsite RESTIC_PASSWORD missing" >&2; exit 1; }
+  [[ "$RESTIC_REPOSITORY" != *
+chmod 0600 "$base/.env"
+shred -u "$setup" 2>/dev/null || rm -f "$setup"
+echo "Private KVM secrets generated. Database and object-storage credentials remain server-only."
+\\n'* && "$RESTIC_PASSWORD" != *
+chmod 0600 "$base/.env"
+shred -u "$setup" 2>/dev/null || rm -f "$setup"
+echo "Private KVM secrets generated. Database and object-storage credentials remain server-only."
+\\n'* ]] || exit 1
+  printf 'RESTIC_REPOSITORY=%s\\nRESTIC_PASSWORD=%s\\n' "$RESTIC_REPOSITORY" "$RESTIC_PASSWORD" >>"$base/.env.tmp"
+  for key in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_DEFAULT_REGION; do
+    value="${!key:-}"
+    if [[ -n "$value" ]]; then
+      [[ "$value" != *
+chmod 0600 "$base/.env"
+shred -u "$setup" 2>/dev/null || rm -f "$setup"
+echo "Private KVM secrets generated. Database and object-storage credentials remain server-only."
+\\n'* ]] || exit 1
+      printf '%s=%s\\n' "$key" "$value" >>"$base/.env.tmp"
+    fi
+  done
+fi
 mv "$base/.env.tmp" "$base/.env"
 chmod 0600 "$base/.env"
 shred -u "$setup" 2>/dev/null || rm -f "$setup"
