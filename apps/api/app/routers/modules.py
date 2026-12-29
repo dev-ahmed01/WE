@@ -21,6 +21,8 @@ from ..db import get_db
 from ..deps import audit, fail
 from ..models import ModulePage, ModulePublication, User, utcnow
 from ..render import render_page_html
+from ..approved_publish import (ROOT, PublicationError, public_route, path_for_route,
+                                render_approved, publish_file, unpublish_file)
 from ..security import admin, current_user
 from ..legacy_editor import (build_schema, field_map, has_editable_snapshot, is_shared,
                              merge_values, supported_keys, valid_type)
@@ -93,12 +95,14 @@ def _require_spec(db: Session, name: str) -> dict:
 class PageInput(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     slug: str = Field('', max_length=255)
+    public_path: str = Field('', max_length=400)
     values: dict = Field(default_factory=dict)
     status: str = Field('draft', pattern=r'^(draft|published)$')
 
 
 class PagePatch(BaseModel):
     title: str | None = Field(None, min_length=1, max_length=200)
+    public_path: str | None = Field(None, max_length=400)
     values: dict | None = None
     status: str | None = Field(None, pattern=r'^(draft|published)$')
 
@@ -151,6 +155,8 @@ def _archived_legacy_ids(db: Session) -> set:
 
 def _page_json(p: ModulePage, legacy_archived: bool = False) -> dict:
     return {'id': p.id, 'module': p.module_name, 'title': p.title, 'slug': p.slug,
+            'public_path': p.public_path or public_route(p.module_name, p.slug),
+            'active_publication_id': p.active_publication_id,
             'values': p.values or {},
             # An archived legacy page must not read as live/published in the admin.
             'status': 'archived' if legacy_archived else p.status,
@@ -172,7 +178,7 @@ def _public_path(module: str, slug: str) -> str:
     """Where this page's static file lives in WE's public/ folder. Nested folder +
     index.html gives the clean, extensionless URL (/category/coworking/) that the
     live site relies on for SEO -- see docs/architecture/SCHEMA.md."""
-    return "%s/%s/index.html" % (module, slug)
+    return str(path_for_route(public_route(module, slug)))
 
 
 def _latest_publication(db: Session, page_id: int):
@@ -259,27 +265,55 @@ def list_archived_module_pages(name: str, db: Session = Depends(get_db), _: User
             for p in pages if getattr(p, 'legacy_page_id', None) in archived]
 
 
+def _validated_fields(spec: dict, values: dict):
+    allowed = {f["name"]: f for f in spec.get("admin_form") or []}
+    unknown = set(values) - set(allowed)
+    if unknown:
+        fail(422, "Unknown fields: " + ", ".join(sorted(unknown)))
+    for key, value in values.items():
+        ftype = allowed[key].get("type")
+        if ftype == "repeater" and value is not None and not isinstance(value, list):
+            fail(422, key + " requires a JSON array")
+        if isinstance(value, list) and len(value) > 40:
+            fail(422, key + " exceeds the maximum of 40 items")
+        if ftype != "repeater" and isinstance(value, (list, dict)):
+            fail(422, key + " requires a scalar value")
+
+
+def _validated_route(db: Session, name: str, slug: str, path: str, page_id: int = 0):
+    try:
+        route = public_route(name, slug, path)
+    except PublicationError as e:
+        fail(422, str(e))
+    existing = db.scalar(select(ModulePage.id).where(
+        ModulePage.public_path == route, ModulePage.deleted_at.is_(None),
+        ModulePage.id != page_id))
+    if existing is not None:
+        fail(409, "Public URL already belongs to another page")
+    return route
+
+
 @router.post('/api/modules/{name}/pages', status_code=201)
 def create_module_page(name: str, payload: PageInput, db: Session = Depends(get_db),
                        user: User = Depends(admin)):
     spec = _require_spec(db, name)
     if spec.get('singleton') and db.scalar(select(ModulePage.id).where(
             ModulePage.module_name == name, ModulePage.deleted_at.is_(None))):
-        fail(409, 'This fixed page already exists')
-    allowed = {f.get('name') for f in spec['admin_form']}
-    unknown = set(payload.values) - allowed
-    if unknown:
-        fail(422, 'Unknown fields for this module: %s' % ', '.join(sorted(unknown)))
+        fail(409, "This fixed page already exists")
+    _validated_fields(spec, payload.values)
     slug = _slugify(payload.slug or payload.title)
     if not slug or not SLUG_RE.match(slug):
         fail(422, 'Invalid slug')
     if db.scalar(select(ModulePage.id).where(ModulePage.slug == slug, ModulePage.deleted_at.is_(None))):
-        fail(409, 'A page with this slug already exists')
+        fail(409, "A page with this slug already exists")
+    route = _validated_route(db, name, slug, payload.public_path)
+    if get_settings().app_environment == 'production' and payload.status == 'published':
+        fail(422, "Create draft first; use Push to live to publish")
     p = ModulePage(module_name=name, title=payload.title.strip(), slug=slug,
-                   values=payload.values, status=payload.status)
+                   public_path=route, values=payload.values, status=payload.status)
     db.add(p)
     db.flush()
-    audit(db, user, 'module_page_create', str(p.id), {'module': name, 'slug': slug})
+    audit(db, user, 'module_page_create', str(p.id), {'module': name, 'route': route})
     db.commit()
     db.refresh(p)
     return _page_json(p)
@@ -298,7 +332,7 @@ def get_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     # definition + its DB columns + current publish state.
     return {'page': _page_json(p, legacy_archived=archived), 'fields': spec['admin_form'],
             'columns': spec.get('columns') or [],
-            'publication': _publication_json(_latest_publication(db, p.id), include_html=True)}
+            'publication': _publication_json(_active_publication(db, p), include_html=True)}
 
 
 @router.patch('/api/modules/{name}/pages/{page_id}')
@@ -310,14 +344,19 @@ def update_module_page(name: str, page_id: int, payload: PagePatch, db: Session 
         fail(404, 'Page not found')
     _guard_legacy(p)
     data = payload.model_dump(exclude_unset=True)
+    if data.get('public_path') is not None:
+        route = _validated_route(db, name, p.slug, data['public_path'] or '')
+        if p.active_publication_id and route != p.public_path:
+            fail(409, "Published pages cannot move URL; create a redirect/release migration")
+        p.public_path = route
     if data.get('values') is not None:
-        unknown = set(data['values']) - {f.get('name') for f in spec['admin_form']}
-        if unknown:
-            fail(422, 'Unknown fields: %s' % ', '.join(sorted(unknown)))
+        _validated_fields(spec, data['values'])
         p.values = data['values']
     if data.get('title') is not None:
         p.title = data['title'].strip()
     if data.get('status') is not None:
+        if get_settings().app_environment == 'production' and data['status'] == 'published' and not p.active_publication_id:
+            fail(422, 'Push to live is required to publish')
         p.status = data['status']
     p.updated_at = utcnow()
     audit(db, user, 'module_page_update', str(p.id), {'module': name})
@@ -334,52 +373,135 @@ def delete_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     if not p or p.module_name != name or p.deleted_at is not None:
         fail(404, 'Page not found')
     _guard_legacy(p)
+    if p.active_publication_id:
+        fail(409, 'Published pages cannot be deleted; protect their URL and publication history')
     p.deleted_at = utcnow()
     audit(db, user, 'module_page_delete', str(p.id), {'module': name})
     db.commit()
     return {'ok': True}
 
 
-@router.post('/api/modules/{name}/pages/{page_id}/publish')
-def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
-                        user: User = Depends(admin)):
-    """Freeze the page as static HTML. Renders the module's WE-main sections +
-    this page's stored values, writes a new publication version, and marks the
-    page published. Re-publishing after an edit regenerates over the same slug --
-    the 'published = static, edit row -> republish' loop. Writing the file into
-    WE's public/ folder is the deploy step; this is its source of truth."""
+def _active_publication(db: Session, page: ModulePage):
+    if page.active_publication_id:
+        pub = db.get(ModulePublication, page.active_publication_id)
+        if pub and pub.page_id == page.id:
+            return pub
+    # Legacy/dev compatibility: this does not activate or serve an orphan snapshot.
+    return _latest_publication(db, page.id) if not os.environ.get("WE_APPROVED_ROOT") else None
+
+
+def _render_approved_or_dev(spec: dict, page: ModulePage) -> str:
+    if ROOT.is_dir() and os.environ.get("WE_APPROVED_ROOT"):
+        return render_approved(spec, page.public_path or public_route(page.module_name, page.slug),
+                               page.values or {}, page.title)
+    if get_settings().app_environment == "production":
+        raise PublicationError("Approved WE site templates not built in API image")
+    return render_page_html(spec, page.title, page.slug, page.values or {})
+
+
+@router.get('/api/modules/{name}/pages/{page_id}/preview', response_class=HTMLResponse)
+def preview_module_page(name: str, page_id: int, db: Session = Depends(get_db),
+                        _: User = Depends(current_user)):
     spec = _require_spec(db, name)
     p = db.get(ModulePage, page_id)
     if not p or p.module_name != name or p.deleted_at is not None:
-        fail(404, 'Page not found')
-    _guard_legacy(p)  # preserves legacy publication snapshots; no republish
-    # Only the approved WE renderer may publish into production. The imported
-    # generic renderer is retained for isolated development regression tests.
-    if get_settings().app_environment == 'production':
-        fail(409, 'Publishing unavailable until approved WE template renderer is verified')
-    html = render_page_html(spec, p.title, p.slug, p.values or {})
-    last = _latest_publication(db, p.id)
-    version = (last.version + 1) if last else 1
+        fail(404, "Page not found")
+    _guard_legacy(p)
+    try:
+        html = _render_approved_or_dev(spec, p)
+    except PublicationError as e:
+        fail(422, str(e))
+    return HTMLResponse(content=html, headers={"Cache-Control": "no-store",
+                                               "X-Robots-Tag": "noindex, nofollow"})
+
+
+@router.post('/api/modules/{name}/pages/{page_id}/publish')
+def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
+                        user: User = Depends(admin)):
+    spec = _require_spec(db, name)
+    p = db.scalar(select(ModulePage).where(ModulePage.id == page_id).with_for_update())
+    if not p or p.module_name != name or p.deleted_at is not None:
+        fail(404, "Page not found")
+    _guard_legacy(p)
+    route = _validated_route(db, name, p.slug, p.public_path or '')
+    _validated_fields(spec, p.values or {})
+    try:
+        html = _render_approved_or_dev(spec, p)
+    except PublicationError as e:
+        fail(422, str(e))
+    old = _active_publication(db, p)
+    version = (_latest_publication(db, p.id).version + 1) if _latest_publication(db, p.id) else 1
     pub = ModulePublication(module_name=name, page_id=p.id, slug=p.slug,
                             version=version, html=html)
     db.add(pub)
+    db.flush()
+    p.public_path = route
+    p.active_publication_id = pub.id
     p.status = 'published'
     p.updated_at = utcnow()
     audit(db, user, 'module_page_publish', str(p.id),
-          {'module': name, 'slug': p.slug, 'version': version, 'bytes': len(html)})
-    db.commit()
+          {'route': route, 'version': version, 'approved_template': True})
+    use_live = ROOT.is_dir() and bool(os.environ.get("WE_APPROVED_ROOT"))
+    try:
+        if use_live:
+            publish_file(route, html)
+        db.commit()
+    except Exception:
+        db.rollback()
+        if use_live:
+            if old:
+                publish_file(route, old.html)
+            else:
+                unpublish_file(route)
+        raise
     db.refresh(pub)
     return {'page': _page_json(p), 'publication': _publication_json(pub, include_html=True)}
+
+
+@router.post('/api/modules/{name}/pages/{page_id}/rollback/{version}')
+def rollback_module_page(name: str, page_id: int, version: int,
+                         db: Session = Depends(get_db), user: User = Depends(admin)):
+    _require_spec(db, name)
+    p = db.scalar(select(ModulePage).where(ModulePage.id == page_id).with_for_update())
+    if not p or p.module_name != name or p.deleted_at is not None:
+        fail(404, "Page not found")
+    _guard_legacy(p)
+    target = db.scalar(select(ModulePublication).where(
+        ModulePublication.page_id == page_id, ModulePublication.version == version))
+    if not target:
+        fail(404, "Publication version not found")
+    old = _active_publication(db, p)
+    route = _validated_route(db, name, p.slug, p.public_path or '')
+    p.active_publication_id = target.id
+    p.status = 'published'
+    p.updated_at = utcnow()
+    audit(db, user, 'module_page_rollback', str(p.id), {'to_version': version, 'route': route})
+    use_live = ROOT.is_dir() and bool(os.environ.get("WE_APPROVED_ROOT"))
+    try:
+        if use_live:
+            publish_file(route, target.html)
+        db.commit()
+    except Exception:
+        db.rollback()
+        if use_live:
+            if old:
+                publish_file(route, old.html)
+            else:
+                unpublish_file(route)
+        raise
+    return {'page': _page_json(p), 'publication': _publication_json(target, include_html=True)}
 
 
 @router.get('/api/modules/{name}/pages/{page_id}/published', response_class=HTMLResponse)
 def view_published_module_page(name: str, page_id: int, db: Session = Depends(get_db),
                                _: User = Depends(current_user)):
-    """Serve the latest frozen static HTML for this page (what the public page is)."""
-    pub = _latest_publication(db, page_id)
-    if pub is None or pub.module_name != name:
-        fail(404, 'Not published yet')
-    return HTMLResponse(content=pub.html)
+    p = db.get(ModulePage, page_id)
+    if not p or p.module_name != name or p.deleted_at is not None:
+        fail(404, "Page not found")
+    pub = _active_publication(db, p)
+    if pub is None:
+        fail(404, "Not published yet")
+    return HTMLResponse(content=pub.html, headers={'Cache-Control':'no-store'})
 
 
 @router.get('/api/modules/{name}/pages/{page_id}/legacy')
