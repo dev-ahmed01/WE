@@ -184,10 +184,9 @@ def test_legacy_publication_snapshots_are_preserved(monkeypatch):
 
 # ---------------------------------------------------------------- already-deployed DB
 
-def test_db_already_at_0012_needs_no_further_migration(tmp_path):
-    """A database already stamped at revision 0012 with the compatibility columns
-    present (production's state) is at head: the new API needs no further
-    migration, and no ix_module_pages_legacy_page_id index is created."""
+def test_upgrading_fresh_db_to_latest_head_is_idempotent_and_prunes_empty_legacy(tmp_path):
+    """A clean install upgrades through 0012 without destructive data changes,
+    reaches the new head, and removes only verifiably empty legacy tables."""
     import subprocess
     import sqlite3
     dbfile = tmp_path / 'stamped.sqlite'
@@ -199,8 +198,8 @@ def test_db_already_at_0012_needs_no_further_migration(tmp_path):
                          capture_output=True, text=True).stdout
     head = subprocess.run(['alembic', 'heads'], cwd=api_dir, env=env, check=True,
                           capture_output=True, text=True).stdout
-    assert '0012' in cur and '(head)' in cur, f'DB not at head after upgrade: {cur!r}'
-    assert '0012' in head
+    assert '0014' in cur and '(head)' in cur, f'DB not at head after upgrade: {cur!r}'
+    assert '0014' in head
     # Re-running upgrade is a no-op (already at head -> no further migration needed).
     again = subprocess.run(['alembic', 'upgrade', 'head'], cwd=api_dir, env=env,
                            capture_output=True, text=True)
@@ -211,11 +210,13 @@ def test_db_already_at_0012_needs_no_further_migration(tmp_path):
     idx = {r[1] for r in con.execute('PRAGMA index_list(module_pages)')}
     assert {'legacy_page_id', 'seo', 'template_snapshot'} <= cols
     assert 'ix_module_pages_legacy_page_id' not in idx, 'production 0012 creates no such index'
-    # all nine legacy tables still present
+    # A fresh database has no historic page content to retain; empty
+    # legacy relations are removed, while module/page/lead storage remains.
     tables = {r[0] for r in con.execute("select name from sqlite_master where type='table'")}
+    assert {'module_pages', 'module_publications', 'lead_submissions', 'modules'} <= tables
     for legacy in ('pages', 'templates', 'publications', 'template_revisions',
                    'categories', 'shared_content', 'redirects', 'media', 'properties'):
-        assert legacy in tables
+        assert legacy not in tables
     con.close()
 
 
