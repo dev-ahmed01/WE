@@ -15,6 +15,14 @@ RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NE]
 # parent folder has no page of its own
 RewriteRule ^managed-office/?$ /managed-office/south-bangalore/ [L,R=301]
+# legacy /pages/* URLs -> their current locations (pages moved out of /pages/)
+RewriteRule ^pages/legal-(.+?)/?$ /legal/$1/ [L,R=301]
+RewriteRule ^pages/legal/?$ /legal/ [L,R=301]
+RewriteRule ^pages/emlen-legal/?$ /emlen-legal/ [L,R=301]
+RewriteRule ^pages/home/?$ / [L,R=301]
+RewriteRule ^pages/enquiry/?$ /enquiry/ [L,R=301]
+RewriteRule ^pages/locations/?$ /locations/ [L,R=301]
+RewriteRule ^pages/solutions/?$ /solutions/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>
