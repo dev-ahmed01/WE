@@ -8,7 +8,7 @@ set -Eeuo pipefail
 }
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq ca-certificates curl gnupg openssl jq restic >/dev/null
+apt-get install -y -qq ca-certificates curl gnupg openssl jq restic cron >/dev/null
 if ! docker compose version >/dev/null 2>&1; then
   install -m 0755 -d /etc/apt/keyrings
   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
@@ -19,9 +19,16 @@ if ! docker compose version >/dev/null 2>&1; then
   apt-get update -qq
   apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin >/dev/null
 fi
-systemctl enable --now docker
+systemctl enable --now docker cron
 mkdir -p /opt/apps/WE/{incoming,releases,backups}
 chmod 0700 /opt/apps/WE /opt/apps/WE/backups /opt/apps/WE/incoming
 # 1Panel itself is compatible. Do not install a competing host-level web server
 # on ports 80/443; our Caddy container will own automatic HTTPS.
-echo "WE KVM prerequisites installed. No DNS, database or application data changed."
+cat >/etc/cron.d/we-hostinger-backup <<'CRON'
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Twice-daily automated PostgreSQL snapshots; offsite restic if configured.
+15 2,14 * * * root if test -f /opt/apps/WE/current/ops/hostinger/backup.sh; then bash /opt/apps/WE/current/ops/hostinger/backup.sh >>/var/log/we-hostinger-backup.log 2>&1; fi
+CRON
+chmod 0644 /etc/cron.d/we-hostinger-backup
+echo "WE KVM prerequisites, automatic backups and Docker installed. No DNS or application data changed."
