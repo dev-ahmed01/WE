@@ -75,6 +75,8 @@ class ModulePage(Base):
     module_name: Mapped[str] = mapped_column(String(80), index=True)
     title: Mapped[str] = mapped_column(String(200))
     slug: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    public_path: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    active_publication_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     values: Mapped[dict] = mapped_column(JSON, default=dict)
     status: Mapped[str] = mapped_column(String(20), default='draft', nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
