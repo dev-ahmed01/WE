@@ -65,3 +65,18 @@ jobs:
           ADMIN_EMAIL: ci@example.test
           ADMIN_PASSWORD: dummy_ci_login_password
         run: docker compose -f compose.hostinger.yaml config --quiet
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POSTGRES_PASSWORD: dummy_ci_password_only
+      DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
+      MINIO_ROOT_USER: workspace
+      MINIO_ROOT_PASSWORD: dummy_ci_storage_password
+      JWT_SECRET: dummy_ci_very_long_random_string_not_real
+      ADMIN_EMAIL: ci@example.test
+      ADMIN_PASSWORD: dummy_ci_login_password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual Hostinger images from WE only
+        run: docker compose -f compose.hostinger.yaml build migrate admin public
