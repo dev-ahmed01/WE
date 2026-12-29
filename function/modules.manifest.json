@@ -387,6 +387,211 @@
       ]
     },
     {
+      "name": "enquiry",
+      "label": "Enquiry",
+      "singleton": true,
+      "table": "enquiry_pages",
+      "columns": [
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "founder_note",
+          "type": "text"
+        },
+        {
+          "name": "clientele",
+          "type": "json"
+        },
+        {
+          "name": "about_body",
+          "type": "text"
+        },
+        {
+          "name": "locations",
+          "type": "json"
+        },
+        {
+          "name": "faqs",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "founder_note",
+          "label": "Founder note",
+          "type": "textarea"
+        },
+        {
+          "name": "clientele",
+          "label": "Clientele",
+          "type": "repeater"
+        },
+        {
+          "name": "about_body",
+          "label": "About",
+          "type": "textarea"
+        },
+        {
+          "name": "locations",
+          "label": "Locations",
+          "type": "repeater"
+        },
+        {
+          "name": "faqs",
+          "label": "FAQs",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "founder_note"
+          ]
+        },
+        {
+          "section": "clientele",
+          "content": [
+            "clientele"
+          ]
+        },
+        {
+          "section": "about",
+          "content": [
+            "about_body"
+          ]
+        },
+        {
+          "section": "locations",
+          "content": [
+            "locations"
+          ]
+        },
+        {
+          "section": "faqs",
+          "content": [
+            "faqs"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "label": "Home",
+      "singleton": true,
+      "table": "home_pages",
+      "columns": [
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "office_spaces_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "highlights",
+          "type": "json"
+        },
+        {
+          "name": "solutions",
+          "type": "json"
+        },
+        {
+          "name": "locations",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero introduction",
+          "type": "textarea"
+        },
+        {
+          "name": "office_spaces_heading",
+          "label": "Office spaces heading",
+          "type": "text"
+        },
+        {
+          "name": "highlights",
+          "label": "Highlights",
+          "type": "repeater"
+        },
+        {
+          "name": "solutions",
+          "label": "Solutions",
+          "type": "repeater"
+        },
+        {
+          "name": "locations",
+          "label": "Locations",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "highlights",
+          "content": [
+            "highlights"
+          ]
+        },
+        {
+          "section": "solutions",
+          "content": [
+            "office_spaces_heading",
+            "solutions"
+          ]
+        },
+        {
+          "section": "locations",
+          "content": [
+            "locations"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ]
+    },
+    {
       "name": "legal",
       "label": "Legal",
       "singleton": false,
