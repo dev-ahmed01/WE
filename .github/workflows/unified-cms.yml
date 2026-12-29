@@ -64,6 +64,7 @@ jobs:
           JWT_SECRET: dummy_ci_very_long_random_string_not_real
           ADMIN_EMAIL: ci@example.test
           ADMIN_PASSWORD: dummy_ci_login_password
+      TLS_CONTACT_EMAIL: ci@example.test
         run: docker compose -f compose.hostinger.yaml config --quiet
   images:
     runs-on: ubuntu-latest
@@ -76,6 +77,7 @@ jobs:
       JWT_SECRET: dummy_ci_very_long_random_string_not_real
       ADMIN_EMAIL: ci@example.test
       ADMIN_PASSWORD: dummy_ci_login_password
+      TLS_CONTACT_EMAIL: ci@example.test
     steps:
       - uses: actions/checkout@v4
       - name: Build actual Hostinger images from WE only
