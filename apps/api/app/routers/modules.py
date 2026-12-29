@@ -256,6 +256,9 @@ def list_archived_module_pages(name: str, db: Session = Depends(get_db), _: User
 def create_module_page(name: str, payload: PageInput, db: Session = Depends(get_db),
                        user: User = Depends(admin)):
     spec = _require_spec(db, name)
+    if spec.get('singleton') and db.scalar(select(ModulePage.id).where(
+            ModulePage.module_name == name, ModulePage.deleted_at.is_(None))):
+        fail(409, 'This fixed page already exists')
     allowed = {f.get('name') for f in spec['admin_form']}
     unknown = set(payload.values) - allowed
     if unknown:
@@ -343,6 +346,10 @@ def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     if not p or p.module_name != name or p.deleted_at is not None:
         fail(404, 'Page not found')
     _guard_legacy(p)  # preserves legacy publication snapshots; no republish
+    # Only the approved WE renderer may publish into production. The imported
+    # generic renderer is retained for isolated development regression tests.
+    if get_settings().app_environment == 'production':
+        fail(409, 'Publishing unavailable until approved WE template renderer is verified')
     html = render_page_html(spec, p.title, p.slug, p.values or {})
     last = _latest_publication(db, p.id)
     version = (last.version + 1) if last else 1
