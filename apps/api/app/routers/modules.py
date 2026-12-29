@@ -185,15 +185,13 @@ def _publication_json(pub, include_html: bool = False) -> dict:
 
 @router.post('/api/modules/sync')
 def sync_modules(db: Session = Depends(get_db), user: User = Depends(admin)):
-    """Force a fresh pull of the module definitions from WE main (clears the
-    in-memory cache and refetches). Nothing is stored in Dashboard-WE -- WE main
-    is the only source. Returns how many modules WE main currently defines."""
-    _CACHE["ts"] = 0.0  # invalidate cache so the next fetch is fresh
+    """Re-read this deployment's function manifest; no GitHub cache or token."""
+    # Function file changes reach the CMS only after a reviewed build/deploy.
     data = _fetch_we_manifest()
     mods = data.get('modules') if isinstance(data, dict) else None
     if not isinstance(mods, list):
-        fail(502, 'Could not load the WE manifest from WE main (check WE_REPO_TOKEN / WE_MANIFEST_URL)')
-    audit(db, user, 'modules_sync', 'modules', {'count': len(mods), 'source': 'we-main'})
+        fail(502, 'Could not load local WE function manifest')
+    audit(db, user, 'modules_sync', 'modules', {'count': len(mods), 'source': 'we-local-manifest'})
     db.commit()
     return {'synced': len(mods)}
 
