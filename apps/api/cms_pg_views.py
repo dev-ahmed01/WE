@@ -64,7 +64,7 @@ def statements(manifest):
     yield "CREATE SCHEMA IF NOT EXISTS cms"
     for mod in modules:
         name, table = mod["name"], mod["table"]
-        cols = ["p.id AS page_id", "p.title", "p.slug", "p.status", "p.updated_at"]
+        cols = ["p.id AS page_id", "p.title AS page_title", "p.slug AS page_slug", "p.status AS page_status", "p.updated_at AS page_updated_at"]
         for field in mod["columns"]:
             key = field["name"]
             typ = column_type(field["type"])
