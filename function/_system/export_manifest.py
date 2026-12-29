@@ -16,17 +16,20 @@ import json
 import os
 import sys
 
+# This exporter lives in function/_system/; the page modules sit one level up,
+# directly under function/.
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)  # the function/ folder
 
-# Shared folders hold no page modules.
-SKIP_DIRS = {"elements", "nav-and-footer", "__pycache__"}
+# Support folders hold no page modules.
+SKIP_DIRS = {"_system", "elements", "nav-and-footer", "__pycache__"}
 
 
 def _module_files():
     """Every <stem>_function.py anywhere under function/ (a folder may hold more
     than one module, e.g. properties/ holds property + property_archive)."""
-    for path in sorted(glob.glob(os.path.join(HERE, "**", "*_function.py"), recursive=True)):
-        rel = os.path.relpath(path, HERE)
+    for path in sorted(glob.glob(os.path.join(ROOT, "**", "*_function.py"), recursive=True)):
+        rel = os.path.relpath(path, ROOT)
         if any(part in SKIP_DIRS for part in rel.split(os.sep)):
             continue
         yield os.path.dirname(path), os.path.basename(path)[:-3]  # (dir, stem)
@@ -54,7 +57,7 @@ def build():
 
 def main():
     manifest = build()
-    out = os.path.join(HERE, "modules.manifest.json")
+    out = os.path.join(ROOT, "modules.manifest.json")
     with open(out, "w") as f:
         json.dump(manifest, f, indent=2)
         f.write("\n")
