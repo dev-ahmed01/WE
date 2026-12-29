@@ -1,0 +1,16 @@
+{
+    email {$TLS_CONTACT_EMAIL}
+    auto_https disable_redirects
+}
+{$PUBLIC_DOMAIN} {
+    encode zstd gzip
+    header X-Content-Type-Options "nosniff"
+    header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    reverse_proxy public:80
+}
+{$ADMIN_DOMAIN} {
+    encode zstd gzip
+    header X-Content-Type-Options "nosniff"
+    header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    reverse_proxy admin:80
+}
