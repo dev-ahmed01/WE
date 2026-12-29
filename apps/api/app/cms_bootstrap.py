@@ -66,10 +66,23 @@ def seed_approved_catalogue(db: Session, manifest: dict):
         if not existing:
             existing = db.scalar(select(ModulePage).where(ModulePage.slug == slug))
         if existing:
-            # Backfill routes only; never overwrite user-edited values or status.
-            if existing.public_path is None:
+            # Only complete the two *empty draft placeholders* created by the
+            # manifest sync. All edited/imported pages are strictly preserved.
+            if (existing.public_path is None and existing.active_publication_id is None
+                    and not existing.values and existing.status == "draft"
+                    and module in ("home", "enquiry") and existing.module_name == module):
                 existing.public_path = route
-            # Existing pages and imported legacy content are left untouched.
+                existing.values = extract_defaults(modules[module], route)
+                pub = ModulePublication(module_name=module, page_id=existing.id,
+                                        slug=existing.slug, version=1,
+                                        html=file.read_text(encoding="utf-8"))
+                db.add(pub)
+                db.flush()
+                existing.active_publication_id = pub.id
+                existing.status = "published"
+                count += 1
+            elif existing.public_path is None and existing.module_name == module:
+                existing.public_path = route
             continue
         spec = modules[module]
         title = "Home" if route == "/" else route.strip("/").split("/")[-1].replace("-", " ").title()
