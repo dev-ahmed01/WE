@@ -176,7 +176,40 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/managed-office/south-bangalore/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "section.hero h1"
+        },
+        "hero_intro": {
+          "selector": "section.hero .copy > p"
+        },
+        "benefits_eyebrow": {
+          "selector": "#benefits-heading"
+        },
+        "benefits_row": {
+          "selector": "#benefits .bn-title"
+        },
+        "consultation_banner": {
+          "selector": "#consult-heading"
+        },
+        "consultation_offer_ticket": {
+          "selector": "#office-checklist"
+        },
+        "enquiry_value": {
+          "selector": "#why-us .we-enquiry-value"
+        },
+        "locations": {
+          "selector": "#offices .office-grid a"
+        },
+        "steps": {
+          "selector": "#benefits .bn-row"
+        },
+        "testimonial": {
+          "selector": "#why-us .we-enquiry-value"
+        }
+      }
     },
     {
       "name": "city",
@@ -294,7 +327,28 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/locations/bangalore/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "#city-hero h1"
+        },
+        "hero_intro": {
+          "selector": "#city-hero .we-landing-intro"
+        },
+        "hero_collage_image": {
+          "selector": "#city-hero img"
+        },
+        "category": {
+          "selector": "#city-services a"
+        },
+        "location": {
+          "selector": "#city-locations a"
+        },
+        "testimonial": {
+          "selector": "#stories .tm-card"
+        }
+      }
     },
     {
       "name": "country",
@@ -384,7 +438,22 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/locations/india/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "#city-hero h1"
+        },
+        "benefits_heading": {
+          "selector": "#benefits-heading"
+        },
+        "benefits": {
+          "selector": "#benefits .bn-row"
+        },
+        "city": {
+          "selector": "#city-locations a"
+        }
+      }
     },
     {
       "name": "enquiry",
@@ -489,7 +558,28 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/enquiry/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "#enquiry-form h1"
+        },
+        "founder_note": {
+          "selector": ".we-founder-note p"
+        },
+        "clientele": {
+          "selector": "#enquiry-clientele .cl-logo-cell"
+        },
+        "about_body": {
+          "selector": "#enquiry-about > p"
+        },
+        "locations": {
+          "selector": "#locations .lk-property-card"
+        },
+        "faqs": {
+          "selector": "#faqs .we-policy-section"
+        }
+      }
     },
     {
       "name": "home",
@@ -589,7 +679,28 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": ".hero h1"
+        },
+        "hero_intro": {
+          "selector": ".hero .main p"
+        },
+        "office_spaces_heading": {
+          "selector": "#home-solutions-title"
+        },
+        "highlights": {
+          "selector": ".hero-tag"
+        },
+        "solutions": {
+          "selector": ".home-solution-group"
+        },
+        "locations": {
+          "selector": "#locations .lk-property-card"
+        }
+      }
     },
     {
       "name": "legal",
@@ -714,7 +825,31 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/legal/privacy-policy/",
+      "public_bindings": {
+        "title": {
+          "selector": "main h1"
+        },
+        "subheading": {
+          "selector": "main h2"
+        },
+        "section_heading": {
+          "selector": "main h2"
+        },
+        "paragraph": {
+          "selector": "main p"
+        },
+        "updated_line": {
+          "selector": "main time"
+        },
+        "list": {
+          "selector": "main li"
+        },
+        "link": {
+          "selector": "main a"
+        }
+      }
     },
     {
       "name": "properties",
@@ -853,7 +988,34 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/workspaces/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "#hp-title"
+        },
+        "hero_address": {
+          "selector": ".hp-sub"
+        },
+        "about_heading": {
+          "selector": "#property-about h2"
+        },
+        "about_body": {
+          "selector": "#property-about p"
+        },
+        "amenity": {
+          "selector": "#amenities .we-am__item"
+        },
+        "highlight": {
+          "selector": "#highlights .we-hl__card"
+        },
+        "map_embed": {
+          "selector": "#locations iframe"
+        },
+        "room": {
+          "selector": "#solutions .we-solution-tab"
+        }
+      }
     },
     {
       "name": "property_archive",
@@ -949,7 +1111,25 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/workspaces/",
+      "public_bindings": {
+        "callback_field": {
+          "selector": "#enquiry h3"
+        },
+        "country_group_heading": {
+          "selector": "#locations h2"
+        },
+        "hero_heading": {
+          "selector": "#hp-title"
+        },
+        "hero_intro": {
+          "selector": ".hp-sub"
+        },
+        "listing": {
+          "selector": "#solutions .we-solution-tab"
+        }
+      }
     },
     {
       "name": "solution",
@@ -1092,7 +1272,34 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/managed-office/one-person-office/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "#heroTitle"
+        },
+        "hero_offer_ticket": {
+          "selector": ".ticket-title"
+        },
+        "benefits_row": {
+          "selector": "#benefits .bn-row-heading"
+        },
+        "values_heading": {
+          "selector": "#valuesTitle"
+        },
+        "values": {
+          "selector": "#values .we-hl__card"
+        },
+        "options": {
+          "selector": "#options .sol-card"
+        },
+        "steps": {
+          "selector": "#how-it-works .hs-step"
+        },
+        "faqs": {
+          "selector": "#faqs .faq-item"
+        }
+      }
     },
     {
       "name": "solution_archive",
@@ -1173,7 +1380,22 @@
           "section": "footer",
           "chrome": "FOOTER"
         }
-      ]
+      ],
+      "public_template": "/solutions/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "main h1"
+        },
+        "hero_subcopy": {
+          "selector": "main h1 + p"
+        },
+        "cta_heading": {
+          "selector": "main h2"
+        },
+        "catalogue": {
+          "selector": ".catalogue-category"
+        }
+      }
     }
   ]
 }
