@@ -349,7 +349,7 @@ def update_module_page(name: str, page_id: int, payload: PagePatch, db: Session 
     _guard_legacy(p)
     data = payload.model_dump(exclude_unset=True)
     if data.get('public_path') is not None:
-        route = _validated_route(db, name, p.slug, data['public_path'] or '')
+        route = _validated_route(db, name, p.slug, data['public_path'] or '', page_id=p.id)
         if p.active_publication_id and route != p.public_path:
             fail(409, "Published pages cannot move URL; create a redirect/release migration")
         p.public_path = route
@@ -427,7 +427,7 @@ def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     if not p or p.module_name != name or p.deleted_at is not None:
         fail(404, "Page not found")
     _guard_legacy(p)
-    route = _validated_route(db, name, p.slug, p.public_path or '')
+    route = _validated_route(db, name, p.slug, p.public_path or '', page_id=p.id)
     _validated_fields(spec, p.values or {})
     try:
         html = _render_approved_or_dev(spec, p)
@@ -475,7 +475,7 @@ def rollback_module_page(name: str, page_id: int, version: int,
     if not target:
         fail(404, "Publication version not found")
     old = _active_publication(db, p)
-    route = _validated_route(db, name, p.slug, p.public_path or '')
+    route = _validated_route(db, name, p.slug, p.public_path or '', page_id=p.id)
     p.active_publication_id = target.id
     p.status = 'published'
     p.updated_at = utcnow()
