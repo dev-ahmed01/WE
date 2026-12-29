@@ -35,11 +35,20 @@ SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 # an offline fallback, so the admin still works if WE main is momentarily down.
 # The deployed WE image owns its generated manifest. No GitHub token, remote
 # lookup or independently drifting CMS definition is required.
-_DEFAULT_PATH = Path(__file__).resolve().parents[4] / "function" / "modules.manifest.json"
+def _local_manifest_path():
+    """Prefer the explicit container path; also support repository checkout tests."""
+    configured = os.environ.get("WE_MANIFEST_PATH")
+    if configured:
+        return Path(configured)
+    for root in Path(__file__).resolve().parents:
+        candidate = root / "function" / "modules.manifest.json"
+        if candidate.is_file():
+            return candidate
+    return Path("/app/function/modules.manifest.json")
 
 
 def _fetch_we_manifest():
-    path = Path(os.environ.get("WE_MANIFEST_PATH") or _DEFAULT_PATH)
+    path = _local_manifest_path()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("source") != "we/function" or not isinstance(data.get("modules"), list):
