@@ -70,7 +70,7 @@ def test_single_head_and_no_destructive_0012():
     from alembic.config import Config
     from alembic.script import ScriptDirectory
     config = Config(str(VERSIONS.parent.parent / "alembic.ini"))
-    assert ScriptDirectory.from_config(config).get_heads() == ("0014",)
+    assert list(ScriptDirectory.from_config(config).get_heads()) == ["0014"]
     # The compat migration must match production: no dropped tables, NO index,
     # and a non-destructive (no-op) downgrade that keeps the compatibility data.
     compat_src = next(src for n, src in files.items() if 'module_legacy_compat' in n)
