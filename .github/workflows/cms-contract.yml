@@ -1,0 +1,22 @@
+name: WE function contract
+on:
+  pull_request:
+    paths:
+      - 'function/**'
+      - 'apps/api/cms_pg_views.py'
+      - '.github/workflows/cms-contract.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate manifest and ensure committed contract matches function files
+        run: |
+          python function/_system/export_manifest.py
+          git diff --exit-code -- function/modules.manifest.json
+      - name: Validate database-view contract without a database
+        run: python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
