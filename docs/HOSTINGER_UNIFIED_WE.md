@@ -1,68 +1,137 @@
-# Hostinger KVM 4 — unified WE deployment (work in progress)
+# Workspace by Emlen — Hostinger KVM 4 complete deployment
 
-This branch consolidates the existing **Dashboard-WE** API and admin UI inside the
-**WE** repository. It does not deploy or modify Contabo production. Dashboard
-code was staged from the unmerged `fix/safe-module-compatibility` branch and
-requires integration, security and visual regression validation before merging.
+## One repository
 
-## Intended Hostinger architecture
+The WE checkout contains the approved public site, function definitions,
+React admin, FastAPI backend, Alembic, PostgreSQL contract views, Docker Compose,
+automatic HTTPS and deployment workflows.
 
-- 1Panel controls host websites and HTTPS reverse proxies.
-- Single Git checkout: `dev-ahmed01/WE` only.
-- Public site built from the approved `do-not-touch` masters with `tools/build.py`.
-- Admin UI and FastAPI under `apps/web` and `apps/api`.
-- Postgres 16 private to Docker; object storage private to Docker.
-- Admin: 1Panel proxy `admin.workspacebyemlen.co.uk` to `127.0.0.1:8081`.
-- Public: 1Panel proxy `workspacebyemlen.co.uk` to `127.0.0.1:8080`.
-- Configure the public form endpoint to use same-origin `/api/leads` when ready.
+- Public website: `https://workspacebyemlen.co.uk`
+- Admin: `https://admin.workspacebyemlen.co.uk`
+- PostgreSQL 16 and S3-compatible object service: **Docker-private only**
+- Frontend: approved `do-not-touch` templates, never generic CMS HTML
+- CMS field specification: `function/**/*_function.py`
+- Generated manifest: `function/modules.manifest.json` generated automatically
+  at container build (no manual step)
+- Data: `public.module_pages` (one row per page, typed field views), plus
+  `public.lead_submissions` and immutable `module_publications`
+- Public live HTML: `we-live` Docker volume, rebuilt from PostgreSQL on startup
+- TLS: built-in Caddy; 1Panel is optional for managing Docker and files and
+  must not run a conflicting OpenResty proxy on port 80/443.
 
-## Module contract
+## Required first-time inputs (cannot be automated without server access)
 
-Change the relevant `function/**_function.py` file and its companion template.
-Regenerate `function/modules.manifest.json` with:
+1. Purchase KVM 4, choose a **fresh Ubuntu 24.04 LTS VPS** and configure SSH key access for root.
+2. Create the GitHub environment `hostinger-production`. Add these four
+   environment secrets:
+   - `HOSTINGER_HOST`: VPS hostname or public IP (not a URL).
+   - `HOSTINGER_SSH_PRIVATE_KEY`: SSH private key matching the Hostinger root
+     account's installed **public** key. Keep it in GitHub secrets only.
+   - `HOSTINGER_KNOWN_HOSTS`: verified SSH host key entry for the exact VPS IP
+     or hostname; do not blindly trust a keyscan.
+   - `HOSTINGER_SETUP_ENV`: a multiline secret as shown below, with a strong
+     alphanumeric password (12+ characters).
+3. Set the public and admin DNS A records to the new VPS at cutover. DNS is
+   controlled by the domain owner and cannot be safely changed by app code.
 
-```bash
-python3 function/_system/export_manifest.py
-python3 apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
+```dotenv
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=REPLACE_WITH_LONG_RANDOM_ALPHANUMERIC_PASSWORD
+TLS_CONTACT_EMAIL=admin@example.com
+PUBLIC_DOMAIN=workspacebyemlen.co.uk
+ADMIN_DOMAIN=admin.workspacebyemlen.co.uk
+# Optional encrypted off-server restic backups (highly recommended):
+# RESTIC_REPOSITORY=s3:https://s3.example.com/bucket/WE
+# RESTIC_PASSWORD=UNIQUE_LONG_BACKUP_ENCRYPTION_KEY
+# AWS_ACCESS_KEY_ID=...
+# AWS_SECRET_ACCESS_KEY=...
 ```
 
-Commit function files and the generated manifest together. The API image
-regenerates its local copy during build. The one-shot `migrate` service runs
-Alembic and then transactionally synchronizes `public.modules` plus the
-`cms` schema views. A module's admin fields become *named, typed columns in a
-read-only PostgreSQL view* (not newly added physical base-table columns).
-Each page remains **one row** in `public.module_pages`; its field values
-remain authoritative in `values` JSON, avoiding redundant content copies.
-Repeaters are JSONB columns. `cms.pages` exposes static/singleton pages,
-`cms.leads` exposes the submissions, and `cms.all_pages` lists all pages.
-Use the authenticated admin API for writes; generated views are inspection-only.
+Do not commit the actual config file, user keys, tokens or credentials. GitHub
+Actions transfers the setup file over pinned SSH, and the server generates
+distinct PostgreSQL, JWT and storage secrets with `openssl rand`, stores them
+in `/opt/apps/WE/.env` (owner-only), and removes the initial secret file.
+Later releases preserve those credentials, so no repeated setup is necessary.
 
-## Fresh KVM setup (do not perform until release gate passes)
+## From merge to running site — automated
 
-1. Preserve an encrypted, independently restorable export of the Contabo data.
-   A fresh content database need not import those records; do not delete them.
-2. Install Ubuntu 24.04 with Docker and 1Panel; keep ports 5432 and 9000 closed.
-3. Clone **WE only** on the new host, checkout the approved release commit.
-4. Copy `env.hostinger.example` to a private `.env` file and generate random,
-   distinct secrets (URL-encode database password if necessary).
-5. Run `docker compose -f compose.hostinger.yaml build`, inspect the migration
-   and preview output, then launch `docker compose -f compose.hostinger.yaml up -d`.
-6. Verify `/api/health/ready`, authentication, leads, PostgreSQL views,
-   content round-trip, and page template parity before moving DNS.
-7. Configure off-server encrypted backups of PostgreSQL and uploaded objects.
-   Run a restore drill, then monitor after DNS cutover.
+Once PR #122 is reviewed and merged, every push to WE `main` triggers
+`.github/workflows/unified-cms.yml`:
 
-## Release blocker — approved public rendering
+1. Compile functions, regenerate CMS manifest, validate PostgreSQL columns.
+2. Run FastAPI, admin frontend and public website tests.
+3. Build **all** Hostinger images and start an isolated PostgreSQL + storage
+   instance. Migrate/seed real pages and test login, drafts, live publish,
+   dynamic page route, rollback and enquiries.
+4. Only on passing checks: SSH to the pinned VPS, install Docker and backups if
+   necessary, transfer a private archive of the approved commit.
+5. Back up existing PostgreSQL, build images, apply additive Alembic migrations,
+   update the typed `cms` views, seed missing approved static pages only.
+6. Start/recreate the API, admin, public and Caddy containers. Verify their
+   health and update the `current` release symlink on success.
+7. Caddy obtains/renews HTTPS certificates automatically once DNS resolves.
 
-**Do not deploy this branch or point production domains at it yet.** The
-existing `/api/modules/{name}/pages/{id}/publish` route still produces generic
-HTML and stores its publication in PostgreSQL. It does **not** write an approved
-WE master-template page into the public webroot. Until a design-matched renderer,
-route mapping, atomic publication/rollback and tests are implemented, this is a
-staging architecture, not a completed push-to-live implementation. The public
-container will continue to serve the existing approved WE build. Do not claim
-that saved CMS edits are visible publicly.
+No cloning the separate Dashboard-WE repository, interactive SQL editing,
+manually creating page tables or manually building containers is required.
+No Contabo deployment workflow runs automatically in this branch.
 
-The app already has tests; run API and frontend suites, then website visual and
-form tests before cutover. Do not merge experimental PR #66 into an existing
-Contabo production deployment without its original release gates.
+## Admin workflow
+
+`function/*/*_function.py` defines `ADMIN_FORM`, `DATABASE_TABLE`,
+`PUBLIC_TEMPLATE`, and `PUBLIC_BINDINGS`. A change to that function file is
+compiled into the container image, and the one-shot migration job updates
+`public.modules` and typed read-only `cms.<table>` PostgreSQL views in one
+transaction. Existing page data is retained. Added fields appear in the admin
+after deployment, and their SQL view columns come directly from the manifest.
+
+- **Modules**: repeatable Country/City/Category/Solution/Property modules.
+- **Pages**: fixed Home/Enquiry/archives and Legal content.
+- **Leads**: submissions in a dedicated PostgreSQL table.
+- **Draft**: page values update, public HTML does not.
+- **Preview**: render draft onto existing approved WE HTML.
+- **Push to live**: freeze another immutable publication version and atomically
+  place the real HTML into the private Nginx overlay volume.
+- **Rollback**: reactivate a prior publication version, preserving its HTML.
+
+The approved static pages are registered as page records on initial install,
+with their existing published HTML as version 1. The publish engine never runs
+the old generic renderer in production. A missing selector, unsafe URL or
+unsupported repeater structure fails publication instead of silently changing
+the design. Native assets and CSS continue to be served by the approved builder.
+
+The `cms` PostgreSQL views expose field names as typed columns, but content
+is stored once per page in `module_pages.values` JSON. Repeaters appear as
+JSONB columns; `cms.pages`, `cms.all_pages`, and `cms.leads` provide familiar
+left-pane groups in PostgreSQL tools. These views are **read-only**;
+the authenticated admin handles updates and audit history.
+
+## Backup, incident recovery, and privacy
+
+- Daily twice-per-day cron tasks retain 7 days of short-term local PostgreSQL
+  custom-format dumps with SHA-256 checksums.
+- Configure a distinct off-server restic repository in the initial GitHub setup
+  secret for encrypted daily/weekly backups. **Same-VPS-only backups are not
+  disaster recovery**. Test a restore periodically.
+- Docker volumes survive image replacement; the app rebuilds live HTML from
+  the currently activated database snapshots at every restart.
+- A failing migration or health gate aborts the release and retains backups
+  and prior release directories rather than silently declaring success.
+- Do not delete the old Contabo server or its exports until cutover and a
+  successful restore drill are verified.
+- PostgreSQL port 5432 and object-store port 9000 are never exposed on the
+  VPS public interface.
+- The .co.uk site keeps its existing `noindex` launch policy until explicitly
+  approved to start indexing. This deployment does not change SEO policy.
+
+## Operational commands (emergency only)
+
+```bash
+cd /opt/apps/WE/current
+docker compose -f compose.hostinger.yaml ps
+docker compose -f compose.hostinger.yaml logs -f --tail=100 api
+bash ops/hostinger/backup.sh manual-check
+```
+
+One-time Hostinger verification should include public website layout at
+desktop/mobile widths, real lead delivery, admin login, and the published
+Home/Enquiry and one Solution/Property before changing DNS.
