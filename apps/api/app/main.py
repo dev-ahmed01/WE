@@ -1,4 +1,4 @@
-"""Workspace by Emlen API. Publishing is local only; the public WordPress site is not changed.
+"""Workspace by Emlen unified API. Live snapshots are served only after approved-template publication.
 
 Stage 4 modularization: this module now only creates the FastAPI app,
 configures the lifespan/startup check and CORS, and mounts the domain
@@ -9,6 +9,7 @@ split was done and verified (byte-for-byte extraction, route-table diff,
 full test suite).
 """
 from contextlib import asynccontextmanager
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +18,7 @@ from .config import get_settings
 from .db import SessionLocal
 from .security import seed_admin
 from .storage import ObjectStore
+from .cms_bootstrap import recover_activation
 
 from .routers import health, auth, users, leads, modules
 
@@ -35,6 +37,9 @@ async def lifespan(app: FastAPI):
     with SessionLocal() as db:
         seed_admin(db)
     ObjectStore().ensure_bucket()
+    if os.environ.get('WE_LIVE_ROOT'):
+        with SessionLocal() as db:
+            recover_activation(db)
     yield
 
 app = FastAPI(title='Workspace by Emlen Page Manager API', version='10.0', lifespan=lifespan)
