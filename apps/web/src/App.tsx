@@ -19,6 +19,7 @@ async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
     try { const j = await res.json(); if (j.detail) message = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail) } catch { /* no body */ }
     throw new Error(message)
   }
+  if ((res.headers.get('content-type') || '').includes('text/html')) return (await res.text()) as T
   return res.json()
 }
 
