@@ -187,12 +187,12 @@ def _latest_publication(db: Session, page_id: int):
                      .order_by(ModulePublication.version.desc()))
 
 
-def _publication_json(pub, include_html: bool = False) -> dict:
+def _publication_json(pub, include_html: bool = False, route: str | None = None) -> dict:
     if pub is None:
         return {'is_published': False, 'version': 0, 'public_path': None,
                 'published_at': None, 'bytes': 0, 'html': None}
     out = {'is_published': True, 'version': pub.version,
-           'public_path': _public_path(pub.module_name, pub.slug),
+           'public_path': str(path_for_route(route)) if route else _public_path(pub.module_name, pub.slug),
            'published_at': pub.published_at.isoformat(), 'bytes': len(pub.html or '')}
     out['html'] = pub.html if include_html else None
     return out
@@ -332,7 +332,7 @@ def get_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     # definition + its DB columns + current publish state.
     return {'page': _page_json(p, legacy_archived=archived), 'fields': spec['admin_form'],
             'columns': spec.get('columns') or [],
-            'publication': _publication_json(_active_publication(db, p), include_html=True)}
+            'publication': _publication_json(_active_publication(db, p), include_html=True, route=p.public_path)}
 
 
 @router.patch('/api/modules/{name}/pages/{page_id}')
@@ -455,7 +455,7 @@ def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
                 unpublish_file(route)
         raise
     db.refresh(pub)
-    return {'page': _page_json(p), 'publication': _publication_json(pub, include_html=True)}
+    return {'page': _page_json(p), 'publication': _publication_json(pub, include_html=True, route=route)}
 
 
 @router.post('/api/modules/{name}/pages/{page_id}/rollback/{version}')
@@ -489,7 +489,7 @@ def rollback_module_page(name: str, page_id: int, version: int,
             else:
                 unpublish_file(route)
         raise
-    return {'page': _page_json(p), 'publication': _publication_json(target, include_html=True)}
+    return {'page': _page_json(p), 'publication': _publication_json(target, include_html=True, route=route)}
 
 
 @router.get('/api/modules/{name}/pages/{page_id}/published', response_class=HTMLResponse)
