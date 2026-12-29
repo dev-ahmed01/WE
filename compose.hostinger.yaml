@@ -1,0 +1,86 @@
+# Staging-only single-repository topology for Hostinger KVM4 / 1Panel.
+# 1Panel should reverse-proxy localhost:8080 (public) and :8081 (admin).
+# No ports for PostgreSQL or object storage are published.
+name: we-hostinger
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: workspace
+      POSTGRES_USER: workspace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - we-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U workspace -d workspace']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  objects:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    command: server /data
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    volumes:
+      - we-objects:/data
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: we-cms-api:hostinger
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set encoded PostgreSQL DATABASE_URL in .env}
+      WE_MANIFEST_PATH: /app/function/modules.manifest.json
+    command: ["/bin/sh", "-c", "alembic upgrade head && python cms_pg_views.py --apply"]
+  api:
+    image: we-cms-api:hostinger
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      objects: {condition: service_started}
+    environment:
+      APP_ENVIRONMENT: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      WE_MANIFEST_PATH: /app/function/modules.manifest.json
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://admin.workspacebyemlen.co.uk}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://workspacebyemlen.co.uk}
+      S3_ENDPOINT_URL: http://objects:9000
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: workspace-assets
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  admin:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8081:80"
+  public:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.hostinger-public
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8080:80"
+volumes:
+  we-db:
+  we-objects:
