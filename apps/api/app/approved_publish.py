@@ -20,7 +20,7 @@ SEGMENT = re.compile(r"^[a-z0-9][a-z0-9-]{0,100}$")
 IGNORED_TEXT_PARENTS = {"script", "style", "svg", "noscript"}
 STATIC_ROUTES = {"home": "/", "enquiry": "/enquiry/",
                  "property_archive": "/workspaces/",
-                 "solution_archive": "/solutions/"}
+                 "solution_archive": "/solutions/", "locations_index": "/locations/"}
 
 
 class PublicationError(ValueError):

@@ -28,6 +28,8 @@ def _module_for_route(route: str):
         return "property_archive"
     if route == "/solutions/":
         return "solution_archive"
+    if route == "/locations/":
+        return "locations_index"
     if route == "/coworking/" or route == "/managed-office/south-bangalore/":
         return "category"
     if route.startswith("/properties/"):
@@ -35,7 +37,7 @@ def _module_for_route(route: str):
     if route.startswith("/locations/") and route.count("/") == 3:
         segment = route.split("/")[2]
         return "country" if segment in ("india", "united-kingdom") else "city"
-    if route.startswith("/legal/") and route.count("/") >= 3:
+    if route.startswith("/legal/"):
         return "legal"
     if route.startswith(("/managed-office/", "/coworking/", "/meeting-rooms/")) or route == "/virtual-office/":
         return "solution"
@@ -43,7 +45,7 @@ def _module_for_route(route: str):
 
 
 def _route_slug(route: str, module: str):
-    if module in ("home", "enquiry", "property_archive", "solution_archive"):
+    if module in ("home", "enquiry", "property_archive", "solution_archive", "locations_index"):
         return module
     return "-".join(route.strip("/").split("/")) or module
 
