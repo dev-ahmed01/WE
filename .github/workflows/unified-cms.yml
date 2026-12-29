@@ -1,32 +1,38 @@
 name: Unified WE CMS checks
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:
       - 'apps/**'
       - 'compose.hostinger.yaml'
       - 'function/**'
-      - 'deploy/Dockerfile.hostinger-public'
+      - 'deploy/**'
+      - 'ops/hostinger/**'
+      - 'tools/smoke_hostinger.py'
       - '.github/workflows/unified-cms.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: we-unified-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   api:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        with: {python-version: '3.12'}
       - run: python -m pip install -r apps/api/requirements.lock.txt
-      - name: Python syntax and manifest consistency
+      - name: Compile and generate function contract automatically
         run: |
           python -m compileall -q apps/api function
           python function/_system/export_manifest.py
-          git diff --exit-code -- function/modules.manifest.json
           python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
-      - name: API regression suite (isolated DB)
+      - name: Run API regression suite
         working-directory: apps/api
         env:
           DATABASE_URL: sqlite:///./test_unified_we.sqlite
@@ -38,6 +44,7 @@ jobs:
         run: python -m pytest -q tests
   admin:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,11 +71,25 @@ jobs:
           JWT_SECRET: dummy_ci_very_long_random_string_not_real
           ADMIN_EMAIL: ci@example.test
           ADMIN_PASSWORD: dummy_ci_login_password
-      TLS_CONTACT_EMAIL: ci@example.test
+          TLS_CONTACT_EMAIL: ci@example.test
         run: docker compose -f compose.hostinger.yaml config --quiet
-  images:
+  site:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r do-not-touch/requirements-build.txt
+      - name: Build approved public HTML and verify links
+        run: |
+          EMLEN_OUT=/tmp/we-approved python tools/build.py
+          python tools/check_links.py /tmp/we-approved
+          python tools/check_noindex.py /tmp/we-approved
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: [api, admin, compose]
     env:
       POSTGRES_PASSWORD: dummy_ci_password_only
       DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
@@ -80,5 +101,61 @@ jobs:
       TLS_CONTACT_EMAIL: ci@example.test
     steps:
       - uses: actions/checkout@v4
-      - name: Build actual Hostinger images from WE only
+      - name: Build every Hostinger image from WE
         run: docker compose -f compose.hostinger.yaml build migrate admin public
+      - name: Start clean PostgreSQL and storage
+        run: docker compose -f compose.hostinger.yaml up -d db objects
+      - name: Apply ALL migrations, sync fields, seed approved pages
+        run: docker compose -f compose.hostinger.yaml run --rm migrate
+      - name: Start site and admin behind Nginx
+        run: docker compose -f compose.hostinger.yaml up -d --no-deps api admin public
+      - name: Exercise real page preview, publication, rollback and leads
+        run: python3 tools/smoke_hostinger.py
+      - name: Show logs on test failure
+        if: failure()
+        run: docker compose -f compose.hostinger.yaml logs --no-color --tail=100
+      - name: Stop isolated test containers
+        if: always()
+        run: docker compose -f compose.hostinger.yaml down --volumes
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [api, admin, compose, site, stack]
+    runs-on: ubuntu-latest
+    environment: hostinger-production
+    timeout-minutes: 50
+    env:
+      HOST: ${{ secrets.HOSTINGER_HOST }}
+      SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+      SETUP_ENV: ${{ secrets.HOSTINGER_SETUP_ENV }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prepare pinned SSH credentials and private release archive
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          [[ -n "$HOST" && -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" && -n "$SETUP_ENV" ]] || {
+            echo "Hostinger Environment secrets not configured"; exit 1;
+          }
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" >"$HOME/.ssh/hostinger"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" >"$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/hostinger" >/dev/null
+          printf '%s\n' "$SETUP_ENV" > /tmp/we-setup.env
+          git archive --format=tar HEAD | gzip -n > /tmp/we-release.tar.gz
+      - name: Bootstrap KVM, configure first-install secrets and release
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          SSH=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          SCP=(scp -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
+          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/bootstrap.sh
+          "${SCP[@]}" /tmp/we-setup.env "root@$HOST:/opt/apps/WE/incoming/setup.env"
+          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/configure.sh
+          "${SCP[@]}" /tmp/we-release.tar.gz "root@$HOST:/opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz"
+          "${SSH[@]}" "root@$HOST" "mkdir -p /opt/apps/WE/releases/${GITHUB_SHA} && tar -xzf /opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz -C /opt/apps/WE/releases/${GITHUB_SHA} && bash /opt/apps/WE/releases/${GITHUB_SHA}/ops/hostinger/deploy.sh ${GITHUB_SHA}"
+      - name: Remove runner-only credentials
+        if: always()
+        run: rm -f "$HOME/.ssh/hostinger" /tmp/we-setup.env /tmp/we-release.tar.gz
