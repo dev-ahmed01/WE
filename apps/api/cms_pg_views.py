@@ -81,9 +81,11 @@ def statements(manifest):
     yield "CREATE OR REPLACE VIEW cms.modules AS SELECT name, label, table_name, updated_at FROM public.modules"
     page_types = [m["name"] for m in modules if m.get("singleton") or m["name"] == "legal"]
     where = ", ".join("'%s'" % m for m in page_types)
-    yield ("CREATE OR REPLACE VIEW cms.pages AS SELECT id, module_name, title, slug, public_path, active_publication_id, status, "
+    yield "DROP VIEW IF EXISTS cms.pages"
+    yield ("CREATE VIEW cms.pages AS SELECT id, module_name, title, slug, public_path, active_publication_id, status, "
            "updated_at FROM public.module_pages WHERE deleted_at IS NULL AND module_name IN (%s)") % where
-    yield ("CREATE OR REPLACE VIEW cms.all_pages AS SELECT id, module_name, title, slug, public_path, active_publication_id, status, "
+    yield "DROP VIEW IF EXISTS cms.all_pages"
+    yield ("CREATE VIEW cms.all_pages AS SELECT id, module_name, title, slug, public_path, active_publication_id, status, "
            "updated_at FROM public.module_pages WHERE deleted_at IS NULL")
     yield ("CREATE OR REPLACE VIEW cms.leads AS SELECT id, created_at, form_key, source_path, "
            "name, email, phone, message, status, fields FROM public.lead_submissions")
