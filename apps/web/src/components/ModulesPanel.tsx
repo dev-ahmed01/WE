@@ -6,7 +6,7 @@ type Field = {name: string; label: string; type: string}
 type Column = {name: string; type: string}
 type Module = {name: string; label: string; singleton: boolean; table: string; admin_form: Field[]; field_count: number; page_count: number}
 type PageRow = {
-  id: number; module: string; title: string; slug: string
+  id: number; module: string; title: string; slug: string; public_path?: string; active_publication_id?: number | null
   values: Record<string, unknown>; status: string
   legacy_page_id?: number | null
   legacy_locked?: boolean
@@ -48,6 +48,8 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
   const [vals, setVals] = useState<Record<string, string>>({})
   const [title, setTitle] = useState('')
   const [slug, setSlug] = useState('')
+  const [publicPath, setPublicPath] = useState('')
+  const [draftPreviewHtml, setDraftPreviewHtml] = useState('')
   const [status, setStatus] = useState('')
   const [pub, setPub] = useState<Pub | null>(null)
   const [preview, setPreview] = useState(false)
@@ -86,9 +88,23 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     })
   }
 
-  function clean(v: Record<string, string>) {
+  function parseFormValues(v: Record<string, string>, schema: Field[]): Record<string, unknown> {
     const o: Record<string, unknown> = {}
-    for (const [k, val] of Object.entries(v)) if (val !== '') o[k] = val
+    for (const f of schema) {
+      const input = v[f.name]?.trim() || ''
+      if (!input) continue
+      if (f.type !== 'repeater') { o[f.name] = f.type === 'checkbox' ? input === 'true' : input; continue }
+      let parsed: unknown
+      try {
+        parsed = JSON.parse(input)
+      } catch {
+        // Friendly newline format is supported as well as exact JSON arrays.
+        if (input.startsWith('[') || input.startsWith('{')) throw new Error(f.label + ' must be a valid JSON array')
+        parsed = input.split('\\n').map(x => x.trim()).filter(Boolean)
+      }
+      if (!Array.isArray(parsed)) throw new Error(f.label + ' must be a JSON array')
+      o[f.name] = parsed
+    }
     return o
   }
   function refresh() { loadPages(sel); loadMods(); onCountsChanged?.() }
@@ -97,7 +113,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     if (!mod) return
     // Clear any previously-opened (possibly locked) page so it cannot block a new one.
     setLocked(false); setArchived(false); setMeta(null); setOpenId(null); setPreview(false)
-    setAdding(true); setTitle('')
+    setAdding(true); setTitle(''); setPublicPath('')
     setVals(Object.fromEntries(mod.admin_form.map(f => [f.name, ''])))
   }
   function openPage(id: number) {
@@ -105,6 +121,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
       setOpenId(id); setAdding(false); setPreview(false)
       setFields(d.fields); setColumns(d.columns || [])
       setTitle(d.page.title); setSlug(d.page.slug); setStatus(d.page.status); setPub(d.publication)
+      setPublicPath(d.page.public_path || ''); setDraftPreviewHtml('')
       setLocked(!!d.page.legacy_locked); setArchived(!!d.page.legacy_archived); setMeta(d.page)
       // Preserve EVERY stored value, including keys that are no longer in the
       // module manifest (legacy fields); render complex values as readable JSON.
@@ -128,26 +145,43 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
   function create() {
     if (!mod || !title.trim()) return
     action(async () => {
-      const p = await api<PageRow>(`/api/modules/${sel}/pages`, {method: 'POST', body: json({title, values: clean(vals)})})
+      const values = parseFormValues(vals, mod.admin_form)
+      const p = await api<PageRow>(`/api/modules/${sel}/pages`, {method: 'POST', body: json({title, public_path: publicPath, values})})
       notify('Page created'); setAdding(false); refresh(); openPage(p.id)
     })
   }
-  // On save, keep nested objects/arrays exactly as stored -- never write back the
-  // JSON string we rendered for display, which would convert them to strings.
   function buildSaveValues() {
-    const out: Record<string, unknown> = {}
-    for (const [k, v] of Object.entries(vals)) {
-      const orig = origValues[k]
-      if (orig !== null && typeof orig === 'object') out[k] = orig
-      else if (v !== '') out[k] = v
+    // Preserve existing JSON values exactly until the editor actually changes them.
+    const out: Record<string, unknown> = {...origValues}
+    for (const f of fields) {
+      const input = vals[f.name] || ''
+      if (input === toDisplay(origValues[f.name])) continue
+      if (input.trim() === '') { delete out[f.name]; continue }
+      out[f.name] = parseFormValues({[f.name]: input}, [f])[f.name]
     }
     return out
   }
   function save() {
     if (openId == null || locked) return
     action(async () => {
-      await api(`/api/modules/${sel}/pages/${openId}`, {method: 'PATCH', body: json({title, values: buildSaveValues()})})
-      notify('Saved'); refresh()
+      await api(`/api/modules/${sel}/pages/${openId}`, {method: 'PATCH',
+        body: json({title, public_path: publicPath, values: buildSaveValues()})})
+      notify('Draft saved. The public page remains unchanged until Push to live.')
+      refresh(); openPage(openId)
+    })
+  }
+  function previewDraft() {
+    if (openId == null || locked) return
+    action(async () => {
+      const content = await api<string>(`/api/modules/${sel}/pages/${openId}/preview`)
+      setDraftPreviewHtml(String(content)); setPreview(true)
+    })
+  }
+  function rollback() {
+    if (openId == null || locked || !pub || pub.version < 2) return
+    action(async () => {
+      const r = await api<{page: PageRow; publication: Pub}>(`/api/modules/${sel}/pages/${openId}/rollback/${pub.version - 1}`, {method: 'POST'})
+      setPub(r.publication); notify(`Restored publication v${r.publication.version} on the live site.`); refresh()
     })
   }
   function del(id: number) {
@@ -200,7 +234,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
             </div>}
             {!adding && <div className="detail-grid" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '10px', margin: '10px 0 16px', padding: '12px', border: '1px solid var(--line,#e5e5e5)', borderRadius: '8px', fontSize: '13px'}}>
               {meta?.legacy_page_id != null && <div><div className="small-label">LEGACY PAGE ID</div><code>{meta.legacy_page_id}</code></div>}
-              <div><div className="small-label">SLUG</div><code>/{slug}/</code></div>
+              <div><div className="small-label">PUBLIC URL</div><code>{publicPath || `/${slug}/`}</code></div>
               <div><div className="small-label">STATUS</div><span className={`status ${status}`}>{status}</span></div>
               <div><div className="small-label">DB TABLE</div><code>{mod.table || '—'}</code></div>
               <div><div className="small-label">COLUMNS</div>{columns.length || mod.field_count}</div>
@@ -213,10 +247,11 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               {pub?.published_at && <div><div className="small-label">LAST PUBLISH</div>{new Date(pub.published_at).toLocaleString()}</div>}
             </div>}
             <label style={{display: 'block', margin: '8px 0'}}>Page title<input value={title} readOnly={locked} onChange={e => setTitle(e.target.value)} style={{width: '100%'}}/></label>
+            <label style={{display: 'block', margin: '8px 0'}}>Public URL path<input value={publicPath} readOnly={locked || !!pub?.is_published} onChange={e => setPublicPath(e.target.value)} placeholder="Auto, e.g. /managed-office/private-office/" style={{width: '100%'}}/></label>
             {formFields.map(f => <label key={f.name} style={{display: 'block', margin: '10px 0'}}>
               {f.label} <span style={{opacity: .5, fontSize: '11px'}}>({f.type}) · column <code>{f.name}</code></span>
               {f.type === 'textarea' || f.type === 'repeater'
-                ? <textarea value={vals[f.name] || ''} readOnly={locked} onChange={e => setVals({...vals, [f.name]: e.target.value})} rows={f.type === 'repeater' ? 4 : 3} style={{width: '100%'}} placeholder={f.type === 'repeater' ? 'One item per line, or JSON' : ''}/>
+                ? <textarea value={vals[f.name] || ''} readOnly={locked} onChange={e => setVals({...vals, [f.name]: e.target.value})} rows={f.type === 'repeater' ? 4 : 3} style={{width: '100%'}} placeholder={f.type === 'repeater' ? 'JSON array, or one item per line' : ''}/>
                 : f.type === 'checkbox'
                   ? <input type="checkbox" checked={vals[f.name] === 'true'} disabled={locked} onChange={e => setVals({...vals, [f.name]: e.target.checked ? 'true' : ''})}/>
                   : <input value={vals[f.name] || ''} readOnly={locked} onChange={e => setVals({...vals, [f.name]: e.target.value})} style={{width: '100%'}}/>}
@@ -236,11 +271,13 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               {!adding && locked && !archived && meta?.legacy_editable && <button type="button" className="row-action" disabled={busy} onClick={() => setLegacyEdit(true)}><Pencil size={15}/> Edit content</button>}
               {!locked && (adding ? <button type="button" className="row-action" disabled={busy || !title.trim()} onClick={create}><Plus size={15}/> Create page</button>
                 : <button type="button" className="row-action" disabled={busy} onClick={save}><Save size={15}/> Save</button>)}
-              {!locked && openId != null && isAdmin && <button type="button" className="row-action" disabled={busy} onClick={publish}><Upload size={15}/> {pub?.is_published ? 'Republish' : 'Publish'}</button>}
-              {!adding && pub?.html && <button type="button" className="quiet-action" onClick={() => setPreview(p => !p)}><Eye size={15}/> {preview ? 'Hide preview' : 'Preview static'}</button>}
+              {!locked && openId != null && isAdmin && <button type="button" className="row-action" disabled={busy} onClick={publish}><Upload size={15}/> Push to live</button>}
+              {!adding && !locked && <button type="button" className="quiet-action" disabled={busy} onClick={previewDraft}><Eye size={15}/> Preview saved draft</button>}
+              {!adding && pub?.is_published && pub.version > 1 && !locked && <button type="button" className="quiet-action" disabled={busy} onClick={rollback}>Rollback to v{pub.version - 1}</button>}
+              {!adding && pub?.is_published && <a className="quiet-action" href={publicPath || '#'} target="_blank" rel="noreferrer">View live</a>}
               {!locked && openId != null && isAdmin && <button type="button" className="quiet-action danger" onClick={() => del(openId)}><Trash2 size={15}/> Delete</button>}
             </div>
-            {!adding && preview && pub?.html && <iframe title="Published preview" srcDoc={pub.html} style={{width: '100%', height: '420px', marginTop: '14px', border: '1px solid var(--line,#e5e5e5)', borderRadius: '8px', background: '#fff'}}/>}
+            {!adding && preview && draftPreviewHtml && <iframe title="Saved draft preview" sandbox="allow-scripts" srcDoc={draftPreviewHtml} style={{width: '100%', height: '420px', marginTop: '14px', border: '1px solid var(--line,#e5e5e5)', borderRadius: '8px', background: '#fff'}}/>}
           </> : <>
             <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '12px'}}>
               <div><h2 style={{margin: 0}}>{mod.label}</h2><small>{mod.field_count} fields · table <code>{mod.table}</code> · {pages.length} active page(s)</small></div>
@@ -256,7 +293,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               {pages.map((p, i) => <div className="list-row" key={p.id}>
                 <span className="number">{String(i + 1).padStart(2, '0')}</span>
                 <strong>{p.title}{p.legacy_locked && <span title="Legacy-backed, read-only" style={{marginLeft: 6, color: '#b8860b', fontSize: '11px'}}><Lock size={11} style={{verticalAlign: '-1px'}}/> legacy</span>}</strong>
-                <span>/{p.slug}/</span><span className={`status ${p.status}`}>{p.status}</span>
+                <span>{p.public_path || `/${p.slug}/`}</span><span className={`status ${p.status}`}>{p.status}</span>
                 <div className="row-actions"><button type="button" className="quiet-action" onClick={() => openPage(p.id)}>{p.legacy_locked ? 'View' : 'Open'}</button></div>
               </div>)}
               {!pages.length && <div className="empty">No active pages in this module.</div>}
@@ -267,7 +304,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               {archivedPages.map((p, i) => <div className="list-row" key={p.id} style={{opacity: .8}}>
                 <span className="number">{String(i + 1).padStart(2, '0')}</span>
                 <strong>{p.title} <span style={{marginLeft: 6, color: '#c0392b', fontSize: '11px'}}><Archive size={11} style={{verticalAlign: '-1px'}}/> archived</span></strong>
-                <span>/{p.slug}/</span><span className="status archived">archived</span>
+                <span>{p.public_path || `/${p.slug}/`}</span><span className="status archived">archived</span>
                 <div className="row-actions"><button type="button" className="quiet-action" onClick={() => openPage(p.id)}>View</button></div>
               </div>)}
             </div>}
