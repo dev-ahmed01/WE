@@ -75,7 +75,7 @@ PUBLIC_BINDINGS = {
         "selector": "#benefits-heading"
     },
     "benefits": {
-        "selector": "#benefits .bn-row"
+        "selector": "#benefits .bn-card"
     },
     "city": {
         "selector": "#city-locations a"

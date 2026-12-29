@@ -147,7 +147,7 @@ PUBLIC_BINDINGS = {
         "selector": "#offices .office-grid a"
     },
     "steps": {
-        "selector": "#benefits .bn-row"
+        "selector": "#benefits .bn-card"
     },
     "testimonial": {
         "selector": "#why-us .we-enquiry-value"

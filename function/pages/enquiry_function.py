@@ -84,7 +84,7 @@ PUBLIC_BINDINGS = {
         "selector": "#enquiry-about > p"
     },
     "locations": {
-        "selector": "#locations .lk-property-card"
+        "selector": "#locations .lk"
     },
     "faqs": {
         "selector": "#faqs .we-policy-section"

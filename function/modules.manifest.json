@@ -204,7 +204,7 @@
           "selector": "#offices .office-grid a"
         },
         "steps": {
-          "selector": "#benefits .bn-row"
+          "selector": "#benefits .bn-card"
         },
         "testimonial": {
           "selector": "#why-us .we-enquiry-value"
@@ -346,7 +346,7 @@
           "selector": "#city-locations a"
         },
         "testimonial": {
-          "selector": "#stories .tm-card"
+          "selector": "#stories .tq"
         }
       }
     },
@@ -448,7 +448,7 @@
           "selector": "#benefits-heading"
         },
         "benefits": {
-          "selector": "#benefits .bn-row"
+          "selector": "#benefits .bn-card"
         },
         "city": {
           "selector": "#city-locations a"
@@ -574,7 +574,7 @@
           "selector": "#enquiry-about > p"
         },
         "locations": {
-          "selector": "#locations .lk-property-card"
+          "selector": "#locations .lk"
         },
         "faqs": {
           "selector": "#faqs .we-policy-section"
@@ -698,7 +698,7 @@
           "selector": ".home-solution-group"
         },
         "locations": {
-          "selector": "#locations .lk-property-card"
+          "selector": "#locations .lk"
         }
       }
     },

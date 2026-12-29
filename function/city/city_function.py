@@ -102,6 +102,6 @@ PUBLIC_BINDINGS = {
         "selector": "#city-locations a"
     },
     "testimonial": {
-        "selector": "#stories .tm-card"
+        "selector": "#stories .tq"
     }
 }

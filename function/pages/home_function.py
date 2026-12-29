@@ -87,6 +87,6 @@ PUBLIC_BINDINGS = {
         "selector": ".home-solution-group"
     },
     "locations": {
-        "selector": "#locations .lk-property-card"
+        "selector": "#locations .lk"
     }
 }
