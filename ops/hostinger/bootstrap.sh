@@ -3,8 +3,8 @@ set -Eeuo pipefail
 # One-time provisioning. Run through a trusted SSH session as root.
 [[ "$(id -u)" == "0" ]] || { echo "Run as root on the new Hostinger VPS" >&2; exit 1; }
 . /etc/os-release
-[[ "$ID" == ubuntu && "$VERSION_ID" == "24.04" ]] || {
-  echo "Requires a fresh Ubuntu 24.04 server; detected $PRETTY_NAME" >&2; exit 1;
+[[ "$ID" == ubuntu && ( "$VERSION_ID" == "24.04" || "$VERSION_ID" == "26.04" ) ]] || {
+  echo "Requires Ubuntu 24.04 or 26.04 (including Hostinger 1Panel template); detected $PRETTY_NAME" >&2; exit 1;
 }
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
