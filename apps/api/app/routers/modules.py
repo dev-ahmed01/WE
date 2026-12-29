@@ -144,6 +144,10 @@ def _archived_legacy_ids(db: Session) -> set:
     This does NOT fail open: if the archival lookup errors, we raise a controlled
     500 rather than returning an empty set, which would mislabel archived pages as
     active (and could expose a dead page as live)."""
+    # Fresh Hostinger installations prune empty legacy tables. No old records
+    # means there is no need to query a table that no longer exists.
+    if not db.scalar(select(ModulePage.id).where(ModulePage.legacy_page_id.is_not(None)).limit(1)):
+        return set()
     try:
         rows = db.execute(text('SELECT id FROM pages WHERE deleted_at IS NOT NULL')).scalars().all()
     except Exception:
