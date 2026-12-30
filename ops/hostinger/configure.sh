@@ -28,13 +28,14 @@ RESTIC_PASSWORD=""
 AWS_ACCESS_KEY_ID=""
 AWS_SECRET_ACCESS_KEY=""
 AWS_DEFAULT_REGION=""
+WE_INITIAL_DATA_MODE="contabo"
 while IFS= read -r line || [[ -n "$line" ]]; do
   [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]] && continue
   [[ "$line" == *=* ]] || { echo "Invalid setup entry" >&2; exit 2; }
   key="${line%%=*}"
   value="${line#*=}"
   case "$key" in
-    ADMIN_EMAIL|ADMIN_PASSWORD|ADMIN_USERNAME|TLS_CONTACT_EMAIL|PUBLIC_DOMAIN|ADMIN_DOMAIN|RESTIC_REPOSITORY|RESTIC_PASSWORD|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_DEFAULT_REGION)
+    ADMIN_EMAIL|ADMIN_PASSWORD|ADMIN_USERNAME|TLS_CONTACT_EMAIL|PUBLIC_DOMAIN|ADMIN_DOMAIN|RESTIC_REPOSITORY|RESTIC_PASSWORD|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_DEFAULT_REGION|WE_INITIAL_DATA_MODE)
       # Docker Compose interpolates dollar signs: prohibit unsafe dotenv chars.
       [[ "$value" =~ ^[A-Za-z0-9._/@:+%=,-]*$ ]] ||
         { echo "Unsupported characters in $key" >&2; exit 2; }
@@ -52,6 +53,8 @@ done <"$setup"
   { echo "ADMIN_PASSWORD must be 12+ alphanumeric/underscore/hyphen characters" >&2; exit 2; }
 [[ "$PUBLIC_DOMAIN" =~ ^[a-z0-9.-]+$ && "$ADMIN_DOMAIN" =~ ^[a-z0-9.-]+$ ]] ||
   { echo "Invalid public/admin domain" >&2; exit 2; }
+[[ "$WE_INITIAL_DATA_MODE" == "contabo" || "$WE_INITIAL_DATA_MODE" == "fresh" ]] ||
+  { echo "Invalid WE_INITIAL_DATA_MODE" >&2; exit 2; }
 [[ -z "$RESTIC_REPOSITORY" || -n "$RESTIC_PASSWORD" ]] ||
   { echo "RESTIC_PASSWORD is required for offsite backups" >&2; exit 2; }
 [[ -z "$RESTIC_PASSWORD" || -n "$RESTIC_REPOSITORY" ]] ||
@@ -69,6 +72,7 @@ trap 'rm -f "$tmp"' EXIT
   printf 'JWT_SECRET=%s\n' "$jwt"
   printf 'ADMIN_EMAIL=%s\nADMIN_PASSWORD=%s\nADMIN_USERNAME=%s\n' "$ADMIN_EMAIL" "$ADMIN_PASSWORD" "$ADMIN_USERNAME"
   printf 'PUBLIC_DOMAIN=%s\nADMIN_DOMAIN=%s\nTLS_CONTACT_EMAIL=%s\n' "$PUBLIC_DOMAIN" "$ADMIN_DOMAIN" "$TLS_CONTACT_EMAIL"
+  printf 'WE_INITIAL_DATA_MODE=%s\n' "$WE_INITIAL_DATA_MODE"
   printf 'PUBLIC_SITE_URL=https://%s\nCORS_ORIGIN=https://%s\n' "$PUBLIC_DOMAIN" "$ADMIN_DOMAIN"
   if [[ -n "$RESTIC_REPOSITORY" ]]; then
     printf 'RESTIC_REPOSITORY=%s\nRESTIC_PASSWORD=%s\n' "$RESTIC_REPOSITORY" "$RESTIC_PASSWORD"
