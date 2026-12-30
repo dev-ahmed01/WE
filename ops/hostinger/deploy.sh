@@ -19,6 +19,16 @@ chmod 0600 "$release/.env"
 cd "$release"
 set -a; source "$release/.env"; set +a
 compose=(docker compose -f compose.hostinger.yaml)
+# A preinstalled 1Panel/OpenResty proxy must not compete with Caddy. Do not
+# stop or reconfigure an existing website server automatically.
+if [[ ! -s "$base/active-release" ]]; then
+  for port in 80 443; do
+    if ss -H -ltn "( sport = :$port )" | grep -q .; then
+      echo "STOP: Hostinger port $port is already bound (possibly 1Panel OpenResty). Disable the conflicting web server in the panel before initial deployment." >&2
+      exit 2
+    fi
+  done
+fi
 # Validate every required configuration value before changing containers.
 "${compose[@]}" config --quiet
 previous="$(readlink -f "$base/current" || true)"
