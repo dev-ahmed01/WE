@@ -48,7 +48,7 @@ age -r "$recipient" -o "$tmp/objects.tar.age" "$tmp/objects.tar"
 sudo cp "$tmp/database.dump.age" "$tmp/database.dump.age.sha256" \
         "$tmp/objects.tar.age" "$tmp/objects.tar.age.sha256" "$tmp/age.key" \
         "$base/incoming/contabo/"
-sudo chmod 600 "$base/incoming/contabo/"*
+sudo find "$base/incoming/contabo" -maxdepth 1 -type f -exec chmod 600 {} +
 # Match the fake Docker Compose database credentials exactly.
 sudo tee "$base/.env" >/dev/null <<ENV
 POSTGRES_PASSWORD=$POSTGRES_PASSWORD
