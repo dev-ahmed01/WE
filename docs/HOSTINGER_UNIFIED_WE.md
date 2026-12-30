@@ -31,8 +31,24 @@ automatic HTTPS and deployment workflows.
      or hostname; do not blindly trust a keyscan.
    - `HOSTINGER_SETUP_ENV`: a multiline secret as shown below, with a strong
      alphanumeric password (12+ characters).
-3. Set the public and admin DNS A records to the new VPS at cutover. DNS is
-   controlled by the domain owner and cannot be safely changed by app code.
+3. **Existing Contabo data:** by default the first release requires a verified,
+   age-encrypted, checksum-matched PostgreSQL and media export from the
+   preserved Contabo source. Set these additional GitHub environment secrets:
+   `CONTABO_HOST`, `CONTABO_SSH_USER` (usually `deploy`),
+   `CONTABO_SSH_PRIVATE_KEY`, `CONTABO_SSH_KNOWN_HOSTS`,
+   `CONTABO_BACKUP_PREFIX` (exact absolute backup stem, without the
+   `.database.dump.age` suffix), and `CONTABO_BACKUP_AGE_IDENTITY`
+   (matching private recovery identity). GitHub verifies and transfers the
+   encrypted pair; the KVM decrypts and imports into a **new, empty** database
+   and object bucket before Alembic runs. No source files are overwritten.
+4. Set the public and admin DNS A records to the new VPS only after checking
+   the migrated content, admin login, leads and media. Keep the original
+   Contabo stack and backups available for rollback.
+
+**A migration is not complete just because the fresh-install test passes.**
+The source must be quiesced for a consistent final export; older backup pairs
+may omit leads or content submitted later. DNS cutover is intentionally
+separate from the automatic application build.
 
 ```dotenv
 ADMIN_EMAIL=admin@example.com
@@ -40,6 +56,10 @@ ADMIN_PASSWORD=REPLACE_WITH_LONG_RANDOM_ALPHANUMERIC_PASSWORD
 TLS_CONTACT_EMAIL=admin@example.com
 PUBLIC_DOMAIN=workspacebyemlen.co.uk
 ADMIN_DOMAIN=admin.workspacebyemlen.co.uk
+# Default: require verified Contabo data import on first KVM release.
+WE_INITIAL_DATA_MODE=contabo
+# Only for an explicitly approved EMPTY new installation (never a move):
+# WE_INITIAL_DATA_MODE=fresh
 # Optional encrypted off-server restic backups (highly recommended):
 # RESTIC_REPOSITORY=s3:https://s3.example.com/bucket/WE
 # RESTIC_PASSWORD=UNIQUE_LONG_BACKUP_ENCRYPTION_KEY
@@ -60,13 +80,17 @@ Once PR #122 is reviewed and merged, every push to WE `main` triggers
 
 1. Compile functions, regenerate CMS manifest, validate PostgreSQL columns.
 2. Run FastAPI, admin frontend and public website tests.
+   Validate the KVM first-install secret script and replay a mock age-encrypted
+   Contabo SQL+object backup into an empty Docker target.
 3. Build **all** Hostinger images and start an isolated PostgreSQL + storage
    instance. Migrate/seed real pages and test login, drafts, live publish,
    dynamic page route, rollback and enquiries.
 4. Only on passing checks: SSH to the pinned VPS, install Docker and backups if
    necessary, transfer a private archive of the approved commit.
-5. Back up existing PostgreSQL, build images, apply additive Alembic migrations,
-   update the typed `cms` views, seed missing approved static pages only.
+5. If this is the first release, restore the approved Contabo backup pair
+   first (or require `WE_INITIAL_DATA_MODE=fresh` explicitly). Back up existing
+   PostgreSQL on later releases, apply additive Alembic migrations, update typed
+   `cms` views, and seed only missing approved static pages.
 6. Start/recreate the API, admin, public and Caddy containers. Verify their
    health and update the `current` release symlink on success.
 7. Caddy obtains/renews HTTPS certificates automatically once DNS resolves.
@@ -131,6 +155,26 @@ docker compose -f compose.hostinger.yaml ps
 docker compose -f compose.hostinger.yaml logs -f --tail=100 api
 bash ops/hostinger/backup.sh manual-check
 ```
+
+## Scope and cutover boundary
+
+**This repository deploys only Workspace by Emlen (WE).** The Accom/Skill
+Salazar public website and student dashboard, Gym CRM, SaS and shared ingress
+from Contabo remain independent applications. They require separate approved
+releases, source database/media exports, domain verification and recovery
+drills; they are **not** migrated by PR #122.
+
+1Panel's OpenResty commonly binds ports 80/443. This repository uses Caddy
+on those ports and refuses a first deployment if another proxy owns them.
+Keep 1Panel for Docker/application management without installing a competing
+OpenResty web server, or deliberately choose a single shared reverse proxy.
+Do not automatically stop 1Panel, other apps or existing websites.
+
+The first source backup must be created during a planned write freeze; this
+pipeline copies only an approved existing archive (read-only) and never
+silently freezes Contabo, selects a stale backup or edits production DNS.
+Without source credentials and a validated archive, first deployment
+**fails closed** before any app is published.
 
 One-time Hostinger verification should include public website layout at
 desktop/mobile widths, real lead delivery, admin login, and the published
