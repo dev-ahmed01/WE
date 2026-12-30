@@ -1,0 +1,224 @@
+name: Unified WE CMS checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'compose.hostinger.yaml'
+      - 'function/**'
+      - 'deploy/**'
+      - 'ops/hostinger/**'
+      - 'tools/smoke_hostinger.py'
+      - '.github/workflows/unified-cms.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: we-unified-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r apps/api/requirements.lock.txt
+      - name: Compile and generate function contract automatically
+        run: |
+          python -m compileall -q apps/api function
+          python function/_system/export_manifest.py
+          python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
+      - name: Run API regression suite
+        working-directory: apps/api
+        env:
+          DATABASE_URL: sqlite:///./test_unified_we.sqlite
+          JWT_SECRET: test_only_thirty_two_characters_long_secret_for_ci
+          ADMIN_EMAIL: owner@example.test
+          ADMIN_PASSWORD: local_test_only_password_12345
+          APP_ENVIRONMENT: development
+          WE_MANIFEST_PATH: ../../function/modules.manifest.json
+        run: python -m pytest -q tests
+  admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - working-directory: apps/web
+        run: npm ci --no-audit --no-fund
+      - working-directory: apps/web
+        run: npm run build
+      - working-directory: apps/web
+        run: npm test
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Hostinger shell scripts
+        run: |
+          set -Eeuo pipefail
+          for script in ops/hostinger/*.sh tools/smoke_contabo_import.sh; do bash -n "$script"; done
+      - name: Test first-install configuration
+        run: |
+          set -Eeuo pipefail
+          sudo install -d -m 700 /opt/apps/WE/incoming
+          printf '%s\n' 'ADMIN_EMAIL=ci@example.test' 'ADMIN_PASSWORD=SafeInitialPassword123' 'TLS_CONTACT_EMAIL=ci@example.test' 'RESTIC_REPOSITORY=s3:https://example.test/backup' 'RESTIC_PASSWORD=SafeBackupPassword123' | sudo tee /opt/apps/WE/incoming/setup.env >/dev/null
+          sudo bash ops/hostinger/configure.sh
+          sudo grep -Fq 'JWT_SECRET=' /opt/apps/WE/.env
+          sudo grep -Fq 'RESTIC_REPOSITORY=s3:https://example.test/backup' /opt/apps/WE/.env
+          first=$(sudo sha256sum /opt/apps/WE/.env | cut -d' ' -f1)
+          printf '%s\n' 'ADMIN_EMAIL=ci@example.test' 'ADMIN_PASSWORD=DifferentPassword123' 'TLS_CONTACT_EMAIL=ci@example.test' | sudo tee /opt/apps/WE/incoming/setup.env >/dev/null
+          sudo bash ops/hostinger/configure.sh
+          second=$(sudo sha256sum /opt/apps/WE/.env | cut -d' ' -f1)
+          test "$first" = "$second"
+          sudo rm -rf /opt/apps/WE
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate clean-server topology
+        env:
+          POSTGRES_PASSWORD: dummy_ci_password_only
+          DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
+          MINIO_ROOT_USER: workspace
+          MINIO_ROOT_PASSWORD: dummy_ci_storage_password
+          JWT_SECRET: dummy_ci_very_long_random_string_not_real
+          ADMIN_EMAIL: ci@example.test
+          ADMIN_PASSWORD: dummy_ci_login_password
+          TLS_CONTACT_EMAIL: ci@example.test
+        run: docker compose -f compose.hostinger.yaml config --quiet
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r do-not-touch/requirements-build.txt
+      - name: Build approved public HTML and verify links
+        run: |
+          EMLEN_OUT=/tmp/we-approved python tools/build.py
+          python tools/check_links.py /tmp/we-approved
+          python tools/check_noindex.py /tmp/we-approved
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: [api, admin, compose]
+    env:
+      POSTGRES_PASSWORD: dummy_ci_password_only
+      DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
+      MINIO_ROOT_USER: workspace
+      MINIO_ROOT_PASSWORD: dummy_ci_storage_password
+      JWT_SECRET: dummy_ci_very_long_random_string_not_real
+      ADMIN_EMAIL: ci@example.test
+      ADMIN_PASSWORD: dummy_ci_login_password
+      TLS_CONTACT_EMAIL: ci@example.test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every Hostinger image from WE
+        run: docker compose -f compose.hostinger.yaml build migrate admin public
+      - name: Start clean PostgreSQL and storage
+        run: docker compose -f compose.hostinger.yaml up -d db objects
+      - name: Apply ALL migrations, sync fields, seed approved pages
+        run: docker compose -f compose.hostinger.yaml run --rm migrate
+      - name: Start site and admin behind Nginx
+        run: docker compose -f compose.hostinger.yaml up -d --no-deps api admin public
+      - name: Exercise real page preview, publication, rollback and leads
+        run: python3 tools/smoke_hostinger.py
+      - name: Show logs on test failure
+        if: failure()
+        run: docker compose -f compose.hostinger.yaml logs --no-color --tail=100
+      - name: Stop isolated test containers
+        if: always()
+        run: docker compose -f compose.hostinger.yaml down --volumes
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [api, compose, provision]
+    env:
+      CI: 'true'
+      POSTGRES_PASSWORD: dummy_ci_password_only
+      DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
+      MINIO_ROOT_USER: workspace
+      MINIO_ROOT_PASSWORD: dummy_ci_storage_password
+      JWT_SECRET: dummy_ci_very_long_random_string_not_real
+      ADMIN_EMAIL: ci@example.test
+      ADMIN_PASSWORD: dummy_ci_login_password
+      TLS_CONTACT_EMAIL: ci@example.test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install backup decryption tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      - name: Build the actual Hostinger API and static website images
+        run: docker compose -f compose.hostinger.yaml build migrate
+      - name: Start clean database and empty object storage
+        run: docker compose -f compose.hostinger.yaml up -d db objects
+      - name: Restore verified encrypted Contabo fixture and verify migration
+        run: bash tools/smoke_contabo_import.sh
+      - name: Diagnose migration failures
+        if: failure()
+        run: docker compose -f compose.hostinger.yaml logs --no-color --tail=120
+      - name: Destroy isolated recovery drill
+        if: always()
+        run: docker compose -f compose.hostinger.yaml down --volumes
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [api, admin, compose, site, stack, provision, migration]
+    runs-on: ubuntu-latest
+    environment: hostinger-production
+    timeout-minutes: 50
+    env:
+      HOST: ${{ secrets.HOSTINGER_HOST }}
+      SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+      SETUP_ENV: ${{ secrets.HOSTINGER_SETUP_ENV }}
+      CONTABO_HOST: ${{ secrets.CONTABO_HOST }}
+      CONTABO_SSH_USER: ${{ secrets.CONTABO_SSH_USER }}
+      CONTABO_SSH_PRIVATE_KEY: ${{ secrets.CONTABO_SSH_PRIVATE_KEY }}
+      CONTABO_SSH_KNOWN_HOSTS: ${{ secrets.CONTABO_SSH_KNOWN_HOSTS }}
+      CONTABO_BACKUP_PREFIX: ${{ secrets.CONTABO_BACKUP_PREFIX }}
+      CONTABO_BACKUP_AGE_IDENTITY: ${{ secrets.CONTABO_BACKUP_AGE_IDENTITY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prepare pinned SSH credentials and private release archive
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          [[ -n "$HOST" && -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" && -n "$SETUP_ENV" ]] || {
+            echo "Hostinger Environment secrets not configured"; exit 1;
+          }
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" >"$HOME/.ssh/hostinger"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" >"$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/hostinger" >/dev/null
+          printf '%s\n' "$SETUP_ENV" > /tmp/we-setup.env
+          git archive --format=tar HEAD | gzip -n > /tmp/we-release.tar.gz
+      - name: Bootstrap KVM, configure first-install secrets and release
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          SSH=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          SCP=(scp -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
+          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/bootstrap.sh
+          mode=$(sed -n "s/^WE_INITIAL_DATA_MODE=//p" /tmp/we-setup.env | tail -1)
+          if [[ "$mode" != "fresh" ]]; then
+            bash ops/hostinger/transfer_contabo_backup.sh
+          fi
+          "${SCP[@]}" /tmp/we-setup.env "root@$HOST:/opt/apps/WE/incoming/setup.env"
+          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/configure.sh
+          "${SCP[@]}" /tmp/we-release.tar.gz "root@$HOST:/opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz"
+          "${SSH[@]}" "root@$HOST" "mkdir -p /opt/apps/WE/releases/${GITHUB_SHA} && tar -xzf /opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz -C /opt/apps/WE/releases/${GITHUB_SHA} && bash /opt/apps/WE/releases/${GITHUB_SHA}/ops/hostinger/deploy.sh ${GITHUB_SHA}"
+      - name: Remove runner-only credentials
+        if: always()
+        run: rm -f "$HOME/.ssh/hostinger" "$HOME/.ssh/contabo" /tmp/we-setup.env /tmp/we-release.tar.gz

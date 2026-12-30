@@ -90,3 +90,30 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/legal/privacy-policy/"
+PUBLIC_BINDINGS = {
+    "title": {
+        "selector": "main h1"
+    },
+    "subheading": {
+        "selector": "main h2"
+    },
+    "section_heading": {
+        "selector": "main h2"
+    },
+    "paragraph": {
+        "selector": "main p"
+    },
+    "updated_line": {
+        "selector": "main time"
+    },
+    "list": {
+        "selector": "main li"
+    },
+    "link": {
+        "selector": "main a"
+    }
+}

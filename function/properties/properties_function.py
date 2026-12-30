@@ -99,3 +99,33 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/workspaces/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "#hp-title"
+    },
+    "hero_address": {
+        "selector": ".hp-sub"
+    },
+    "about_heading": {
+        "selector": "#property-about h2"
+    },
+    "about_body": {
+        "selector": "#property-about p"
+    },
+    "amenity": {
+        "selector": "#amenities .we-am__item"
+    },
+    "highlight": {
+        "selector": "#highlights .we-hl__card"
+    },
+    "map_embed": {
+        "selector": "#locations iframe"
+    },
+    "room": {
+        "selector": "#solutions .we-solution-tab"
+    }
+}

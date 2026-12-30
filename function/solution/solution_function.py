@@ -99,3 +99,33 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/managed-office/one-person-office/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "#heroTitle"
+    },
+    "hero_offer_ticket": {
+        "selector": ".ticket-title"
+    },
+    "benefits_row": {
+        "selector": "#benefits .bn-row-heading"
+    },
+    "values_heading": {
+        "selector": "#valuesTitle"
+    },
+    "values": {
+        "selector": "#values .we-hl__card"
+    },
+    "options": {
+        "selector": "#options .sol-card"
+    },
+    "steps": {
+        "selector": "#how-it-works .hs-step"
+    },
+    "faqs": {
+        "selector": "#faqs .faq-item"
+    }
+}

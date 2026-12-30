@@ -1,0 +1,113 @@
+# Single WE repository, one-command Hostinger KVM deployment.
+# TLS and reverse proxy are owned by Caddy; 1Panel can manage Docker without
+# installing a second proxy on 80/443. Databases remain isolated on Docker net.
+name: we-hostinger
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: workspace
+      POSTGRES_USER: workspace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [we-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U workspace -d workspace"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [private]
+  objects:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    command: server /data
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    volumes: [we-objects:/data]
+    networks: [private]
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: we-cms-api:hostinger
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      WE_MANIFEST_PATH: /app/function/modules.manifest.json
+      WE_APPROVED_ROOT: /app/site-approved
+    command: ["/bin/sh", "-c", "alembic upgrade head && python cms_pg_views.py --apply && python -m app.cms_bootstrap"]
+    networks: [private]
+  api:
+    image: we-cms-api:hostinger
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+      objects: {condition: service_started}
+    environment:
+      APP_ENVIRONMENT: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      WE_MANIFEST_PATH: /app/function/modules.manifest.json
+      WE_APPROVED_ROOT: /app/site-approved
+      WE_LIVE_ROOT: /data/we-live
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://admin.workspacebyemlen.co.uk}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://workspacebyemlen.co.uk}
+      S3_ENDPOINT_URL: http://objects:9000
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: workspace-assets
+    volumes: [we-live:/data/we-live]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks: [private]
+  admin:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on: {api: {condition: service_healthy}}
+    ports: ["127.0.0.1:8081:80"]
+    networks: [private]
+  public:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.hostinger-public
+    restart: unless-stopped
+    depends_on: {api: {condition: service_healthy}}
+    volumes: [we-live:/usr/share/nginx/html/_cms_live:ro]
+    ports: ["127.0.0.1:8080:80"]
+    networks: [private]
+  gateway:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      public: {condition: service_started}
+      admin: {condition: service_started}
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-workspacebyemlen.co.uk}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.workspacebyemlen.co.uk}
+      TLS_CONTACT_EMAIL: ${TLS_CONTACT_EMAIL:?Set certificate contact email}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./deploy/Caddyfile.hostinger:/etc/caddy/Caddyfile:ro
+      - we-caddy-data:/data
+      - we-caddy-config:/config
+    networks: [private]
+networks:
+  private:
+    driver: bridge
+volumes:
+  we-db:
+  we-objects:
+  we-live:
+  we-caddy-data:
+  we-caddy-config:

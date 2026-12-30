@@ -6,9 +6,9 @@ forms: for each module it carries the admin add/edit form (ADMIN_FORM), the
 database table + columns (DATABASE_TABLE) and the front-end section composition
 (template()). Regenerate after changing any module's function/template:
 
-    python3 function/export_manifest.py
+    python3 function/_system/export_manifest.py
 
-Reference artifact — not used by the site build.
+Authoritative CMS contract; the Hostinger image generates it at build time.
 """
 import glob
 import importlib
@@ -50,6 +50,8 @@ def build():
             "columns": fn.DATABASE_TABLE["columns"],
             "admin_form": fn.ADMIN_FORM,
             "sections": fn.template(),
+            "public_template": getattr(fn, "PUBLIC_TEMPLATE", None),
+            "public_bindings": getattr(fn, "PUBLIC_BINDINGS", {}),
         })
     modules.sort(key=lambda m: m["name"])
     return {"version": 1, "source": "we/function", "modules": modules}

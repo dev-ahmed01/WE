@@ -1,0 +1,62 @@
+name: Unified WE PostgreSQL contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'function/**'
+      - '.github/workflows/unified-cms-postgres.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: workspace
+          POSTGRES_PASSWORD: ci_test_only_password
+          POSTGRES_DB: workspace
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U workspace -d workspace"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://workspace:ci_test_only_password@localhost:5432/workspace
+      WE_MANIFEST_PATH: function/modules.manifest.json
+      JWT_SECRET: ci_test_only_random_32_characters_long
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r apps/api/requirements.lock.txt
+      - name: Apply schema revisions and build named-column views
+        run: |
+          cd apps/api
+          alembic upgrade head
+          cd ../..
+          python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --apply
+      - name: Verify PostgreSQL tables, per-module field columns, singleton Pages and leads
+        run: |
+          python - <<'PY'
+          import os, psycopg
+          from psycopg.types.json import Json
+          dsn = os.environ["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://")
+          with psycopg.connect(dsn) as conn:
+              columns = {r[0] for r in conn.execute(
+                  "SELECT column_name FROM information_schema.columns WHERE table_schema='cms' AND table_name='solutions'")}
+              assert {"page_id", "hero_heading", "faqs", "values_heading"} <= columns, columns
+              rows = conn.execute("SELECT module_name,slug,status FROM cms.pages ORDER BY slug").fetchall()
+              assert ("home", "home", "draft") in rows, rows
+              assert ("enquiry", "enquiry", "draft") in rows, rows
+              conn.execute(
+                  'INSERT INTO public.module_pages (module_name,title,slug,"values",status,created_at,updated_at) '
+                  "VALUES (%s,%s,%s,%s,'draft',now(),now())",
+                  ("solution", "CI Solution", "ci-solution", Json({"hero_heading":"Test heading", "faqs":[{"question":"Q"}]})))
+              got = conn.execute("SELECT hero_heading,faqs FROM cms.solutions WHERE page_slug='ci-solution'").fetchone()
+              assert got[0] == "Test heading" and got[1] == [{"question":"Q"}], got
+              assert conn.execute("SELECT count(*) FROM cms.leads").fetchone()[0] == 0
+          PY

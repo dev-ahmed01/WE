@@ -63,3 +63,21 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/locations/india/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "#city-hero h1"
+    },
+    "benefits_heading": {
+        "selector": "#benefits-heading"
+    },
+    "benefits": {
+        "selector": "#benefits .bn-card"
+    },
+    "city": {
+        "selector": "#city-locations a"
+    }
+}

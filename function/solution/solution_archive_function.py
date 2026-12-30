@@ -63,3 +63,21 @@ DATABASE_TABLE = {
 def template():
     """Drive the front-end template: the section composition to render."""
     return SECTIONS
+
+# Approved built site page used as the immutable visual base.
+# All editable content is applied to this layout without replacing its CSS/JS.
+PUBLIC_TEMPLATE = "/solutions/"
+PUBLIC_BINDINGS = {
+    "hero_heading": {
+        "selector": "main h1"
+    },
+    "hero_subcopy": {
+        "selector": "main h1 + p"
+    },
+    "cta_heading": {
+        "selector": "main h2"
+    },
+    "catalogue": {
+        "selector": ".catalogue-category"
+    }
+}

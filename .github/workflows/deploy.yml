@@ -1,13 +1,15 @@
-name: Deploy Workspace public website
+name: Legacy Contabo emergency deployment (manual only)
 
-# Automatically release only after a successful push validation on main.
-# Keep manual deployment available for controlled recoveries.
+# Intentionally remove automatic workflow_run deployment on main.
+# The unified WE branch targets Hostinger, so merging it must not deploy the
+# new application layout to the old Contabo host.
 on:
-  workflow_run:
-    workflows: ["Validate public website"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_legacy_contabo:
+        description: 'Type DEPLOY_LEGACY_CONTABO for an emergency legacy release'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,17 +20,14 @@ concurrency:
 
 jobs:
   deploy:
-    name: Release validated main commit to Contabo
+    name: Emergency manual release of legacy WE to Contabo
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production
     if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_legacy_contabo == 'DEPLOY_LEGACY_CONTABO'
     steps:
       - name: Prepare pinned SSH identity
         shell: bash
