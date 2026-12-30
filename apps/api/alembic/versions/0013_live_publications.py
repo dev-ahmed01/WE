@@ -17,6 +17,16 @@ depends_on = None
 def upgrade():
     inspector = sa.inspect(op.get_bind())
     names = {c["name"] for c in inspector.get_columns("module_pages")}
+    # Contabo's older Dashboard-WE deployed a different 0012 revision which
+    # purged legacy tables rather than adding these compatibility columns.
+    # An imported database stamped at 0012 must still converge safely.
+    for key, kind in (
+        ("legacy_page_id", sa.Integer()),
+        ("seo", sa.JSON()),
+        ("template_snapshot", sa.JSON()),
+    ):
+        if key not in names:
+            op.add_column("module_pages", sa.Column(key, kind, nullable=True))
     if "public_path" not in names:
         op.add_column("module_pages", sa.Column("public_path", sa.String(400), nullable=True))
     if "active_publication_id" not in names:
