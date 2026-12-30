@@ -37,7 +37,7 @@ if docker ps --format '{{.Names}}' | grep -q '^we-hostinger-db-1$'; then
   bash "$release/ops/hostinger/backup.sh" "pre-$rev"
 fi
 "${compose[@]}" build --pull migrate admin public
-"${compose[@]}" up -d db objects
+"${compose[@]}" up -d --wait db objects
 # A first release MUST import the approved Contabo backup pair unless a new,
 # empty production instance was deliberately selected in setup. A successful
 # fresh-install CI run is not permission to discard live CMS/leads/media.
