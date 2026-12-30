@@ -4,10 +4,16 @@
 set -Eeuo pipefail
 umask 077
 : "${HOST:?Target Hostinger host required}"
-: "${CONTABO_HOST:?Source host required}"
-: "${CONTABO_SSH_PRIVATE_KEY:?Source SSH key required}"
+# Continued deployments never need old-server credentials again.
+ssh_target=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
+if "${ssh_target[@]}" "root@$HOST" 'test -s /opt/apps/WE/active-release || test -s /opt/apps/WE/contabo-data-imported'; then
+  echo "Existing Hostinger installation detected; no Contabo credentials needed."
+  exit 0
+fi
+: "${CONTABO_HOST:?Source host required for first migration}"
+: "${CONTABO_SSH_PRIVATE_KEY:?Source SSH key required for first migration}"
 : "${CONTABO_SSH_KNOWN_HOSTS:?Pinned source SSH host key required}"
-: "${CONTABO_BACKUP_PREFIX:?Exact source backup prefix required}"
+: "${CONTABO_BACKUP_PREFIX:?Approved source backup prefix required}"
 : "${CONTABO_BACKUP_AGE_IDENTITY:?Age recovery identity required}"
 source_user="${CONTABO_SSH_USER:-deploy}"
 [[ "$HOST" =~ ^[A-Za-z0-9.:-]+$ && "$CONTABO_HOST" =~ ^[A-Za-z0-9.:-]+$ ]] ||
@@ -24,14 +30,8 @@ chmod 0600 "$key"
 printf '%s\n' "$CONTABO_SSH_KNOWN_HOSTS" >>"$HOME/.ssh/known_hosts"
 chmod 0600 "$HOME/.ssh/known_hosts"
 ssh-keygen -y -f "$key" >/dev/null
-ssh_target=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
 scp_target=(scp -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
 scp_source=(scp -i "$key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
-# If the import has already succeeded, never transfer secrets/data again.
-if "${ssh_target[@]}" "root@$HOST" 'test -s /opt/apps/WE/contabo-data-imported'; then
-  echo "Source data previously restored: skipping encrypted backup transfer."
-  exit 0
-fi
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"; rm -f "$key"' EXIT
 stem="$(basename "$CONTABO_BACKUP_PREFIX")"
