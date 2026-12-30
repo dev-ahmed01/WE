@@ -3,6 +3,7 @@
 Uses only localhost ports and test credentials. No production domain involved.
 """
 import json
+import re
 import os
 import sys
 import time
@@ -41,9 +42,28 @@ def wait_ready():
     raise AssertionError("KVM stack did not become ready")
 
 
+def check_admin_assets():
+    """Make sure the admin page loads executable JS/CSS, not public HTML."""
+    html = call(ADMIN, '/', text=True)
+    assert 'Workspace by Emlen' in html and 'id="root"' in html
+    paths = re.findall(r'(?:src|href)="(/admin-assets/[^"]+)"', html)
+    scripts = [p for p in paths if p.endswith('.js')]
+    styles = [p for p in paths if p.endswith('.css')]
+    assert scripts and styles, 'Missing local admin JS/CSS assets'
+    for path in paths:
+        with urlopen(ADMIN + path, timeout=12) as response:
+            payload = response.read()
+            content_type = response.headers.get('Content-Type', '').lower()
+        assert payload and not payload.lstrip().lower().startswith(b'<!doctype html'), (
+            'SPA HTML returned instead of admin bundle: ' + path)
+        expected_type = 'javascript' if path.endswith('.js') else 'css'
+        assert expected_type in content_type, (path, content_type)
+    print('PASS: admin login HTML and Vite JS/CSS bundles are reachable')
+
 def main():
     global TOKEN
     wait_ready()
+    check_admin_assets()
     login = call(ADMIN, "/api/auth/login", "POST", {
         "identifier": os.environ["ADMIN_EMAIL"],
         "password": os.environ["ADMIN_PASSWORD"],
