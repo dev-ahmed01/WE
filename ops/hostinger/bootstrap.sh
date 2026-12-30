@@ -8,7 +8,7 @@ set -Eeuo pipefail
 }
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq ca-certificates curl gnupg openssl jq restic cron >/dev/null
+apt-get install -y -qq ca-certificates curl gnupg openssl jq restic age cron iproute2 >/dev/null
 if ! docker compose version >/dev/null 2>&1; then
   install -m 0755 -d /etc/apt/keyrings
   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
@@ -20,6 +20,12 @@ if ! docker compose version >/dev/null 2>&1; then
   apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin >/dev/null
 fi
 systemctl enable --now docker cron
+# Respect existing 1Panel setup; only open required public ports if UFW is active.
+if command -v ufw >/dev/null 2>&1 && ufw status | grep -q 'Status: active'; then
+  ufw allow 80/tcp >/dev/null
+  ufw allow 443/tcp >/dev/null
+  ufw allow 443/udp >/dev/null
+fi
 mkdir -p /opt/apps/WE/{incoming,releases,backups}
 chmod 0700 /opt/apps/WE /opt/apps/WE/backups /opt/apps/WE/incoming
 # 1Panel itself is compatible. Do not install a competing host-level web server
