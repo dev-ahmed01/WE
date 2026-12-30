@@ -151,6 +151,12 @@ jobs:
       SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
       SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
       SETUP_ENV: ${{ secrets.HOSTINGER_SETUP_ENV }}
+      CONTABO_HOST: ${{ secrets.CONTABO_HOST }}
+      CONTABO_SSH_USER: ${{ secrets.CONTABO_SSH_USER }}
+      CONTABO_SSH_PRIVATE_KEY: ${{ secrets.CONTABO_SSH_PRIVATE_KEY }}
+      CONTABO_SSH_KNOWN_HOSTS: ${{ secrets.CONTABO_SSH_KNOWN_HOSTS }}
+      CONTABO_BACKUP_PREFIX: ${{ secrets.CONTABO_BACKUP_PREFIX }}
+      CONTABO_BACKUP_AGE_IDENTITY: ${{ secrets.CONTABO_BACKUP_AGE_IDENTITY }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -175,10 +181,14 @@ jobs:
           SSH=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
           SCP=(scp -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
           "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/bootstrap.sh
+          mode=$(sed -n "s/^WE_INITIAL_DATA_MODE=//p" /tmp/we-setup.env | tail -1)
+          if [[ "$mode" != "fresh" ]]; then
+            bash ops/hostinger/transfer_contabo_backup.sh
+          fi
           "${SCP[@]}" /tmp/we-setup.env "root@$HOST:/opt/apps/WE/incoming/setup.env"
           "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/configure.sh
           "${SCP[@]}" /tmp/we-release.tar.gz "root@$HOST:/opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz"
           "${SSH[@]}" "root@$HOST" "mkdir -p /opt/apps/WE/releases/${GITHUB_SHA} && tar -xzf /opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz -C /opt/apps/WE/releases/${GITHUB_SHA} && bash /opt/apps/WE/releases/${GITHUB_SHA}/ops/hostinger/deploy.sh ${GITHUB_SHA}"
       - name: Remove runner-only credentials
         if: always()
-        run: rm -f "$HOME/.ssh/hostinger" /tmp/we-setup.env /tmp/we-release.tar.gz
+        run: rm -f "$HOME/.ssh/hostinger" "$HOME/.ssh/contabo" /tmp/we-setup.env /tmp/we-release.tar.gz
