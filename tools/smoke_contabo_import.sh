@@ -11,6 +11,13 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"; sudo rm -rf /opt/apps/WE' EXIT
 sudo install -d -m 700 "$base/incoming/contabo"
 sudo chmod 700 "$base"
+for attempt in $(seq 1 45); do
+  if docker exec we-hostinger-db-1 pg_isready -U workspace -d workspace >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
+docker exec we-hostinger-db-1 pg_isready -U workspace -d workspace >/dev/null
 # Create an actual pg_dump from the old schema fixture, then restore into a
 # fresh database. The probe table must survive every new Alembic migration.
 docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" we-hostinger-db-1 \
