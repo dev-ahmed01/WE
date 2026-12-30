@@ -28,6 +28,23 @@ if docker ps --format '{{.Names}}' | grep -q '^we-hostinger-db-1$'; then
 fi
 "${compose[@]}" build --pull migrate admin public
 "${compose[@]}" up -d db objects
+# A first release MUST import the approved Contabo backup pair unless a new,
+# empty production instance was deliberately selected in setup. A successful
+# fresh-install CI run is not permission to discard live CMS/leads/media.
+if [[ ! -s "$base/active-release" ]]; then
+  case "${WE_INITIAL_DATA_MODE:-contabo}" in
+    contabo)
+      bash "$release/ops/hostinger/import_contabo.sh" "$release"
+      ;;
+    fresh)
+      echo "Explicit fresh data mode selected; original Contabo records are NOT migrated."
+      ;;
+    *)
+      echo "Unknown first-install data strategy. Refusing to migrate." >&2
+      exit 2
+      ;;
+  esac
+fi
 "${compose[@]}" run --rm migrate
 "${compose[@]}" up -d --no-deps --force-recreate api admin public gateway
 for i in $(seq 1 45); do
