@@ -66,7 +66,7 @@ jobs:
       - name: Validate Hostinger shell scripts
         run: |
           set -Eeuo pipefail
-          for script in ops/hostinger/*.sh; do bash -n "$script"; done
+          for script in ops/hostinger/*.sh tools/smoke_contabo_import.sh; do bash -n "$script"; done
       - name: Test first-install configuration
         run: |
           set -Eeuo pipefail
@@ -140,9 +140,39 @@ jobs:
       - name: Stop isolated test containers
         if: always()
         run: docker compose -f compose.hostinger.yaml down --volumes
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [api, compose, provision]
+    env:
+      CI: 'true'
+      POSTGRES_PASSWORD: dummy_ci_password_only
+      DATABASE_URL: postgresql+psycopg://workspace:dummy_ci_password_only@db:5432/workspace
+      MINIO_ROOT_USER: workspace
+      MINIO_ROOT_PASSWORD: dummy_ci_storage_password
+      JWT_SECRET: dummy_ci_very_long_random_string_not_real
+      ADMIN_EMAIL: ci@example.test
+      ADMIN_PASSWORD: dummy_ci_login_password
+      TLS_CONTACT_EMAIL: ci@example.test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install backup decryption tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      - name: Build the actual Hostinger API and static website images
+        run: docker compose -f compose.hostinger.yaml build migrate
+      - name: Start clean database and empty object storage
+        run: docker compose -f compose.hostinger.yaml up -d db objects
+      - name: Restore verified encrypted Contabo fixture and verify migration
+        run: bash tools/smoke_contabo_import.sh
+      - name: Diagnose migration failures
+        if: failure()
+        run: docker compose -f compose.hostinger.yaml logs --no-color --tail=120
+      - name: Destroy isolated recovery drill
+        if: always()
+        run: docker compose -f compose.hostinger.yaml down --volumes
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [api, admin, compose, site, stack, provision]
+    needs: [api, admin, compose, site, stack, provision, migration]
     runs-on: ubuntu-latest
     environment: hostinger-production
     timeout-minutes: 50
