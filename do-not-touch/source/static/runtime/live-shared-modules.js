@@ -101,6 +101,63 @@
     }
   }
 
+  async function updateArchives() {
+    const path = location.pathname;
+    const solutions = path === '/solutions/';
+    const properties = path === '/locations/';
+    if (!solutions && !properties) return;
+    try {
+      const response = await fetch('/_we_live/archive-index', {
+        cache: 'no-store', credentials: 'omit', redirect: 'error'
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      const items = data[solutions ? 'solutions' : 'properties'];
+      if (!Array.isArray(items) || !items.length) return;
+      const container = solutions
+        ? document.querySelector('#workspace-solutions-catalogue .catalogue-cards')
+        : document.querySelector('#workspace-locations-directory #locations');
+      if (!container) return;
+      const existing = new Set(Array.from(document.querySelectorAll('a[href]'))
+        .map(a => new URL(a.getAttribute('href'), location.origin).pathname));
+      let destination = container;
+      if (properties) {
+        destination = document.createElement('div');
+        destination.className = 'we-auto-archive';
+        const heading = document.createElement('h2');
+        heading.textContent = 'More published workspaces';
+        destination.appendChild(heading);
+      }
+      let added = 0;
+      items.forEach(item => {
+        if (!item || typeof item.title !== 'string' || typeof item.href !== 'string') return;
+        if (!/^\/[a-z0-9/-]+\/$/.test(item.href) || existing.has(item.href)) return;
+        existing.add(item.href);
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = solutions ? 'catalogue-tile' : 'we-auto-archive-link';
+        if (solutions) {
+          const content = document.createElement('span');
+          content.className = 'catalogue-tile-content';
+          const label = document.createElement('span');
+          label.className = 'catalogue-tile-name';
+          label.textContent = item.title;
+          content.appendChild(label);
+          a.appendChild(content);
+        } else a.textContent = item.title;
+        destination.appendChild(a);
+        added++;
+      });
+      if (properties && added) container.appendChild(destination);
+    } catch (_) {
+      // Original approved archive remains intact if the feed is unavailable.
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateArchives, {once:true});
+  } else updateArchives();
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', load, {once: true});
   } else load();
