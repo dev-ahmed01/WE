@@ -62,14 +62,14 @@ TLS_CONTACT_EMAIL=$TLS_CONTACT_EMAIL
 WE_INITIAL_DATA_MODE=contabo
 ENV
 sudo chmod 0600 "$base/.env"
-sudo bash ops/hostinger/import_contabo.sh "$PWD"
+sudo bash do-not-touch/ops/hostinger/import_contabo.sh "$PWD"
 sudo test -s "$base/contabo-data-imported"
 actual="$(docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" we-hostinger-db-1 \
   psql -U workspace -d workspace -AtX -c 'SELECT value FROM migration_probe WHERE id=1')"
 [[ "$actual" == "Contabo preserved" ]] ||
   { echo "Imported SQL data missing or corrupted" >&2; exit 1; }
 # Subsequent deployments must neither restore twice nor rotate secrets.
-sudo bash ops/hostinger/import_contabo.sh "$PWD"
+sudo bash do-not-touch/ops/hostinger/import_contabo.sh "$PWD"
 docker compose -f compose.hostinger.yaml run --rm migrate
 actual="$(docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" we-hostinger-db-1 \
   psql -U workspace -d workspace -AtX -c 'SELECT value FROM migration_probe WHERE id=1')"
