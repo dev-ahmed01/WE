@@ -178,5 +178,7 @@ def public_shared(db:Session=Depends(get_db)):
             result.update({'module_experience_'+k:v for k,v in values.items()})
         else:
             result['module_reviews']=values.get('reviews',[])
+            result.update({'module_reviews_'+k:v for k,v in values.items()
+                           if k != 'reviews'})
     return JSONResponse(result,headers={'Cache-Control':'no-store, max-age=0',
                                          'X-Robots-Tag':'noindex, nofollow'})
