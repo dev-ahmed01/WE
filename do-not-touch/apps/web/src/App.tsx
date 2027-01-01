@@ -33,7 +33,7 @@ export default function App() {
   const [message, setMessage] = useState('')
 
   const [nav, setNav] = useState<Nav>('Modules')
-  const [pickedModule, setPickedModule] = useState('')
+  const [pickedModule, setPickedModule] = useState('category')
   const [sidebarReload, setSidebarReload] = useState(0)
 
   const [loginIdentifier, setLoginIdentifier] = useState('')
