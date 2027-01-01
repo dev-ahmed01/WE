@@ -39,6 +39,10 @@ def navigation_solution_groups():
             # Alias names such as Conference Rooms and Business Address share
             # the canonical Meeting Rooms / Virtual Office detail page. They
             # must never silently link to a generic enquiry anchor.
+            # Managed Offices is a category landing page, not an individual
+            # solution detail. Its destination belongs in the category column.
+            if group_id == "managed-office" and product == "Managed Offices":
+                continue
             links.append({"name": name, "href": products[product]["href"]})
         groups.append({"id": group_id, "title": title, "products": links,
                        "href": "/categories/managed-office/" if group_id == "managed-office" else None})
