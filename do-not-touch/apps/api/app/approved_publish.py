@@ -38,8 +38,10 @@ def public_route(module: str, slug: str, explicit: str = "") -> str:
         path = "/solutions/" + slug + "/"
     elif module == "properties":
         path = "/properties/" + slug + "/"
-    elif module in ("country", "city"):
-        path = "/locations/" + slug + "/"
+    elif module == "city":
+        path = "/city/" + slug + "/"
+    elif module == "country":
+        path = "/country/" + slug + "/"
     elif module == "legal":
         path = "/legal/" + slug + "/"
     else:

@@ -19,9 +19,9 @@
     '/workspaces/': { original: 'header.we-nav', enquire: '#enquiry' },
     '/solutions/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
     '/locations/': { original: 'header.legal-original', enquire: '/#enquire' },
-    '/locations/india/': { original: 'header.legal-original', enquire: '#city-enquiry' },
-    '/locations/united-kingdom/': { original: 'header.legal-original', enquire: '#city-enquiry' },
-    '/locations/bangalore/': { original: 'header.legal-original', enquire: '#city-enquiry' },
+    '/country/india/': { original: 'header.legal-original', enquire: '#city-enquiry' },
+    '/country/united-kingdom/': { original: 'header.legal-original', enquire: '#city-enquiry' },
+    '/city/bangalore/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/solutions/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
     '/solutions/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
     '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
@@ -39,9 +39,9 @@
   var solutionGroups = [{"id": "managed-office", "title": "Managed Office Solutions", "href": "/solutions/managed-office/south-bangalore/", "products": [{"name": "Managed Offices", "href": "/solutions/managed-office/south-bangalore/"}, {"name": "Private Offices", "href": "/solutions/managed-office/private-office/"}, {"name": "One-Person Office", "href": "/solutions/managed-office/one-person-office/"}, {"name": "Small Team Office", "href": "/solutions/managed-office/small-team-office/"}, {"name": "Large Team Office", "href": "/solutions/managed-office/large-team-office/"}, {"name": "Full Floor Office", "href": "/solutions/managed-office/full-floor-office/"}]}, {"id": "coworking", "title": "Coworking Solutions", "href": "/solutions/coworking/", "products": [{"name": "Dedicated Desk", "href": "/solutions/coworking/dedicated-desk/"}, {"name": "Coworking Access Plans", "href": "/solutions/coworking/access-plans/"}, {"name": "Day Pass", "href": "/solutions/coworking/day-pass/"}]}, {"id": "meeting-events", "title": "Meeting & Event Spaces", "href": "/solutions/meeting-rooms/", "products": [{"name": "Meeting Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Conference Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Interview Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Training Rooms", "href": "/solutions/meeting-rooms/training-rooms/"}, {"name": "Event Space", "href": "/solutions/meeting-rooms/event-space/"}]}, {"id": "virtual-office", "title": "Virtual Office Solutions", "href": "/solutions/virtual-office/", "products": [{"name": "Virtual Office", "href": "/solutions/virtual-office/"}, {"name": "Business Address", "href": "/solutions/virtual-office/"}, {"name": "Company Registration", "href": "/solutions/virtual-office/"}, {"name": "Call Answering", "href": "/solutions/virtual-office/"}, {"name": "Virtual Office Plans", "href": "/solutions/virtual-office/"}]}, {"id": "on-demand", "title": "On Demand Workspace Access", "products": [{"name": "Day Office", "href": "/solutions/managed-office/day-office/"}, {"name": "Day Pass", "href": "/solutions/coworking/day-pass/"}, {"name": "Hourly Meeting Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Part-Time Office", "href": "/solutions/managed-office/day-office/"}]}, {"id": "enterprise", "title": "Enterprises & GCC Solutions", "href": "/solutions/managed-office/enterprise-gcc/", "products": [{"name": "Enterprise & GCC", "href": "/solutions/managed-office/enterprise-gcc/"}, {"name": "Full Floor Office", "href": "/solutions/managed-office/full-floor-office/"}, {"name": "Entire Building", "href": "/solutions/managed-office/enterprise-gcc/"}, {"name": "Specialist Office", "href": "/solutions/managed-office/south-bangalore/"}, {"name": "Emergency Office", "href": "/solutions/managed-office/private-office/"}]}];
   var menus = [
     {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
-      {id:'india-locations',title:'India',href:'/locations/india/',products:[
-        {name:'Bangalore',href:'/locations/bangalore/'}]},
-      {id:'uk-locations',title:'United Kingdom',href:'/locations/united-kingdom/',products:[
+      {id:'india-locations',title:'India',href:'/country/india/',products:[
+        {name:'Bangalore',href:'/city/bangalore/'}]},
+      {id:'uk-locations',title:'United Kingdom',href:'/country/united-kingdom/',products:[
         {name:'Birmingham',href:'/locations/?location=birmingham'}]}]},
     {id:'solutions',label:'Workspace solutions',description:'Workspace solutions built around your business needs.',href:'/solutions/',groups:solutionGroups},
 
@@ -53,6 +53,8 @@
     // All standalone legal policies inherit the legal directory's shared header.
     var config = byPage[path] ||
       (path.indexOf('/solutions/') === 0 ? byPage['/solutions/'] : null) ||
+      (path.indexOf('/city/') === 0 ? byPage['/city/bangalore/'] : null) ||
+      (path.indexOf('/country/') === 0 ? byPage['/country/india/'] : null) ||
       ((path.indexOf('/legal/') === 0 || path.indexOf('/properties/') === 0) ? byPage['/legal/'] : null) ||
       // CMS-created pages use the same existing master source, but their
       // path did not exist at build time. Detect the source header safely.
@@ -67,7 +69,7 @@
 
     function triggerLinks() {
       return menus.map(function(menu){
-        var active=(menu.id==='locations'&&path.indexOf('/locations/')===0)||(menu.id==='solutions'&&path.indexOf('/solutions/')===0);
+        var active=(menu.id==='locations'&&(path.indexOf('/locations/')===0||path.indexOf('/city/')===0||path.indexOf('/country/')===0))||(menu.id==='solutions'&&path.indexOf('/solutions/')===0);
         return '<button type="button" class="em-nav__link em-nav__trigger'+(active?' is-current':'')+'" data-mega="'+menu.id+'" aria-expanded="false" aria-controls="em-mega-'+menu.id+'">'+menu.label+chevron+'</button>';
       }).join('');
     }

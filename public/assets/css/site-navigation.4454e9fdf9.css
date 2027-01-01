@@ -388,6 +388,10 @@ html#we-site body #we-global-nav #em-mega-solutions{padding:24px 30px;grid-templ
 html#we-site body #we-global-nav #em-mega-solutions>.em-mega__group{padding:3px 18px 3px;gap:3px}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__category{align-items:center;padding:10px 11px;min-height:39px;border-radius:10px}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__category svg{margin-top:0}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category{box-sizing:border-box;text-decoration:none}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category:hover .em-mega__label,html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category[aria-expanded=true] .em-mega__label{color:#ED2024}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category.is-active .em-mega__label{color:#ED2024}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category:hover svg,html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category.is-active svg{color:#ED2024}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__item{padding:10px 0;min-height:39px;box-sizing:border-box}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__item:hover{padding-left:5px}
 html#we-site body #we-global-nav #em-mega-solutions .em-mega__intro{padding-top:4px}

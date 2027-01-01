@@ -2,7 +2,7 @@
 # Needs mod_rewrite, mod_headers, mod_expires, mod_deflate (all standard on shared hosts).
 DirectoryIndex index.html
 Options -Indexes
-ErrorDocument 404 /404.html
+ErrorDocument 404 /other/404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -13,8 +13,20 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NE]
+# root-level files served from other/
+RewriteRule ^robots\.txt$ other/robots.txt [L]
+RewriteRule ^sitemap\.xml$ other/sitemap.xml [L]
+RewriteRule ^site\.webmanifest$ other/site.webmanifest [L]
+RewriteRule ^favicon\.ico$ other/favicon.ico [L]
+RewriteRule ^favicon\.svg$ other/favicon.svg [L]
+RewriteRule ^apple-touch-icon\.png$ other/apple-touch-icon.png [L]
 # serve home page from pages/home/
 RewriteRule ^$ pages/home/index.html [L]
+# /locations/ URLs redirect to city/ and country/
+RewriteRule ^locations/bangalore(/.*)?$ /city/bangalore$1 [L,R=301]
+RewriteRule ^locations/india(/.*)?$ /country/india$1 [L,R=301]
+RewriteRule ^locations/united-kingdom(/.*)?$ /country/united-kingdom$1 [L,R=301]
+RewriteRule ^locations/?$ pages/locations/index.html [L]
 # legacy top-level solution URLs -> solutions/
 RewriteRule ^coworking(/.*)?$ /solutions/coworking$1 [L,R=301]
 RewriteRule ^managed-office(/.*)?$ /solutions/managed-office$1 [L,R=301]
