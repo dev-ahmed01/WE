@@ -30,9 +30,6 @@ def navigation_solution_groups():
     into, even before any page exists in that category."""
     products = {p["name"]: p for group in SOLUTION_GROUPS for p in group["products"]}
     groups = []
-    # Category links must lead to category pages, never to a solution detail page.
-    # Add entries here only when the corresponding category route is generated.
-    category_routes = {"managed-office": "/categories/managed-office/"}
     for group_id, title, entries in NAV_CATEGORY_GROUPS:
         links = []
         for entry in entries:
@@ -43,7 +40,7 @@ def navigation_solution_groups():
             # the canonical Meeting Rooms / Virtual Office detail page. They
             # must never silently link to a generic enquiry anchor.
             links.append({"name": name, "href": products[product]["href"]})
-        groups.append({"id": group_id, "title": title, "href": category_routes.get(group_id), "products": links})
+        groups.append({"id": group_id, "title": title, "products": links})
     return groups
 
 
