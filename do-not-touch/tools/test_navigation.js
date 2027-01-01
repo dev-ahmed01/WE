@@ -872,7 +872,12 @@ async function checkHomeDiscovery(page,mobile){
           assert.equal(await mega.locator('.em-mega__category').count(),6,'every nav category is a push-live target, not just Managed Office');
           assert.equal(await mega.locator('.em-mega__category small').count(),0,'no category subheadings');
           assert.deepEqual(await mega.locator('.em-mega__category .em-mega__label').allTextContents(),["Managed Office Solutions","Coworking Solutions","Meeting & Event Spaces","Virtual Office Solutions","On Demand Workspace Access","Enterprises & GCC Solutions"]);
-          await mega.locator('[data-solution-group="managed-office"]').click();
+          const managedCategory = mega.locator('[data-solution-group="managed-office"]');
+          assert.equal(await managedCategory.getAttribute('href'), '/categories/managed-office/',
+            'Managed Office category label links to its own category landing page');
+          assert.equal((await desktop.request.get(BASE + '/categories/managed-office/')).status(), 200,
+            'Managed Office category page is generated and reachable');
+          await managedCategory.hover();
           assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),6,'all managed-office sub-solutions are visible');
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
           // Every category and named sub-solution must lead to its actual
