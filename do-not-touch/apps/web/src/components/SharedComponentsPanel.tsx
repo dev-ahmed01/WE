@@ -1,35 +1,97 @@
 import {useEffect, useState} from 'react'
-import {Check} from 'lucide-react'
+import {Check, Save, Upload, RotateCcw} from 'lucide-react'
 
 type Field = {name:string;label:string;type:string}
-type ModuleLite = {name:string;label:string;admin_form:Field[]}
+type SharedData = {kind:string;fields:Field[];values:Record<string,unknown>;published:boolean;version:number}
 type Props = {api:<T>(path:string,options?:RequestInit)=>Promise<T>}
 
-/** Displays only definitions actually present in the WE function manifest.
- * Never pretends that historical Dashboard-WE shared-content endpoints exist. */
+/** Two approved site-wide editors. Drafts never reach the public runtime
+ * until Push live creates a versioned shared publication in PostgreSQL. */
 export default function SharedComponentsPanel({api}:Props) {
-  const [active,setActive] = useState<'Experience'|'Reviews'>('Experience')
-  const [modules,setModules] = useState<ModuleLite[]>([])
+  const [active,setActive] = useState<'experience'|'reviews'>('experience')
+  const [data,setData] = useState<SharedData|null>(null)
+  const [values,setValues] = useState<Record<string,string>>({})
+  const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
-  useEffect(() => {
-    api<ModuleLite[]>('/api/modules').then(setModules).catch(e=>setError(e instanceof Error?e.message:String(e)))
-  },[api])
-  const module = modules.find(m => m.name===active.toLowerCase() || m.name==='shared_'+active.toLowerCase())
+  const [notice,setNotice] = useState('')
+  const load = (kind:'experience'|'reviews') => {
+    setError('');setNotice('');setData(null)
+    api<SharedData>('/api/shared-content/'+kind).then(d=>{
+      setData(d)
+      setValues(Object.fromEntries(d.fields.map(f=>[
+        f.name,typeof d.values[f.name]==='object'?JSON.stringify(d.values[f.name],null,2):String(d.values[f.name]??'')
+      ])))
+    }).catch(e=>setError(e instanceof Error?e.message:String(e)))
+  }
+  useEffect(()=>{load(active)},[active]) // eslint-disable-line react-hooks/exhaustive-deps
+  function payload(){
+    const result:Record<string,unknown> = {}
+    for(const f of data?.fields || []){
+      if(f.type==='repeater'){
+        const value=values[f.name]?.trim() || '[]'
+        const parsed=JSON.parse(value)
+        if(!Array.isArray(parsed))throw Error(f.label+' must be a JSON array')
+        result[f.name]=parsed
+      }else result[f.name]=values[f.name] || ''
+    }
+    return result
+  }
+  async function change(action:'save'|'publish'|'rollback'){
+    if(!data || busy)return
+    setBusy(true);setError('');setNotice('')
+    try{
+      if(action==='save'){
+        const response=await api<SharedData>('/api/shared-content/'+active,{method:'PUT',body:JSON.stringify({values:payload()})})
+        setData(response);setNotice('Draft saved. Public website remains unchanged until Push live.')
+      }else if(action==='publish'){
+        // Save the current form first; publishing only a previously saved draft
+        // would silently omit the edits currently visible in the editor.
+        await api('/api/shared-content/'+active,{method:'PUT',body:JSON.stringify({values:payload()})})
+        const response=await api<SharedData>('/api/shared-content/'+active+'/publish',{method:'POST'})
+        setData(response);setNotice('Published site-wide · version '+response.version)
+      }else{
+        if(data.version<2)return
+        const target=data.version-1
+        if(!window.confirm('Restore shared version '+target+' site-wide?'))return
+        await api('/api/shared-content/'+active+'/rollback/'+target,{method:'POST'})
+        load(active);setNotice('Restored shared version '+target)
+      }
+    }catch(e){setError(e instanceof Error?e.message:String(e))}
+    finally{setBusy(false)}
+  }
   return <div className="we-shared-components we-history-shared">
     <header className="we-shared-heading">
       <h1>Shared Components</h1>
       <span className="we-sitewide-status"><Check size={15}/> Site-wide</span>
     </header>
     <div className="we-shared-switch" role="tablist" aria-label="Shared components">
-      {(['Experience','Reviews'] as const).map(name=><button type="button" role="tab" aria-selected={active===name}
-        key={name} className={active===name?'active':''} onClick={()=>setActive(name)}>{name}</button>)}
+      {(['experience','reviews'] as const).map(kind=><button type="button" role="tab" aria-selected={active===kind}
+        key={kind} className={active===kind?'active':''} onClick={()=>setActive(kind)}>
+        {kind==='experience'?'Experience':'Reviews'}
+      </button>)}
     </div>
     <section className="we-shared-panel">
-      <div className="we-shared-panel-head"><h2>{active}</h2><span>{module?.admin_form.length ?? 0} fields</span></div>
-      {error && <div className="alert error">{error}</div>}
-      {module ? <div className="we-template-field-grid">{module.admin_form.map(f=><div key={f.name}>
-        <strong>{f.label}</strong><span>{f.type} · {f.name}</span>
-      </div>)}</div> : <p>The current WE function manifest does not define a shared {active.toLowerCase()} editing module. The historical Dashboard-WE editor cannot safely write to this deployment without a compatible function definition and API. Existing live values are unchanged.</p>}
+      <div className="we-shared-panel-head">
+        <h2>{active==='experience'?'Experience · Why Us statistics':'Reviews · Testimonials'}</h2>
+        <span>{data?.fields.length??0} fields · {data?.published?'Live v'+data.version:'Not yet published'}</span>
+      </div>
+      {error && <div className="alert error" role="alert">{error}</div>}
+      {notice && <div className="alert success" role="status">{notice}</div>}
+      {data && <>
+        <div className="we-shared-edit-grid">{data.fields.map(f=><label key={f.name}>
+          <span>{f.label}</span>
+          {f.type==='textarea'||f.type==='repeater'
+            ? <textarea rows={f.type==='repeater'?8:3} value={values[f.name]||''}
+              onChange={e=>setValues({...values,[f.name]:e.target.value})}
+              placeholder={f.type==='repeater'?'JSON array of objects: [{"quote":"...","author":"...","role":"..."}]':''}/>
+            : <input value={values[f.name]||''} onChange={e=>setValues({...values,[f.name]:e.target.value})}/>}
+        </label>)}</div>
+        <div className="we-shared-actions">
+          <button type="button" disabled={busy} onClick={()=>change('save')}><Save size={16}/> Save draft</button>
+          <button type="button" className="we-shared-publish" disabled={busy} onClick={()=>change('publish')}><Upload size={16}/> Push live</button>
+          {data.version>1 && <button type="button" disabled={busy} onClick={()=>change('rollback')}><RotateCcw size={16}/> Rollback to v{data.version-1}</button>}
+        </div>
+      </>}
     </section>
   </div>
 }
