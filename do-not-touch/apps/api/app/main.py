@@ -20,7 +20,7 @@ from .security import seed_admin
 from .storage import ObjectStore
 from .cms_bootstrap import recover_activation
 
-from .routers import health, auth, users, leads, modules
+from .routers import health, auth, users, leads, modules, shared_content
 
 
 @asynccontextmanager
@@ -45,5 +45,5 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title='Workspace by Emlen Page Manager API', version='10.0', lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=[get_settings().cors_origin], allow_methods=['GET','POST','PUT','PATCH','DELETE'], allow_headers=['Authorization','Content-Type'])
 
-for _router_module in (health, auth, users, leads, modules):
+for _router_module in (health, auth, users, leads, modules, shared_content):
     app.include_router(_router_module.router)
