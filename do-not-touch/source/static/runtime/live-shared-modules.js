@@ -131,7 +131,38 @@
       let added = 0;
       items.forEach(item => {
         if (!item || typeof item.title !== 'string' || typeof item.href !== 'string') return;
-        if (!/^\/[a-z0-9/-]+\/$/.test(item.href) || existing.has(item.href)) return;
+        if (!new RegExp('^/[a-z0-9/-]+/
+        existing.add(item.href);
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = solutions ? 'catalogue-tile' : 'we-auto-archive-link';
+        if (solutions) {
+          const content = document.createElement('span');
+          content.className = 'catalogue-tile-content';
+          const label = document.createElement('span');
+          label.className = 'catalogue-tile-name';
+          label.textContent = item.title;
+          content.appendChild(label);
+          a.appendChild(content);
+        } else a.textContent = item.title;
+        destination.appendChild(a);
+        added++;
+      });
+      if (properties && added) container.appendChild(destination);
+    } catch (_) {
+      // Original approved archive remains intact if the feed is unavailable.
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateArchives, {once:true});
+  } else updateArchives();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', load, {once: true});
+  } else load();
+})();
+).test(item.href) || item.href.includes('//') || existing.has(item.href)) return;
         existing.add(item.href);
         const a = document.createElement('a');
         a.href = item.href;
