@@ -58,3 +58,9 @@ header.nav .nav-links a,header.nav .nav-cta .btn{white-space:nowrap}
 @media (max-width:22.5em){
   html body .em-nav__mobile-actions{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Automatically discovered, published property archive entries. */
+.we-auto-archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px auto;max-width:1200px;padding:0 18px}
+.we-auto-archive h2{grid-column:1/-1;font-size:22px;margin:0 0 3px}
+.we-auto-archive-link{display:flex;align-items:center;min-height:86px;padding:18px 20px;border:1px solid #e5dfd9;border-radius:14px;background:#fff;color:#161616;text-decoration:none;font-weight:650}
+.we-auto-archive-link:hover,.we-auto-archive-link:focus-visible{border-color:#ed2024;color:#ed2024}
