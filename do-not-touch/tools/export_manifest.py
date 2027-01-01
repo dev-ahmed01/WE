@@ -54,6 +54,7 @@ def build():
             "table": fn.DATABASE_TABLE["name"],
             "columns": fn.DATABASE_TABLE["columns"],
             "admin_form": fn.ADMIN_FORM,
+            "defaults": getattr(fn, "DEFAULTS", {}),
             "sections": fn.template(),
             "public_template": getattr(fn, "PUBLIC_TEMPLATE", None),
             "public_bindings": getattr(fn, "PUBLIC_BINDINGS", {}),
