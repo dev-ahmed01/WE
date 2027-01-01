@@ -23,6 +23,7 @@
     '/locations/united-kingdom/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/locations/bangalore/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
+    '/categories/managed-office/': { original: 'nav.nav', enquire: '#enquiry' },
     '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
     '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
     '/enquiry/': { original: 'header.legal-original', enquire: '/enquiry/' }
@@ -66,7 +67,7 @@
 
     function triggerLinks() {
       return menus.map(function(menu){
-        var active=(menu.id==='locations'&&path.indexOf('/locations/')===0)||(menu.id==='solutions'&&(path.indexOf('/managed-office/')===0||path==='/solutions/'));
+        var active=(menu.id==='locations'&&path.indexOf('/locations/')===0)||(menu.id==='solutions'&&(path.indexOf('/managed-office/')===0||path.indexOf('/categories/')===0||path==='/solutions/'));
         return '<button type="button" class="em-nav__link em-nav__trigger'+(active?' is-current':'')+'" data-mega="'+menu.id+'" aria-expanded="false" aria-controls="em-mega-'+menu.id+'">'+menu.label+chevron+'</button>';
       }).join('');
     }
@@ -77,11 +78,12 @@
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){
         var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all solutions':'Explore solutions';
         if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){var isCountry=menu.id==='locations'&&g.href;
+          var isLinkedCategory=Boolean(g.href);
           var title=g.title.replace(/&/g,'&amp;');
-          return '<details class="em-mega-mobile em-mega-mobile-category'+(isCountry?' em-mega-mobile-country':'')+'"><summary>'+(isCountry?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
+          return '<details class="em-mega-mobile em-mega-mobile-category'+(isCountry?' em-mega-mobile-country':'')+'"><summary>'+(isLinkedCategory?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
           var isCountry=menu.id==='locations'&&g.href;
-          var tag=isCountry?'a':'button', attrs=isCountry?' href="'+g.href+'"':' type="button"';
+          var tag=isLinkedCategory?'a':'button', attrs=isLinkedCategory?' href="'+g.href+'"':' type="button"';
           return '<'+tag+attrs+' class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</'+tag+'>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
