@@ -54,6 +54,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
   const [pub, setPub] = useState<Pub | null>(null)
   const [preview, setPreview] = useState(false)
   const [adding, setAdding] = useState(false)
+  const [viewTab, setViewTab] = useState<'all' | 'edit' | 'add'>('all')
   const [locked, setLocked] = useState(false)          // legacy-backed page: read-only
   const [meta, setMeta] = useState<PageRow | null>(null) // full page (seo, template, legacy id)
   const [origValues, setOrigValues] = useState<Record<string, unknown>>({}) // raw stored values
@@ -74,7 +75,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
 
   function loadPages(name: string) { api<PageRow[]>(`/api/modules/${name}/pages`).then(setPages).catch(() => {}) }
   function loadArchived(name: string) { api<PageRow[]>(`/api/modules/${name}/pages/archived`).then(setArchivedPages).catch(() => setArchivedPages([])) }
-  function resetPageState() { setOpenId(null); setAdding(false); setPreview(false); setLocked(false); setArchived(false); setMeta(null); setLegacyEdit(false) }
+  function resetPageState() { setViewTab('all'); setOpenId(null); setAdding(false); setPreview(false); setLocked(false); setArchived(false); setMeta(null); setLegacyEdit(false) }
   useEffect(() => {
     if (!sel) { setMod(null); setPages([]); setArchivedPages([]); return }
     api<Module>(`/api/modules/${sel}`).then(setMod).catch(() => {})
@@ -114,12 +115,12 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     // Clear any previously-opened (possibly locked) page so it cannot block a new one.
     setLocked(false); setArchived(false); setMeta(null); setOpenId(null); setPreview(false)
     setPub(null); setOrigValues({}); setFields(mod.admin_form); setDraftPreviewHtml('')
-    setAdding(true); setTitle(''); setPublicPath('')
+    setViewTab('add'); setAdding(true); setTitle(''); setPublicPath('')
     setVals(Object.fromEntries(mod.admin_form.map(f => [f.name, ''])))
   }
   function openPage(id: number) {
     api<PageDetail>(`/api/modules/${sel}/pages/${id}`).then(d => {
-      setOpenId(id); setAdding(false); setPreview(false)
+      setViewTab('edit'); setOpenId(id); setAdding(false); setPreview(false)
       setFields(d.fields); setColumns(d.columns || [])
       setTitle(d.page.title); setSlug(d.page.slug); setStatus(d.page.status); setPub(d.publication)
       setPublicPath(d.page.public_path || ''); setDraftPreviewHtml('')
@@ -133,6 +134,11 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     }).catch(() => {})
   }
   function back() { resetPageState() }
+  function chooseTab(next: 'all' | 'edit' | 'add') {
+    if (next === 'add') { if (isAdmin && !mod?.singleton) startAdd(); return }
+    setViewTab(next); setAdding(false); setPreview(false)
+    if (next === 'all') setOpenId(null)
+  }
 
   function publish() {
     if (openId == null || locked) return
@@ -140,6 +146,17 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
       const r = await api<{page: PageRow; publication: Pub}>(`/api/modules/${sel}/pages/${openId}/publish`, {method: 'POST'})
       setPub(r.publication); setStatus(r.page.status)
       notify(`Published v${r.publication.version} → ${r.publication.public_path}`); loadPages(sel); loadMods()
+    })
+  }
+
+  function unpublish() {
+    if (openId == null || locked || !pub?.is_published) return
+    if (!window.confirm('Unpublish this page? Its public URL will stop serving this CMS publication.')) return
+    action(async () => {
+      const r = await api<{page: PageRow; publication: Pub}>(`/api/modules/${sel}/pages/${openId}/unpublish`, {method:'POST'})
+      setPub(r.publication); setStatus(r.page.status)
+      notify('Page unpublished. Its draft and publication history have been preserved.')
+      refresh()
     })
   }
 
@@ -209,7 +226,13 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
           : 'Modules come from the WE repo. Pick a module, add pages, and the fields you enter are stored in the database.'}</p></div>
       {isAdmin && <button type="button" className="row-action" disabled={busy} onClick={sync}><RefreshCw size={15}/> Sync from WE</button>}
     </div>
-    <div style={{display: 'grid', gridTemplateColumns: external ? '1fr' : '240px 1fr', gap: '24px', alignItems: 'start'}}>
+    <div className="we-module-workspace">
+      {mod && <nav className="we-module-tabs" aria-label="Page management">
+        <button type="button" className={viewTab === 'all' ? 'active' : ''} onClick={() => chooseTab('all')}>All pages</button>
+        <button type="button" className={viewTab === 'edit' ? 'active' : ''} onClick={() => chooseTab('edit')}>Edit</button>
+        <button type="button" className={viewTab === 'add' ? 'active' : ''} disabled={!isAdmin || mod.singleton} onClick={() => chooseTab('add')}>Add page</button>
+      </nav>}
+      <div style={{display: 'grid', gridTemplateColumns: external ? '1fr' : '240px 1fr', gap: '24px', alignItems: 'start'}}>
       {!external && <aside><nav className="navigation" aria-label="Modules">
         {mods.map(m => <button key={m.name} type="button" className={'nav-item' + (m.name === sel ? ' active' : '')} onClick={() => setSel(m.name)}>
           <Boxes size={16}/><span>{m.label}</span><span style={{marginLeft: 'auto', opacity: .7, fontSize: '12px'}}>{m.page_count}</span>
@@ -274,6 +297,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
                 : <button type="button" className="row-action" disabled={busy} onClick={save}><Save size={15}/> Save</button>)}
               {!locked && openId != null && isAdmin && <button type="button" className="row-action" disabled={busy} onClick={publish}><Upload size={15}/> Push to live</button>}
               {!adding && !locked && <button type="button" className="quiet-action" disabled={busy} onClick={previewDraft}><Eye size={15}/> Preview saved draft</button>}
+              {!adding && pub?.is_published && !locked && isAdmin && <button type="button" className="quiet-action" disabled={busy} onClick={unpublish}>Unpublish</button>}
               {!adding && pub?.is_published && pub.version > 1 && !locked && <button type="button" className="quiet-action" disabled={busy} onClick={rollback}>Rollback to v{pub.version - 1}</button>}
               {!adding && pub?.is_published && <a className="quiet-action" href={publicPath || '#'} target="_blank" rel="noreferrer">View live</a>}
               {!locked && openId != null && isAdmin && <button type="button" className="quiet-action danger" onClick={() => del(openId)}><Trash2 size={15}/> Delete</button>}
@@ -295,7 +319,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
                 <span className="number">{String(i + 1).padStart(2, '0')}</span>
                 <strong>{p.title}{p.legacy_locked && <span title="Legacy-backed, read-only" style={{marginLeft: 6, color: '#b8860b', fontSize: '11px'}}><Lock size={11} style={{verticalAlign: '-1px'}}/> legacy</span>}</strong>
                 <span>{p.public_path || `/${p.slug}/`}</span><span className={`status ${p.status}`}>{p.status}</span>
-                <div className="row-actions"><button type="button" className="quiet-action" onClick={() => openPage(p.id)}>{p.legacy_locked ? 'View' : 'Open'}</button></div>
+                <div className="row-actions"><button type="button" className="quiet-action" onClick={() => openPage(p.id)}>{p.legacy_locked ? 'View' : 'Edit'}</button></div>
               </div>)}
               {!pages.length && <div className="empty">No active pages in this module.</div>}
             </div>
@@ -311,6 +335,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
             </div>}
           </>}
       </section>
+    </div>
     </div>
   </>
 }
