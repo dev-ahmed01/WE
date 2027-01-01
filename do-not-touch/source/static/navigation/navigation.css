@@ -552,13 +552,14 @@ html#we-site body #we-global-nav .em-mobile-country-name{display:flex;align-item
 html#we-site body #we-global-nav .em-mobile-country-chevron{display:grid;place-items:center;width:44px;min-height:44px;flex:none}
 html#we-site body #we-global-nav .em-mobile-country-name:focus-visible{outline:2px solid #ED2024;outline-offset:2px;border-radius:6px}
 
-/* Keep category selection separate from its landing-page link. */
-html#we-site body #we-global-nav .em-mega__category-entry{min-width:0}
-html#we-site body #we-global-nav .em-mega__category-entry .em-mega__category{width:100%}
-html#we-site body #we-global-nav .em-mega__category-page{
-  display:inline-flex;align-items:center;gap:6px;margin:0 0 7px 12px;
-  padding:3px 0;color:#c51b20!important;text-decoration:none!important;
-  font:500 12px/1.5 var(--we-type-body,Poppins,sans-serif);
+/* Managed Office has one clickable row, matching solution-link red hover. */
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category{
+  box-sizing:border-box;text-decoration:none!important;
 }
-html#we-site body #we-global-nav .em-mega__category-page svg{width:13px;height:13px;flex:none}
-html#we-site body #we-global-nav .em-mega__category-page:is(:hover,:focus-visible){text-decoration:underline!important;text-underline-offset:3px}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category:is(:hover,:focus-visible){
+  color:#ED2024!important;background:rgba(237,32,36,.065);
+}
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category:is(:hover,:focus-visible) .em-mega__label,
+html#we-site body #we-global-nav #em-mega-solutions a.em-mega__category[aria-expanded=true] .em-mega__label{
+  color:#ED2024!important;
+}
