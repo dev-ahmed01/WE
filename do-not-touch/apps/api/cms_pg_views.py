@@ -105,13 +105,13 @@ def statements(manifest):
             "$fn$"
         ) % (fn_name, jsonb_pairs, name, jsonb_pairs)
         yield (
-            "CREATE TRIGGER %s_update INSTEAD OF UPDATE ON %s "
+            "CREATE TRIGGER %s INSTEAD OF UPDATE ON %s "
             "FOR EACH ROW EXECUTE FUNCTION %s()"
-        ) % (identifier(table), view, fn_name)
+        ) % (identifier(table + "_update"), view, fn_name)
         yield (
-            "CREATE TRIGGER %s_insert INSTEAD OF INSERT ON %s "
+            "CREATE TRIGGER %s INSTEAD OF INSERT ON %s "
             "FOR EACH ROW EXECUTE FUNCTION %s()"
-        ) % (identifier(table), view, fn_name)
+        ) % (identifier(table + "_insert"), view, fn_name)
     yield "CREATE OR REPLACE VIEW cms.modules AS SELECT name, label, table_name, updated_at FROM public.modules"
     page_types = [m["name"] for m in modules if m.get("singleton") or m["name"] == "legal"]
     where = ", ".join("'%s'" % m for m in page_types)
