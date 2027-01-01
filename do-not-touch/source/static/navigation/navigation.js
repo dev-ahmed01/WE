@@ -82,9 +82,11 @@
           var title=g.title.replace(/&/g,'&amp;');
           return '<details class="em-mega-mobile em-mega-mobile-category'+(isCountry?' em-mega-mobile-country':'')+'"><summary>'+(isLinkedCategory?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
-          // Category names are selectors, not navigation links: clicking must
-          // reveal the corresponding products without leaving the mega menu.
-          return '<div class="em-mega__category-entry"><button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</button>'+(g.href?'<a class="em-mega__category-page" href="'+g.href+'">View Managed Office page '+arrow+'</a>':'')+'</div>';
+          // Managed Office doubles as a category selector on hover/focus and
+          // as a landing-page link on click. Other categories remain buttons.
+          var tag=g.href?'a':'button';
+          var attrs=g.href?' href="'+g.href+'"':' type="button"';
+          return '<'+tag+attrs+' class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</'+tag+'>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
       return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">Explore all locations</a>':'')+menu.groups.map(function(group){
@@ -200,7 +202,10 @@
     categoryButtons.forEach(function(button){
       button.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')activateCategory(button)});
       button.addEventListener('focus',function(){activateCategory(button)});
-      button.addEventListener('click',function(event){event.preventDefault();activateCategory(button)});
+      button.addEventListener('click',function(event){
+        if(button.tagName==='BUTTON')event.preventDefault();
+        activateCategory(button);
+      });
     });
     var triggers=Array.from(header.querySelectorAll('.em-nav__trigger'));
     var megaPanels=Array.from(header.querySelectorAll('.em-mega'));
