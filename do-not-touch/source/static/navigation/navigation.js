@@ -84,7 +84,7 @@
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
           // Category names are selectors, not navigation links: clicking must
           // reveal the corresponding products without leaving the mega menu.
-          return '<button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</button>';
+          return '<div class="em-mega__category-entry"><button type="button" class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</button>'+(g.href?'<a class="em-mega__category-page" href="'+g.href+'">View Managed Office page '+arrow+'</a>':'')+'</div>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
       return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">Explore all locations</a>':'')+menu.groups.map(function(group){
