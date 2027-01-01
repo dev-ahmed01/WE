@@ -128,6 +128,33 @@ def rollback_shared(kind:str,version:int,db:Session=Depends(get_db),user:User=De
     db.refresh(page)
     return page_json(kind,spec,page,db)
 
+@router.get('/_we_live/archive-index')
+def public_archive_index(db:Session=Depends(get_db)):
+    """Pick published property and solution records automatically for archives.
+
+    The listing is derived from active CMS publications, never manually curated
+    archive module rows, draft data or preserved legacy snapshots.
+    """
+    result={'properties':[],'solutions':[]}
+    pages=db.scalars(select(ModulePage).where(
+        ModulePage.module_name.in_(['properties','solution']),
+        ModulePage.deleted_at.is_(None),
+        ModulePage.active_publication_id.is_not(None),
+        ModulePage.status=='published')).all()
+    for page in pages:
+        if not page.public_path or page.legacy_page_id is not None:
+            continue
+        if not db.get(ModulePublication,page.active_publication_id):
+            continue
+        route=page.public_path
+        if not route.startswith('/') or not route.endswith('/') or '..' in route:
+            continue
+        key='properties' if page.module_name=='properties' else 'solutions'
+        result[key].append({'title':page.title[:200],'href':route})
+    return JSONResponse(result,headers={'Cache-Control':'no-store, max-age=0',
+                                         'X-Robots-Tag':'noindex, nofollow'})
+
+
 @router.get('/_we_live/shared-modules')
 def public_shared(db:Session=Depends(get_db)):
     # No login, no drafts, no metadata and no fields outside the function files.
