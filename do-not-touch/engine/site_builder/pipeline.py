@@ -1503,6 +1503,22 @@ drawer.dataset.ready='true';
         f'<!-- {SITE_URL} is intentionally noindex/nofollow; this sitemap lists no URLs. -->\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n'
     ))
+    # Shared Experience and Reviews use one published API snapshot across all
+    # pages. Attach the runtime to every approved HTML page, including archived
+    # directories generated automatically by the page builder.
+    shared_js = (OTHER / "runtime/live-shared-modules.js").read_text(encoding="utf-8")
+    write("assets/js/current/we-cms-shared-modules.js", shared_js)
+    for built_page in OUT.rglob("index.html"):
+        document = built_page.read_text(encoding="utf-8")
+        if "</body>" not in document:
+            continue
+        if 'id="testimonials"' in document:
+            document = document.replace('id="testimonials"', 'id="testimonials" data-we-shared-reviews')
+        if 'id="customerReviews"' in document:
+            document = document.replace('id="customerReviews"', 'id="customerReviews" data-we-shared-reviews')
+        script = '<script src="/assets/js/current/we-cms-shared-modules.js" defer></script>'
+        document = document.replace("</body>", script + "</body>", 1)
+        built_page.write_text(document, encoding="utf-8")
     print(f"  {len(IMG_NAMES)} unique media files extracted")
 
 if __name__ == "__main__":
