@@ -18,9 +18,8 @@ ROOT = Path(os.getenv("WE_APPROVED_ROOT", "/app/site-approved"))
 LIVE = Path(os.getenv("WE_LIVE_ROOT", "/data/we-live"))
 SEGMENT = re.compile(r"^[a-z0-9][a-z0-9-]{0,100}$")
 IGNORED_TEXT_PARENTS = {"script", "style", "svg", "noscript"}
-STATIC_ROUTES = {"home": "/", "enquiry": "/enquiry/",
-                 "property_archive": "/workspaces/",
-                 "solution_archive": "/solutions/", "locations_index": "/locations/"}
+STATIC_ROUTES = {"property_archive": "/workspaces/",
+                 "solution_archive": "/solutions/"}
 
 
 class PublicationError(ValueError):
@@ -34,9 +33,9 @@ def public_route(module: str, slug: str, explicit: str = "") -> str:
     elif module in STATIC_ROUTES:
         path = STATIC_ROUTES[module]
     elif module == "solution":
-        path = "/managed-office/" + slug + "/"
+        path = "/solutions/" + slug + "/"
     elif module == "category":
-        path = "/managed-office/" + slug + "/"
+        path = "/solutions/" + slug + "/"
     elif module == "properties":
         path = "/properties/" + slug + "/"
     elif module in ("country", "city"):

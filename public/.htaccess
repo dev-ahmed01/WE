@@ -13,14 +13,20 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NE]
-# parent folder has no page of its own
-RewriteRule ^managed-office/?$ /managed-office/south-bangalore/ [L,R=301]
-# legacy /pages/* URLs -> their current locations (pages moved out of /pages/)
+# serve home page from pages/home/
+RewriteRule ^$ pages/home/index.html [L]
+# legacy top-level solution URLs -> solutions/
+RewriteRule ^coworking(/.*)?$ /solutions/coworking$1 [L,R=301]
+RewriteRule ^managed-office(/.*)?$ /solutions/managed-office$1 [L,R=301]
+RewriteRule ^meeting-rooms(/.*)?$ /solutions/meeting-rooms$1 [L,R=301]
+RewriteRule ^virtual-office(/.*)?$ /solutions/virtual-office$1 [L,R=301]
+# legacy enquiry URL -> pages/enquiry/
+RewriteRule ^enquiry(/.*)?$ /pages/enquiry$1 [L,R=301]
+# legacy /pages/* URLs -> their current locations
 RewriteRule ^pages/legal-(.+?)/?$ /legal/$1/ [L,R=301]
 RewriteRule ^pages/legal/?$ /legal/ [L,R=301]
 RewriteRule ^pages/emlen-legal/?$ /emlen-legal/ [L,R=301]
 RewriteRule ^pages/home/?$ / [L,R=301]
-RewriteRule ^pages/enquiry/?$ /enquiry/ [L,R=301]
 RewriteRule ^pages/locations/?$ /locations/ [L,R=301]
 RewriteRule ^pages/solutions/?$ /solutions/ [L,R=301]
 </IfModule>
