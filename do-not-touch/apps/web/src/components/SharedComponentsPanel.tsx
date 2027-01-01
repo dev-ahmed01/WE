@@ -24,6 +24,15 @@ export default function SharedComponentsPanel({api}:Props) {
     }).catch(e=>setError(e instanceof Error?e.message:String(e)))
   }
   useEffect(()=>{load(active)},[active]) // eslint-disable-line react-hooks/exhaustive-deps
+  const reviewRows = (() => {
+    try {
+      const parsed = JSON.parse(values.reviews || '[]')
+      return Array.isArray(parsed) ? parsed as Array<{quote:string;author:string;role?:string}> : []
+    } catch { return [] }
+  })()
+  function changeReviews(rows:Array<{quote:string;author:string;role?:string}>){
+    setValues(prev => ({...prev,reviews:JSON.stringify(rows,null,2)}))
+  }
   function payload(){
     const result:Record<string,unknown> = {}
     for(const f of data?.fields || []){
@@ -80,10 +89,18 @@ export default function SharedComponentsPanel({api}:Props) {
       {data && <>
         <div className="we-shared-edit-grid">{data.fields.map(f=><label key={f.name}>
           <span>{f.label}</span>
-          {f.type==='textarea'||f.type==='repeater'
-            ? <textarea rows={f.type==='repeater'?8:3} value={values[f.name]||''}
-              onChange={e=>setValues({...values,[f.name]:e.target.value})}
-              placeholder={f.type==='repeater'?'JSON array of objects: [{"quote":"...","author":"...","role":"..."}]':''}/>
+          {f.type==='repeater' && f.name==='reviews' ?
+            <div className="we-shared-review-editor">
+              {reviewRows.map((review,index)=><div className="we-shared-review-row" key={index}>
+                <div className="we-shared-review-title"><strong>Review {index+1}</strong><button type="button" onClick={()=>changeReviews(reviewRows.filter((_,i)=>i!==index))}>Remove</button></div>
+                <label>Quote<textarea rows={3} value={review.quote||''} onChange={e=>changeReviews(reviewRows.map((row,i)=>i===index?{...row,quote:e.target.value}:row))}/></label>
+                <label>Reviewer<input value={review.author||''} onChange={e=>changeReviews(reviewRows.map((row,i)=>i===index?{...row,author:e.target.value}:row))}/></label>
+                <label>Company / role<input value={review.role||''} onChange={e=>changeReviews(reviewRows.map((row,i)=>i===index?{...row,role:e.target.value}:row))}/></label>
+              </div>)}
+              {reviewRows.length<12 && <button type="button" className="we-add-review" onClick={()=>changeReviews([...reviewRows,{quote:'',author:'',role:''}])}>+ Add review</button>}
+            </div>
+          : f.type==='textarea'
+            ? <textarea rows={3} value={values[f.name]||''} onChange={e=>setValues({...values,[f.name]:e.target.value})}/>
             : <input value={values[f.name]||''} onChange={e=>setValues({...values,[f.name]:e.target.value})}/>}
         </label>)}</div>
         <div className="we-shared-actions">
