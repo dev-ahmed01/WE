@@ -19,6 +19,31 @@
     return true;
   }
 
+  function updateReviews(data, root = document) {
+    const items = data.module_reviews;
+    if (!Array.isArray(items) || !items.length) return;
+    // Preserve the existing card/carousel markup and its motion handlers.
+    // Each rendered review slot uses the same published review data.
+    const regions = [];
+    if (root.matches?.('[data-we-shared-reviews]')) regions.push(root);
+    root.querySelectorAll?.('[data-we-shared-reviews]').forEach(el => regions.push(el));
+    regions.forEach(region => {
+      const slots = Array.from(region.querySelectorAll(
+        '.testimonial-card, .tm-card, .review-card, .review-item, .testimonial, .review-content'
+      ));
+      slots.forEach((slot, index) => {
+        const item = items[index % items.length];
+        if (!item || typeof item.quote !== 'string' || typeof item.author !== 'string') return;
+        const quote = slot.querySelector('.review-quote, .testimonial-quote, blockquote, p');
+        const name = slot.querySelector('.review-author strong, .testimonial-author strong, .review-name, cite');
+        const role = slot.querySelector('.review-company, .review-author small, .testimonial-role');
+        if (quote && !quote.children.length) quote.textContent = item.quote;
+        if (name && !name.children.length) name.textContent = item.author;
+        if (role && !role.children.length) role.textContent = item.role || '';
+      });
+    });
+  }
+
   function apply(data, root = document) {
     let applied = 0, skipped = 0;
     const nodes = [];
@@ -50,12 +75,13 @@
         throw new Error('Invalid shared modules payload');
       }
       apply(data);
+      updateReviews(data);
       // Some enquiry dialogs are cloned from <template> after page load.
       // Apply the same approved copy to newly inserted nodes.
       const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
           mutation.addedNodes.forEach(node => {
-            if (node.nodeType === 1) apply(data, node);
+            if (node.nodeType === 1) { apply(data, node); updateReviews(data, node); }
           });
         }
       });
