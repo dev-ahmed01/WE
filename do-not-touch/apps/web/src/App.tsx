@@ -4,8 +4,9 @@ import BrandLogo from './components/BrandLogo'
 import ModuleSidebar from './components/ModuleSidebar'
 import LeadsPanel from './components/LeadsPanel'
 import ModulesPanel from './components/ModulesPanel'
+import SharedComponentsPanel from './components/SharedComponentsPanel'
 
-type Nav = 'Modules' | 'Leads'
+type Nav = 'Modules' | 'Leads' | 'Shared'
 
 let accessToken = sessionStorage.getItem('emlen_access_token') || ''
 
@@ -134,6 +135,7 @@ export default function App() {
       <div className="content">
         {error && <div className="alert error"><CircleHelp size={16}/>{error}<button onClick={() => setError('')}><X size={16}/></button></div>}
         {message && <div className="alert success"><Check size={16}/>{message}<button onClick={() => setMessage('')}><X size={16}/></button></div>}
+        {nav === 'Shared' && <SharedComponentsPanel api={api}/>}
         {nav === 'Leads' && <LeadsPanel busy={busy} action={action} api={api} json={json} notify={notify}/>}
         {nav === 'Modules' && <ModulesPanel busy={busy} isAdmin={user.role === 'admin'} action={action} api={api}
           json={json} notify={notify} moduleName={pickedModule} onCountsChanged={() => setSidebarReload(k => k + 1)}/>}
