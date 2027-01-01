@@ -32,6 +32,9 @@
         '.testimonial-card, .tm-card, .review-card, .review-item, .testimonial, .review-content'
       ));
       slots.forEach((slot, index) => {
+        // Spotlight review fields have their own editorial bindings. Do not
+        // overwrite them with a rotating-list entry.
+        if (slot.querySelector('[data-we-shared]')) return;
         const item = items[index % items.length];
         if (!item || typeof item.quote !== 'string' || typeof item.author !== 'string') return;
         const quote = slot.querySelector('.review-quote, .testimonial-quote, blockquote, p');
