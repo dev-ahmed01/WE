@@ -76,7 +76,8 @@ describe('ModulesPanel archived + legacy compatibility', () => {
 
   it('active legacy page stays protected; nested JSON values render readably (not [object Object])', async () => {
     renderPanel()
-    fireEvent.click(await screen.findByText('View'))           // Legacy Office (locked)
+    fireEvent.click(await screen.findByRole('button', {name:'Actions for Legacy Office'}))
+    fireEvent.click(screen.getByText('View page'))           // Legacy Office (locked)
     expect(await screen.findByText(/Protected legacy page/i)).toBeTruthy()
     expect(screen.getByText('old_only_field')).toBeTruthy()
     const configField = screen.getByText('config')
@@ -87,7 +88,8 @@ describe('ModulesPanel archived + legacy compatibility', () => {
 
   it('switching from a locked page to Add page works and yields an editable form', async () => {
     renderPanel()
-    fireEvent.click(await screen.findByText('View'))           // open locked page first
+    fireEvent.click(await screen.findByRole('button', {name:'Actions for Legacy Office'}))
+    fireEvent.click(screen.getByText('View page'))           // open locked page first
     await screen.findByText(/Protected legacy page/i)
     fireEvent.click(screen.getByText('Back to City'))
     fireEvent.click(await screen.findByText('Add page'))
@@ -102,7 +104,8 @@ describe('ModulesPanel archived + legacy compatibility', () => {
   it('saving a non-legacy page preserves nested JSON objects (never stringified)', async () => {
     const api = renderPanel()
     const row = (await screen.findByText('JSON Page')).closest('.list-row') as HTMLElement
-    fireEvent.click(within(row).getByText('Open'))
+    fireEvent.click(within(row).getByRole('button', {name:/Actions for/}))
+    fireEvent.click(within(row).getByText('Edit page'))
     await screen.findByText('Save')
     fireEvent.click(screen.getByText('Save'))
     await waitFor(() => {
@@ -117,9 +120,28 @@ describe('ModulesPanel archived + legacy compatibility', () => {
   it('new page is editable and publishable', async () => {
     renderPanel()
     const row = (await screen.findByText('Fresh Page')).closest('.list-row') as HTMLElement
-    fireEvent.click(within(row).getByText('Open'))
+    fireEvent.click(within(row).getByRole('button', {name:/Actions for/}))
+    fireEvent.click(within(row).getByText('Edit page'))
     await waitFor(() => expect(screen.getByText('Save')).toBeTruthy())
     expect(screen.getByText('Push to live')).toBeTruthy()
     expect((screen.getByDisplayValue('Fresh Page') as HTMLInputElement).readOnly).toBe(false)
+  })
+})
+
+describe('Restored December page management controls', () => {
+  it('searches and filters pages without mutating records', async () => {
+    const api=renderPanel()
+    expect(await screen.findByText('Fresh Page')).toBeTruthy()
+    fireEvent.change(screen.getByRole('textbox',{name:'Search pages'}),{target:{value:'JSON'}})
+    expect(screen.getByText('JSON Page')).toBeTruthy()
+    expect(screen.queryByText('Fresh Page')).toBeNull()
+    expect(api.mock.calls.some(c=>c[1]?.method==='DELETE')).toBe(false)
+  })
+  it('shows existing WE function fields in Edit Template without writing them', async () => {
+    const api=renderPanel()
+    await screen.findByText('Fresh Page')
+    fireEvent.click(screen.getByRole('button',{name:'Edit Template'}))
+    expect(screen.getByText('Hero heading')).toBeTruthy()
+    expect(api.mock.calls.some(c=>c[1]?.method==='PATCH')).toBe(false)
   })
 })
