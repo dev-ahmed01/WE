@@ -11,13 +11,18 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"; sudo rm -rf /opt/apps/WE' EXIT
 sudo install -d -m 700 "$base/incoming/contabo"
 sudo chmod 700 "$base"
-for attempt in $(seq 1 45); do
-  if docker exec we-hostinger-db-1 pg_isready -U workspace -d workspace >/dev/null 2>&1; then
+# PostgreSQL can temporarily accept connections during initdb before the
+# workspace database is created. Wait for an actual successful SQL query.
+ready=false
+for attempt in $(seq 1 60); do
+  if docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" we-hostinger-db-1 \
+      psql -U workspace -d workspace -AtX -c 'SELECT 1' 2>/dev/null | grep -qx 1; then
+    ready=true
     break
   fi
   sleep 1
 done
-docker exec we-hostinger-db-1 pg_isready -U workspace -d workspace >/dev/null
+[[ "$ready" == "true" ]] || { echo "CI database did not initialize" >&2; exit 1; }
 # Create an actual pg_dump from the old schema fixture, then restore into a
 # fresh database. The probe table must survive every new Alembic migration.
 docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" we-hostinger-db-1 \
