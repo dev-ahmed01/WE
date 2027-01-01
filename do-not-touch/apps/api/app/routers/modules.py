@@ -1,6 +1,6 @@
 """WE CMS API: module definitions are generated from this repository's function files.
 
-Run function/_system/export_manifest.py during the build. Page values are stored
+Run do-not-touch/tools/export_manifest.py during the build. Page values are stored
 in module_pages; PostgreSQL named-column views are generated from the manifest.
 Publishing must be connected to the approved public renderer before cutover.
 """

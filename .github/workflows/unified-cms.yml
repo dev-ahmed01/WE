@@ -30,7 +30,7 @@ jobs:
       - name: Compile and generate function contract automatically
         run: |
           python -m compileall -q do-not-touch/apps/api function
-          python function/_system/export_manifest.py
+          python do-not-touch/tools/export_manifest.py
           python do-not-touch/apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
       - name: Run API regression suite
         working-directory: do-not-touch/apps/api

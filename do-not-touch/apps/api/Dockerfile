@@ -18,7 +18,8 @@ COPY do-not-touch/apps/api/alembic ./alembic
 COPY do-not-touch/apps/api/alembic.ini .
 COPY do-not-touch/apps/api/cms_pg_views.py ./cms_pg_views.py
 COPY function ./function
-RUN python3 function/_system/export_manifest.py
+COPY do-not-touch/tools/export_manifest.py ./export_manifest.py
+RUN python3 export_manifest.py
 COPY --from=approved-site /out/ /app/site-approved/
 ENV WE_MANIFEST_PATH=/app/function/modules.manifest.json \
     WE_APPROVED_ROOT=/app/site-approved \

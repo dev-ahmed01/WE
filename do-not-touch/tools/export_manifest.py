@@ -6,7 +6,7 @@ forms: for each module it carries the admin add/edit form (ADMIN_FORM), the
 database table + columns (DATABASE_TABLE) and the front-end section composition
 (template()). Regenerate after changing any module's function/template:
 
-    python3 function/_system/export_manifest.py
+    python3 do-not-touch/tools/export_manifest.py
 
 Authoritative CMS contract; the Hostinger image generates it at build time.
 """
@@ -16,13 +16,18 @@ import json
 import os
 import sys
 
-# This exporter lives in function/_system/; the page modules sit one level up,
-# directly under function/.
+# Find function/ relative to this script. In the repo it lives at
+# do-not-touch/tools/export_manifest.py (two dirs up → repo root).
+# In Docker it may be copied to /app/export_manifest.py alongside function/.
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)  # the function/ folder
+_candidates = [
+    os.path.join(os.path.dirname(os.path.dirname(HERE)), "function"),  # repo layout
+    os.path.join(HERE, "function"),                                     # flat Docker layout
+]
+ROOT = next(p for p in _candidates if os.path.isdir(p))
 
 # Support folders hold no page modules.
-SKIP_DIRS = {"_system", "elements", "nav-and-footer", "__pycache__"}
+SKIP_DIRS = {"elements", "__pycache__"}
 
 
 def _module_files():
