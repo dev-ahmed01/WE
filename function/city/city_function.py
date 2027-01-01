@@ -105,3 +105,8 @@ PUBLIC_BINDINGS = {
         "selector": "#stories .tq"
     }
 }
+
+CHROME_BINDINGS = {
+    "nav": "city_nav",
+    "footer": "city_footer"
+}

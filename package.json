@@ -2,12 +2,12 @@
   "name": "workspace-by-emlen-site",
   "private": true,
   "scripts": {
-    "build": "python3 tools/build.py",
-    "serve": "node tools/serve.js public 8802",
-    "audit": "node tools/audit.js http://localhost:8802 / /workspaces/ /managed-office/south-bangalore/ /managed-office/one-person-office/",
-    "flows": "node tools/flows.js http://localhost:8802",
-    "check": "python3 tools/check_links.py public && python3 tools/check_noindex.py public && node tools/check_navigation.js public",
-    "test:browser": "node tools/test_navigation.js http://localhost:8802 && node tools/test_workspaces_refinements.js http://localhost:8802 && node tools/test_managed_office_design.js http://localhost:8802 && node tools/test_oneperson_illustration.js http://localhost:8802 && node tools/test_footer.js http://localhost:8802"
+    "build": "python3 do-not-touch/tools/build.py",
+    "serve": "node do-not-touch/tools/serve.js public 8802",
+    "audit": "node do-not-touch/tools/audit.js http://localhost:8802 / /workspaces/ /managed-office/south-bangalore/ /managed-office/one-person-office/",
+    "flows": "node do-not-touch/tools/flows.js http://localhost:8802",
+    "check": "python3 do-not-touch/tools/check_links.py public && python3 do-not-touch/tools/check_noindex.py public && node do-not-touch/tools/check_navigation.js public",
+    "test:browser": "node do-not-touch/tools/test_navigation.js http://localhost:8802 && node do-not-touch/tools/test_workspaces_refinements.js http://localhost:8802 && node do-not-touch/tools/test_managed_office_design.js http://localhost:8802 && node do-not-touch/tools/test_oneperson_illustration.js http://localhost:8802 && node do-not-touch/tools/test_footer.js http://localhost:8802"
   },
   "devDependencies": {
     "playwright": "^1.50.0"

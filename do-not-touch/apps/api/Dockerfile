@@ -1,21 +1,22 @@
 FROM python:3.12-slim AS approved-site
 WORKDIR /site
 COPY do-not-touch ./do-not-touch
-COPY tools ./tools
+COPY do-not-touch/tools ./tools
 COPY public ./public
 COPY function ./function
 RUN pip install --no-cache-dir -r do-not-touch/requirements-build.txt
 ENV EMLEN_OUT=/out
 RUN python3 tools/build.py
+# tools/ is only needed at build time for the approved site stage above
 
 FROM python:3.12-slim
 WORKDIR /app
-COPY apps/api/requirements*.txt ./
+COPY do-not-touch/apps/api/requirements*.txt ./
 RUN pip install --no-cache-dir -r requirements.lock.txt
-COPY apps/api/app ./app
-COPY apps/api/alembic ./alembic
-COPY apps/api/alembic.ini .
-COPY apps/api/cms_pg_views.py ./cms_pg_views.py
+COPY do-not-touch/apps/api/app ./app
+COPY do-not-touch/apps/api/alembic ./alembic
+COPY do-not-touch/apps/api/alembic.ini .
+COPY do-not-touch/apps/api/cms_pg_views.py ./cms_pg_views.py
 COPY function ./function
 RUN python3 function/_system/export_manifest.py
 COPY --from=approved-site /out/ /app/site-approved/

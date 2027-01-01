@@ -1,8 +1,8 @@
-"""Versioned, read-only PostgreSQL CMS column views generated from WE/function.
+"""Editable PostgreSQL CMS column views generated from WE/function.
 
 Each page remains a single module_pages row. The views expose form field names
-as normal typed PostgreSQL columns, without duplicating content or applying
-unreviewed DROP/ALTER statements to business tables.
+as normal typed PostgreSQL columns. INSTEAD OF triggers on UPDATE and INSERT
+let pgAdmin users edit values directly; changes write back to the JSON column.
 
 Run after Alembic during a controlled release, not in a request handler.
 """
@@ -74,10 +74,44 @@ def statements(manifest):
                 expr = "NULLIF(p.values::jsonb ->> '%s', '')::%s" % (key, typ)
             cols.append("%s AS %s" % (expr, identifier(key)))
         view = "cms." + identifier(table)
-        yield "DROP VIEW IF EXISTS " + view
+        yield "DROP VIEW IF EXISTS " + view + " CASCADE"
         yield ("CREATE VIEW %s AS SELECT %s FROM public.module_pages AS p "
                "WHERE p.deleted_at IS NULL AND p.module_name = '%s'"
                ) % (view, ", ".join(cols), name)
+        fn_name = "cms." + identifier(table + "_upsert")
+        field_keys = [f["name"] for f in mod["columns"]]
+        jsonb_pairs = ", ".join(
+            "'%s', to_jsonb(NEW.%s)" % (k, identifier(k)) for k in field_keys
+        )
+        yield "DROP FUNCTION IF EXISTS %s() CASCADE" % fn_name
+        yield (
+            "CREATE FUNCTION %s() RETURNS trigger LANGUAGE plpgsql AS $fn$\n"
+            "BEGIN\n"
+            "  IF TG_OP = 'UPDATE' THEN\n"
+            "    UPDATE public.module_pages SET\n"
+            "      title = NEW.page_title,\n"
+            "      slug = NEW.page_slug,\n"
+            "      \"values\" = (COALESCE(\"values\"::jsonb, '{}'::jsonb) || jsonb_build_object(%s))::json,\n"
+            "      updated_at = now()\n"
+            "    WHERE id = OLD.page_id;\n"
+            "    RETURN NEW;\n"
+            "  ELSIF TG_OP = 'INSERT' THEN\n"
+            "    INSERT INTO public.module_pages (module_name, title, slug, \"values\", status, created_at, updated_at)\n"
+            "    VALUES ('%s', NEW.page_title, NEW.page_slug, jsonb_build_object(%s)::json, 'draft', now(), now());\n"
+            "    RETURN NEW;\n"
+            "  END IF;\n"
+            "  RETURN NULL;\n"
+            "END;\n"
+            "$fn$"
+        ) % (fn_name, jsonb_pairs, name, jsonb_pairs)
+        yield (
+            "CREATE TRIGGER %s_update INSTEAD OF UPDATE ON %s "
+            "FOR EACH ROW EXECUTE FUNCTION %s()"
+        ) % (identifier(table), view, fn_name)
+        yield (
+            "CREATE TRIGGER %s_insert INSTEAD OF INSERT ON %s "
+            "FOR EACH ROW EXECUTE FUNCTION %s()"
+        ) % (identifier(table), view, fn_name)
     yield "CREATE OR REPLACE VIEW cms.modules AS SELECT name, label, table_name, updated_at FROM public.modules"
     page_types = [m["name"] for m in modules if m.get("singleton") or m["name"] == "legal"]
     where = ", ".join("'%s'" % m for m in page_types)
@@ -121,6 +155,47 @@ def apply(manifest):
                 conn.execute(sql)
 
 
+def diff(manifest):
+    import psycopg
+    dsn = os.environ.get("DATABASE_URL", "").replace("postgresql+psycopg://", "postgresql://", 1)
+    if not dsn.startswith("postgresql://"):
+        raise ValueError("A PostgreSQL DATABASE_URL is required")
+    modules = validate(manifest)
+    with psycopg.connect(dsn) as conn:
+        changes = []
+        for mod in modules:
+            table = mod["table"]
+            current = {r[0] for r in conn.execute(
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = 'cms' AND table_name = %s", (table,)
+            )}
+            desired = {f["name"] for f in mod["columns"]} | {
+                "page_id", "page_title", "page_slug", "page_public_path",
+                "published_snapshot_id", "page_status", "page_updated_at"
+            }
+            if not current:
+                changes.append("NEW view cms.%s (%d columns)" % (table, len(desired)))
+            else:
+                added = desired - current
+                removed = current - desired
+                if added:
+                    changes.append("ADD to cms.%s: %s" % (table, ", ".join(sorted(added))))
+                if removed:
+                    has_data = []
+                    for col in sorted(removed):
+                        count = conn.execute(
+                            "SELECT count(*) FROM cms.%s WHERE %s IS NOT NULL" % (
+                                identifier(table), identifier(col))
+                        ).fetchone()[0]
+                        if count > 0:
+                            has_data.append("%s (%d non-null rows)" % (col, count))
+                    if has_data:
+                        changes.append("WARNING: dropping columns with data in cms.%s: %s" % (table, ", ".join(has_data)))
+                    else:
+                        changes.append("DROP from cms.%s: %s (all NULL, safe)" % (table, ", ".join(sorted(removed))))
+        return changes
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", default=os.environ.get("WE_MANIFEST_PATH", "/app/function/modules.manifest.json"))
@@ -128,15 +203,24 @@ def main():
     choice.add_argument("--check", action="store_true")
     choice.add_argument("--sql", action="store_true")
     choice.add_argument("--apply", action="store_true")
+    choice.add_argument("--diff", action="store_true")
     args = p.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    sql = list(statements(manifest))
-    if args.sql:
+    if args.diff:
+        changes = diff(manifest)
+        if changes:
+            for c in changes:
+                print(c)
+        else:
+            print("No schema changes detected")
+    elif args.sql:
+        sql = list(statements(manifest))
         print(";\n".join(sql) + ";")
     elif args.apply:
         apply(manifest)
-        print("Applied %d read-only CMS views" % (len(manifest["modules"]) + 4))
+        print("Applied %d editable CMS views with triggers" % (len(manifest["modules"]) + 4))
     else:
+        sql = list(statements(manifest))
         print("Valid: %d modules; %d SQL statements" % (len(manifest["modules"]), len(sql)))
 
 

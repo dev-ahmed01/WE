@@ -209,7 +209,8 @@
         "testimonial": {
           "selector": "#why-us .we-enquiry-value"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "city",
@@ -348,6 +349,10 @@
         "testimonial": {
           "selector": "#stories .tq"
         }
+      },
+      "chrome_bindings": {
+        "nav": "city_nav",
+        "footer": "city_footer"
       }
     },
     {
@@ -453,6 +458,10 @@
         "city": {
           "selector": "#city-locations a"
         }
+      },
+      "chrome_bindings": {
+        "nav": "country_nav",
+        "footer": "country_footer"
       }
     },
     {
@@ -579,7 +588,8 @@
         "faqs": {
           "selector": "#faqs .we-policy-section"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "home",
@@ -700,7 +710,8 @@
         "locations": {
           "selector": "#locations .lk"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "legal",
@@ -849,6 +860,128 @@
         "link": {
           "selector": "main a"
         }
+      },
+      "chrome_bindings": {}
+    },
+    {
+      "name": "location_archive",
+      "label": "Location Archive",
+      "singleton": true,
+      "table": "location_archive",
+      "columns": [
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "country",
+          "type": "json"
+        },
+        {
+          "name": "city",
+          "type": "json"
+        },
+        {
+          "name": "cta_heading",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero intro",
+          "type": "textarea"
+        },
+        {
+          "name": "country",
+          "label": "Country",
+          "type": "repeater"
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "repeater"
+        },
+        {
+          "name": "cta_heading",
+          "label": "CTA heading",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "MINIMAL_HEADER"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "countries",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "country"
+          ]
+        },
+        {
+          "section": "cities",
+          "uses": [
+            "navigation_card"
+          ],
+          "content": [
+            "city"
+          ]
+        },
+        {
+          "section": "cta",
+          "uses": [
+            "primary_button"
+          ],
+          "content": [
+            "cta_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/locations/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": "main h1"
+        },
+        "hero_intro": {
+          "selector": "main h1 + p"
+        },
+        "country": {
+          "selector": ".we-location-grid a"
+        },
+        "city": {
+          "selector": ".we-city-grid a"
+        },
+        "cta_heading": {
+          "selector": "main h2"
+        }
+      },
+      "chrome_bindings": {
+        "nav": "location_nav",
+        "footer": "location_footer"
       }
     },
     {
@@ -925,7 +1058,8 @@
         "help_body": {
           "selector": ".we-location-help-glass p"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "properties",
@@ -1091,6 +1225,10 @@
         "room": {
           "selector": "#solutions .we-solution-tab"
         }
+      },
+      "chrome_bindings": {
+        "nav": "property_nav",
+        "footer": "property_footer"
       }
     },
     {
@@ -1205,7 +1343,8 @@
         "listing": {
           "selector": "#solutions .we-solution-tab"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "solution",
@@ -1375,7 +1514,8 @@
         "faqs": {
           "selector": "#faqs .faq-item"
         }
-      }
+      },
+      "chrome_bindings": {}
     },
     {
       "name": "solution_archive",
@@ -1471,7 +1611,8 @@
         "catalogue": {
           "selector": ".catalogue-category"
         }
-      }
+      },
+      "chrome_bindings": {}
     }
   ]
 }

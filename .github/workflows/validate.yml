@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate master specification
-        run: python3 tools/validate_master_spec.py
+        run: python3 do-not-touch/tools/validate_master_spec.py
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -38,10 +38,10 @@ jobs:
         env:
           EMLEN_SITE_URL: https://workspacebyemlen.co.uk
           EMLEN_OUT: ${{ runner.temp }}/we-site-generated
-        run: python tools/build.py
+        run: python do-not-touch/tools/build.py
 
       - name: Check local links and asset references
-        run: python tools/check_links.py "${{ runner.temp }}/we-site-generated"
+        run: python do-not-touch/tools/check_links.py "${{ runner.temp }}/we-site-generated"
 
       - name: Verify routes and SEO output
         shell: bash
@@ -58,19 +58,19 @@ jobs:
             echo "OK: $path"
           done
           # The .co.uk website is intentionally excluded from all indexes.
-          python tools/check_noindex.py "$OUT"
+          python do-not-touch/tools/check_noindex.py "$OUT"
 
       - name: Validate navigation routes and script syntax
         shell: bash
         run: |
           set -euo pipefail
           node --check do-not-touch/source/static/navigation/navigation.js
-          node --check tools/test_navigation.js
-          node --check tools/test_workspaces_refinements.js
-          node --check tools/test_managed_office_design.js
-          node --check tools/test_oneperson_illustration.js
-          node --check tools/test_footer.js
-          node tools/check_navigation.js "${{ runner.temp }}/we-site-generated"
+          node --check do-not-touch/tools/test_navigation.js
+          node --check do-not-touch/tools/test_workspaces_refinements.js
+          node --check do-not-touch/tools/test_managed_office_design.js
+          node --check do-not-touch/tools/test_oneperson_illustration.js
+          node --check do-not-touch/tools/test_footer.js
+          node do-not-touch/tools/check_navigation.js "${{ runner.temp }}/we-site-generated"
 
       - name: Install Playwright browser
         timeout-minutes: 8
@@ -101,11 +101,11 @@ jobs:
             if curl -fsS http://127.0.0.1:8802/ -o /dev/null; then break; fi
             sleep 1
           done
-          node tools/test_navigation.js http://127.0.0.1:8802
-          node tools/test_workspaces_refinements.js http://127.0.0.1:8802
-          node tools/test_managed_office_design.js http://127.0.0.1:8802
-          node tools/test_oneperson_illustration.js http://127.0.0.1:8802
-          node tools/test_footer.js http://127.0.0.1:8802
+          node do-not-touch/tools/test_navigation.js http://127.0.0.1:8802
+          node do-not-touch/tools/test_workspaces_refinements.js http://127.0.0.1:8802
+          node do-not-touch/tools/test_managed_office_design.js http://127.0.0.1:8802
+          node do-not-touch/tools/test_oneperson_illustration.js http://127.0.0.1:8802
+          node do-not-touch/tools/test_footer.js http://127.0.0.1:8802
 
       - name: Upload navigation preview screenshots
         if: always()

@@ -29,7 +29,7 @@ services:
   migrate:
     build:
       context: .
-      dockerfile: apps/api/Dockerfile
+      dockerfile: do-not-touch/apps/api/Dockerfile
     image: we-cms-api:hostinger
     restart: "no"
     depends_on:
@@ -72,7 +72,7 @@ services:
   admin:
     build:
       context: .
-      dockerfile: apps/web/Dockerfile
+      dockerfile: do-not-touch/apps/web/Dockerfile
     restart: unless-stopped
     depends_on: {api: {condition: service_healthy}}
     ports: ["127.0.0.1:8081:80"]
@@ -80,7 +80,7 @@ services:
   public:
     build:
       context: .
-      dockerfile: deploy/Dockerfile.hostinger-public
+      dockerfile: do-not-touch/deploy/Dockerfile.hostinger-public
     restart: unless-stopped
     depends_on: {api: {condition: service_healthy}}
     volumes: [we-live:/usr/share/nginx/html/_cms_live:ro]
@@ -98,7 +98,7 @@ services:
       TLS_CONTACT_EMAIL: ${TLS_CONTACT_EMAIL:?Set certificate contact email}
     ports: ["80:80", "443:443", "443:443/udp"]
     volumes:
-      - ./deploy/Caddyfile.hostinger:/etc/caddy/Caddyfile:ro
+      - ./do-not-touch/deploy/Caddyfile.hostinger:/etc/caddy/Caddyfile:ro
       - we-caddy-data:/data
       - we-caddy-config:/config
     networks: [private]

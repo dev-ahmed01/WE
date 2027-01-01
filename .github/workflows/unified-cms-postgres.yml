@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'apps/api/**'
+      - 'do-not-touch/apps/api/**'
       - 'function/**'
       - '.github/workflows/unified-cms-postgres.yml'
   workflow_dispatch:
@@ -32,13 +32,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r apps/api/requirements.lock.txt
+      - run: python -m pip install -r do-not-touch/apps/api/requirements.lock.txt
       - name: Apply schema revisions and build named-column views
         run: |
-          cd apps/api
+          cd do-not-touch/apps/api
           alembic upgrade head
-          cd ../..
-          python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --apply
+          cd ../../..
+          python do-not-touch/apps/api/cms_pg_views.py --manifest function/modules.manifest.json --apply
       - name: Verify PostgreSQL tables, per-module field columns, singleton Pages and leads
         run: |
           python - <<'PY'

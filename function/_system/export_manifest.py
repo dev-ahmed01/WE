@@ -52,6 +52,7 @@ def build():
             "sections": fn.template(),
             "public_template": getattr(fn, "PUBLIC_TEMPLATE", None),
             "public_bindings": getattr(fn, "PUBLIC_BINDINGS", {}),
+            "chrome_bindings": getattr(fn, "CHROME_BINDINGS", {}),
         })
     modules.sort(key=lambda m: m["name"])
     return {"version": 1, "source": "we/function", "modules": modules}

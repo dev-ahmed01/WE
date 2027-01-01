@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'function/**'
-      - 'apps/api/cms_pg_views.py'
+      - 'do-not-touch/apps/api/cms_pg_views.py'
       - '.github/workflows/cms-contract.yml'
   workflow_dispatch:
 jobs:
@@ -19,4 +19,4 @@ jobs:
           python function/_system/export_manifest.py
           # Automatically regenerated from function modules at image build.
       - name: Validate database-view contract without a database
-        run: python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
+        run: python do-not-touch/apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check

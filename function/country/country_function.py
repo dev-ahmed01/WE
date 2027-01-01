@@ -81,3 +81,8 @@ PUBLIC_BINDINGS = {
         "selector": "#city-locations a"
     }
 }
+
+CHROME_BINDINGS = {
+    "nav": "country_nav",
+    "footer": "country_footer"
+}

@@ -34,7 +34,7 @@ fi
 previous="$(readlink -f "$base/current" || true)"
 # Back up the live DB before schema evolution. Abort on any backup failure.
 if docker ps --format '{{.Names}}' | grep -q '^we-hostinger-db-1$'; then
-  bash "$release/ops/hostinger/backup.sh" "pre-$rev"
+  bash "$release/do-not-touch/ops/hostinger/backup.sh" "pre-$rev"
 fi
 "${compose[@]}" build --pull migrate admin public
 "${compose[@]}" up -d --wait db objects
@@ -44,7 +44,7 @@ fi
 if [[ ! -s "$base/active-release" ]]; then
   case "${WE_INITIAL_DATA_MODE:-contabo}" in
     contabo)
-      bash "$release/ops/hostinger/import_contabo.sh" "$release"
+      bash "$release/do-not-touch/ops/hostinger/import_contabo.sh" "$release"
       ;;
     fresh)
       echo "Explicit fresh data mode selected; original Contabo records are NOT migrated."

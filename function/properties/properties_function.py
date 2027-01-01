@@ -129,3 +129,8 @@ PUBLIC_BINDINGS = {
         "selector": "#solutions .we-solution-tab"
     }
 }
+
+CHROME_BINDINGS = {
+    "nav": "property_nav",
+    "footer": "property_footer"
+}

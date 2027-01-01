@@ -5,12 +5,12 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'apps/**'
+      - 'do-not-touch/apps/**'
       - 'compose.hostinger.yaml'
       - 'function/**'
-      - 'deploy/**'
-      - 'ops/hostinger/**'
-      - 'tools/smoke_hostinger.py'
+      - 'do-not-touch/deploy/**'
+      - 'do-not-touch/ops/hostinger/**'
+      - 'do-not-touch/tools/smoke_hostinger.py'
       - '.github/workflows/unified-cms.yml'
   workflow_dispatch:
 permissions:
@@ -26,14 +26,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: python -m pip install -r apps/api/requirements.lock.txt
+      - run: python -m pip install -r do-not-touch/apps/api/requirements.lock.txt
       - name: Compile and generate function contract automatically
         run: |
-          python -m compileall -q apps/api function
+          python -m compileall -q do-not-touch/apps/api function
           python function/_system/export_manifest.py
-          python apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
+          python do-not-touch/apps/api/cms_pg_views.py --manifest function/modules.manifest.json --check
       - name: Run API regression suite
-        working-directory: apps/api
+        working-directory: do-not-touch/apps/api
         env:
           DATABASE_URL: sqlite:///./test_unified_we.sqlite
           JWT_SECRET: test_only_thirty_two_characters_long_secret_for_ci
@@ -51,12 +51,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-      - working-directory: apps/web
+          cache-dependency-path: do-not-touch/apps/web/package-lock.json
+      - working-directory: do-not-touch/apps/web
         run: npm ci --no-audit --no-fund
-      - working-directory: apps/web
+      - working-directory: do-not-touch/apps/web
         run: npm run build
-      - working-directory: apps/web
+      - working-directory: do-not-touch/apps/web
         run: npm test
   provision:
     runs-on: ubuntu-latest
@@ -66,18 +66,18 @@ jobs:
       - name: Validate Hostinger shell scripts
         run: |
           set -Eeuo pipefail
-          for script in ops/hostinger/*.sh tools/smoke_contabo_import.sh; do bash -n "$script"; done
+          for script in do-not-touch/ops/hostinger/*.sh do-not-touch/tools/smoke_contabo_import.sh; do bash -n "$script"; done
       - name: Test first-install configuration
         run: |
           set -Eeuo pipefail
           sudo install -d -m 700 /opt/apps/WE/incoming
           printf '%s\n' 'ADMIN_EMAIL=ci@example.test' 'ADMIN_PASSWORD=SafeInitialPassword123' 'TLS_CONTACT_EMAIL=ci@example.test' 'RESTIC_REPOSITORY=s3:https://example.test/backup' 'RESTIC_PASSWORD=SafeBackupPassword123' | sudo tee /opt/apps/WE/incoming/setup.env >/dev/null
-          sudo bash ops/hostinger/configure.sh
+          sudo bash do-not-touch/ops/hostinger/configure.sh
           sudo grep -Fq 'JWT_SECRET=' /opt/apps/WE/.env
           sudo grep -Fq 'RESTIC_REPOSITORY=s3:https://example.test/backup' /opt/apps/WE/.env
           first=$(sudo sha256sum /opt/apps/WE/.env | cut -d' ' -f1)
           printf '%s\n' 'ADMIN_EMAIL=ci@example.test' 'ADMIN_PASSWORD=DifferentPassword123' 'TLS_CONTACT_EMAIL=ci@example.test' | sudo tee /opt/apps/WE/incoming/setup.env >/dev/null
-          sudo bash ops/hostinger/configure.sh
+          sudo bash do-not-touch/ops/hostinger/configure.sh
           second=$(sudo sha256sum /opt/apps/WE/.env | cut -d' ' -f1)
           test "$first" = "$second"
           sudo rm -rf /opt/apps/WE
@@ -106,9 +106,9 @@ jobs:
       - run: python -m pip install -r do-not-touch/requirements-build.txt
       - name: Build approved public HTML and verify links
         run: |
-          EMLEN_OUT=/tmp/we-approved python tools/build.py
-          python tools/check_links.py /tmp/we-approved
-          python tools/check_noindex.py /tmp/we-approved
+          EMLEN_OUT=/tmp/we-approved python do-not-touch/tools/build.py
+          python do-not-touch/tools/check_links.py /tmp/we-approved
+          python do-not-touch/tools/check_noindex.py /tmp/we-approved
   stack:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -133,7 +133,7 @@ jobs:
       - name: Start site and admin behind Nginx
         run: docker compose -f compose.hostinger.yaml up -d --no-deps api admin public
       - name: Exercise real page preview, publication, rollback and leads
-        run: python3 tools/smoke_hostinger.py
+        run: python3 do-not-touch/tools/smoke_hostinger.py
       - name: Show logs on test failure
         if: failure()
         run: docker compose -f compose.hostinger.yaml logs --no-color --tail=100
@@ -163,7 +163,7 @@ jobs:
       - name: Start clean database and empty object storage
         run: docker compose -f compose.hostinger.yaml up -d db objects
       - name: Restore verified encrypted Contabo fixture and verify migration
-        run: bash tools/smoke_contabo_import.sh
+        run: bash do-not-touch/tools/smoke_contabo_import.sh
       - name: Diagnose migration failures
         if: failure()
         run: docker compose -f compose.hostinger.yaml logs --no-color --tail=120
@@ -210,15 +210,15 @@ jobs:
           set -Eeuo pipefail
           SSH=(ssh -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
           SCP=(scp -i "$HOME/.ssh/hostinger" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
-          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/bootstrap.sh
+          "${SSH[@]}" "root@$HOST" "bash -s" < do-not-touch/ops/hostinger/bootstrap.sh
           mode=$(sed -n "s/^WE_INITIAL_DATA_MODE=//p" /tmp/we-setup.env | tail -1)
           if [[ "$mode" != "fresh" ]]; then
-            bash ops/hostinger/transfer_contabo_backup.sh
+            bash do-not-touch/ops/hostinger/transfer_contabo_backup.sh
           fi
           "${SCP[@]}" /tmp/we-setup.env "root@$HOST:/opt/apps/WE/incoming/setup.env"
-          "${SSH[@]}" "root@$HOST" "bash -s" < ops/hostinger/configure.sh
+          "${SSH[@]}" "root@$HOST" "bash -s" < do-not-touch/ops/hostinger/configure.sh
           "${SCP[@]}" /tmp/we-release.tar.gz "root@$HOST:/opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz"
-          "${SSH[@]}" "root@$HOST" "mkdir -p /opt/apps/WE/releases/${GITHUB_SHA} && tar -xzf /opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz -C /opt/apps/WE/releases/${GITHUB_SHA} && bash /opt/apps/WE/releases/${GITHUB_SHA}/ops/hostinger/deploy.sh ${GITHUB_SHA}"
+          "${SSH[@]}" "root@$HOST" "mkdir -p /opt/apps/WE/releases/${GITHUB_SHA} && tar -xzf /opt/apps/WE/incoming/${GITHUB_SHA}.tar.gz -C /opt/apps/WE/releases/${GITHUB_SHA} && bash /opt/apps/WE/releases/${GITHUB_SHA}/do-not-touch/ops/hostinger/deploy.sh ${GITHUB_SHA}"
       - name: Remove runner-only credentials
         if: always()
         run: rm -f "$HOME/.ssh/hostinger" "$HOME/.ssh/contabo" /tmp/we-setup.env /tmp/we-release.tar.gz
