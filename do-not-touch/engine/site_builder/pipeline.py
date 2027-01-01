@@ -1060,6 +1060,18 @@ drawer.dataset.ready='true';
         write(page["out"], out)
         print(f"  {page['out']:<52} {len(out)/1024:7.1f} KB  (css {len(css)/1024:.0f} KB)")
 
+    # Keep the bespoke Managed Office category layout while exposing it at a
+    # genuine category URL. The legacy South Bangalore URL remains available,
+    # so existing links and CMS pages are not broken by this addition.
+    managed_category = (OUT / "managed-office/south-bangalore/index.html").read_text(encoding="utf-8")
+    category_head, head_end, category_body = managed_category.partition("</head>")
+    if not head_end:
+        raise RuntimeError("Managed Office category is missing its HTML head")
+    category_head = category_head.replace(
+        SITE_URL + "/managed-office/south-bangalore/",
+        SITE_URL + "/categories/managed-office/")
+    write("categories/managed-office/index.html", category_head + head_end + category_body)
+
     # A directory of independent static policy pages.
     legal_css = "\n".join((SRC / name).read_text(encoding="utf-8") for name in
         (OTHER / "styles/typography.css",ROOT / "do-not-touch/source/static/buttons/buttons.css",ROOT / "do-not-touch/source/static/cards/cards.css",OTHER / "styles/consistency.css",OTHER / "styles/site-polish.css",STATIC_PAGES / "legal/legal.css"))
