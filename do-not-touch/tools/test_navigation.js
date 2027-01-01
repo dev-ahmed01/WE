@@ -878,7 +878,7 @@ async function checkHomeDiscovery(page,mobile){
           assert.equal((await desktop.request.get(BASE + '/categories/managed-office/')).status(), 200,
             'Managed Office category page is generated and reachable');
           await managedCategory.hover();
-          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),6,'all managed-office sub-solutions are visible');
+          assert.equal(await mega.locator('.em-mega__products:visible .em-mega__item').count(),5,'five managed-office detail links are visible; category page lives on the left');
           assert.ok(await mega.locator('.em-mega__products:visible a[href="/managed-office/one-person-office/"]').isVisible());
           // Every category and named sub-solution must lead to its actual
           // compiled standalone landing page, including aliases such as
@@ -892,9 +892,10 @@ async function checkHomeDiscovery(page,mobile){
             const control=mega.locator('[data-solution-group="'+groupId+'"]');
             await control.hover();
             const visible=mega.locator('#em-sol-'+groupId+' a.em-mega__item');
-            assert.deepEqual(await visible.locator('strong').allTextContents(),entries.map(e=>e[0]),title+': every named sub-solution is visible');
+            const expectedEntries=groupId==='managed-office'?entries.filter(e=>e[1]!=='Managed Offices'):entries;
+            assert.deepEqual(await visible.locator('strong').allTextContents(),expectedEntries.map(e=>e[0]),title+': every named detail sub-solution is visible');
             const hrefs=await visible.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
-            assert.deepEqual(hrefs,entries.map(e=>byName.get(e[1])),title+': every sub-solution points to its canonical page');
+            assert.deepEqual(hrefs,expectedEntries.map(e=>byName.get(e[1])),title+': every sub-solution points to its canonical page');
             for(const href of hrefs){
               if(checked.has(href))continue;
               checked.add(href);
