@@ -40,7 +40,8 @@ def navigation_solution_groups():
             # the canonical Meeting Rooms / Virtual Office detail page. They
             # must never silently link to a generic enquiry anchor.
             links.append({"name": name, "href": products[product]["href"]})
-        groups.append({"id": group_id, "title": title, "products": links})
+        groups.append({"id": group_id, "title": title, "products": links,
+                       "href": "/categories/managed-office/" if group_id == "managed-office" else None})
     return groups
 
 
