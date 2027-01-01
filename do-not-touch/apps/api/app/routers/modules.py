@@ -462,6 +462,42 @@ def publish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
     return {'page': _page_json(p), 'publication': _publication_json(pub, include_html=True, route=route)}
 
 
+@router.post('/api/modules/{name}/pages/{page_id}/unpublish')
+def unpublish_module_page(name: str, page_id: int, db: Session = Depends(get_db),
+                          user: User = Depends(admin)):
+    """Take a CMS-only page offline without exposing a built-in static fallback.
+
+    Version history and draft values remain intact. Fixed approved WE routes must
+    stay published until a route-level tombstone/404 mechanism is implemented.
+    """
+    _require_spec(db, name)
+    p = db.scalar(select(ModulePage).where(ModulePage.id == page_id).with_for_update())
+    if not p or p.module_name != name or p.deleted_at is not None:
+        fail(404, 'Page not found')
+    _guard_legacy(p)
+    old = _active_publication(db, p)
+    if old is None:
+        fail(409, 'Page is not published')
+    route = _validated_route(db, name, p.slug, p.public_path or '', page_id=p.id)
+    if (ROOT / path_for_route(route)).is_file():
+        fail(409, 'This is a built-in website page. Unpublishing would expose the static page; use a replacement or approved route removal instead.')
+    use_live = ROOT.is_dir() and bool(os.environ.get('WE_APPROVED_ROOT'))
+    if not use_live:
+        fail(503, 'Live publishing storage is unavailable')
+    p.active_publication_id = None
+    p.status = 'draft'
+    p.updated_at = utcnow()
+    audit(db, user, 'module_page_unpublish', str(p.id), {'route': route})
+    try:
+        unpublish_file(route)
+        db.commit()
+    except Exception:
+        db.rollback()
+        publish_file(route, old.html)
+        raise
+    return {'page': _page_json(p), 'publication': _publication_json(None)}
+
+
 @router.post('/api/modules/{name}/pages/{page_id}/rollback/{version}')
 def rollback_module_page(name: str, page_id: int, version: int,
                          db: Session = Depends(get_db), user: User = Depends(admin)):
