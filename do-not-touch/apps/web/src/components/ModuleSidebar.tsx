@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {ChevronRight, LogOut, Inbox, LayoutTemplate, Layers3, Grid3X3, Scale, Blocks, MapPinned, Globe2} from 'lucide-react'
+import {ChevronRight, LogOut, Inbox, LayoutTemplate, Layers3, Grid3X3, Scale, Blocks} from 'lucide-react'
 import BrandLogo from './BrandLogo'
 
 type ModuleLite = {name: string; label: string; singleton: boolean; page_count: number}
@@ -17,7 +17,6 @@ type Props = {
 /** December 22 Dashboard-WE navigation, backed exclusively by local WE function modules. */
 export default function ModuleSidebar({activeModule, activeNav, api, onPickModule, onNavigate, onSignOut, reloadKey}: Props) {
   const [mods, setMods] = useState<ModuleLite[]>([])
-  const [extrasOpen, setExtrasOpen] = useState(false)
   useEffect(() => {
     let mounted = true
     api<ModuleLite[]>('/api/modules').then(items => {if(mounted) setMods(items)}).catch(() => {if(mounted) setMods([])})
@@ -30,8 +29,6 @@ export default function ModuleSidebar({activeModule, activeNav, api, onPickModul
     {name:'properties',label:'Property',Icon:Grid3X3},
     {name:'legal',label:'Legal',Icon:Scale},
   ]
-  const extraIcons:Record<string,typeof LayoutTemplate> = {city:MapPinned,country:Globe2}
-  const extra = mods.filter(m => !primary.some(p => p.name === m.name))
   function moduleItem(m:ModuleLite, Icon:typeof LayoutTemplate, displayName=m.label) {
     const active = activeNav === 'Modules' && activeModule === m.name
     return <button key={m.name} className={'nav-item'+(active?' active':'')}
@@ -50,12 +47,6 @@ export default function ModuleSidebar({activeModule, activeNav, api, onPickModul
         onClick={() => onNavigate('Shared')} aria-current={activeNav==='Shared'?'page':undefined}>
         <Blocks size={18}/><span>Shared Components</span><ChevronRight className="right-chevron" size={15}/>
       </button>
-      {extra.length > 0 && <div className="we-extra-modules">
-        <button type="button" className="we-extra-toggle" aria-expanded={extrasOpen} onClick={() => setExtrasOpen(!extrasOpen)}>
-          Other pages <ChevronRight size={13} className={extrasOpen?'turned':''}/>
-        </button>
-        {extrasOpen && extra.map(m => moduleItem(m,extraIcons[m.name] || LayoutTemplate))}
-      </div>}
     </nav>
     <nav className="navigation we-admin-nav" aria-label="Leads">
       <button type="button" className={'nav-item'+(activeNav === 'Leads'?' active':'')}
