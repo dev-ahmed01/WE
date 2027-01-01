@@ -25,7 +25,10 @@ RewriteRule ^enquiry(/.*)?$ /pages/enquiry$1 [L,R=301]
 # legacy /pages/* URLs -> their current locations
 RewriteRule ^pages/legal-(.+?)/?$ /legal/$1/ [L,R=301]
 RewriteRule ^pages/legal/?$ /legal/ [L,R=301]
-RewriteRule ^pages/emlen-legal/?$ /emlen-legal/ [L,R=301]
+# emlen-legal merged into legal
+RewriteRule ^emlen-legal/?$ /legal/ [L,R=301]
+RewriteRule ^emlen-legal/(.+?)\.html$ /legal/$1/ [L,R=301]
+RewriteRule ^pages/emlen-legal/?$ /legal/ [L,R=301]
 RewriteRule ^pages/home/?$ / [L,R=301]
 RewriteRule ^pages/locations/?$ /locations/ [L,R=301]
 RewriteRule ^pages/solutions/?$ /solutions/ [L,R=301]

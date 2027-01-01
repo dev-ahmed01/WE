@@ -10,8 +10,8 @@
     { path: '/workspaces/', label: 'Workspaces' },
     { path: '/locations/', label: 'All locations' },
     { path: '/solutions/', label: 'Workspace solutions' },
-    { path: '/managed-office/south-bangalore/', label: 'Managed Offices' },
-    { path: '/managed-office/one-person-office/', label: 'One-Person Office' }
+    { path: '/solutions/managed-office/south-bangalore/', label: 'Managed Offices' },
+    { path: '/solutions/managed-office/one-person-office/', label: 'One-Person Office' }
   ];
 
   var byPage = {
@@ -22,8 +22,8 @@
     '/locations/india/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/locations/united-kingdom/': { original: 'header.legal-original', enquire: '#city-enquiry' },
     '/locations/bangalore/': { original: 'header.legal-original', enquire: '#city-enquiry' },
-    '/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
-    '/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
+    '/solutions/managed-office/south-bangalore/': { original: 'nav.nav', enquire: '#enquiry' },
+    '/solutions/managed-office/one-person-office/': { original: 'header.site-nav', enquire: '#enquiry' },
     '/legal/': { original: 'header.legal-original', enquire: '/workspaces/#enquiry' },
     '/enquiry/': { original: 'header.legal-original', enquire: '/enquiry/' }
   };
@@ -36,7 +36,7 @@
   var chevron = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
   var arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
   var rightChevron = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
-  var solutionGroups = [{"id": "managed-office", "title": "Managed Office Solutions", "products": [{"name": "Managed Offices", "href": "/managed-office/south-bangalore/"}, {"name": "Private Offices", "href": "/managed-office/private-office/"}, {"name": "One-Person Office", "href": "/managed-office/one-person-office/"}, {"name": "Small Team Office", "href": "/managed-office/small-team-office/"}, {"name": "Large Team Office", "href": "/managed-office/large-team-office/"}, {"name": "Full Floor Office", "href": "/managed-office/full-floor-office/"}]}, {"id": "coworking", "title": "Coworking Solutions", "products": [{"name": "Dedicated Desk", "href": "/coworking/dedicated-desk/"}, {"name": "Coworking Access Plans", "href": "/coworking/access-plans/"}, {"name": "Day Pass", "href": "/coworking/day-pass/"}]}, {"id": "meeting-events", "title": "Meeting & Event Spaces", "products": [{"name": "Meeting Rooms", "href": "/meeting-rooms/"}, {"name": "Conference Rooms", "href": "/meeting-rooms/"}, {"name": "Interview Rooms", "href": "/meeting-rooms/"}, {"name": "Training Rooms", "href": "/meeting-rooms/training-rooms/"}, {"name": "Event Space", "href": "/meeting-rooms/event-space/"}]}, {"id": "virtual-office", "title": "Virtual Office Solutions", "products": [{"name": "Virtual Office", "href": "/virtual-office/"}, {"name": "Business Address", "href": "/virtual-office/"}, {"name": "Company Registration", "href": "/virtual-office/"}, {"name": "Call Answering", "href": "/virtual-office/"}, {"name": "Virtual Office Plans", "href": "/virtual-office/"}]}, {"id": "on-demand", "title": "On Demand Workspace Access", "products": [{"name": "Day Office", "href": "/managed-office/day-office/"}, {"name": "Day Pass", "href": "/coworking/day-pass/"}, {"name": "Hourly Meeting Rooms", "href": "/meeting-rooms/"}, {"name": "Part-Time Office", "href": "/managed-office/day-office/"}]}, {"id": "enterprise", "title": "Enterprises & GCC Solutions", "products": [{"name": "Enterprise & GCC", "href": "/managed-office/enterprise-gcc/"}, {"name": "Full Floor Office", "href": "/managed-office/full-floor-office/"}, {"name": "Entire Building", "href": "/managed-office/enterprise-gcc/"}, {"name": "Specialist Office", "href": "/managed-office/south-bangalore/"}, {"name": "Emergency Office", "href": "/managed-office/private-office/"}]}];
+  var solutionGroups = [{"id": "managed-office", "title": "Managed Office Solutions", "href": "/solutions/managed-office/south-bangalore/", "products": [{"name": "Managed Offices", "href": "/solutions/managed-office/south-bangalore/"}, {"name": "Private Offices", "href": "/solutions/managed-office/private-office/"}, {"name": "One-Person Office", "href": "/solutions/managed-office/one-person-office/"}, {"name": "Small Team Office", "href": "/solutions/managed-office/small-team-office/"}, {"name": "Large Team Office", "href": "/solutions/managed-office/large-team-office/"}, {"name": "Full Floor Office", "href": "/solutions/managed-office/full-floor-office/"}]}, {"id": "coworking", "title": "Coworking Solutions", "href": "/solutions/coworking/", "products": [{"name": "Dedicated Desk", "href": "/solutions/coworking/dedicated-desk/"}, {"name": "Coworking Access Plans", "href": "/solutions/coworking/access-plans/"}, {"name": "Day Pass", "href": "/solutions/coworking/day-pass/"}]}, {"id": "meeting-events", "title": "Meeting & Event Spaces", "href": "/solutions/meeting-rooms/", "products": [{"name": "Meeting Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Conference Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Interview Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Training Rooms", "href": "/solutions/meeting-rooms/training-rooms/"}, {"name": "Event Space", "href": "/solutions/meeting-rooms/event-space/"}]}, {"id": "virtual-office", "title": "Virtual Office Solutions", "href": "/solutions/virtual-office/", "products": [{"name": "Virtual Office", "href": "/solutions/virtual-office/"}, {"name": "Business Address", "href": "/solutions/virtual-office/"}, {"name": "Company Registration", "href": "/solutions/virtual-office/"}, {"name": "Call Answering", "href": "/solutions/virtual-office/"}, {"name": "Virtual Office Plans", "href": "/solutions/virtual-office/"}]}, {"id": "on-demand", "title": "On Demand Workspace Access", "products": [{"name": "Day Office", "href": "/solutions/managed-office/day-office/"}, {"name": "Day Pass", "href": "/solutions/coworking/day-pass/"}, {"name": "Hourly Meeting Rooms", "href": "/solutions/meeting-rooms/"}, {"name": "Part-Time Office", "href": "/solutions/managed-office/day-office/"}]}, {"id": "enterprise", "title": "Enterprises & GCC Solutions", "href": "/solutions/managed-office/enterprise-gcc/", "products": [{"name": "Enterprise & GCC", "href": "/solutions/managed-office/enterprise-gcc/"}, {"name": "Full Floor Office", "href": "/solutions/managed-office/full-floor-office/"}, {"name": "Entire Building", "href": "/solutions/managed-office/enterprise-gcc/"}, {"name": "Specialist Office", "href": "/solutions/managed-office/south-bangalore/"}, {"name": "Emergency Office", "href": "/solutions/managed-office/private-office/"}]}];
   var menus = [
     {id:'locations',label:'Locations',description:'Explore workspace locations that support your business.',href:'/locations/',groups:[
       {id:'india-locations',title:'India',href:'/locations/india/',products:[
@@ -52,11 +52,12 @@
     if (path !== '/' && !path.endsWith('/')) path += '/';
     // All standalone legal policies inherit the legal directory's shared header.
     var config = byPage[path] ||
+      (path.indexOf('/solutions/') === 0 ? byPage['/solutions/'] : null) ||
       ((path.indexOf('/legal/') === 0 || path.indexOf('/properties/') === 0) ? byPage['/legal/'] : null) ||
       // CMS-created pages use the same existing master source, but their
       // path did not exist at build time. Detect the source header safely.
-      (document.querySelector('header.site-nav') ? byPage['/managed-office/one-person-office/'] :
-        document.querySelector('nav.nav') ? byPage['/managed-office/south-bangalore/'] :
+      (document.querySelector('header.site-nav') ? byPage['/solutions/managed-office/one-person-office/'] :
+        document.querySelector('nav.nav') ? byPage['/solutions/managed-office/south-bangalore/'] :
           document.querySelector('header.legal-original') ? byPage['/legal/'] : null);
     if (!config) return;
 
@@ -66,7 +67,7 @@
 
     function triggerLinks() {
       return menus.map(function(menu){
-        var active=(menu.id==='locations'&&path.indexOf('/locations/')===0)||(menu.id==='solutions'&&(path.indexOf('/managed-office/')===0||path==='/solutions/'));
+        var active=(menu.id==='locations'&&path.indexOf('/locations/')===0)||(menu.id==='solutions'&&path.indexOf('/solutions/')===0);
         return '<button type="button" class="em-nav__link em-nav__trigger'+(active?' is-current':'')+'" data-mega="'+menu.id+'" aria-expanded="false" aria-controls="em-mega-'+menu.id+'">'+menu.label+chevron+'</button>';
       }).join('');
     }
@@ -76,13 +77,13 @@
     function groups(menu,mobile){
       if(menu.groups.every(function(g){return Array.isArray(g.products);})){
         var catalogue=menu.groups, cta=menu.id==='locations'?'Explore all locations':menu.id==='solutions'?'Explore all solutions':'Explore solutions';
-        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){var isCountry=menu.id==='locations'&&g.href;
+        if(mobile)return '<a class="btn-line em-mega__all-products em-nav__mobile-link" href="'+menu.href+'">'+cta+'</a>'+catalogue.map(function(g){var isLink=!!g.href;
           var title=g.title.replace(/&/g,'&amp;');
-          return '<details class="em-mega-mobile em-mega-mobile-category'+(isCountry?' em-mega-mobile-country':'')+'"><summary>'+(isCountry?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
+          return '<details class="em-mega-mobile em-mega-mobile-category'+(isLink?' em-mega-mobile-country':'')+'"><summary>'+(isLink?'<a class="em-mobile-country-name" href="'+g.href+'">'+title+'</a><span class="em-mobile-country-chevron">'+chevron+'</span>':title+chevron)+'</summary><div class="em-mega-mobile__content">'+productLinks(g,true)+'</div></details>';}).join('');
         return '<div class="em-mega__group em-mega__category-list" role="group" aria-label="'+(menu.id==='locations'?'Countries':'Workspace categories')+'">'+catalogue.map(function(g,i){
-          var isCountry=menu.id==='locations'&&g.href;
-          var tag=isCountry?'a':'button', attrs=isCountry?' href="'+g.href+'"':' type="button"';
-          return '<'+tag+attrs+' class="em-mega__category" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</'+tag+'>';
+          var isLink=!!g.href;
+          var tag=isLink?'a':'button', attrs=isLink?' href="'+g.href+'"':' type="button"';
+          return '<'+tag+attrs+' class="em-mega__category'+(isLink&&path.indexOf(g.href)===0?' is-active':'')+'" data-solution-group="'+g.id+'" aria-controls="em-sol-'+g.id+'" aria-expanded="'+String(i===0)+'"'+(isLink&&path.indexOf(g.href)===0?' aria-current="page"':'')+'><span><strong class="em-mega__label">'+g.title.replace(/&/g,'&amp;')+'</strong></span>'+rightChevron+'</'+tag+'>';
         }).join('')+'</div><div class="em-mega__group em-mega__product-list">'+catalogue.map(function(g,i){return '<div id="em-sol-'+g.id+'" class="em-mega__products"'+(i?' hidden':'')+'>'+productLinks(g,false)+'</div>';}).join('')+'</div>';
       }
       return (mobile?'<a class="btn-line em-mega__all-products em-nav__mobile-link" href="/locations/">Explore all locations</a>':'')+menu.groups.map(function(group){
@@ -286,7 +287,7 @@
     if(['/locations/bangalore/','/locations/india/'].includes(location.pathname))dest.searchParams.set('city','Bangalore');
     if(location.pathname==='/locations/united-kingdom/')dest.searchParams.set('city','Birmingham');
     if(location.pathname==='/workspaces/'){dest.searchParams.set('city','Bangalore');dest.searchParams.set('property','Jayanagar');}
-    if(location.pathname.startsWith('/managed-office/')){dest.searchParams.set('city','Bangalore');if(!dest.searchParams.has('solution'))dest.searchParams.set('solution','managed-office');}
+    if(location.pathname.startsWith('/solutions/managed-office/')){dest.searchParams.set('city','Bangalore');if(!dest.searchParams.has('solution'))dest.searchParams.set('solution','managed-office');}
     location.assign(dest.href);
   },true);
 
