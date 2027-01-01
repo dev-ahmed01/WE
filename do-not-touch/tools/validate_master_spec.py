@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 spec = json.loads((ROOT / "do-not-touch/master.spec.json").read_text(encoding="utf-8"))
 schema = json.loads((ROOT / "do-not-touch/contracts/master.spec.schema.json").read_text(encoding="utf-8"))
 contract = json.loads((ROOT / "do-not-touch/contracts/content.schema.json").read_text(encoding="utf-8"))
