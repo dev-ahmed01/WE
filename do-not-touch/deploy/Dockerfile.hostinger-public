@@ -6,7 +6,7 @@ COPY public ./public
 COPY function ./function
 RUN pip install --no-cache-dir -r do-not-touch/requirements-build.txt
 ENV EMLEN_OUT=/out
-RUN python3 tools/build.py
+RUN python3 tools/build.py && python3 do-not-touch/tools/verify_navigation_assets.py /out
 
 FROM nginx:1.27-alpine
 COPY do-not-touch/deploy/nginx.hostinger-public.conf /etc/nginx/conf.d/default.conf
