@@ -1070,7 +1070,10 @@ async function checkHomeDiscovery(page,mobile){
       assert.equal(await mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').count(),2);
       const mobileMenu=mobile.locator('.em-nav__mobile-pages > .em-mega-mobile').nth(1);
       await mobileMenu.locator(':scope > summary').click();
-      await mobileMenu.locator('.em-mega-mobile-category').first().locator('summary').click();
+      const mobileManaged = mobileMenu.locator('.em-mega-mobile-category').first();
+      assert.equal(await mobileManaged.locator('summary a').getAttribute('href'),
+        '/categories/managed-office/', route+': mobile category label links to category page');
+      await mobileManaged.locator('.em-mobile-country-chevron').click();
       assert.ok(await mobileMenu.locator('.em-nav__mobile-link').first().isVisible(),route+': mobile solutions expands');
       const mobileFonts=await mobile.locator('.em-nav__mobile-link:not(.em-mega__all-products)').evaluateAll(links=>links.map(a=>{const s=getComputedStyle(a);return [s.fontSize,s.fontWeight]}));
       assert.ok(mobileFonts.length>=2&&mobileFonts.every(f=>f[0]==='14px'&&f[1]==='500'),route+': mobile navigation typography');
