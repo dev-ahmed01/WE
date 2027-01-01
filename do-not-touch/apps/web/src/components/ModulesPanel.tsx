@@ -1,10 +1,10 @@
 import {useEffect, useState} from 'react'
-import {Boxes, Plus, RefreshCw, Trash2, ArrowLeft, Save, Upload, Eye, Lock, Archive, Pencil} from 'lucide-react'
+import {Boxes, Plus, RefreshCw, Trash2, ArrowLeft, Save, Upload, Eye, Lock, Archive, Pencil, Search, MoreHorizontal} from 'lucide-react'
 import LegacyEditor from './LegacyEditor'
 
 type Field = {name: string; label: string; type: string}
 type Column = {name: string; type: string}
-type Module = {name: string; label: string; singleton: boolean; table: string; admin_form: Field[]; field_count: number; page_count: number}
+type Module = {name: string; label: string; singleton: boolean; table: string; admin_form: Field[]; field_count: number; page_count: number; sections?: Array<{id?:string;name?:string;label?:string}>}
 type PageRow = {
   id: number; module: string; title: string; slug: string; public_path?: string; active_publication_id?: number | null
   values: Record<string, unknown>; status: string
@@ -54,7 +54,10 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
   const [pub, setPub] = useState<Pub | null>(null)
   const [preview, setPreview] = useState(false)
   const [adding, setAdding] = useState(false)
-  const [viewTab, setViewTab] = useState<'all' | 'edit' | 'add'>('all')
+  const [viewTab, setViewTab] = useState<'all' | 'add' | 'template'>('all')
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all')
+  const [menuId, setMenuId] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)          // legacy-backed page: read-only
   const [meta, setMeta] = useState<PageRow | null>(null) // full page (seo, template, legacy id)
   const [origValues, setOrigValues] = useState<Record<string, unknown>>({}) // raw stored values
@@ -75,7 +78,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
 
   function loadPages(name: string) { api<PageRow[]>(`/api/modules/${name}/pages`).then(setPages).catch(() => {}) }
   function loadArchived(name: string) { api<PageRow[]>(`/api/modules/${name}/pages/archived`).then(setArchivedPages).catch(() => setArchivedPages([])) }
-  function resetPageState() { setViewTab('all'); setOpenId(null); setAdding(false); setPreview(false); setLocked(false); setArchived(false); setMeta(null); setLegacyEdit(false) }
+  function resetPageState() { setMenuId(null); setViewTab('all'); setOpenId(null); setAdding(false); setPreview(false); setLocked(false); setArchived(false); setMeta(null); setLegacyEdit(false) }
   useEffect(() => {
     if (!sel) { setMod(null); setPages([]); setArchivedPages([]); return }
     api<Module>(`/api/modules/${sel}`).then(setMod).catch(() => {})
@@ -120,7 +123,7 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
   }
   function openPage(id: number) {
     api<PageDetail>(`/api/modules/${sel}/pages/${id}`).then(d => {
-      setViewTab('edit'); setOpenId(id); setAdding(false); setPreview(false)
+      setViewTab('all'); setOpenId(id); setAdding(false); setPreview(false)
       setFields(d.fields); setColumns(d.columns || [])
       setTitle(d.page.title); setSlug(d.page.slug); setStatus(d.page.status); setPub(d.publication)
       setPublicPath(d.page.public_path || ''); setDraftPreviewHtml('')
@@ -134,10 +137,10 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     }).catch(() => {})
   }
   function back() { resetPageState() }
-  function chooseTab(next: 'all' | 'edit' | 'add') {
+  function chooseTab(next: 'all' | 'add' | 'template') {
     if (next === 'add') { if (isAdmin && !mod?.singleton) startAdd(); return }
     setViewTab(next); setAdding(false); setPreview(false)
-    if (next === 'all') setOpenId(null)
+    setOpenId(null); setLegacyEdit(false)
   }
 
   function publish() {
@@ -159,6 +162,30 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
       refresh()
     })
   }
+
+  function publishFromRow(page: PageRow) {
+    if (page.legacy_locked || !isAdmin || busy) return
+    action(async () => {
+      const r = await api<{publication: Pub}>(`/api/modules/${sel}/pages/${page.id}/publish`, {method:'POST'})
+      notify(`Published ${page.title} · version ${r.publication.version}`)
+      refresh(); setMenuId(null)
+    })
+  }
+
+  function unpublishFromRow(page: PageRow) {
+    if (page.legacy_locked || !isAdmin || busy) return
+    if (!window.confirm(`Unpublish ${page.title}? Built-in pages cannot be unpublished without an approved route removal.`)) return
+    action(async () => {
+      await api(`/api/modules/${sel}/pages/${page.id}/unpublish`, {method:'POST'})
+      notify(`${page.title} unpublished; publication history preserved.`)
+      refresh(); setMenuId(null)
+    })
+  }
+
+  const filteredPages = pages.filter(p => {
+    const text = (p.title + ' ' + (p.public_path || p.slug)).toLowerCase()
+    return text.includes(search.trim().toLowerCase()) && (statusFilter==='all' || p.status===statusFilter)
+  })
 
   function create() {
     if (!mod || !title.trim()) return
@@ -228,9 +255,9 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     </div>
     <div className="we-module-workspace">
       {mod && <nav className="we-module-tabs" aria-label="Page management">
-        <button type="button" className={viewTab === 'all' ? 'active' : ''} onClick={() => chooseTab('all')}>All pages</button>
-        <button type="button" className={viewTab === 'edit' ? 'active' : ''} onClick={() => chooseTab('edit')}>Edit</button>
-        <button type="button" className={viewTab === 'add' ? 'active' : ''} disabled={!isAdmin || mod.singleton} onClick={() => chooseTab('add')}>Add page</button>
+        <button type="button" className={viewTab === 'all' ? 'active' : ''} onClick={() => chooseTab('all')}>All Pages</button>
+        <button type="button" className={viewTab === 'add' ? 'active' : ''} disabled={!isAdmin || mod.singleton} onClick={() => chooseTab('add')}>Add Page</button>
+        <button type="button" className={viewTab === 'template' ? 'active' : ''} onClick={() => chooseTab('template')}>Edit Template</button>
       </nav>}
       <div style={{display: 'grid', gridTemplateColumns: external ? '1fr' : '240px 1fr', gap: '24px', alignItems: 'start'}}>
       {!external && <aside><nav className="navigation" aria-label="Modules">
@@ -245,6 +272,11 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               moduleName={sel} pageId={openId} busy={busy} api={api} json={json} notify={notify} action={action}
               onClose={() => setLegacyEdit(false)}
               onSaved={() => { refresh(); openPage(openId) }}/>
+          : (viewTab === 'template' && !adding && openId == null) ? <div className="we-template-inspector">
+            <div className="we-template-inspector-heading"><h2>{mod.label} template</h2><span>{mod.field_count} fields</span></div>
+            <p>Template design and field definitions come from the existing WE function files. They are shown here for review; changes to the code-owned template require a reviewed repository release.</p>
+            <div className="we-template-field-grid">{mod.admin_form.map(f => <div key={f.name}><strong>{f.label}</strong><span>{f.type} · {f.name}</span></div>)}</div>
+          </div>
           : (openId != null || adding) ? <>
             <button type="button" className="quiet-action" onClick={back}><ArrowLeft size={14}/> Back to {mod.label}</button>
             <h2 style={{marginTop: '8px'}}>{adding ? `New ${mod.label} page` : title || 'Edit page'}</h2>
@@ -313,15 +345,34 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
                 {isAdmin && <button type="button" className="row-action" onClick={startAdd}><Plus size={15}/> Add page</button>}
               </div>
             </div>
-            <div className="list-table">
-              <div className="list-header"><span>No.</span><span>Page</span><span>URL</span><span>Status</span><span>Action</span></div>
-              {pages.map((p, i) => <div className="list-row" key={p.id}>
-                <span className="number">{String(i + 1).padStart(2, '0')}</span>
-                <strong>{p.title}{p.legacy_locked && <span title="Legacy-backed, read-only" style={{marginLeft: 6, color: '#b8860b', fontSize: '11px'}}><Lock size={11} style={{verticalAlign: '-1px'}}/> legacy</span>}</strong>
-                <span>{p.public_path || `/${p.slug}/`}</span><span className={`status ${p.status}`}>{p.status}</span>
-                <div className="row-actions"><button type="button" className="quiet-action" onClick={() => openPage(p.id)}>{p.legacy_locked ? 'View' : 'Edit'}</button></div>
+            <div className="we-page-tools">
+              <label className="we-pages-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search pages..." aria-label="Search pages"/></label>
+              <div className="we-page-filters" role="group" aria-label="Filter page status">
+                {(['all','published','draft'] as const).map(f => <button key={f} type="button" className={statusFilter===f?'active':''} onClick={()=>setStatusFilter(f)}>
+                  {f==='all'?'All':f==='published'?'Published':'Draft'} {f==='all'?pages.length:pages.filter(p=>p.status===f).length}
+                </button>)}
+              </div>
+            </div>
+            <div className="list-table we-legacy-page-table">
+              <div className="list-header"><span>Page Name</span><span>Template</span><span>Status</span><span>Push to live</span><span>Action</span></div>
+              {filteredPages.map(p => <div className="list-row" key={p.id}>
+                <div className="we-page-name"><strong>{p.title}</strong><small>{p.public_path || `/${p.slug}/`}</small></div>
+                <span className="we-page-template">{mod.label} Page</span>
+                <span className={`status ${p.status}`}>{p.status}</span>
+                <div className="we-publish-inline">
+                  <span className="we-publish-label">{mod.label}</span>
+                  <button type="button" disabled={busy || !isAdmin || !!p.legacy_locked} onClick={()=>publishFromRow(p)} className="we-push-inline">{p.status==='published'?'Push update':'Push live'}</button>
+                </div>
+                <div className="we-row-menu">
+                  <button type="button" aria-label={`Actions for ${p.title}`} aria-expanded={menuId===p.id} className="we-menu-trigger" onClick={()=>setMenuId(menuId===p.id?null:p.id)}><MoreHorizontal size={17}/></button>
+                  {menuId===p.id && <div className="we-action-popover">
+                    <button type="button" onClick={()=>{setMenuId(null);openPage(p.id)}}>{p.legacy_locked?'View page':'Edit page'}</button>
+                    {!p.legacy_locked && isAdmin && p.status==='published' && <button type="button" onClick={()=>unpublishFromRow(p)}>Unpublish</button>}
+                    {!p.legacy_locked && isAdmin && !p.active_publication_id && <button type="button" className="danger" onClick={()=>{setMenuId(null);if(window.confirm('Delete this draft?'))action(async()=>{await api(`/api/modules/${sel}/pages/${p.id}`,{method:'DELETE'});notify('Draft deleted');refresh()})}}>Delete draft</button>}
+                  </div>}
+                </div>
               </div>)}
-              {!pages.length && <div className="empty">No active pages in this module.</div>}
+              {!filteredPages.length && <div className="empty">No pages match your filters.</div>}
             </div>
             {showArchived && <div className="list-table" style={{marginTop: '16px'}}>
               <div className="small-label" style={{margin: '4px 2px'}}><Archive size={11} style={{verticalAlign: '-1px'}}/> ARCHIVED — backing legacy page deleted; not live (read-only)</div>
