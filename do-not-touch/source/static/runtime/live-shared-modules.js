@@ -80,12 +80,21 @@
       // Apply the same approved copy to newly inserted nodes.
       const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
-          mutation.addedNodes.forEach(node => {
+          // A legacy review carousel may rotate its local quote after the
+          // shared snapshot was applied. Restore only approved shared fields.
+          if (mutation.type === 'characterData') {
+            const target = mutation.target.parentElement?.closest?.('[data-we-shared]');
+            if (target) apply(data, target);
+          }
+          mutation.addedNodes?.forEach(node => {
             if (node.nodeType === 1) { apply(data, node); updateReviews(data, node); }
+            if (node.nodeType === 3 && node.parentElement?.matches?.('[data-we-shared]')) {
+              apply(data, node.parentElement);
+            }
           });
         }
       });
-      observer.observe(document.body, {childList: true, subtree: true});
+      observer.observe(document.body, {childList: true, subtree: true, characterData: true});
     } catch (_) {
       // Keep original static copy if the CMS endpoint is unavailable.
       summary.status = 'unavailable';
