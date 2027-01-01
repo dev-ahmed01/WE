@@ -121,9 +121,9 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
     setViewTab('add'); setAdding(true); setTitle(''); setPublicPath('')
     setVals(Object.fromEntries(mod.admin_form.map(f => [f.name, ''])))
   }
-  function openPage(id: number) {
+  function openPage(id: number, sourceTab: 'all' | 'template' = 'all') {
     api<PageDetail>(`/api/modules/${sel}/pages/${id}`).then(d => {
-      setViewTab('all'); setOpenId(id); setAdding(false); setPreview(false)
+      setViewTab(sourceTab); setOpenId(id); setAdding(false); setPreview(false)
       setFields(d.fields); setColumns(d.columns || [])
       setTitle(d.page.title); setSlug(d.page.slug); setStatus(d.page.status); setPub(d.publication)
       setPublicPath(d.page.public_path || ''); setDraftPreviewHtml('')
@@ -274,7 +274,15 @@ export default function ModulesPanel({busy, isAdmin, action, api, json, notify, 
               onSaved={() => { refresh(); openPage(openId) }}/>
           : (viewTab === 'template' && !adding && openId == null) ? <div className="we-template-inspector">
             <div className="we-template-inspector-heading"><h2>{mod.label} template</h2><span>{mod.field_count} fields</span></div>
-            <p>Template design and field definitions come from the existing WE function files. They are shown here for review; changes to the code-owned template require a reviewed repository release.</p>
+            <p>Template layout and field definitions belong to the existing WE function files. Choose a page below to edit the content bound to that template; structural template changes still require a reviewed code release.</p>
+            <div className="we-template-page-list">
+              {pages.map(p=><button type="button" key={p.id} onClick={()=>openPage(p.id,'template')}>
+                <span><strong>{p.title}</strong><small>{p.public_path || `/${p.slug}/`}</small></span>
+                <span>{p.legacy_locked?'View protected page':'Edit content'}</span>
+              </button>)}
+              {!pages.length && <p>No pages use this module yet. Add a page first.</p>}
+            </div>
+            <h3 style={{margin:'26px 0 15px'}}>Template fields</h3>
             <div className="we-template-field-grid">{mod.admin_form.map(f => <div key={f.name}><strong>{f.label}</strong><span>{f.type} · {f.name}</span></div>)}</div>
           </div>
           : (openId != null || adding) ? <>
