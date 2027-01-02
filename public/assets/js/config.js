@@ -14,7 +14,7 @@
  *               While empty, those buttons are shown as "coming soon" and are not clickable.
  */
 window.EMLEN_CONFIG = {
-  leadEndpoint: '',
+  leadEndpoint: 'https://admin.workspacebyemlen.co.uk/api/leads',
   whatsappNumber: '919814953954',
   appStoreUrl: '',
   playStoreUrl: ''
