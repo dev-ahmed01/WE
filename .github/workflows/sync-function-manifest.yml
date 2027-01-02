@@ -1,0 +1,47 @@
+name: Keep WE function manifest current
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'function/**/*_function.py'
+      - 'function/**/*_template.py'
+      - 'function/export_manifest.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: we-function-manifest-main
+  cancel-in-progress: false
+
+jobs:
+  export-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate manifest from the function files
+        run: python3 function/export_manifest.py
+      - name: Commit only if module definitions changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add function/modules.manifest.json
+          if git diff --cached --quiet; then
+            echo 'Manifest already current'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: sync module manifest from WE function definitions'
+          git push origin HEAD:main
+          echo 'Manifest updated; Dashboard-WE polls main for changes'
